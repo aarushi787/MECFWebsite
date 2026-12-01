@@ -1,0 +1,6 @@
+{
+  "name": "Konk Electrical & Automation",
+  "description": "High-end residential and commercial electrical, smart home automation, structured networking, and audio visual integration across Sydney's Eastern Suburbs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
