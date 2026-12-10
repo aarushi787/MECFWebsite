@@ -237,7 +237,7 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
                 onClick={() => onNavigate('contact')}
                 className="rounded-lg border border-[#B2693F] bg-[#D68A52] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#111215] hover:bg-[#E3A772] transition-colors cursor-pointer"
               >
-                Get a Testing Quote
+                Enquire Us
               </button>
               <a
                 href="tel:+919975606686"

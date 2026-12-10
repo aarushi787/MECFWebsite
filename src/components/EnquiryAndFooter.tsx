@@ -63,7 +63,6 @@ export function Footer({ onNavigate }: FooterProps) {
               <ul className="mt-4 space-y-2.5 text-sm text-[#575652]">
                 {[
                   { label: 'Operating Partners', page: 'operating-partners' as PageId },
-                  { label: 'Membership & Pricing', page: 'membership' as PageId },
                   { label: 'Compliance Standards', page: 'compliance' as PageId },
                   { label: 'Contact & Booking', page: 'contact' as PageId },
                 ].map((item) => (

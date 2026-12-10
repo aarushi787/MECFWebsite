@@ -85,7 +85,7 @@ export function ContactPage({ onNavigate, preselectedNote }: ContactPageProps) {
             {/* Form Column */}
             <div className="lg:col-span-7">
               <span className="text-xs font-medium tracking-[0.16em] uppercase text-[#575652]">
-                Get a Testing Quote
+                Enquire Us
               </span>
               <h2 className="mt-2 font-display text-3xl font-bold text-[#111215]">
                 Chamber Slot &amp; Testing Enquiry

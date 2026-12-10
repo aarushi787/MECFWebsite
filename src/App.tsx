@@ -11,7 +11,6 @@ import { AboutPage } from './pages/AboutPage';
 import { OriginPage } from './pages/OriginPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { OperatingPartnersPage } from './pages/OperatingPartnersPage';
-import { MembershipPage } from './pages/MembershipPage';
 import { CompliancePage } from './pages/CompliancePage';
 import { ContactPage } from './pages/ContactPage';
 
@@ -29,7 +28,6 @@ export default function App() {
         'origin',
         'services',
         'operating-partners',
-        'membership',
         'compliance',
         'contact',
       ];
@@ -50,7 +48,6 @@ export default function App() {
       'origin',
       'services',
       'operating-partners',
-      'membership',
       'compliance',
       'contact',
     ];
@@ -81,9 +78,6 @@ export default function App() {
         )}
         {currentPage === 'operating-partners' && (
           <OperatingPartnersPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
-        )}
-        {currentPage === 'membership' && (
-          <MembershipPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
         )}
         {currentPage === 'compliance' && (
           <CompliancePage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />

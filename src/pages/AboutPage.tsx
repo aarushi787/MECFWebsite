@@ -351,7 +351,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 onClick={() => onNavigate('contact')}
                 className="bg-[#C89446] hover:bg-[#D9A75A] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#111215] transition-colors cursor-pointer rounded-xs"
               >
-                Get a Testing Quote
+                Enquire Us
               </button>
               <button
                 type="button"

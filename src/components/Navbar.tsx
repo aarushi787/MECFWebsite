@@ -7,7 +7,6 @@ export type PageId =
   | 'origin'
   | 'services'
   | 'operating-partners'
-  | 'membership'
   | 'compliance'
   | 'contact';
 
@@ -17,7 +16,6 @@ export const NAV_PAGES: { id: PageId; label: string }[] = [
   { id: 'origin', label: 'Origin' },
   { id: 'services', label: 'Services' },
   { id: 'operating-partners', label: 'Operating Partners' },
-  { id: 'membership', label: 'Membership' },
   { id: 'compliance', label: 'Compliance' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -99,7 +97,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             onClick={() => handleLinkClick('contact')}
             className="hidden sm:inline-flex min-h-[38px] items-center gap-2 bg-[#C89446] hover:bg-[#D9A75A] px-4 py-2 text-xs font-semibold text-[#111215] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
           >
-            <span>Get a Testing Quote</span>
+            <span>Enquire Us</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
 
@@ -159,7 +157,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
               onClick={() => handleLinkClick('contact')}
               className="mt-4 flex min-h-[46px] w-full items-center justify-center gap-2 bg-[#C89446] px-4 py-3 text-sm font-semibold text-[#111215]"
             >
-              <span>Get a Testing Quote</span>
+              <span>Enquire Us</span>
               <ArrowRight className="h-4 w-4" />
             </button>
           </nav>

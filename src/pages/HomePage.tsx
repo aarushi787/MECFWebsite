@@ -83,7 +83,7 @@ export function HomePage({ onNavigate, onEnquireWithNote }: HomePageProps) {
             </div>
 
             <div
-              onClick={() => onNavigate('membership')}
+              onClick={() => onNavigate('contact')}
               className="bg-white shadow-sm p-7 transition-all hover:shadow-md cursor-pointer group"
             >
               <Zap className="h-8 w-8 text-[#575652] mb-5 transition-all group-hover:scale-110 group-hover:text-[#B2693F]" />
@@ -173,10 +173,10 @@ export function HomePage({ onNavigate, onEnquireWithNote }: HomePageProps) {
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate('membership')}
+                onClick={() => onNavigate('contact')}
                 className="rounded-lg border border-[#B2693F] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#111215] hover:bg-[#B2693F]/10 transition-colors cursor-pointer"
               >
-                Membership Rates
+                Enquire Us
               </button>
             </div>
           </div>

@@ -221,7 +221,7 @@ export function TunnelFlight({ onEnquire, onSkipTunnel }: TunnelFlightProps) {
               onClick={onEnquire}
               className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#B2693F] bg-[#D68A52] px-6 py-3 text-sm font-semibold text-[#111215] transition-colors hover:bg-[#E3A772] whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>Get a Testing Quote</span>
+              <span>Enquire Us</span>
               <ArrowRight className="h-4 w-4" />
             </button>
 
