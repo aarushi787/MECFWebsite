@@ -7,20 +7,20 @@
 }
 
 :root {
-  --mecf-ink: #263241;
-  --mecf-muted: #667085;
-  --mecf-emerald: #2F9C78;
+  --mecf-ink: #0F172A;
+  --mecf-muted: #475569;
+  --mecf-emerald: #B45309;
   --mecf-emerald-dark: #237A5E;
   --mecf-amber: #C89446;
-  --mecf-stone: #F6F4F0;
-  --mecf-surface: #FBFAF8;
-  --mecf-border: #E7E2D9;
+  --mecf-stone: #F8FAFC;
+  --mecf-surface: #F8FAFC;
+  --mecf-border: #E2E8F0;
 }
 
 @layer base {
   html {
     background-color: #FFFFFF;
-    color: #263241;
+    color: #0F172A;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
   }

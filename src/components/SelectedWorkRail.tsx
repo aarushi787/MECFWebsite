@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { INDUSTRY_SECTORS, SectorItem } from '../data/konkData';
 import { ResilientImage } from './ResilientImage';
 
@@ -59,12 +59,9 @@ export function SelectedWorkRail({ onEnquireProject }: SelectedWorkRailProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#667085]">
-              Who we serve across India
-            </p>
             <h2
               id="rail-h"
-              className="mt-3 font-display text-4xl font-bold tracking-tight text-[#263241] md:text-5xl"
+              className="mt-3 font-display text-4xl font-bold tracking-tight text-[#0F172A] md:text-5xl"
               style={{ lineHeight: 0.98 }}
             >
               Ten industry
@@ -76,10 +73,9 @@ export function SelectedWorkRail({ onEnquireProject }: SelectedWorkRailProps) {
           <button
             type="button"
             onClick={() => setShowAllModal(true)}
-            className="inline-flex min-h-[40px] items-center gap-2 text-sm font-medium text-[#263241] transition-colors hover:text-[#2F9C78] cursor-pointer"
+            className="inline-flex min-h-[40px] items-center gap-2 text-sm font-medium text-[#0F172A] transition-colors hover:text-[#B45309] cursor-pointer"
           >
             <span>All 10 segments</span>
-            <ArrowRight className="h-4 w-4 text-[#2F9C78]" />
           </button>
         </div>
       </div>
@@ -110,15 +106,22 @@ export function SelectedWorkRail({ onEnquireProject }: SelectedWorkRailProps) {
                 </figure>
 
                 <div className="mt-4 flex flex-col">
-                  <span className="font-mono text-[11px] tabular-nums text-[#2F9C78]">
+                  <span className="font-mono text-[11px] tabular-nums text-[#B45309]">
                     {sector.index}
                   </span>
-                  <span className="mt-1 font-display text-xl font-semibold text-[#263241] transition-colors group-hover:text-[#2F9C78]">
+                  <span className="mt-1 font-display text-xl font-semibold text-[#0F172A] transition-colors group-hover:text-[#B45309]">
                     {sector.title}
                   </span>
-                  <span className="mt-0.5 text-xs text-[#667085]">
-                    {sector.standards} · {sector.category}
-                  </span>
+                  <ul className="mt-1 flex flex-wrap items-center gap-y-0.5 text-xs text-[#475569]">
+                    {[...sector.standards.split(' · '), sector.category].map((item, idx) => (
+                      <li
+                        key={item}
+                        className={idx > 0 ? 'ml-2 border-l border-[#E2E8F0] pl-2' : ''}
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </button>
             </li>
@@ -129,7 +132,7 @@ export function SelectedWorkRail({ onEnquireProject }: SelectedWorkRailProps) {
         <div className="mx-auto mt-8 flex max-w-7xl items-center justify-between gap-6 px-4 sm:px-8">
           <div className="h-[2px] flex-1 bg-[#111215]/10">
             <div
-              className="h-full bg-[#2F9C78] transition-all duration-150"
+              className="h-full bg-[#B45309] transition-all duration-150"
               style={{ width: `${Math.max(12, scrollRatio * 100)}%` }}
             />
           </div>
@@ -140,7 +143,7 @@ export function SelectedWorkRail({ onEnquireProject }: SelectedWorkRailProps) {
               onClick={() => stepRail(-1)}
               disabled={!canPrev}
               aria-label="Previous industry segment"
-              className="grid h-10 w-10 place-items-center rounded-full border-2 border-[#2F9C78] text-[#2F9C78] transition-colors hover:border-[#2F9C78] hover:bg-[#2F9C78]/10 disabled:opacity-30 cursor-pointer disabled:cursor-default"
+              className="grid h-10 w-10 place-items-center rounded-full border-2 border-[#B45309] text-[#B45309] transition-colors hover:border-[#B45309] hover:bg-[#B45309]/10 disabled:opacity-30 cursor-pointer disabled:cursor-default"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -149,7 +152,7 @@ export function SelectedWorkRail({ onEnquireProject }: SelectedWorkRailProps) {
               onClick={() => stepRail(1)}
               disabled={!canNext}
               aria-label="Next industry segment"
-              className="grid h-10 w-10 place-items-center rounded-full border-2 border-[#2F9C78] text-[#2F9C78] transition-colors hover:border-[#2F9C78] hover:bg-[#2F9C78]/10 disabled:opacity-30 cursor-pointer disabled:cursor-default"
+              className="grid h-10 w-10 place-items-center rounded-full border-2 border-[#B45309] text-[#B45309] transition-colors hover:border-[#B45309] hover:bg-[#B45309]/10 disabled:opacity-30 cursor-pointer disabled:cursor-default"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -167,14 +170,14 @@ export function SelectedWorkRail({ onEnquireProject }: SelectedWorkRailProps) {
           onClick={() => setActiveSector(null)}
         >
           <div
-            className="relative grid w-full max-w-4xl grid-cols-1 overflow-hidden border border-[#E7E2D9] bg-white shadow-2xl md:grid-cols-12"
+            className="relative grid w-full max-w-4xl grid-cols-1 overflow-hidden border border-[#E2E8F0] bg-white shadow-2xl md:grid-cols-12"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setActiveSector(null)}
               aria-label="Close sector details"
-              className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-lg border border-[#2F9C78] bg-white/95 text-[#263241] hover:text-[#2F9C78] cursor-pointer"
+              className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-lg border border-[#B45309] bg-white/95 text-[#0F172A] hover:text-[#B45309] cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
@@ -189,22 +192,29 @@ export function SelectedWorkRail({ onEnquireProject }: SelectedWorkRailProps) {
 
             <div className="flex flex-col justify-between p-7 md:col-span-6 md:p-9">
               <div>
-                <p className="font-mono text-xs text-[#2F9C78]">
+                <p className="font-mono text-xs text-[#B45309]">
                   {activeSector.index} · {activeSector.category}
                 </p>
-                <h3 className="mt-2 font-display text-2xl font-bold text-[#263241]">
+                <h3 className="mt-2 font-display text-2xl font-bold text-[#0F172A]">
                   {activeSector.title}
                 </h3>
-                <p className="mt-4 text-sm leading-relaxed text-[#667085]">
+                <p className="mt-4 text-sm leading-relaxed text-[#475569]">
                   {activeSector.summary}
                 </p>
-                <div className="mt-6 border-t border-[#E7E2D9] pt-4">
-                  <p className="text-xs font-medium uppercase tracking-wider text-[#667085]">
+                <div className="mt-6 border-t border-[#E2E8F0] pt-4">
+                  <p className="text-xs font-medium uppercase tracking-wider text-[#475569]">
                     Standards &amp; Testing Scope
                   </p>
-                  <p className="mt-2 text-xs leading-relaxed text-[#263241]">
-                    {activeSector.scope.join(' · ')}
-                  </p>
+                  <ul className="mt-2 flex flex-wrap items-center gap-y-1 text-xs leading-relaxed text-[#0F172A]">
+                    {activeSector.scope.map((item, idx) => (
+                      <li
+                        key={item}
+                        className={idx > 0 ? 'ml-2.5 border-l border-[#E2E8F0] pl-2.5' : ''}
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
 
@@ -216,10 +226,9 @@ export function SelectedWorkRail({ onEnquireProject }: SelectedWorkRailProps) {
                     setActiveSector(null);
                     onEnquireProject(title);
                   }}
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#2F9C78] bg-[#2F9C78] px-5 py-2.5 text-xs font-semibold text-[#263241] hover:bg-[#E3A772] cursor-pointer"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#B45309] bg-[#B45309] px-5 py-2.5 text-xs font-semibold text-[#0F172A] hover:bg-[#E3A772] cursor-pointer"
                 >
                   <span>Request a Testing Quote</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
@@ -237,15 +246,15 @@ export function SelectedWorkRail({ onEnquireProject }: SelectedWorkRailProps) {
           onClick={() => setShowAllModal(false)}
         >
           <div
-            className="max-h-[85vh] w-full max-w-5xl overflow-y-auto border border-[#E7E2D9] bg-white p-6 shadow-2xl md:p-10"
+            className="max-h-[85vh] w-full max-w-5xl overflow-y-auto border border-[#E2E8F0] bg-white p-6 shadow-2xl md:p-10"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#E7E2D9] pb-5">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-5">
               <div>
-                <p className="text-xs uppercase tracking-[0.16em] text-[#667085]">
+                <p className="text-xs uppercase tracking-[0.16em] text-[#475569]">
                   Industry Coverage
                 </p>
-                <h3 className="mt-1 font-display text-2xl font-bold text-[#263241]">
+                <h3 className="mt-1 font-display text-2xl font-bold text-[#0F172A]">
                   All Industry Segments Served (10)
                 </h3>
               </div>
@@ -253,7 +262,7 @@ export function SelectedWorkRail({ onEnquireProject }: SelectedWorkRailProps) {
                 type="button"
                 onClick={() => setShowAllModal(false)}
                 aria-label="Close industry directory"
-                className="grid h-10 w-10 place-items-center rounded-lg border border-[#2F9C78] text-[#263241] hover:border-[#2F9C78] cursor-pointer"
+                className="grid h-10 w-10 place-items-center rounded-lg border border-[#B45309] text-[#0F172A] hover:border-[#B45309] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -277,11 +286,11 @@ export function SelectedWorkRail({ onEnquireProject }: SelectedWorkRailProps) {
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
-                  <p className="mt-2.5 font-mono text-[11px] text-[#2F9C78]">{sector.index}</p>
-                  <p className="font-display text-base font-semibold text-[#263241]">
+                  <p className="mt-2.5 font-mono text-[11px] text-[#B45309]">{sector.index}</p>
+                  <p className="font-display text-base font-semibold text-[#0F172A]">
                     {sector.title}
                   </p>
-                  <p className="text-xs text-[#667085]">{sector.standards}</p>
+                  <p className="text-xs text-[#475569]">{sector.standards}</p>
                 </button>
               ))}
             </div>

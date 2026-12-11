@@ -46,15 +46,12 @@ export function JourneyOfBoardSection() {
     return (
       <section aria-label="Journey of a Board" className="bg-white py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#667085]">
-            Journey of a Board
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#263241] md:text-4xl">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F172A] md:text-4xl">
             From schematic to certified product
           </h2>
           <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {JOURNEY_STAGES.map((stage) => (
-              <div key={stage.id} className="border border-[#E7E2D9] bg-white p-6">
+              <div key={stage.id} className="border border-[#E2E8F0] bg-white p-6">
                 <div className="aspect-[4/3] overflow-hidden mb-5">
                   <ResilientImage
                     src={stage.image}
@@ -62,9 +59,9 @@ export function JourneyOfBoardSection() {
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <span className="font-mono text-xs text-[#2F9C78]">{stage.num}</span>
-                <h3 className="mt-1 font-display text-xl font-bold text-[#263241]">{stage.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#667085]">{stage.body}</p>
+                <span className="font-mono text-xs text-[#B45309]">{stage.num}</span>
+                <h3 className="mt-1 font-display text-xl font-bold text-[#0F172A]">{stage.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#475569]">{stage.body}</p>
               </div>
             ))}
           </div>
@@ -77,14 +74,14 @@ export function JourneyOfBoardSection() {
     <section
       ref={sectionRef}
       aria-label="Journey of a Board — from design to certification"
-      className="relative h-[520vh] bg-[#FBFAF8]"
+      className="relative h-[520vh] bg-[#F8FAFC]"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden">
-        <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center gap-10 px-4 sm:px-8 md:flex-row md:items-center md:gap-16">
+        <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center gap-10 px-4 sm:px-8 md:flex-row md:items-center md:gap-20 lg:gap-24">
           {/* Exploded PCB layer stack */}
           <div
             aria-hidden="true"
-            className="relative mx-auto h-[280px] w-full max-w-md shrink-0 md:h-[360px] md:w-[42%]"
+            className="relative mx-auto h-[260px] w-full max-w-[380px] shrink-0 md:h-[340px] md:w-[38%]"
             style={{ perspective: '1200px' }}
           >
             <div
@@ -97,7 +94,7 @@ export function JourneyOfBoardSection() {
               {/* Solder mask (base board) */}
               <div
                 ref={solderRef}
-                className="absolute inset-0 rounded-lg border border-[#1F6B52] bg-[#2F9C78] shadow-2xl"
+                className="absolute inset-0 rounded-lg border border-[#1F6B52] bg-[#B45309] shadow-2xl"
               />
               {/* Copper trace layer */}
               <div
@@ -113,7 +110,7 @@ export function JourneyOfBoardSection() {
                 {Array.from({ length: 14 }).map((_, i) => (
                   <div
                     key={i}
-                    className="rounded-sm border border-[#111215]/30 bg-[#263241]"
+                    className="rounded-sm border border-[#111215]/30 bg-[#0F172A]"
                     style={{ gridColumn: `${(i % 6) + 1} / span 1`, gridRow: `${Math.floor(i / 6) + 1} / span 1` }}
                   />
                 ))}
@@ -135,10 +132,7 @@ export function JourneyOfBoardSection() {
 
           {/* Stage copy */}
           <div className="relative md:flex-1">
-            <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#2F9C78]">
-              Journey of a Board
-            </p>
-            <div className="relative mt-4 min-h-[180px] md:min-h-[220px]">
+            <div className="relative min-h-[180px] md:min-h-[220px]">
               {JOURNEY_STAGES.map((stage, i) => (
                 <div
                   key={stage.id}
@@ -146,29 +140,38 @@ export function JourneyOfBoardSection() {
                   className="absolute inset-0 transition-opacity duration-300"
                   style={{ opacity: i === activeIndex ? 1 : 0 }}
                 >
-                  <span className="font-mono text-xs text-[#667085]">{stage.num} / 05</span>
+                  <span className="font-mono text-xs text-[#475569]">{stage.num} / 05</span>
                   <h2
-                    className="mt-2 font-display font-bold tracking-tight text-[#263241] text-balance"
+                    className="mt-2 font-display font-bold tracking-tight text-[#0F172A] text-balance"
                     style={{ fontSize: 'clamp(2rem, 4vw, 3.25rem)', lineHeight: 1.05 }}
                   >
                     {stage.title}
                   </h2>
-                  <p className="mt-5 max-w-lg text-base leading-relaxed text-[#667085]">
+                  <p className="mt-5 max-w-lg text-base leading-relaxed text-[#475569]">
                     {stage.body}
                   </p>
                 </div>
               ))}
             </div>
 
-            {/* Stage index rail */}
-            <div className="mt-10 flex items-center gap-3">
+            {/* Interactive stage index rail */}
+            <div className="mt-10 flex flex-wrap items-center gap-2">
               {JOURNEY_STAGES.map((stage, i) => (
-                <span
+                <button
                   key={stage.id}
-                  className={`h-1.5 w-10 rounded-full transition-colors ${
-                    i <= activeIndex ? 'bg-[#2F9C78]' : 'bg-[#E7E2D9]'
+                  type="button"
+                  onClick={() => setActiveIndex(i)}
+                  aria-label={`Jump to stage ${stage.num}: ${stage.title}`}
+                  className={`flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
+                    i === activeIndex
+                      ? 'border-[#B45309] bg-[#B45309] text-white font-semibold'
+                      : i < activeIndex
+                        ? 'border-[#B45309]/40 bg-[#B45309]/10 text-[#0F172A]'
+                        : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#B45309]'
                   }`}
-                />
+                >
+                  <span>{stage.num}</span>
+                </button>
               ))}
             </div>
           </div>

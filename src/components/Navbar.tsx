@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { Menu, Phone, X } from 'lucide-react';
 
 export type PageId =
   | 'home'
@@ -11,13 +11,11 @@ export type PageId =
   | 'contact';
 
 export const NAV_PAGES: { id: PageId; label: string }[] = [
-  { id: 'home', label: 'Home' },
   { id: 'about', label: 'About Us' },
   { id: 'origin', label: 'Origin' },
   { id: 'services', label: 'Services' },
   { id: 'operating-partners', label: 'Operating Partners' },
   { id: 'compliance', label: 'Compliance' },
-  { id: 'contact', label: 'Contact' },
 ];
 
 interface NavbarProps {
@@ -45,8 +43,8 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         stuck
-          ? 'border-b border-[#E7E2D9]/80 bg-white/95 backdrop-blur-md shadow-xs'
-          : 'border-b border-[#E7E2D9]/50 bg-white/90 backdrop-blur-md'
+          ? 'border-b border-[#E2E8F0]/80 bg-white/95 backdrop-blur-md shadow-xs'
+          : 'border-b border-[#E2E8F0]/50 bg-white/90 backdrop-blur-md'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between py-2.5">
@@ -57,7 +55,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             e.preventDefault();
             handleLinkClick('home');
           }}
-          className="flex items-center gap-3 shrink-0 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F9C78]"
+          className="flex items-center gap-3 shrink-0 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B45309]"
         >
           <img
             src="/assets/images/icons/MECFLOGO.png"
@@ -80,8 +78,8 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                 }}
                 className={`text-xs xl:text-sm font-semibold tracking-wide transition-colors relative py-1 whitespace-nowrap focus-visible:outline-none ${
                   isActive
-                    ? 'text-[#2F9C78] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#2F9C78] after:rounded-sm'
-                    : 'text-[#2D3748] hover:text-[#2F9C78]'
+                    ? 'text-[#B45309] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#B45309]'
+                    : 'text-[#2D3748] hover:text-[#B45309]'
                 }`}
               >
                 {item.label}
@@ -90,15 +88,23 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           })}
         </nav>
 
-        {/* Action Button & Mobile Menu Toggle */}
+        {/* Lab Desk Readout, Action Button & Mobile Menu Toggle */}
         <div className="flex items-center gap-3 shrink-0 ml-4">
+          <a
+            href="tel:+919975606686"
+            className="hidden xl:inline-flex items-center gap-2 border-r border-[#E2E8F0] pr-3 text-xs text-[#475569] hover:text-[#0F172A] transition-colors"
+          >
+            <span>MIDC Bhosari</span>
+            <span className="font-mono font-medium text-[#0F172A]">+91 99756 06686</span>
+          </a>
+
           <button
             type="button"
             onClick={() => handleLinkClick('contact')}
-            className="hidden sm:inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[#C89446] hover:bg-[#D9A75A] px-4 py-2 text-xs font-semibold text-[#263241] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+            className="hidden sm:inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[#B45309] hover:bg-[#0F172A] px-4 py-2 text-xs font-semibold text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
           >
+            <Phone className="h-3.5 w-3.5" />
             <span>Enquire Us</span>
-            <ArrowRight className="h-3.5 w-3.5" />
           </button>
 
           <button
@@ -106,7 +112,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex h-10 w-10 items-center justify-center border border-[#E7E2D9] bg-white text-[#263241] transition-colors hover:border-[#2F9C78] lg:hidden cursor-pointer rounded-lg"
+            className="inline-flex h-10 w-10 items-center justify-center border border-[#E2E8F0] bg-white text-[#0F172A] transition-colors hover:border-[#B45309] lg:hidden cursor-pointer rounded-lg"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -115,18 +121,18 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#E7E2D9] bg-white px-4 sm:px-8 py-6 lg:hidden max-h-[85vh] overflow-y-auto">
-          <div className="flex items-center gap-3 pb-4 mb-3 border-b border-[#E7E2D9]">
+        <div className="border-t border-[#E2E8F0] bg-white px-4 sm:px-8 py-6 lg:hidden max-h-[85vh] overflow-y-auto">
+          <div className="flex items-center gap-3 pb-4 mb-3 border-b border-[#E2E8F0]">
             <img
               src="/assets/images/icons/MECFLOGO.png"
               alt="MECF Logo"
               className="h-10 w-auto object-contain"
             />
             <div>
-              <p className="font-display font-bold text-sm tracking-wide text-[#263241]">
+              <p className="font-display font-bold text-sm tracking-wide text-[#0F172A]">
                 MECF PUNE
               </p>
-              <p className="text-[11px] font-mono text-[#2F9C78]">
+              <p className="text-[11px] font-mono text-[#B45309]">
                 MeitY-Approved Testing CFC
               </p>
             </div>
@@ -143,11 +149,11 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                     e.preventDefault();
                     handleLinkClick(item.id);
                   }}
-                  className={`flex min-h-[46px] items-center gap-4 border-b border-[#E7E2D9]/60 text-base font-medium ${
-                    isActive ? 'text-[#2F9C78] font-bold' : 'text-[#263241] hover:text-[#2F9C78]'
+                  className={`flex min-h-[46px] items-center gap-4 border-b border-[#E2E8F0]/60 text-base font-medium ${
+                    isActive ? 'text-[#B45309] font-bold' : 'text-[#0F172A] hover:text-[#B45309]'
                   }`}
                 >
-                  <span className="font-mono text-xs text-[#2F9C78]">0{idx + 1}</span>
+                  <span className="font-mono text-xs text-[#B45309]">0{idx + 1}</span>
                   <span>{item.label}</span>
                 </a>
               );
@@ -155,10 +161,10 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             <button
               type="button"
               onClick={() => handleLinkClick('contact')}
-              className="mt-4 flex min-h-[46px] w-full items-center justify-center gap-2 bg-[#C89446] px-4 py-3 text-sm font-semibold text-[#263241]"
+              className="mt-4 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-[#B45309] px-4 py-3 text-sm font-semibold text-white"
             >
+              <Phone className="h-4 w-4" />
               <span>Enquire Us</span>
-              <ArrowRight className="h-4 w-4" />
             </button>
           </nav>
         </div>

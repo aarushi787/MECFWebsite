@@ -197,21 +197,21 @@ export function TunnelFlight({ onEnquire, onSkipTunnel }: TunnelFlightProps) {
             pointerEvents: openOpacity > 0.15 ? 'auto' : 'none',
           }}
         >
-          <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#2F9C78]">
+          <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#B45309]">
             Pune, MIDC Bhosari · MeitY EMC Common Facility Centre
           </p>
 
           <h1
-            className="mt-4 font-display font-bold tracking-tight text-[#263241] text-balance"
+            className="mt-4 font-display font-bold tracking-tight text-[#0F172A] text-balance"
             style={{ fontSize: 'clamp(2.5rem, 6vw, 5.5rem)', lineHeight: 0.98 }}
           >
             Built for the hardware
-            <span className="block font-normal italic text-[#2F9C78]">
+            <span className="block font-normal italic text-[#B45309]">
               that moves India forward
             </span>
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#667085] md:text-lg">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#475569] md:text-lg">
             EMI/EMC, safety, IP and reliability testing at the world-class facility in Pune,
             operated with TÜV Rheinland, 3D Engineering and Cyronics Instruments Pvt. Ltd.
           </p>
@@ -220,7 +220,7 @@ export function TunnelFlight({ onEnquire, onSkipTunnel }: TunnelFlightProps) {
             <button
               type="button"
               onClick={onEnquire}
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#2F9C78] bg-[#2F9C78] px-6 py-3 text-sm font-semibold text-[#263241] transition-colors hover:bg-[#E3A772] whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#B45309] bg-[#B45309] px-6 py-3 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#E3A772] whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Enquire Us</span>
               <ArrowRight className="h-4 w-4" />
@@ -228,20 +228,20 @@ export function TunnelFlight({ onEnquire, onSkipTunnel }: TunnelFlightProps) {
 
             <a
               href="tel:+919975606686"
-              className="inline-flex min-h-[46px] items-center rounded-lg border border-[#2F9C78] bg-white/85 px-6 py-3 font-mono text-sm text-[#263241] transition-colors hover:text-[#2F9C78] whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[46px] items-center rounded-lg border border-[#B45309] bg-white/85 px-6 py-3 font-mono text-sm text-[#0F172A] transition-colors hover:text-[#B45309] whitespace-nowrap shrink-0"
             >
               Call +91 99756 06686
             </a>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#667085]">
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#475569]">
             <span>10m Semi-Anechoic Chamber</span>
             <span aria-hidden="true">·</span>
             <span>IP68 Testing</span>
             <span aria-hidden="true">·</span>
             <span>3.5T Vibration Shaker</span>
             <span aria-hidden="true">·</span>
-            <span className="font-medium text-[#2F9C78]">Pay-Per-Use · Open to All Industry</span>
+            <span className="font-medium text-[#B45309]">Pay-Per-Use · Open to All Industry</span>
           </div>
         </div>
 
@@ -261,16 +261,16 @@ export function TunnelFlight({ onEnquire, onSkipTunnel }: TunnelFlightProps) {
                   transform: `scale(${scale.toFixed(3)})`,
                 }}
               >
-                <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#2F9C78]">
+                <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#B45309]">
                   {mark.kicker}
                 </p>
                 <h2
-                  className="mt-3 font-display font-bold tracking-tight text-[#263241]"
+                  className="mt-3 font-display font-bold tracking-tight text-[#0F172A]"
                   style={{ fontSize: 'clamp(2.25rem, 5.5vw, 4.75rem)', lineHeight: 1 }}
                 >
                   {mark.title}
                 </h2>
-                <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#667085] md:text-base">
+                <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#475569] md:text-base">
                   {mark.description}
                 </p>
               </div>
@@ -290,11 +290,11 @@ export function TunnelFlight({ onEnquire, onSkipTunnel }: TunnelFlightProps) {
                 }`}
                 style={{ opacity: op }}
               >
-                <span className="font-mono text-xs text-[#2F9C78]">{val.num}</span>
-                <p className="mt-1 font-display text-2xl font-semibold text-[#263241] md:text-3xl">
+                <span className="font-mono text-xs text-[#B45309]">{val.num}</span>
+                <p className="mt-1 font-display text-2xl font-semibold text-[#0F172A] md:text-3xl">
                   {val.title}
                 </p>
-                <p className="mt-2 text-xs leading-relaxed text-[#667085] md:text-sm">
+                <p className="mt-2 text-xs leading-relaxed text-[#475569] md:text-sm">
                   {val.body}
                 </p>
               </div>
@@ -309,14 +309,14 @@ export function TunnelFlight({ onEnquire, onSkipTunnel }: TunnelFlightProps) {
             style={{ opacity: mantraOpacity }}
           >
             <p
-              className="font-display font-semibold tracking-tight text-[#263241] text-balance"
+              className="font-display font-semibold tracking-tight text-[#0F172A] text-balance"
               style={{ fontSize: 'clamp(1.75rem, 3.6vw, 3.25rem)', lineHeight: 1.12 }}
             >
               <span className="block">Pay-per-use flexibility.</span>
-              <span className="block text-[#2F9C78]">Global NABL export validity.</span>
+              <span className="block text-[#B45309]">Global NABL export validity.</span>
               <span className="block">Zero individual capex.</span>
             </p>
-            <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#667085] md:text-base">
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#475569] md:text-base">
               MCCIA Electronic Cluster Foundation (MECF) — Approved Common Facility Centre under
               MeitY&rsquo;s EMC Scheme at MIDC Bhosari, Pune.
             </p>
@@ -332,11 +332,11 @@ export function TunnelFlight({ onEnquire, onSkipTunnel }: TunnelFlightProps) {
               pointerEvents: closeOpacity > 0.35 ? 'auto' : 'none',
             }}
           >
-            <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#2F9C78]">
+            <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#B45309]">
               Accelerate Your Certification Timeline
             </p>
             <h2
-              className="mt-3 font-display font-bold tracking-tight text-[#263241]"
+              className="mt-3 font-display font-bold tracking-tight text-[#0F172A]"
               style={{ fontSize: 'clamp(2.5rem, 5.5vw, 4.75rem)', lineHeight: 0.98 }}
             >
               Get a Testing
@@ -347,14 +347,14 @@ export function TunnelFlight({ onEnquire, onSkipTunnel }: TunnelFlightProps) {
               <button
                 type="button"
                 onClick={onEnquire}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#2F9C78] bg-[#2F9C78] px-6 py-3 text-sm font-semibold text-[#263241] transition-colors hover:bg-[#E3A772] cursor-pointer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#B45309] bg-[#B45309] px-6 py-3 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#E3A772] cursor-pointer"
               >
                 <span>Book Chamber Slot</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
               <a
                 href="tel:+919975606686"
-                className="inline-flex min-h-[44px] items-center rounded-lg border border-[#2F9C78] bg-white/90 px-6 py-3 font-mono text-sm text-[#263241] transition-colors hover:text-[#2F9C78]"
+                className="inline-flex min-h-[44px] items-center rounded-lg border border-[#B45309] bg-white/90 px-6 py-3 font-mono text-sm text-[#0F172A] transition-colors hover:text-[#B45309]"
               >
                 +91 99756 06686
               </a>
@@ -369,7 +369,7 @@ export function TunnelFlight({ onEnquire, onSkipTunnel }: TunnelFlightProps) {
             className="pointer-events-none absolute right-5 top-1/2 z-20 hidden h-32 w-[2px] -translate-y-1/2 bg-[#111215]/12 md:block"
           >
             <div
-              className="w-full bg-[#2F9C78] transition-all duration-75"
+              className="w-full bg-[#B45309] transition-all duration-75"
               style={{ height: `${Math.max(6, progressPct)}%` }}
             />
           </div>
@@ -377,14 +377,14 @@ export function TunnelFlight({ onEnquire, onSkipTunnel }: TunnelFlightProps) {
 
         {/* Bottom Hint + Quick Skip */}
         <div className="absolute bottom-6 left-0 right-0 z-20 mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-8">
-          <p className="text-[11px] font-medium tracking-[0.16em] uppercase text-[#667085]">
+          <p className="text-[11px] font-medium tracking-[0.16em] uppercase text-[#475569]">
             Move the light &nbsp;/&nbsp; keep scrolling
           </p>
 
           <button
             type="button"
             onClick={onSkipTunnel}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#2F9C78] bg-white/85 px-3 py-1.5 text-[11px] font-medium tracking-wider uppercase text-[#263241] transition-colors hover:text-[#2F9C78] cursor-pointer"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#B45309] bg-white/85 px-3 py-1.5 text-[11px] font-medium tracking-wider uppercase text-[#0F172A] transition-colors hover:text-[#B45309] cursor-pointer"
           >
             <span>Explore Facility</span>
             <ArrowDown className="h-3 w-3" />
