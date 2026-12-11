@@ -288,8 +288,8 @@ export const TUNNEL_VALUES: TunnelValue[] = [
   },
   {
     num: '04',
-    title: 'Flat 50% MCCIA',
-    body: 'Non-profit Section 8 pricing with Flat 50% Discount for MCCIA Members.',
+    title: 'Pay-Per-Use',
+    body: 'Non-profit Section 8 pricing, open to every industry on a pay-per-use basis. No membership required.',
     side: 'right',
     fromPct: 73,
     toPct: 85,
@@ -361,7 +361,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
     image: ASSETS.facilityExterior,
     summary:
       'Cost-effective pay-per-use testing access without massive capital investment in proprietary lab chambers.',
-    scope: ['Zero Annual Commitment', 'Chamber Hour Booking', 'MCCIA Subsidized', 'Fast Turnaround'],
+    scope: ['Zero Annual Commitment', 'Chamber Hour Booking', 'Open to All Industry', 'Fast Turnaround'],
   },
   {
     id: 'academic-research',
@@ -551,7 +551,7 @@ export const CORE_ADVANTAGES: AdvantageCard[] = [
     id: 'adv-3',
     title: 'Market-Competitive Rates',
     tag: 'Section 8 Non-Profit',
-    caption: 'Subsidized hardware R&D pricing: Flat 50% discount for MCCIA members & up to 30% for contributing members.',
+    caption: 'Not-for-profit pricing on hardware R&D testing, open to every MSME, startup and industry user on a pay-per-use basis.',
     image: ASSETS.climaticChambers,
   },
   {
@@ -599,8 +599,8 @@ export const GOVERNANCE_TIMELINE = [
     note: 'Operated with global TIC leader TÜV Rheinland India, Cyronics Instruments Pvt. Ltd., and 3D Engineering Automation LLP.',
   },
   {
-    yr: 'Discounts',
-    note: 'Flat 50% Discount for MCCIA Members and up to 30% additional discount for Contributing Members with pay-per-use flexibility.',
+    yr: 'Access',
+    note: 'Open to all industry, MSMEs, startups and institutions on a uniform pay-per-use basis, with no membership required.',
   },
   {
     yr: 'Facility',
@@ -929,14 +929,14 @@ export const PARTNER_PROFILES: DetailedPartner[] = [
       'One of India’s most influential industrial chambers, MCCIA established MECF as an independent Section 8 Special Purpose Vehicle (SPV) to furnish Pune and Western India’s burgeoning automotive, defense, and electronics manufacturing ecosystem with world-standard testing infrastructure.',
     scope: [
       'Promoter & Strategic Governance of MECF SPV',
-      'Subsidized Testing Programs: Flat 50% for MCCIA Members',
+      'Land Grant & Founding Capital Contribution',
       'Industry-Academia Interface & Cluster Development',
-      'MSME Testing Subsidies & Policy Advocacy',
+      'MSME Policy Advocacy',
     ],
     capabilities: [
       'Direct Representation to Central and State Ministries',
       'Regular Compliance Workshops & Industry Technical Clinics',
-      'Network of Over 3,000 Industrial Member Companies',
+      'Established Industry Chamber Network Across Maharashtra', // placeholder: exact member count not yet confirmed
     ],
     image: '/assets/images/facility/mecf-building-exterior.jpg',
   },
@@ -997,6 +997,148 @@ export const ORIGIN_MILESTONES: OriginMilestone[] = [
     title: '₹71 Cr World-Class Testing CFC',
     details:
       'Installation of the 10m Semi-Anechoic Chamber, 3.5T vibration shaker, climatic chambers, and partnership integration with TÜV Rheinland and Cyronics Instruments.',
+  },
+];
+
+export interface JourneyStage {
+  id: string;
+  num: string;
+  title: string;
+  body: string;
+  image: string;
+  imageAlt: string;
+  fromPct: number;
+  toPct: number;
+}
+
+export const JOURNEY_STAGES: JourneyStage[] = [
+  {
+    id: 'design',
+    num: '01',
+    title: 'Design & Simulation',
+    body: '3D electromagnetic, signal integrity and thermal simulation at the Design Centre with 3D Engineering Automation, resolving compliance risk before a layer is etched.',
+    image: ASSETS.designPrototype,
+    imageAlt: 'Design and prototype simulation centre at MECF Pune',
+    fromPct: 0,
+    toPct: 20,
+  },
+  {
+    id: 'smt',
+    num: '02',
+    title: 'SMT & Prototype Build',
+    body: 'PCB, SMT and BGA soldering and rework with Cyronics Instruments bring the simulated board to physical copper and silicon.',
+    image: ASSETS.rfInstrumentation,
+    imageAlt: 'SMT soldering and prototype build line at MECF Pune',
+    fromPct: 20,
+    toPct: 40,
+  },
+  {
+    id: 'test',
+    num: '03',
+    title: 'Test & Measurement',
+    body: 'Pre-compliance RF probing, climatic cycling and the 3.5-Ton vibration shaker validate the board under real-world thermal and mechanical stress.',
+    image: ASSETS.vibrationShaker,
+    imageAlt: 'Vibration shaker and climatic test chambers at MECF Pune',
+    fromPct: 40,
+    toPct: 60,
+  },
+  {
+    id: 'emc',
+    num: '04',
+    title: 'EMI / EMC Chamber',
+    body: 'The 10m Semi-Anechoic Chamber verifies radiated and conducted emissions and immunity across 9 kHz to 40 GHz.',
+    image: ASSETS.anechoicChamber,
+    imageAlt: '10m Semi-Anechoic EMI/EMC Chamber at MECF Pune',
+    fromPct: 60,
+    toPct: 80,
+  },
+  {
+    id: 'certification',
+    num: '05',
+    title: 'Certification',
+    body: 'NABL-accredited reports clear BIS CRS, CE, FCC, CISPR and MIL-STD standards for immediate global market access.',
+    image: ASSETS.tuvRheinland,
+    imageAlt: 'TÜV Rheinland certification and reporting desk at MECF Pune',
+    fromPct: 80,
+    toPct: 100,
+  },
+];
+
+export interface ParallaxLayer {
+  id: string;
+  depth: 'back' | 'mid' | 'front';
+  image?: string;
+  label?: string;
+  value?: string;
+  xPct: number;
+  yPct: number;
+}
+
+export const PARALLAX_TOUR: ParallaxLayer[] = [
+  { id: 'building', depth: 'back', image: ASSETS.facilityExterior, xPct: 0, yPct: 0 },
+  { id: 'chamber', depth: 'mid', image: ASSETS.anechoicChamber, xPct: 8, yPct: 18 },
+  { id: 'shaker', depth: 'mid', image: ASSETS.vibrationShaker, xPct: -14, yPct: 46 },
+  { id: 'spec-1', depth: 'front', label: '9 kHz – 40 GHz', value: 'Radiated & Conducted EMI/EMC', xPct: 18, yPct: 12 },
+  { id: 'spec-2', depth: 'front', label: '-70°C to +180°C', value: 'Walk-in Climatic Chambers', xPct: -22, yPct: 58 },
+  { id: 'spec-3', depth: 'front', label: '3.5 Ton', value: 'Electrodynamic Vibration Shaker', xPct: 24, yPct: 72 },
+];
+
+export interface LabRoom {
+  id: string;
+  title: string;
+  metric: string;
+  summary: string;
+  image: string;
+  xPct: number;
+  yPct: number;
+  wPct: number;
+  hPct: number;
+}
+
+export const LAB_ROOMS: LabRoom[] = [
+  {
+    id: 'shock-vibration',
+    title: 'Shock & Vibration Lab',
+    metric: '3.5T Shaker',
+    summary: 'Electrodynamic vibration shaker and shock test infrastructure to MIL-STD-810G, ISO 16750 and JSS 55555.',
+    image: ASSETS.vibrationShaker,
+    xPct: 4,
+    yPct: 56,
+    wPct: 42,
+    hPct: 38,
+  },
+  {
+    id: 'climatic',
+    title: 'Environmental Test Chambers',
+    metric: 'IP68 & Thermal',
+    summary: 'Walk-in climatic chambers, humidity cycling and IP68 immersion tanks from -70°C to +180°C.',
+    image: ASSETS.climaticChambers,
+    xPct: 50,
+    yPct: 56,
+    wPct: 46,
+    hPct: 38,
+  },
+  {
+    id: 'anechoic',
+    title: '10m Semi-Anechoic Chamber',
+    metric: '9 kHz – 40 GHz',
+    summary: 'World-class 10m SAC operated with TÜV Rheinland for radiated and conducted emissions and immunity.',
+    image: ASSETS.anechoicChamber,
+    xPct: 4,
+    yPct: 6,
+    wPct: 58,
+    hPct: 44,
+  },
+  {
+    id: 'measurement',
+    title: 'Test & Measurement Workbench',
+    metric: 'Calibration & Rental',
+    summary: 'Pre-compliance RF debugging, spectrum analysis and precision instrument rental with Cyronics Instruments.',
+    image: ASSETS.rfInstrumentation,
+    xPct: 66,
+    yPct: 6,
+    wPct: 30,
+    hPct: 44,
   },
 ];
 

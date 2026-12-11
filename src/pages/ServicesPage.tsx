@@ -55,26 +55,26 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
       <section className="py-20 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#FFFFFF] shadow-sm p-6">
-              <span className="font-mono text-xs uppercase font-bold text-[#575652]">Stress Testing</span>
-              <h3 className="font-display text-base font-bold text-[#111215] mt-1">Climatic &amp; Mechanical Stress</h3>
-              <p className="mt-2 text-xs text-[#575652] leading-relaxed">
+            <div className="bg-white border border-[#E7E2D9] rounded-2xl shadow-xs p-6">
+              <span className="font-mono text-xs uppercase font-bold text-[#667085]">Stress Testing</span>
+              <h3 className="font-display text-base font-bold text-[#263241] mt-1">Climatic &amp; Mechanical Stress</h3>
+              <p className="mt-2 text-xs text-[#667085] leading-relaxed">
                 Validate against climatic, transport, automotive and rugged operating profiles (-70°C to +180°C, 3.5T vibration).
               </p>
             </div>
 
-            <div className="bg-[#FFFFFF] shadow-sm p-6">
-              <span className="font-mono text-xs uppercase font-bold text-[#575652]">EMI / EMC Facility</span>
-              <h3 className="font-display text-base font-bold text-[#111215] mt-1">Full-Scale 10m Anechoic SAC</h3>
-              <p className="mt-2 text-xs text-[#575652] leading-relaxed">
+            <div className="bg-white border border-[#E7E2D9] rounded-2xl shadow-xs p-6">
+              <span className="font-mono text-xs uppercase font-bold text-[#667085]">EMI / EMC Facility</span>
+              <h3 className="font-display text-base font-bold text-[#263241] mt-1">Full-Scale 10m Anechoic SAC</h3>
+              <p className="mt-2 text-xs text-[#667085] leading-relaxed">
                 Conduct radiated emissions and immunity from 9 kHz to 40 GHz with 3,000 kg heavy turntable.
               </p>
             </div>
 
-            <div className="bg-[#FFFFFF] shadow-sm p-6">
-              <span className="font-mono text-xs uppercase font-bold text-[#575652]">Traceable Quality</span>
-              <h3 className="font-display text-base font-bold text-[#111215] mt-1">NABL Validated Reports</h3>
-              <p className="mt-2 text-xs text-[#575652] leading-relaxed">
+            <div className="bg-white border border-[#E7E2D9] rounded-2xl shadow-xs p-6">
+              <span className="font-mono text-xs uppercase font-bold text-[#667085]">Traceable Quality</span>
+              <h3 className="font-display text-base font-bold text-[#263241] mt-1">NABL Validated Reports</h3>
+              <p className="mt-2 text-xs text-[#667085] leading-relaxed">
                 Generate traceable documentation for domestic BIS CRS and export compliance pathways (CE, FCC, CISPR).
               </p>
             </div>
@@ -86,10 +86,10 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
       <section className="py-20 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="mb-12">
-            <span className="text-xs font-medium tracking-[0.16em] uppercase text-[#575652]">
+            <span className="text-xs font-medium tracking-[0.16em] uppercase text-[#667085]">
               Full Laboratory Matrix
             </span>
-            <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold text-[#111215]">
+            <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold text-[#263241]">
               Four Specialized Engineering Verticals
             </h2>
           </div>
@@ -103,31 +103,31 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                   <div className="lg:col-span-7 space-y-5">
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="font-mono text-xs font-bold text-[#B2693F] uppercase">
+                      <span className="font-mono text-xs font-bold text-[#2F9C78] uppercase">
                         Vertical {vertical.index}
                       </span>
-                      <span className="text-[#575652]">·</span>
-                      <span className="font-mono text-xs text-[#575652] uppercase">
+                      <span className="text-[#667085]">·</span>
+                      <span className="font-mono text-xs text-[#667085] uppercase">
                         {vertical.partner}
                       </span>
                     </div>
 
-                    <h3 className="font-display text-2xl md:text-3xl font-bold text-[#111215]">
+                    <h3 className="font-display text-2xl md:text-3xl font-bold text-[#263241]">
                       {vertical.title}
                     </h3>
 
-                    <p className="text-sm md:text-base text-[#575652] leading-relaxed">
+                    <p className="text-sm md:text-base text-[#667085] leading-relaxed">
                       {vertical.blurb}
                     </p>
 
                     <div className="pt-2">
-                      <h4 className="text-xs font-mono uppercase tracking-wider text-[#111215] font-semibold mb-3">
+                      <h4 className="text-xs font-mono uppercase tracking-wider text-[#263241] font-semibold mb-3">
                         Technical Capabilities &amp; Test Matrix
                       </h4>
                       <ul className="space-y-2.5">
                         {vertical.details.map((item) => (
-                          <li key={item} className="flex items-start gap-2.5 text-xs md:text-sm text-[#111215]">
-                            <Check className="h-4 w-4 text-[#575652] shrink-0 mt-0.5" />
+                          <li key={item} className="flex items-start gap-2.5 text-xs md:text-sm text-[#263241]">
+                            <Check className="h-4 w-4 text-[#667085] shrink-0 mt-0.5" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -138,14 +138,14 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
                       <button
                         type="button"
                         onClick={() => onEnquireWithNote(`Testing enquiry for: ${vertical.title}`)}
-                        className="rounded-lg border border-[#B2693F] bg-[#D68A52] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#111215] hover:bg-[#E3A772] transition-colors cursor-pointer"
+                        className="rounded-lg border border-[#2F9C78] bg-[#2F9C78] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#263241] hover:bg-[#E3A772] transition-colors cursor-pointer"
                       >
                         Reserve Slot for {vertical.title}
                       </button>
                       <button
                         type="button"
                         onClick={() => onNavigate('compliance')}
-                        className="rounded-lg border border-[#B2693F] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#111215] hover:bg-[#B2693F]/10 transition-colors cursor-pointer bg-white"
+                        className="rounded-lg border border-[#2F9C78] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#263241] hover:bg-[#2F9C78]/10 transition-colors cursor-pointer bg-white"
                       >
                         Applicable Standards
                       </button>
@@ -160,7 +160,7 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
                         className="h-full w-full object-cover"
                       />
                     </div>
-                    <p className="mt-3 text-xs text-[#575652] font-mono italic">
+                    <p className="mt-3 text-xs text-[#667085] font-mono italic">
                       {vertical.imageAlt}
                     </p>
                   </div>
@@ -175,37 +175,37 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
       <section className="py-20 md:py-24 bg-[#FFFFFF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs uppercase tracking-[0.2em] text-[#575652]">
+            <span className="text-xs uppercase tracking-[0.2em] text-[#667085]">
               Physical Parameters
             </span>
-            <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold text-[#111215]">
+            <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold text-[#263241]">
               Chamber Specifications &amp; Turnaround
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {CHAMBER_SPECS.map((c) => (
-              <div key={c.id} className="bg-white shadow-sm p-6 flex flex-col justify-between">
+              <div key={c.id} className="bg-white border border-[#E7E2D9] rounded-2xl shadow-xs p-6 flex flex-col justify-between">
                 <div>
-                  <span className="font-mono text-xs text-[#B2693F] font-bold uppercase">
+                  <span className="font-mono text-xs text-[#2F9C78] font-bold uppercase">
                     {c.rangeLabel}: {c.rangeValue}
                   </span>
-                  <h3 className="font-display text-lg font-bold text-[#111215] mt-2">
+                  <h3 className="font-display text-lg font-bold text-[#263241] mt-2">
                     {c.name}
                   </h3>
-                  <p className="mt-2 text-xs text-[#575652] leading-relaxed">
+                  <p className="mt-2 text-xs text-[#667085] leading-relaxed">
                     {c.description}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#E4E2DC] space-y-2 text-xs">
+                <div className="mt-6 pt-4 border-t border-[#E7E2D9] space-y-2 text-xs">
                   <div className="flex justify-between">
-                    <span className="text-[#575652]">Standards:</span>
-                    <span className="font-semibold text-[#111215] text-right">{c.standards}</span>
+                    <span className="text-[#667085]">Standards:</span>
+                    <span className="font-semibold text-[#263241] text-right">{c.standards}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#575652]">Turnaround:</span>
-                    <span className="font-mono text-[#B2693F] font-bold">{c.turnaround}</span>
+                    <span className="text-[#667085]">Turnaround:</span>
+                    <span className="font-mono text-[#2F9C78] font-bold">{c.turnaround}</span>
                   </div>
                 </div>
               </div>
@@ -217,15 +217,15 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
       {/* Bottom CTA Card: Discuss Your Test Requirements With Us */}
       <section className="py-20 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="border border-[#D68A52] bg-[#FFFFFF] p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div className="border border-[#2F9C78] bg-[#FFFFFF] p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
             <div>
-              <span className="text-xs uppercase tracking-wider text-[#575652] font-bold">
+              <span className="text-xs uppercase tracking-wider text-[#667085] font-bold">
                 Direct Engineering Desk
               </span>
-              <h2 className="mt-1 font-display text-3xl font-bold text-[#111215]">
+              <h2 className="mt-1 font-display text-3xl font-bold text-[#263241]">
                 Discuss Your Test Requirements With Us
               </h2>
-              <p className="mt-2 text-sm text-[#575652] max-w-xl">
+              <p className="mt-2 text-sm text-[#667085] max-w-xl">
                 Book a slot or request a tailored rate quotation for your sample matrix. Our engineers
                 assist with test plan configuration, jigs, and documentation.
               </p>
@@ -235,15 +235,15 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
               <button
                 type="button"
                 onClick={() => onNavigate('contact')}
-                className="rounded-lg border border-[#B2693F] bg-[#D68A52] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#111215] hover:bg-[#E3A772] transition-colors cursor-pointer"
+                className="rounded-lg border border-[#2F9C78] bg-[#2F9C78] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#263241] hover:bg-[#E3A772] transition-colors cursor-pointer"
               >
                 Enquire Us
               </button>
               <a
                 href="tel:+919975606686"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#B2693F] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#111215] hover:bg-[#B2693F]/10 transition-colors bg-white"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#2F9C78] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#263241] hover:bg-[#2F9C78]/10 transition-colors bg-white"
               >
-                <Phone className="h-4 w-4 text-[#B2693F]" />
+                <Phone className="h-4 w-4 text-[#2F9C78]" />
                 <span>Call +91 99756 06686</span>
               </a>
             </div>

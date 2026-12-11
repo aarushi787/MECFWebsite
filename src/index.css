@@ -7,19 +7,20 @@
 }
 
 :root {
-  --cc-ink: #111215;
-  --cc-ink-2: #FFFFFF;
-  --cc-bone: #FFFFFF;
-  --cc-steel: #575652;
-  --cc-brass: #B2693F;
-  --cc-gold: #D68A52;
-  --cc-hair: #E4E2DC;
+  --mecf-ink: #263241;
+  --mecf-muted: #667085;
+  --mecf-emerald: #2F9C78;
+  --mecf-emerald-dark: #237A5E;
+  --mecf-amber: #C89446;
+  --mecf-stone: #F6F4F0;
+  --mecf-surface: #FBFAF8;
+  --mecf-border: #E7E2D9;
 }
 
 @layer base {
   html {
     background-color: #FFFFFF;
-    color: #111215;
+    color: #263241;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
   }
@@ -92,5 +93,54 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Accessibility: skip link + visible focus ring everywhere */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 200;
+  padding: 0.6em 1em;
+  background: var(--mecf-ink);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 8px;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mecf-emerald);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Page transition curtain: GSAP owns transform (yPercent); no CSS transform here. */
+#curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  pointer-events: none;
+  visibility: hidden;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.curtain__panel {
+  position: absolute;
+  inset: 0;
+  background: var(--mecf-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: none;
   }
 }

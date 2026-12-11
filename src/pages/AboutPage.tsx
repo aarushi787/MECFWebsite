@@ -342,14 +342,14 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 Ready to Test at MECF Pune?
               </h2>
               <p className="text-sm text-[#667085] mt-2">
-                Connect directly with our engineering coordinators to review chamber slots, technical fixtures, and MCCIA member discounts.
+                Connect directly with our engineering coordinators to review chamber slots, technical fixtures, and pay-per-use rates.
               </p>
             </div>
             <div className="flex flex-wrap gap-4 shrink-0">
               <button
                 type="button"
                 onClick={() => onNavigate('contact')}
-                className="bg-[#C89446] hover:bg-[#D9A75A] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#111215] transition-colors cursor-pointer rounded-xs"
+                className="bg-[#C89446] hover:bg-[#D9A75A] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#263241] transition-colors cursor-pointer rounded-xs"
               >
                 Enquire Us
               </button>

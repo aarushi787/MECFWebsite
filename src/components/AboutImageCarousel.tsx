@@ -96,8 +96,8 @@ export function AboutImageCarousel() {
               aria-label={`Show slide ${i + 1}: ${slide.caption}`}
               aria-current={i === index}
               onClick={() => goTo(i)}
-              className={`h-1.5 rounded-full border border-[#B2693F] transition-all cursor-pointer ${
-                i === index ? 'w-6 bg-[#D68A52]' : 'w-1.5 bg-white/70 hover:bg-[#D68A52]/70'
+              className={`h-1.5 rounded-full border border-[#2F9C78] transition-all cursor-pointer ${
+                i === index ? 'w-6 bg-[#2F9C78]' : 'w-1.5 bg-white/70 hover:bg-[#2F9C78]/70'
               }`}
             />
           ))}

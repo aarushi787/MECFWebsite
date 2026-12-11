@@ -95,7 +95,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           <button
             type="button"
             onClick={() => handleLinkClick('contact')}
-            className="hidden sm:inline-flex min-h-[38px] items-center gap-2 bg-[#C89446] hover:bg-[#D9A75A] px-4 py-2 text-xs font-semibold text-[#111215] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+            className="hidden sm:inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[#C89446] hover:bg-[#D9A75A] px-4 py-2 text-xs font-semibold text-[#263241] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
           >
             <span>Enquire Us</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -106,7 +106,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex h-10 w-10 items-center justify-center border border-[#E7E2D9] bg-white text-[#111215] transition-colors hover:border-[#2F9C78] lg:hidden cursor-pointer rounded-lg"
+            className="inline-flex h-10 w-10 items-center justify-center border border-[#E7E2D9] bg-white text-[#263241] transition-colors hover:border-[#2F9C78] lg:hidden cursor-pointer rounded-lg"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -155,7 +155,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             <button
               type="button"
               onClick={() => handleLinkClick('contact')}
-              className="mt-4 flex min-h-[46px] w-full items-center justify-center gap-2 bg-[#C89446] px-4 py-3 text-sm font-semibold text-[#111215]"
+              className="mt-4 flex min-h-[46px] w-full items-center justify-center gap-2 bg-[#C89446] px-4 py-3 text-sm font-semibold text-[#263241]"
             >
               <span>Enquire Us</span>
               <ArrowRight className="h-4 w-4" />

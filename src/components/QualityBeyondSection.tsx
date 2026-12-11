@@ -26,17 +26,17 @@ export function QualityBeyondSection() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#575652]">
+          <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#667085]">
             A National Infrastructure Asset
           </p>
           <h2
             id="bk-h"
-            className="mt-4 font-display font-bold tracking-tight text-[#111215] text-balance"
+            className="mt-4 font-display font-bold tracking-tight text-[#263241] text-balance"
             style={{ fontSize: 'clamp(2.25rem, 4.5vw, 3.75rem)', lineHeight: 1.05 }}
           >
             Four floors of testing infrastructure under one roof
           </h2>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#575652] md:text-lg">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#667085] md:text-lg">
             Approved under MeitY&rsquo;s Electronics Manufacturing Cluster (EMC) scheme, MCCIA
             Electronic Cluster Foundation (MECF) delivers NABL-accredited testing for Indian
             manufacturers, MSMEs, startups, and multinationals with pay-per-use flexibility and
