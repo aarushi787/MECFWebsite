@@ -52,6 +52,8 @@ export interface TestingVertical {
   imageAlt: string;
   platforms: string[];
   details: string[];
+  riskNote: string;
+  expertContact: 'ketan' | 'pratik';
 }
 
 export interface FacilityHighlight {
@@ -101,6 +103,9 @@ export const ASSETS = {
   partnerTuv: '/assets/images/partners/tuv-rheinland-logo.png',
   partnerCyronics: '/assets/images/partners/cyronics-logo.png',
   partner3D: '/assets/images/partners/3d-engineering-logo.png',
+  institutionalMeity: '/assets/images/institutional/meity-emblem.png',
+  institutionalMaharashtra: '/assets/images/institutional/maharashtra-emblem.png',
+  institutionalMccia: '/assets/images/institutional/mccia-logo.png',
 };
 
 export const TUNNEL_PLANES: TunnelPlane[] = [
@@ -307,7 +312,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
     image: ASSETS.anechoicChamber,
     summary:
       'Tier-1 OEMs and ODMs requiring fast-track BIS CRS, CE, and FCC regulatory testing with NABL-accredited export validity.',
-    scope: ['BIS CRS', 'CE & FCC Compliance', '10m SAC Radiated', 'Safety Verification'],
+    scope: ['10m SAC Radiated', 'Safety Verification'],
     riskNote: 'Shipment holds or customs rejection when BIS CRS, CE, or FCC paperwork is incomplete at export.',
   },
   {
@@ -331,7 +336,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
     image: ASSETS.vibrationShaker,
     summary:
       'Automotive electronics, Battery Management Systems (BMS), dashboard clusters, and motor controllers tested to CISPR 25 and ISO 16750.',
-    scope: ['CISPR 25 EMC', 'ISO 16750 Environmental', 'BMS Validation', '3.5T Vibration'],
+    scope: ['BMS Validation', '3.5T Vibration'],
     riskNote: 'HV inverter switching noise coupling into CAN/LIN buses, or failing homologation on vibration.',
   },
   {
@@ -343,7 +348,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
     image: ASSETS.climaticChambers,
     summary:
       'IEC 60601-1 safety and EMC certification for patient monitoring, diagnostic devices, and clinical instrumentation.',
-    scope: ['IEC 60601-1 Safety', 'Medical EMC', 'Leakage & Isolation', 'NABL Reports'],
+    scope: ['Medical EMC', 'Leakage & Isolation', 'NABL Reports'],
     riskNote: 'RF interference disrupting life-critical sensor accuracy in a clinical environment.',
   },
   {
@@ -355,7 +360,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
     image: ASSETS.vibrationShaker,
     summary:
       'High-reliability ruggedization per MIL-STD-810G, MIL-STD-461, and JSS 55555 environmental and EMI standards.',
-    scope: ['MIL-STD-810G', 'MIL-STD-461 EMC', 'JSS 55555', 'Shock & Extreme Temp'],
+    scope: ['Shock & Extreme Temp'],
     riskNote: 'High-frequency susceptibility or mechanical resonance failure discovered under mission shock.',
   },
   {
@@ -367,7 +372,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
     image: ASSETS.facilityExterior,
     summary:
       'Cost-effective pay-per-use testing access without massive capital investment in proprietary lab chambers.',
-    scope: ['Zero Annual Commitment', 'Chamber Hour Booking', 'Open to All Industry', 'Fast Turnaround'],
+    scope: ['Chamber Hour Booking', 'Open to All Industry', 'Fast Turnaround'],
     riskNote: 'Burning seed runway on overseas shipping and repeated third-party re-test fees.',
   },
   {
@@ -391,7 +396,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
     image: ASSETS.anechoicChamber,
     summary:
       'IEC 62368-1 compliance for consumer electronics, networking gear, computing peripherals, and displays.',
-    scope: ['IEC 62368-1', 'Conducted Emissions', 'ESD & Surge', 'Safety Testing'],
+    scope: ['Conducted Emissions', 'ESD & Surge', 'Safety Testing'],
     riskNote: 'High-speed bus clock harmonics exceeding Class B residential conducted-emission limits.',
   },
   {
@@ -403,7 +408,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
     image: ASSETS.climaticChambers,
     summary:
       'IEC 60335 compliance covering safety, ingress protection, and power efficiency for consumer white goods.',
-    scope: ['IEC 60335 Safety', 'IP68 Immersion', 'Thermal Cycling', 'Power Efficiency'],
+    scope: ['Thermal Cycling', 'Power Efficiency'],
     riskNote: 'Inverter-motor harmonics or power-line flicker failing Indian and export grid norms.',
   },
   {
@@ -415,7 +420,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
     image: ASSETS.rfInstrumentation,
     summary:
       'Rental instrumentation and calibration services to elevate lab testing precision and accelerate debugging.',
-    scope: ['Instrument Rental', 'Calibration Support', 'Solar Simulation', 'Pre-Compliance'],
+    scope: ['Solar Simulation', 'Pre-Compliance'],
     riskNote: 'Measurement drift from uncalibrated bench instruments masking a real design fault.',
   },
 ];
@@ -438,6 +443,9 @@ export const TESTING_VERTICALS: TestingVertical[] = [
       '3.5-Ton Force Vibration Shaker (5 Hz – 3000 Hz) & Mechanical Shock',
       'Photometry Testing & Electrical Safety & Reliability Lab',
     ],
+    riskNote:
+      'Skipping climatic and vibration screening lets thermal-cycle solder fatigue or resonance failures surface only after tooling is locked — forcing a field recall instead of a bench fix.',
+    expertContact: 'ketan',
   },
   {
     id: 'emc',
@@ -456,6 +464,9 @@ export const TESTING_VERTICALS: TestingVertical[] = [
       'Electrostatic Discharge (ESD), Magnetic Field Immunity, EFT & Surge Immunity',
       'Automotive Transient System & Radiated / Conducted Susceptibility',
     ],
+    riskNote:
+      'Shipping a design that has never seen a chamber risks a CE/FCC/BIS CRS failure after certification is booked overseas — a 4–6 month re-test queue instead of a same-week local retest.',
+    expertContact: 'ketan',
   },
   {
     id: 'measurement',
@@ -474,6 +485,9 @@ export const TESTING_VERTICALS: TestingVertical[] = [
       'Solar Simulation and Environmental Monitoring',
       'PCB Soldering, SMT Soldering & BGA Soldering / Rework Capabilities',
     ],
+    riskNote:
+      'Paying for a formal chamber slot before pre-compliance debugging means every board respin to fix an EMI peak burns a second paid booking — find and fix the peak on the bench first.',
+    expertContact: 'pratik',
   },
   {
     id: 'simulation',
@@ -492,6 +506,9 @@ export const TESTING_VERTICALS: TestingVertical[] = [
       'Hardware Tools & Equipment: DMM, DSO, Benchtop DMM, Programmable Power Supplies',
       'Soldering Stations & Prototype Design Verification',
     ],
+    riskNote:
+      'Committing to a board layout without EM/thermal simulation risks discovering a current-loop or hotspot issue only after copper is etched — a far costlier fix than a simulation pass.',
+    expertContact: 'pratik',
   },
 ];
 
@@ -588,12 +605,32 @@ export const CORE_ADVANTAGES: AdvantageCard[] = [
   },
 ];
 
-export const OPERATING_PARTNERS = [
-  'TÜV Rheinland (India) Pvt. Ltd.',
-  'Cyronics Instruments Pvt. Ltd.',
-  '3D Engineering Automation LLP',
-  'MeitY · Govt. of India',
-  'MCCIA · Pune',
+export interface OperatingPartner {
+  name: string;
+  role: string;
+  dotColor: string;
+  logo?: string;
+}
+
+export const OPERATING_PARTNERS: OperatingPartner[] = [
+  {
+    name: 'TÜV Rheinland (India) Pvt. Ltd.',
+    role: '10m Chamber · Safety · Shaker',
+    dotColor: '#009B4D',
+    logo: ASSETS.partnerTuv,
+  },
+  {
+    name: 'Cyronics Instruments Pvt. Ltd.',
+    role: 'Pre-Compliance · RF · SMT Rework',
+    dotColor: '#E67E22',
+    logo: ASSETS.partnerCyronics,
+  },
+  {
+    name: '3D Engineering Automation LLP',
+    role: 'Ansys 3D EM · Thermal · EDA',
+    dotColor: '#E67E22',
+    logo: ASSETS.partner3D,
+  },
 ];
 
 export const GOVERNANCE_TIMELINE = [
@@ -1346,5 +1383,33 @@ export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
     description: 'Federal Communications Commission Title 47 testing for digital devices, computers, switching power supplies, and wireless hardware entering the United States.',
     turnaround: '5–8 Business Days',
     deliverables: 'FCC Accredited Radiated & Conducted Test Package',
+  },
+];
+
+export interface InstitutionalPromoter {
+  id: string;
+  name: string;
+  accentColor: string;
+  logo: string;
+}
+
+export const INSTITUTIONAL_PROMOTERS: InstitutionalPromoter[] = [
+  {
+    id: 'meity',
+    name: 'Ministry of Electronics & IT (MeitY), Govt. of India',
+    accentColor: '#E67E22',
+    logo: ASSETS.institutionalMeity,
+  },
+  {
+    id: 'maharashtra',
+    name: 'Government of Maharashtra',
+    accentColor: '#1E3A63',
+    logo: ASSETS.institutionalMaharashtra,
+  },
+  {
+    id: 'mccia',
+    name: 'Mahratta Chamber of Commerce, Industries & Agriculture',
+    accentColor: '#009B4D',
+    logo: ASSETS.institutionalMccia,
   },
 ];

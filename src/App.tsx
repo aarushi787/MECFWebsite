@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -120,20 +120,20 @@ export default function App() {
 
       <ScrollWaveformIndicator />
 
-      <div className="fixed bottom-0 inset-x-0 z-[60] grid grid-cols-2 border-t border-[#263241]/15 bg-white p-2 sm:hidden">
+      <div className="fixed bottom-0 inset-x-0 z-[60] grid grid-cols-2 border-t border-[#0F1E36]/15 bg-white p-2 sm:hidden">
         <button
           type="button"
           onClick={() => navigateTo('compliance')}
-          className="min-h-[44px] border-r border-[#D9DFDA] text-sm font-semibold text-[#263241]"
+          className="min-h-[44px] border-r border-[#DCE3EC] text-sm font-semibold text-[#0F1E36]"
         >
           Search Standards
         </button>
         <button
           type="button"
           onClick={() => navigateTo('contact')}
-          className="min-h-[44px] ml-2 rounded-md bg-[#263241] text-sm font-semibold text-white"
+          className="min-h-[44px] ml-2 rounded-md bg-[#0F1E36] text-sm font-semibold text-white"
         >
-          Request a Quote
+          Quick Quote
         </button>
       </div>
     </div>

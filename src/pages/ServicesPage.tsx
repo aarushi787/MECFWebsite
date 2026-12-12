@@ -1,7 +1,20 @@
-import { useState } from 'react';
-import { ArrowRight, Check, Sliders, Shield, Zap, Wrench, Cpu, Phone, ChevronRight } from 'lucide-react';
-import { TESTING_VERTICALS, CHAMBER_SPECS } from '../data/konkData';
+﻿import { useState } from 'react';
+import { Check, Phone, ChevronRight, AlertTriangle, Mail } from 'lucide-react';
+import { TESTING_VERTICALS, CHAMBER_SPECS, OPERATIONS_TEAM } from '../data/konkData';
 import { ResilientImage } from '../components/ResilientImage';
+
+const WHY_MECF = [
+  { n: '01', label: 'Zero Capex', note: 'No membership fee or chamber purchase — pay only for the hours you book.' },
+  { n: '02', label: 'Express Slots', note: 'Local scheduling replaces the multi-month overseas lab queue.' },
+  { n: '03', label: 'On-Site Debugging', note: 'Fix a failing design the same day it fails, on the same bench.' },
+  { n: '04', label: 'NABL Global Acceptance', note: 'Reports accepted for BIS CRS, CE, FCC, CISPR, IEC and MIL-STD.' },
+];
+
+function findContact(id: 'ketan' | 'pratik') {
+  return id === 'ketan'
+    ? OPERATIONS_TEAM.find((t) => t.name.includes('Ketan'))
+    : OPERATIONS_TEAM.find((t) => t.name === 'Pratik Pardeshi');
+}
 
 interface ServicesPageProps {
   onNavigate: (pageId: string) => void;
@@ -20,13 +33,13 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
   return (
     <div className="pb-16">
       {/* Header Banner with Breadcrumbs */}
-      <section className="bg-[#263241] pt-12 pb-14 border-b border-[#263241]">
+      <section className="bg-[#0F1E36] pt-12 pb-14 border-b border-[#0F1E36]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <nav className="flex items-center gap-1.5 text-xs text-white/55 mb-6">
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="hover:text-[#9B5539] transition-colors cursor-pointer"
+              className="hover:text-[#1E3A63] transition-colors cursor-pointer"
             >
               Home
             </button>
@@ -51,33 +64,17 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
         </div>
       </section>
 
-      {/* 3 Core Value Props */}
-      <section className="py-20 md:py-24 bg-white">
+      {/* Numbered "Why MECF" Strip */}
+      <section className="py-14 bg-white border-b border-[#DCE3EC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white border border-[#D9DFDA] rounded-lg shadow-xs p-6">
-              <span className="font-mono text-xs uppercase font-bold text-[#667085]">Stress Testing</span>
-              <h3 className="font-display text-base font-bold text-[#263241] mt-1">Climatic &amp; Mechanical Stress</h3>
-              <p className="mt-2 text-xs text-[#667085] leading-relaxed">
-                Validate against climatic, transport, automotive and rugged operating profiles (-70°C to +180°C, 3.5T vibration).
-              </p>
-            </div>
-
-            <div className="bg-white border border-[#D9DFDA] rounded-lg shadow-xs p-6">
-              <span className="font-mono text-xs uppercase font-bold text-[#667085]">EMI / EMC Facility</span>
-              <h3 className="font-display text-base font-bold text-[#263241] mt-1">Full-Scale 10m Anechoic SAC</h3>
-              <p className="mt-2 text-xs text-[#667085] leading-relaxed">
-                Conduct radiated emissions and immunity from 9 kHz to 40 GHz with 3,000 kg heavy turntable.
-              </p>
-            </div>
-
-            <div className="bg-white border border-[#D9DFDA] rounded-lg shadow-xs p-6">
-              <span className="font-mono text-xs uppercase font-bold text-[#667085]">Traceable Quality</span>
-              <h3 className="font-display text-base font-bold text-[#263241] mt-1">NABL Validated Reports</h3>
-              <p className="mt-2 text-xs text-[#667085] leading-relaxed">
-                Generate traceable documentation for domestic BIS CRS and export compliance pathways (CE, FCC, CISPR).
-              </p>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#DCE3EC] border border-[#DCE3EC]">
+            {WHY_MECF.map((item) => (
+              <div key={item.n} className="bg-white p-6">
+                <span className="font-mono text-xs font-bold text-[#1E3A63]">{item.n}</span>
+                <h3 className="mt-1 font-display text-sm font-bold text-[#0F1E36]">{item.label}</h3>
+                <p className="mt-2 text-xs text-[#667085] leading-relaxed">{item.note}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -89,21 +86,44 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
             <span className="text-xs font-medium tracking-[0.16em] uppercase text-[#667085]">
               Full Laboratory Matrix
             </span>
-            <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold text-[#263241]">
+            <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold text-[#0F1E36]">
               Four Specialized Engineering Verticals
             </h2>
           </div>
 
           <div className="space-y-16">
-            {TESTING_VERTICALS.map((vertical, idx) => (
+            {TESTING_VERTICALS.map((vertical) => {
+              const expert = findContact(vertical.expertContact);
+              return (
               <div
                 key={vertical.id}
                 className="bg-[#FFFFFF] shadow-sm hover:shadow-md p-8 md:p-12 transition-all"
               >
+                {/* Risk-First Opener */}
+                <div className="mb-6 flex items-start gap-3 border border-[#1E3A63]/30 bg-[#1E3A63]/5 rounded-lg p-4">
+                  <AlertTriangle className="h-4 w-4 text-[#1E3A63] shrink-0 mt-0.5" />
+                  <p className="text-xs md:text-sm text-[#0F1E36] leading-relaxed">
+                    <span className="font-bold uppercase tracking-wide text-[#1E3A63] mr-1">
+                      Risk of skipping this test:
+                    </span>
+                    {vertical.riskNote}
+                  </p>
+                </div>
+
+                {vertical.id === 'measurement' && (
+                  <div className="mb-6 border border-[#DCE3EC] bg-[#F7F9FC] rounded-lg p-4">
+                    <p className="text-xs md:text-sm text-[#0F1E36] leading-relaxed">
+                      <span className="font-bold text-[#0F1E36] mr-1">Find problems early:</span>
+                      Pre-compliance diagnostics with Cyronics surface EMI, layout, and filtering issues
+                      on the bench — before you pay for a formal chamber run.
+                    </p>
+                  </div>
+                )}
+
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                   <div className="lg:col-span-7 space-y-5">
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="font-mono text-xs font-bold text-[#9B5539] uppercase">
+                      <span className="font-mono text-xs font-bold text-[#1E3A63] uppercase">
                         Vertical {vertical.index}
                       </span>
                       <span className="text-[#667085]">·</span>
@@ -112,7 +132,7 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
                       </span>
                     </div>
 
-                    <h3 className="font-display text-2xl md:text-3xl font-bold text-[#263241]">
+                    <h3 className="font-display text-2xl md:text-3xl font-bold text-[#0F1E36]">
                       {vertical.title}
                     </h3>
 
@@ -121,12 +141,12 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
                     </p>
 
                     <div className="pt-2">
-                      <h4 className="text-xs font-mono uppercase tracking-wider text-[#263241] font-semibold mb-3">
+                      <h4 className="text-xs font-mono uppercase tracking-wider text-[#0F1E36] font-semibold mb-3">
                         Technical Capabilities &amp; Test Matrix
                       </h4>
                       <ul className="space-y-2.5">
                         {vertical.details.map((item) => (
-                          <li key={item} className="flex items-start gap-2.5 text-xs md:text-sm text-[#263241]">
+                          <li key={item} className="flex items-start gap-2.5 text-xs md:text-sm text-[#0F1E36]">
                             <Check className="h-4 w-4 text-[#667085] shrink-0 mt-0.5" />
                             <span>{item}</span>
                           </li>
@@ -134,18 +154,38 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
                       </ul>
                     </div>
 
+                    {expert && (
+                      <div className="flex items-center gap-3 rounded-lg border border-[#DCE3EC] bg-[#F7F9FC] p-3.5">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0F1E36] font-display text-sm font-bold text-white">
+                          {expert.initial}
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-xs font-bold text-[#0F1E36]">{expert.name}</p>
+                          <p className="text-[11px] text-[#667085]">{expert.role}</p>
+                        </div>
+                        <div className="ml-auto flex items-center gap-2 shrink-0">
+                          <a href={`tel:${expert.phone.replace(/\s/g, '')}`} className="text-[#1E3A63]" aria-label="Call">
+                            <Phone className="h-3.5 w-3.5" />
+                          </a>
+                          <a href={`mailto:${expert.email}`} className="text-[#1E3A63]" aria-label="Email">
+                            <Mail className="h-3.5 w-3.5" />
+                          </a>
+                        </div>
+                      </div>
+                    )}
+
                     <div className="pt-4 flex flex-wrap gap-4">
                       <button
                         type="button"
                         onClick={() => onEnquireWithNote(`Testing enquiry for: ${vertical.title}`)}
-                        className="rounded-lg border border-[#9B5539] bg-[#9B5539] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#263241] hover:bg-[#C98A65] transition-colors cursor-pointer"
+                        className="rounded-lg border border-[#1E3A63] bg-[#1E3A63] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#0F1E36] hover:bg-[#2B4A78] transition-colors cursor-pointer"
                       >
                         Reserve Slot for {vertical.title}
                       </button>
                       <button
                         type="button"
                         onClick={() => onNavigate('compliance')}
-                        className="rounded-lg border border-[#9B5539] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#263241] hover:bg-[#9B5539]/10 transition-colors cursor-pointer bg-white"
+                        className="rounded-lg border border-[#1E3A63] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#0F1E36] hover:bg-[#1E3A63]/10 transition-colors cursor-pointer bg-white"
                       >
                         Applicable Standards
                       </button>
@@ -166,7 +206,8 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
                   </div>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -178,19 +219,19 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
             <span className="text-xs uppercase tracking-[0.2em] text-[#667085]">
               Physical Parameters
             </span>
-            <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold text-[#263241]">
+            <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold text-[#0F1E36]">
               Chamber Specifications &amp; Turnaround
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {CHAMBER_SPECS.map((c) => (
-              <div key={c.id} className="bg-white border border-[#D9DFDA] rounded-lg shadow-xs p-6 flex flex-col justify-between">
+              <div key={c.id} className="bg-white border border-[#DCE3EC] rounded-lg shadow-xs p-6 flex flex-col justify-between">
                 <div>
-                  <span className="font-mono text-xs text-[#9B5539] font-bold uppercase">
+                  <span className="font-mono text-xs text-[#1E3A63] font-bold uppercase">
                     {c.rangeLabel}: {c.rangeValue}
                   </span>
-                  <h3 className="font-display text-lg font-bold text-[#263241] mt-2">
+                  <h3 className="font-display text-lg font-bold text-[#0F1E36] mt-2">
                     {c.name}
                   </h3>
                   <p className="mt-2 text-xs text-[#667085] leading-relaxed">
@@ -198,14 +239,14 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#D9DFDA] space-y-2 text-xs">
+                <div className="mt-6 pt-4 border-t border-[#DCE3EC] space-y-2 text-xs">
                   <div className="flex justify-between">
                     <span className="text-[#667085]">Standards:</span>
-                    <span className="font-semibold text-[#263241] text-right">{c.standards}</span>
+                    <span className="font-semibold text-[#0F1E36] text-right">{c.standards}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[#667085]">Turnaround:</span>
-                    <span className="font-mono text-[#9B5539] font-bold">{c.turnaround}</span>
+                    <span className="font-mono text-[#1E3A63] font-bold">{c.turnaround}</span>
                   </div>
                 </div>
               </div>
@@ -217,12 +258,12 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
       {/* Bottom CTA Card: Discuss Your Test Requirements With Us */}
       <section className="py-20 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="border border-[#9B5539] bg-[#FFFFFF] p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div className="border border-[#1E3A63] bg-[#FFFFFF] p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
             <div>
               <span className="text-xs uppercase tracking-wider text-[#667085] font-bold">
                 Direct Engineering Desk
               </span>
-              <h2 className="mt-1 font-display text-3xl font-bold text-[#263241]">
+              <h2 className="mt-1 font-display text-3xl font-bold text-[#0F1E36]">
                 Discuss Your Test Requirements With Us
               </h2>
               <p className="mt-2 text-sm text-[#667085] max-w-xl">
@@ -235,15 +276,15 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
               <button
                 type="button"
                 onClick={() => onNavigate('contact')}
-                className="rounded-lg border border-[#9B5539] bg-[#9B5539] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#263241] hover:bg-[#C98A65] transition-colors cursor-pointer"
+                className="rounded-lg border border-[#1E3A63] bg-[#1E3A63] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#0F1E36] hover:bg-[#2B4A78] transition-colors cursor-pointer"
               >
                 Enquire Us
               </button>
               <a
                 href="tel:+919975606686"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#9B5539] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#263241] hover:bg-[#9B5539]/10 transition-colors bg-white"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#1E3A63] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#0F1E36] hover:bg-[#1E3A63]/10 transition-colors bg-white"
               >
-                <Phone className="h-4 w-4 text-[#9B5539]" />
+                <Phone className="h-4 w-4 text-[#1E3A63]" />
                 <span>Call +91 99756 06686</span>
               </a>
             </div>

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+﻿import { useEffect, useRef } from 'react';
 import { prefersReducedMotion } from '../engine/env';
 
 const W = 72;
@@ -55,11 +55,11 @@ export function ScrollWaveformIndicator() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed right-4 bottom-4 z-40 hidden rounded-md border border-[#263241]/15 bg-white/80 px-2 py-1.5 backdrop-blur-md shadow-sm sm:block"
+      className="pointer-events-none fixed right-4 bottom-4 z-40 hidden rounded-md border border-[#0F1E36]/15 bg-white/80 px-2 py-1.5 backdrop-blur-md shadow-sm sm:block"
     >
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="block">
-        <rect ref={fillRef} x={0} y={0} width={0} height={H} fill="#9B5539" opacity={0.08} />
-        <path ref={pathRef} d={buildWavePath(0, 2)} fill="none" stroke="#9B5539" strokeWidth={1.4} />
+        <rect ref={fillRef} x={0} y={0} width={0} height={H} fill="#1E3A63" opacity={0.08} />
+        <path ref={pathRef} d={buildWavePath(0, 2)} fill="none" stroke="#1E3A63" strokeWidth={1.4} />
       </svg>
       <p ref={labelRef} className="mt-0.5 text-right font-mono text-[9px] tabular-nums text-[#667085]">
         SCROLL &middot; 0%

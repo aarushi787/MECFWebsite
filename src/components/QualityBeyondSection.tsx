@@ -1,4 +1,4 @@
-import { ASSETS } from '../data/konkData';
+﻿import { ASSETS } from '../data/konkData';
 import { ResilientImage } from './ResilientImage';
 
 export function QualityBeyondSection() {
@@ -28,7 +28,7 @@ export function QualityBeyondSection() {
         <div className="max-w-2xl">
           <h2
             id="bk-h"
-            className="mt-4 font-display font-bold tracking-tight text-[#263241] text-balance"
+            className="mt-4 font-display font-bold tracking-tight text-[#0F1E36] text-balance"
             style={{ fontSize: 'clamp(2.25rem, 4.5vw, 3.75rem)', lineHeight: 1.05 }}
           >
             Four floors of testing infrastructure under one roof

@@ -1,9 +1,11 @@
-import { useEffect, useRef } from 'react';
+﻿import { useEffect, useRef } from 'react';
 import { prefersReducedMotion, isTouch } from '../engine/env';
 
 interface FieldLineCursorProps {
-  /** CSS color for the field lines (kept faint via opacity, not this value). */
-  color?: string;
+  /** CSS color for lines left of center (kept faint via opacity, not this value). */
+  leftColor?: string;
+  /** CSS color for lines right of center. */
+  rightColor?: string;
   rows?: number;
   cols?: number;
 }
@@ -16,11 +18,18 @@ interface NodeState {
 
 /**
  * Near-field probe cursor: a calm grid of short lines that bend around the
- * pointer, as if tracing field strength. Pointer-only — never engages on
- * touch or under prefers-reduced-motion, so it never costs those viewports
- * a frame budget or a layout shift (it renders nothing there).
+ * pointer, as if tracing field strength. Split saffron/green down the
+ * middle, echoing the logo's left (pre-compliance) and right (pass) PCB
+ * traces. Pointer-only — never engages on touch or under
+ * prefers-reduced-motion, so it never costs those viewports a frame budget
+ * or a layout shift (it renders nothing there).
  */
-export function FieldLineCursor({ color = '#45D4E0', rows = 7, cols = 12 }: FieldLineCursorProps) {
+export function FieldLineCursor({
+  leftColor = '#E67E22',
+  rightColor = '#009B4D',
+  rows = 7,
+  cols = 12,
+}: FieldLineCursorProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const lineRefs = useRef<Array<HTMLDivElement | null>>([]);
   const nodes = useRef<NodeState[]>([]);
@@ -103,16 +112,20 @@ export function FieldLineCursor({ color = '#45D4E0', rows = 7, cols = 12 }: Fiel
 
   return (
     <div ref={hostRef} aria-hidden="true" className="pointer-events-auto absolute inset-0 z-0 overflow-hidden">
-      {Array.from({ length: rows * cols }).map((_, i) => (
-        <div
-          key={i}
-          ref={(el) => {
-            lineRefs.current[i] = el;
-          }}
-          className="absolute top-0 left-0 h-px w-5 will-change-transform"
-          style={{ backgroundColor: color, opacity: 0.16, transformOrigin: 'center' }}
-        />
-      ))}
+      {Array.from({ length: rows * cols }).map((_, i) => {
+        const col = i % cols;
+        const colorForLine = (col + 0.5) / cols < 0.5 ? leftColor : rightColor;
+        return (
+          <div
+            key={i}
+            ref={(el) => {
+              lineRefs.current[i] = el;
+            }}
+            className="absolute top-0 left-0 h-px w-5 will-change-transform"
+            style={{ backgroundColor: colorForLine, opacity: 0.16, transformOrigin: 'center' }}
+          />
+        );
+      })}
     </div>
   );
 }

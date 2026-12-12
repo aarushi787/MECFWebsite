@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { ArrowRight, Check, Award, ShieldCheck, Cpu, Building2, Landmark, ExternalLink, ChevronRight } from 'lucide-react';
 import { PARTNER_PROFILES, DetailedPartner } from '../data/konkData';
 import { ResilientImage } from '../components/ResilientImage';
@@ -17,13 +17,13 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
   return (
     <div className="pb-16">
       {/* Header Banner with Breadcrumbs */}
-      <section className="bg-[#263241] pt-12 pb-14 border-b border-[#263241]">
+      <section className="bg-[#0F1E36] pt-12 pb-14 border-b border-[#0F1E36]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <nav className="flex items-center gap-1.5 text-xs text-white/55 mb-6">
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="hover:text-[#9B5539] transition-colors cursor-pointer"
+              className="hover:text-[#1E3A63] transition-colors cursor-pointer"
             >
               Home
             </button>
@@ -42,12 +42,12 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
           </p>
 
           {/* Official Partner Logos Trust Bar */}
-          <div className="mt-10 pt-6 border-t border-[#D9DFDA]">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#9B5539] mb-4">
+          <div className="mt-10 pt-6 border-t border-[#DCE3EC]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#1E3A63] mb-4">
               Official Technical Operating Partners
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl">
-              <div className="bg-white border border-[#D9DFDA] rounded-md p-5 flex items-center justify-between gap-4">
+              <div className="bg-white border border-[#DCE3EC] rounded-md p-5 flex items-center justify-between gap-4">
                 <img
                   src="/assets/images/partners/tuv-rheinland-logo.png"
                   alt="TÜV Rheinland India"
@@ -58,7 +58,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
                 </span>
               </div>
 
-              <div className="bg-white border border-[#D9DFDA] rounded-md p-5 flex items-center justify-between gap-4">
+              <div className="bg-white border border-[#DCE3EC] rounded-md p-5 flex items-center justify-between gap-4">
                 <img
                   src="/assets/images/partners/cyronics-logo.png"
                   alt="Cyronics Instruments"
@@ -69,7 +69,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
                 </span>
               </div>
 
-              <div className="bg-white border border-[#D9DFDA] rounded-md p-5 flex items-center justify-between gap-4">
+              <div className="bg-white border border-[#DCE3EC] rounded-md p-5 flex items-center justify-between gap-4">
                 <img
                   src="/assets/images/partners/3d-engineering-logo.png"
                   alt="3D Engineering Automation"
@@ -92,7 +92,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
               <span className="text-xs font-medium tracking-[0.16em] uppercase text-[#667085]">
                 A Unique Operating Framework
               </span>
-              <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold text-[#263241]">
+              <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold text-[#0F1E36]">
                 Public infrastructure meets private technical excellence
               </h2>
               <p className="mt-6 text-base text-[#667085] leading-relaxed">
@@ -102,13 +102,13 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
               </p>
               <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="bg-[#FFFFFF] shadow-sm p-4">
-                  <h4 className="font-display text-sm font-bold text-[#263241]">Global TIC Validity</h4>
+                  <h4 className="font-display text-sm font-bold text-[#0F1E36]">Global TIC Validity</h4>
                   <p className="mt-1 text-xs text-[#667085]">
                     Chamber testing run by TÜV Rheinland carries immediate international credibility.
                   </p>
                 </div>
                 <div className="bg-[#FFFFFF] shadow-sm p-4">
-                  <h4 className="font-display text-sm font-bold text-[#263241]">Not-For-Profit Rates</h4>
+                  <h4 className="font-display text-sm font-bold text-[#0F1E36]">Not-For-Profit Rates</h4>
                   <p className="mt-1 text-xs text-[#667085]">
                     Operated under Section 8 guidelines, open to all industry on a uniform pay-per-use basis.
                   </p>
@@ -118,7 +118,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
 
             <div className="lg:col-span-5">
               <div className="bg-[#FFFFFF] shadow-sm p-8">
-                <h3 className="font-display text-xl font-bold text-[#263241] mb-4">
+                <h3 className="font-display text-xl font-bold text-[#0F1E36] mb-4">
                   The MECF Consortium
                 </h3>
                 <ul className="space-y-4">
@@ -128,8 +128,8 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
                       onClick={() => setSelectedPartnerId(partner.id)}
                       className={`p-3 border transition-all cursor-pointer ${
                         partner.id === selectedPartnerId
-                          ? 'border-[#9B5539] bg-white font-semibold text-[#263241]'
-                          : 'border-transparent text-[#667085] hover:text-[#263241]'
+                          ? 'border-[#1E3A63] bg-white font-semibold text-[#0F1E36]'
+                          : 'border-transparent text-[#667085] hover:text-[#0F1E36]'
                       }`}
                     >
                       <div className="flex items-center justify-between">
@@ -148,7 +148,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
       {/* Spotlight on Selected Partner */}
       <section className="py-20 md:py-24 bg-[#FFFFFF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="border border-[#9B5539] bg-white p-8 md:p-12">
+          <div className="border border-[#1E3A63] bg-white p-8 md:p-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-7">
                 <div className="flex flex-wrap items-center justify-between gap-4 mb-2">
@@ -165,7 +165,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
                     <img src="/assets/images/partners/3d-engineering-logo.png" alt="3D Engineering" className="h-8 w-auto object-contain" />
                   )}
                 </div>
-                <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold text-[#263241]">
+                <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold text-[#0F1E36]">
                   {activePartner.name}
                 </h2>
                 <p className="mt-1 text-xs font-mono text-[#667085]">{activePartner.role}</p>
@@ -175,12 +175,12 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
                 </p>
 
                 <div className="mt-8">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-[#263241] font-semibold mb-3">
+                  <h4 className="text-xs font-mono uppercase tracking-wider text-[#0F1E36] font-semibold mb-3">
                     Facilities &amp; Testing Scope Operated at MECF
                   </h4>
                   <ul className="space-y-2">
                     {activePartner.scope.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-sm text-[#263241]">
+                      <li key={item} className="flex items-start gap-2.5 text-sm text-[#0F1E36]">
                         <Check className="h-4 w-4 text-[#667085] shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
@@ -189,7 +189,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
                 </div>
 
                 <div className="mt-8">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-[#263241] font-semibold mb-3">
+                  <h4 className="text-xs font-mono uppercase tracking-wider text-[#0F1E36] font-semibold mb-3">
                     Key Accreditations &amp; Capabilities
                   </h4>
                   <ul className="space-y-2">
@@ -202,11 +202,11 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
                   </ul>
                 </div>
 
-                <div className="mt-8 pt-4 border-t border-[#D9DFDA]">
+                <div className="mt-8 pt-4 border-t border-[#DCE3EC]">
                   <button
                     type="button"
                     onClick={() => onEnquireWithNote(`Enquiry regarding services by ${activePartner.name}`)}
-                    className="rounded-lg border border-[#9B5539] bg-[#9B5539] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#263241] hover:bg-[#C98A65] transition-colors cursor-pointer"
+                    className="rounded-lg border border-[#1E3A63] bg-[#1E3A63] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#0F1E36] hover:bg-[#2B4A78] transition-colors cursor-pointer"
                   >
                     Request Consultation with {activePartner.name}
                   </button>
@@ -222,7 +222,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
                   />
                 </div>
                 <div className="mt-6 bg-[#FFFFFF] shadow-sm p-5">
-                  <h4 className="font-display text-sm font-bold text-[#263241]">Facility Location</h4>
+                  <h4 className="font-display text-sm font-bold text-[#0F1E36]">Facility Location</h4>
                   <p className="mt-1 text-xs text-[#667085] leading-relaxed">
                     MECF Common Facility Centre, J/P-8, MIDC Bhosari, Telco Road, Ganesh Nagar, Pune - 411026
                   </p>
@@ -243,7 +243,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
             <p className="text-xs uppercase tracking-[0.2em] text-[#667085]">
               All Ecosystem Partners
             </p>
-            <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold text-[#263241]">
+            <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold text-[#0F1E36]">
               Unified expertise across the product lifecycle
             </h2>
           </div>
@@ -268,12 +268,12 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
                         {partner.badge}
                       </span>
                       {logo && (
-                        <div className="h-8 w-24 bg-white p-1 rounded border border-[#D9DFDA] flex items-center justify-center">
+                        <div className="h-8 w-24 bg-white p-1 rounded border border-[#DCE3EC] flex items-center justify-center">
                           <img src={logo} alt={partner.name} className="h-full w-auto object-contain" />
                         </div>
                       )}
                     </div>
-                    <h3 className="font-display text-xl font-bold text-[#263241] mt-1">
+                    <h3 className="font-display text-xl font-bold text-[#0F1E36] mt-1">
                       {partner.name}
                     </h3>
                     <p className="text-xs font-mono text-[#667085] mt-0.5">{partner.role}</p>
@@ -282,14 +282,14 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-[#D9DFDA]">
+                  <div className="mt-6 pt-4 border-t border-[#DCE3EC]">
                     <button
                       type="button"
                       onClick={() => {
                         setSelectedPartnerId(partner.id);
                         window.scrollTo({ top: 600, behavior: 'smooth' });
                       }}
-                      className="text-xs font-semibold text-[#263241] hover:text-[#9B5539] inline-flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-semibold text-[#0F1E36] hover:text-[#1E3A63] inline-flex items-center gap-1 cursor-pointer"
                     >
                       <span>Inspect details &amp; scope</span> &rarr;
                     </button>

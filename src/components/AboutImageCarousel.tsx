@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { ASSETS } from '../data/konkData';
 import { ResilientImage } from './ResilientImage';
 
@@ -96,8 +96,8 @@ export function AboutImageCarousel() {
               aria-label={`Show slide ${i + 1}: ${slide.caption}`}
               aria-current={i === index}
               onClick={() => goTo(i)}
-              className={`h-1.5 rounded-full border border-[#9B5539] transition-all cursor-pointer ${
-                i === index ? 'w-6 bg-[#9B5539]' : 'w-1.5 bg-white/70 hover:bg-[#9B5539]/70'
+              className={`h-1.5 rounded-full border border-[#1E3A63] transition-all cursor-pointer ${
+                i === index ? 'w-6 bg-[#1E3A63]' : 'w-1.5 bg-white/70 hover:bg-[#1E3A63]/70'
               }`}
             />
           ))}

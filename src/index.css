@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 @theme {
   --font-display: "Archivo", system-ui, sans-serif;
@@ -7,29 +7,31 @@
 }
 
 :root {
-  --mecf-ink: #263241;
+  --mecf-ink: #0F1E36;
   --mecf-muted: #667085;
-  --mecf-emerald: #9B5539;
-  --mecf-emerald-dark: #72402D;
+  --mecf-emerald: #1E3A63;
+  --mecf-emerald-dark: #132642;
   --mecf-amber: #C89446;
-  --mecf-stone: #F4F6F3;
-  --mecf-surface: #F4F6F3;
-  --mecf-border: #D9DFDA;
+  --mecf-stone: #F7F9FC;
+  --mecf-surface: #F7F9FC;
+  --mecf-border: #DCE3EC;
 
-  /* Chamber Dark — reserved for interactive/signature moments (hero, simulator) */
-  --mecf-chamber: #090D16;
-  --mecf-chamber-raised: #11182A;
-  --mecf-chamber-line: rgba(255, 255, 255, 0.12);
-  --mecf-chamber-text: #E7ECF5;
-  --mecf-chamber-muted: #8894A8;
-  --mecf-cyan: #45D4E0;
+  /* Cleanroom / Braun precision — signature moments (hero, simulator, PCB journey)
+     now live on the same white canvas as the rest of the site instead of a dark
+     chamber backdrop; names kept as-is since every component already references them. */
+  --mecf-chamber: #FFFFFF;
+  --mecf-chamber-raised: #F7F9FC;
+  --mecf-chamber-line: #DCE3EC;
+  --mecf-chamber-text: #0F1E36;
+  --mecf-chamber-muted: #475569;
+  --mecf-cyan: #009B4D;
   --mecf-amber-bright: #E0A94A;
 }
 
 @layer base {
   html {
     background-color: #FFFFFF;
-    color: #263241;
+    color: #0F1E36;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
   }
@@ -97,31 +99,6 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
-}
-
-/* Continuous partner marquee; falls back to a static wrapped row under reduced motion. */
-@keyframes mecf-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee-track {
-  animation: mecf-marquee 32s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-    flex-wrap: wrap;
-  }
-
-  .marquee-dup {
-    display: none;
-  }
 }
 
 /* PCB journey choreography: copper traces draw in, field rings pulse outward. */

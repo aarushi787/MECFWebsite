@@ -1,4 +1,4 @@
-import { ASSETS, GOVERNANCE_TIMELINE } from '../data/konkData';
+﻿import { ASSETS, GOVERNANCE_TIMELINE } from '../data/konkData';
 import { ResilientImage } from './ResilientImage';
 
 export function AboutStorySection() {
@@ -25,7 +25,7 @@ export function AboutStorySection() {
           <div className="flex flex-col justify-center lg:col-span-7 lg:pl-8">
             <h2
               id="ab-h"
-              className="font-display text-4xl font-bold tracking-tight text-[#263241] text-balance md:text-5xl"
+              className="font-display text-4xl font-bold tracking-tight text-[#0F1E36] text-balance md:text-5xl"
               style={{ lineHeight: 1.02 }}
             >
               Approved Common Facility
@@ -33,13 +33,13 @@ export function AboutStorySection() {
               Centre by MCCIA
             </h2>
 
-            <ol className="mt-10 divide-y divide-[#D9DFDA] border-t border-b border-[#D9DFDA]">
+            <ol className="mt-10 divide-y divide-[#DCE3EC] border-t border-b border-[#DCE3EC]">
               {GOVERNANCE_TIMELINE.map((item) => (
                 <li
                   key={item.yr}
                   className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-6"
                 >
-                  <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#9B5539] sm:col-span-3">
+                  <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#1E3A63] sm:col-span-3">
                     {item.yr}
                   </span>
                   <span className="text-base leading-relaxed text-[#667085] sm:col-span-9">

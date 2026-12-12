@@ -1,4 +1,5 @@
-import { PageId } from './Navbar';
+﻿import { PageId } from './Navbar';
+import { MecfMonogram } from './MecfMonogram';
 
 interface FooterProps {
   onNavigate: (pageId: PageId) => void;
@@ -6,16 +7,12 @@ interface FooterProps {
 
 export function Footer({ onNavigate }: FooterProps) {
   return (
-    <footer className="border-t border-[#263241] bg-[#263241] pb-24 pt-14 text-white sm:pb-14">
+    <footer className="border-t border-[#0F1E36] bg-[#0F1E36] pb-24 pt-14 text-white sm:pb-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Column 1: Brand & Charter */}
           <div className="md:col-span-4">
-            <img
-              src="/assets/images/icons/MECFLOGO.png"
-              alt="MECF Logo"
-              className="h-10 w-auto object-contain"
-            />
+            <MecfMonogram variant="light" className="h-10 w-auto" />
             <p className="mt-3 text-sm font-semibold text-white">
               MCCIA Electronic Cluster Foundation
             </p>
@@ -89,7 +86,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   </a>
                 </li>
                 <li>
-                  <a href="tel:+912029970416" className="font-mono hover:text-[#9B5539]">
+                  <a href="tel:+912029970416" className="font-mono hover:text-[#1E3A63]">
                     +91-20-29970416
                   </a>
                 </li>
