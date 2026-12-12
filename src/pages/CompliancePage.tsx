@@ -1,6 +1,7 @@
 ﻿import { useState } from 'react';
 import { ArrowRight, Search, ShieldCheck, FileCheck, Globe, CheckCircle2, AlertCircle, Award, ChevronRight } from 'lucide-react';
 import { COMPLIANCE_STANDARDS, ComplianceStandard } from '../data/konkData';
+import { useStaggerReveal } from '../engine/reveal';
 
 interface CompliancePageProps {
   onNavigate: (pageId: string) => void;
@@ -10,6 +11,11 @@ interface CompliancePageProps {
 export function CompliancePage({ onNavigate, onEnquireWithNote }: CompliancePageProps) {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
+
+  const accreditationsRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 18, stagger: 0.06 });
+  const standardsRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 20, stagger: 0.06 });
+  const docsRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 20, stagger: 0.07 });
+  const roadmapRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 18, stagger: 0.08 });
 
   const categories = [
     'All',
@@ -63,23 +69,23 @@ export function CompliancePage({ onNavigate, onEnquireWithNote }: CompliancePage
       {/* Global Accreditations Summary */}
       <section className="py-20 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <div className="bg-white border border-[#DCE3EC] rounded-lg shadow-xs p-6 text-center">
+          <div ref={accreditationsRef} className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div data-reveal-item className="bg-white border border-[#DCE3EC] rounded-lg shadow-xs p-6 text-center transition-all hover:-translate-y-1 hover:border-[#1E3A63] hover:shadow-md">
               <Globe className="h-6 w-6 text-[#667085] mx-auto mb-2" />
               <div className="font-display text-lg font-bold text-[#0F1E36]">ISO/IEC 17025</div>
               <p className="text-xs text-[#667085] mt-1">NABL Accredited Quality System</p>
             </div>
-            <div className="bg-white border border-[#DCE3EC] rounded-lg shadow-xs p-6 text-center">
+            <div data-reveal-item className="bg-white border border-[#DCE3EC] rounded-lg shadow-xs p-6 text-center transition-all hover:-translate-y-1 hover:border-[#1E3A63] hover:shadow-md">
               <ShieldCheck className="h-6 w-6 text-[#667085] mx-auto mb-2" />
               <div className="font-display text-lg font-bold text-[#0F1E36]">BIS Recognized</div>
               <p className="text-xs text-[#667085] mt-1">Compulsory Registration Scheme</p>
             </div>
-            <div className="bg-white border border-[#DCE3EC] rounded-lg shadow-xs p-6 text-center">
+            <div data-reveal-item className="bg-white border border-[#DCE3EC] rounded-lg shadow-xs p-6 text-center transition-all hover:-translate-y-1 hover:border-[#1E3A63] hover:shadow-md">
               <FileCheck className="h-6 w-6 text-[#667085] mx-auto mb-2" />
               <div className="font-display text-lg font-bold text-[#0F1E36]">CE &amp; FCC Ready</div>
               <p className="text-xs text-[#667085] mt-1">EU Directives &amp; USA Title 47</p>
             </div>
-            <div className="bg-white border border-[#DCE3EC] rounded-lg shadow-xs p-6 text-center">
+            <div data-reveal-item className="bg-white border border-[#DCE3EC] rounded-lg shadow-xs p-6 text-center transition-all hover:-translate-y-1 hover:border-[#1E3A63] hover:shadow-md">
               <Award className="h-6 w-6 text-[#667085] mx-auto mb-2" />
               <div className="font-display text-lg font-bold text-[#0F1E36]">MIL-STD-810 &amp; 461</div>
               <p className="text-xs text-[#667085] mt-1">Defense &amp; Aerospace Ruggedization</p>
@@ -133,11 +139,12 @@ export function CompliancePage({ onNavigate, onEnquireWithNote }: CompliancePage
           </div>
 
           {/* Standards Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div ref={standardsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredStandards.map((std) => (
               <div
                 key={std.code}
-                className="bg-[#FFFFFF] shadow-sm hover:shadow-md p-6 flex flex-col justify-between transition-all"
+                data-reveal-item
+                className="bg-[#FFFFFF] border border-transparent shadow-sm hover:shadow-md hover:border-[#DCE3EC] p-6 flex flex-col justify-between transition-all"
               >
                 <div>
                   <div className="flex justify-between items-start gap-2">
@@ -213,8 +220,8 @@ export function CompliancePage({ onNavigate, onEnquireWithNote }: CompliancePage
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="border border-[#1E3A63] bg-[#FFFFFF] p-6 flex flex-col justify-between">
+          <div ref={docsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div data-reveal-item className="border border-[#1E3A63] bg-[#FFFFFF] p-6 flex flex-col justify-between transition-all hover:-translate-y-1 hover:shadow-md">
               <div>
                 <span className="font-mono text-[10px] uppercase font-bold text-[#1E3A63] bg-[#1E3A63]/10 px-2 py-0.5">
                   NABL ISO/IEC 17025

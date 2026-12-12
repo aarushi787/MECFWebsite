@@ -1,6 +1,7 @@
 ﻿import { FormEvent, useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, AlertCircle, Phone, Mail, MapPin, Clock, Building2, User, ChevronRight } from 'lucide-react';
 import { OPERATIONS_TEAM } from '../data/konkData';
+import { useReveal, useStaggerReveal } from '../engine/reveal';
 
 interface ContactPageProps {
   onNavigate?: (pageId: string) => void;
@@ -8,6 +9,10 @@ interface ContactPageProps {
 }
 
 export function ContactPage({ onNavigate, preselectedNote }: ContactPageProps) {
+  const formColRef = useReveal<HTMLDivElement>({ y: 20 });
+  const sideColRef = useReveal<HTMLDivElement>({ y: 20, delay: 0.1 });
+  const teamListRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 14, stagger: 0.06 });
+
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -82,7 +87,7 @@ export function ContactPage({ onNavigate, preselectedNote }: ContactPageProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Form Column */}
-            <div className="lg:col-span-7">
+            <div ref={formColRef} className="lg:col-span-7">
               <span className="text-xs font-medium tracking-[0.16em] uppercase text-[#667085]">
                 Enquire Us
               </span>
@@ -228,10 +233,10 @@ export function ContactPage({ onNavigate, preselectedNote }: ContactPageProps) {
                   <div className="sm:col-span-2">
                     <button
                       type="submit"
-                      className="w-full rounded-lg border border-[#1E3A63] bg-[#1E3A63] py-3.5 text-xs font-semibold uppercase tracking-wider text-[#0F1E36] hover:bg-[#2B4A78] transition-colors cursor-pointer flex items-center justify-center gap-2"
+                      className="group w-full rounded-lg border border-[#1E3A63] bg-[#1E3A63] py-3.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#2B4A78] transition-colors cursor-pointer flex items-center justify-center gap-2"
                     >
                       <span>Submit Testing Request</span>
-                      <ArrowRight className="h-4 w-4" />
+                      <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                     </button>
                   </div>
                 </form>
@@ -239,7 +244,7 @@ export function ContactPage({ onNavigate, preselectedNote }: ContactPageProps) {
             </div>
 
             {/* Direct Operations & Technical Team Contacts */}
-            <div className="lg:col-span-5 space-y-8">
+            <div ref={sideColRef} className="lg:col-span-5 space-y-8">
               <div className="border border-[#1E3A63] p-8 bg-[#FFFFFF]">
                 <h3 className="font-display text-xl font-bold text-[#0F1E36] mb-2">
                   Our Operations &amp; Technical Team
@@ -248,9 +253,9 @@ export function ContactPage({ onNavigate, preselectedNote }: ContactPageProps) {
                   Direct contacts for lab chamber scheduling, test quotes, facility maintenance, and accounts.
                 </p>
 
-                <div className="space-y-6">
+                <div ref={teamListRef} className="space-y-6">
                   {OPERATIONS_TEAM.map((contact) => (
-                    <div key={contact.name} className="border-b border-[#DCE3EC] pb-5 last:border-0 last:pb-0">
+                    <div key={contact.name} data-reveal-item className="border-b border-[#DCE3EC] pb-5 last:border-0 last:pb-0">
                       <div className="flex items-center justify-between">
                         <h4 className="font-display text-base font-bold text-[#0F1E36]">
                           {contact.name}

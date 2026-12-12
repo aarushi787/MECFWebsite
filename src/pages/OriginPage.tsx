@@ -1,12 +1,18 @@
 ﻿import { Landmark, Award, Globe, ShieldCheck, ArrowRight, CheckCircle2, TrendingUp, Layers, ChevronRight } from 'lucide-react';
 import { ORIGIN_MILESTONES, PROJECT_FUNDING_BREAKDOWN, ASSETS } from '../data/konkData';
 import { ResilientImage } from '../components/ResilientImage';
+import { useReveal, useStaggerReveal } from '../engine/reveal';
 
 interface OriginPageProps {
   onNavigate: (pageId: string) => void;
 }
 
 export function OriginPage({ onNavigate }: OriginPageProps) {
+  const statsRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 20, stagger: 0.08 });
+  const tableRef = useReveal<HTMLDivElement>({ y: 20 });
+  const milestonesRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 20, stagger: 0.08 });
+  const ctaRef = useReveal<HTMLDivElement>({ y: 20 });
+
   return (
     <div className="pb-16">
       {/* Header Banner with Breadcrumbs */}
@@ -97,26 +103,26 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
       {/* 4 Stat Highlights */}
       <section className="py-20 md:py-24 bg-[#FFFFFF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-white border border-[#DCE3EC] rounded-lg shadow-xs p-6">
+          <div ref={statsRef} className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div data-reveal-item className="bg-white border border-[#DCE3EC] rounded-lg shadow-xs p-6 transition-all hover:-translate-y-1 hover:border-[#1E3A63] hover:shadow-md">
               <span className="font-mono text-xs uppercase text-[#667085] font-bold block">MeitY Grant-in-Aid</span>
               <span className="font-display text-3xl font-bold text-[#0F1E36] mt-2 block">₹50.0 Cr</span>
               <p className="text-xs text-[#667085] mt-1">Direct Central Grant (74.6%)</p>
             </div>
 
-            <div className="bg-white border border-[#DCE3EC] rounded-lg shadow-xs p-6">
+            <div data-reveal-item className="bg-white border border-[#DCE3EC] rounded-lg shadow-xs p-6 transition-all hover:-translate-y-1 hover:border-[#1E3A63] hover:shadow-md">
               <span className="font-mono text-xs uppercase text-[#667085] font-bold block">Maharashtra State Govt</span>
               <span className="font-display text-3xl font-bold text-[#0F1E36] mt-2 block">₹6.70 Cr</span>
               <p className="text-xs text-[#667085] mt-1">State Electronics Policy (10.0%)</p>
             </div>
 
-            <div className="bg-white border border-[#DCE3EC] rounded-lg shadow-xs p-6">
+            <div data-reveal-item className="bg-white border border-[#DCE3EC] rounded-lg shadow-xs p-6 transition-all hover:-translate-y-1 hover:border-[#1E3A63] hover:shadow-md">
               <span className="font-mono text-xs uppercase text-[#667085] font-bold block">Industry &amp; MCCIA</span>
               <span className="font-display text-3xl font-bold text-[#0F1E36] mt-2 block">₹10.30 Cr</span>
               <p className="text-xs text-[#667085] mt-1">+ 2,500 sq. m. Prime Land</p>
             </div>
 
-            <div className="border border-[#1E3A63] bg-white p-6">
+            <div data-reveal-item className="border border-[#1E3A63] bg-white p-6 transition-all hover:-translate-y-1 hover:shadow-md">
               <span className="font-mono text-xs uppercase text-[#667085] font-bold block">Operational Asset Base</span>
               <span className="font-display text-3xl font-bold text-[#1E3A63] mt-2 block">₹71.0 Cr</span>
               <p className="text-xs text-[#667085] mt-1">World-Class Testing CFC</p>
@@ -141,7 +147,7 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
             </p>
           </div>
 
-          <div className="overflow-x-auto border border-[#DCE3EC] bg-white">
+          <div ref={tableRef} className="overflow-x-auto border border-[#DCE3EC] bg-white">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
                 <tr className="border-b border-[#DCE3EC] bg-[#FFFFFF] text-xs font-mono uppercase tracking-wider text-[#667085]">
@@ -153,7 +159,7 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
               </thead>
               <tbody className="divide-y divide-[#DCE3EC]">
                 {PROJECT_FUNDING_BREAKDOWN.map((row) => (
-                  <tr key={row.source} className="hover:bg-[#FFFFFF]/60 transition-colors">
+                  <tr key={row.source} className="hover:bg-[#F7F9FC] transition-colors">
                     <td className="py-4 px-6 font-display font-bold text-[#0F1E36]">
                       {row.source}
                     </td>
@@ -186,9 +192,13 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div ref={milestonesRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {ORIGIN_MILESTONES.map((m) => (
-              <div key={m.year} className="bg-white border border-[#DCE3EC] rounded-lg shadow-xs p-7 relative">
+              <div
+                key={m.year}
+                data-reveal-item
+                className="bg-white border border-[#DCE3EC] rounded-lg shadow-xs p-7 relative transition-all hover:-translate-y-1 hover:border-[#1E3A63] hover:shadow-md"
+              >
                 <span className="font-mono text-xs font-bold text-[#1E3A63] uppercase">
                   {m.year}
                 </span>
@@ -203,7 +213,7 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
           </div>
 
           {/* Call to Action */}
-          <div className="mt-16 border border-[#1E3A63] bg-white p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div ref={ctaRef} className="mt-16 border border-[#1E3A63] bg-white p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
               <span className="text-xs uppercase tracking-wider text-[#667085]">
                 Experience World-Class Testing
@@ -218,7 +228,7 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
             <button
               type="button"
               onClick={() => onNavigate('contact')}
-              className="rounded-lg border border-[#1E3A63] bg-[#1E3A63] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#0F1E36] hover:bg-[#2B4A78] transition-colors cursor-pointer shrink-0"
+              className="rounded-lg border border-[#1E3A63] bg-[#1E3A63] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#2B4A78] transition-colors cursor-pointer shrink-0"
             >
               Enquire Us
             </button>

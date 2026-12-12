@@ -2,6 +2,7 @@
 import { ArrowRight, Check, Award, ShieldCheck, Cpu, Building2, Landmark, ExternalLink, ChevronRight } from 'lucide-react';
 import { PARTNER_PROFILES, DetailedPartner } from '../data/konkData';
 import { ResilientImage } from '../components/ResilientImage';
+import { useReveal, useStaggerReveal } from '../engine/reveal';
 
 interface OperatingPartnersPageProps {
   onNavigate: (pageId: string) => void;
@@ -13,6 +14,10 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
 
   const activePartner =
     PARTNER_PROFILES.find((p) => p.id === selectedPartnerId) ?? PARTNER_PROFILES[0];
+
+  const trustBarRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 16, stagger: 0.06 });
+  const spotlightRef = useReveal<HTMLDivElement>({ y: 20 });
+  const cardsGridRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 24, stagger: 0.08 });
 
   return (
     <div className="pb-16">
@@ -46,8 +51,8 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
             <p className="text-xs font-bold uppercase tracking-wider text-[#1E3A63] mb-4">
               Official Technical Operating Partners
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl">
-              <div className="bg-white border border-[#DCE3EC] rounded-md p-5 flex items-center justify-between gap-4">
+            <div ref={trustBarRef} className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl">
+              <div data-reveal-item className="bg-white border border-[#DCE3EC] rounded-md p-5 flex items-center justify-between gap-4 transition-colors hover:border-[#1E3A63]">
                 <img
                   src="/assets/images/partners/tuv-rheinland-logo.png"
                   alt="TÜV Rheinland India"
@@ -58,7 +63,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
                 </span>
               </div>
 
-              <div className="bg-white border border-[#DCE3EC] rounded-md p-5 flex items-center justify-between gap-4">
+              <div data-reveal-item className="bg-white border border-[#DCE3EC] rounded-md p-5 flex items-center justify-between gap-4 transition-colors hover:border-[#1E3A63]">
                 <img
                   src="/assets/images/partners/cyronics-logo.png"
                   alt="Cyronics Instruments"
@@ -69,7 +74,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
                 </span>
               </div>
 
-              <div className="bg-white border border-[#DCE3EC] rounded-md p-5 flex items-center justify-between gap-4">
+              <div data-reveal-item className="bg-white border border-[#DCE3EC] rounded-md p-5 flex items-center justify-between gap-4 transition-colors hover:border-[#1E3A63]">
                 <img
                   src="/assets/images/partners/3d-engineering-logo.png"
                   alt="3D Engineering Automation"
@@ -148,7 +153,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
       {/* Spotlight on Selected Partner */}
       <section className="py-20 md:py-24 bg-[#FFFFFF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="border border-[#1E3A63] bg-white p-8 md:p-12">
+          <div ref={spotlightRef} className="border border-[#1E3A63] bg-white p-8 md:p-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-7">
                 <div className="flex flex-wrap items-center justify-between gap-4 mb-2">
@@ -206,19 +211,20 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
                   <button
                     type="button"
                     onClick={() => onEnquireWithNote(`Enquiry regarding services by ${activePartner.name}`)}
-                    className="rounded-lg border border-[#1E3A63] bg-[#1E3A63] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#0F1E36] hover:bg-[#2B4A78] transition-colors cursor-pointer"
+                    className="rounded-lg border border-[#1E3A63] bg-[#1E3A63] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#2B4A78] transition-colors cursor-pointer"
                   >
                     Request Consultation with {activePartner.name}
                   </button>
                 </div>
               </div>
 
-              <div className="lg:col-span-5">
+              <div className="group lg:col-span-5">
                 <div className="aspect-[4/3] overflow-hidden rounded-md">
                   <ResilientImage
                     src={activePartner.image}
                     alt={activePartner.name}
-                    className="h-full w-full object-cover"
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                 </div>
                 <div className="mt-6 bg-[#FFFFFF] shadow-sm p-5">
@@ -248,7 +254,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div ref={cardsGridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {PARTNER_PROFILES.map((partner) => {
               const partnerLogoMap: Record<string, string> = {
                 tuv: '/assets/images/partners/tuv-rheinland-logo.png',
@@ -260,7 +266,8 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
               return (
                 <div
                   key={partner.id}
-                  className="bg-[#FFFFFF] shadow-sm hover:shadow-md p-7 flex flex-col justify-between transition-all"
+                  data-reveal-item
+                  className="group bg-[#FFFFFF] border border-transparent shadow-sm hover:shadow-md hover:border-[#DCE3EC] hover:-translate-y-1 p-7 flex flex-col justify-between transition-all"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
@@ -291,7 +298,8 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
                       }}
                       className="text-xs font-semibold text-[#0F1E36] hover:text-[#1E3A63] inline-flex items-center gap-1 cursor-pointer"
                     >
-                      <span>Inspect details &amp; scope</span> &rarr;
+                      <span>Inspect details &amp; scope</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                     </button>
                   </div>
                 </div>

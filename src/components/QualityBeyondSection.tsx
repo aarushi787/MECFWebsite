@@ -1,7 +1,11 @@
 ﻿import { ASSETS } from '../data/konkData';
 import { ResilientImage } from './ResilientImage';
 
-export function QualityBeyondSection() {
+interface QualityBeyondSectionProps {
+  onExploreFacilities?: () => void;
+}
+
+export function QualityBeyondSection({ onExploreFacilities }: QualityBeyondSectionProps) {
   return (
     <section
       aria-labelledby="bk-h"
@@ -39,6 +43,15 @@ export function QualityBeyondSection() {
             manufacturers, MSMEs, startups, and multinationals with pay-per-use flexibility and
             zero individual capex.
           </p>
+          {onExploreFacilities && (
+            <button
+              type="button"
+              onClick={onExploreFacilities}
+              className="mt-8 inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#1E3A63] bg-[#1E3A63] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2B4A78] cursor-pointer"
+            >
+              Explore Facilities &rarr;
+            </button>
+          )}
         </div>
       </div>
     </section>

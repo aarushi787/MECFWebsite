@@ -2,6 +2,7 @@
 import { Check, Phone, ChevronRight, AlertTriangle, Mail } from 'lucide-react';
 import { TESTING_VERTICALS, CHAMBER_SPECS, OPERATIONS_TEAM } from '../data/konkData';
 import { ResilientImage } from '../components/ResilientImage';
+import { useReveal, useStaggerReveal } from '../engine/reveal';
 
 const WHY_MECF = [
   { n: '01', label: 'Zero Capex', note: 'No membership fee or chamber purchase — pay only for the hours you book.' },
@@ -29,6 +30,11 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
     TESTING_VERTICALS.find((v) => v.id === selectedVerticalId) ?? TESTING_VERTICALS[0];
   const activeChamber =
     CHAMBER_SPECS.find((c) => c.id === selectedChamberId) ?? CHAMBER_SPECS[0];
+
+  const whyMecfRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 20, stagger: 0.07 });
+  const verticalsRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 28, stagger: 0.1 });
+  const chambersRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 20, stagger: 0.07 });
+  const ctaRef = useReveal<HTMLDivElement>({ y: 20 });
 
   return (
     <div className="pb-16">
@@ -67,9 +73,13 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
       {/* Numbered "Why MECF" Strip */}
       <section className="py-14 bg-white border-b border-[#DCE3EC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#DCE3EC] border border-[#DCE3EC]">
+          <div ref={whyMecfRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#DCE3EC] border border-[#DCE3EC]">
             {WHY_MECF.map((item) => (
-              <div key={item.n} className="bg-white p-6">
+              <div
+                key={item.n}
+                data-reveal-item
+                className="bg-white p-6 transition-colors hover:bg-[#F7F9FC]"
+              >
                 <span className="font-mono text-xs font-bold text-[#1E3A63]">{item.n}</span>
                 <h3 className="mt-1 font-display text-sm font-bold text-[#0F1E36]">{item.label}</h3>
                 <p className="mt-2 text-xs text-[#667085] leading-relaxed">{item.note}</p>
@@ -91,13 +101,14 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
             </h2>
           </div>
 
-          <div className="space-y-16">
+          <div ref={verticalsRef} className="space-y-16">
             {TESTING_VERTICALS.map((vertical) => {
               const expert = findContact(vertical.expertContact);
               return (
               <div
                 key={vertical.id}
-                className="bg-[#FFFFFF] shadow-sm hover:shadow-md p-8 md:p-12 transition-all"
+                data-reveal-item
+                className="bg-[#FFFFFF] border border-transparent shadow-sm hover:shadow-md hover:border-[#DCE3EC] p-8 md:p-12 transition-all"
               >
                 {/* Risk-First Opener */}
                 <div className="mb-6 flex items-start gap-3 border border-[#1E3A63]/30 bg-[#1E3A63]/5 rounded-lg p-4">
@@ -178,7 +189,7 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
                       <button
                         type="button"
                         onClick={() => onEnquireWithNote(`Testing enquiry for: ${vertical.title}`)}
-                        className="rounded-lg border border-[#1E3A63] bg-[#1E3A63] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#0F1E36] hover:bg-[#2B4A78] transition-colors cursor-pointer"
+                        className="rounded-lg border border-[#1E3A63] bg-[#1E3A63] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#2B4A78] transition-colors cursor-pointer"
                       >
                         Reserve Slot for {vertical.title}
                       </button>
@@ -192,12 +203,13 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
                     </div>
                   </div>
 
-                  <div className="lg:col-span-5">
+                  <div className="group lg:col-span-5">
                     <div className="aspect-[4/3] overflow-hidden rounded-md">
                       <ResilientImage
                         src={vertical.image}
                         alt={vertical.imageAlt}
-                        className="h-full w-full object-cover"
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                       />
                     </div>
                     <p className="mt-3 text-xs text-[#667085] font-mono italic">
@@ -224,9 +236,13 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div ref={chambersRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {CHAMBER_SPECS.map((c) => (
-              <div key={c.id} className="bg-white border border-[#DCE3EC] rounded-lg shadow-xs p-6 flex flex-col justify-between">
+              <div
+                key={c.id}
+                data-reveal-item
+                className="bg-white border border-[#DCE3EC] rounded-lg shadow-xs p-6 flex flex-col justify-between transition-all hover:-translate-y-1 hover:border-[#1E3A63] hover:shadow-md"
+              >
                 <div>
                   <span className="font-mono text-xs text-[#1E3A63] font-bold uppercase">
                     {c.rangeLabel}: {c.rangeValue}
@@ -258,7 +274,7 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
       {/* Bottom CTA Card: Discuss Your Test Requirements With Us */}
       <section className="py-20 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="border border-[#1E3A63] bg-[#FFFFFF] p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div ref={ctaRef} className="border border-[#1E3A63] bg-[#FFFFFF] p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
             <div>
               <span className="text-xs uppercase tracking-wider text-[#667085] font-bold">
                 Direct Engineering Desk
@@ -276,7 +292,7 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
               <button
                 type="button"
                 onClick={() => onNavigate('contact')}
-                className="rounded-lg border border-[#1E3A63] bg-[#1E3A63] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#0F1E36] hover:bg-[#2B4A78] transition-colors cursor-pointer"
+                className="rounded-lg border border-[#1E3A63] bg-[#1E3A63] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#2B4A78] transition-colors cursor-pointer"
               >
                 Enquire Us
               </button>
