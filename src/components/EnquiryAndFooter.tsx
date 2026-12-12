@@ -6,7 +6,7 @@ interface FooterProps {
 
 export function Footer({ onNavigate }: FooterProps) {
   return (
-    <footer className="border-t border-[#E2E8F0] bg-white py-16">
+    <footer className="border-t border-[#263241] bg-[#263241] pb-24 pt-14 text-white sm:pb-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Column 1: Brand & Charter */}
@@ -16,17 +16,17 @@ export function Footer({ onNavigate }: FooterProps) {
               alt="MECF Logo"
               className="h-10 w-auto object-contain"
             />
-            <p className="mt-3 text-sm font-semibold text-[#0F172A]">
+            <p className="mt-3 text-sm font-semibold text-white">
               MCCIA Electronic Cluster Foundation
             </p>
-            <p className="mt-1 text-xs text-[#475569]">
+            <p className="mt-1 text-xs text-white/65">
               Common Facility Centre · Plot J/P-8, MIDC Bhosari, Pune
             </p>
-            <p className="mt-2 text-xs text-[#475569]">
+            <p className="mt-2 text-xs text-white/65">
               Monday – Friday, 09:00 AM – 05:00 PM IST
             </p>
             <div className="mt-4">
-              <span className="inline-block rounded-md px-2.5 py-1 text-[11px] font-medium text-[#B45309] bg-[#B45309]/10 border border-[#B45309]/20">
+              <span className="inline-block rounded-md px-2.5 py-1 text-[11px] font-medium text-[#C89446] bg-white/5 border border-white/15">
                 Section 8 Non-Profit SPV · MeitY EMC Scheme
               </span>
             </div>
@@ -35,7 +35,7 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* Column 2: Navigation Pages */}
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-8">
             <div>
-              <ul className="space-y-2.5 text-sm text-[#475569]">
+              <ul className="space-y-2.5 text-sm text-white/65">
                 {[
                   { label: 'Home', page: 'home' as PageId },
                   { label: 'About Us', page: 'about' as PageId },
@@ -46,7 +46,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     <button
                       type="button"
                       onClick={() => onNavigate(item.page)}
-                      className="text-left hover:text-[#0F172A] transition-colors cursor-pointer"
+                      className="text-left hover:text-[#C89446] transition-colors cursor-pointer"
                     >
                       {item.label}
                     </button>
@@ -56,7 +56,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </div>
 
             <div>
-              <ul className="space-y-2.5 text-sm text-[#475569]">
+              <ul className="space-y-2.5 text-sm text-white/65">
                 {[
                   { label: 'Operating Partners', page: 'operating-partners' as PageId },
                   { label: 'Compliance Standards', page: 'compliance' as PageId },
@@ -66,7 +66,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     <button
                       type="button"
                       onClick={() => onNavigate(item.page)}
-                      className="text-left hover:text-[#0F172A] transition-colors cursor-pointer"
+                      className="text-left hover:text-[#C89446] transition-colors cursor-pointer"
                     >
                       {item.label}
                     </button>
@@ -76,51 +76,57 @@ export function Footer({ onNavigate }: FooterProps) {
             </div>
 
             <div className="col-span-2 sm:col-span-1">
-              <h2 className="text-xs font-semibold text-[#0F172A]">
+              <h2 className="text-xs font-semibold text-white">
                 Talk to the lab desk
               </h2>
-              <ul className="mt-4 space-y-2 text-xs text-[#475569]">
+              <ul className="mt-4 space-y-2 text-xs text-white/65">
                 <li>
                   <a
                     href="tel:+919975606686"
-                    className="font-mono text-[#0F172A] hover:text-[#B45309] font-bold"
+                    className="font-mono text-white hover:text-[#C89446] font-bold"
                   >
                     +91 99756 06686
                   </a>
                 </li>
                 <li>
-                  <a href="tel:02029970416" className="font-mono hover:text-[#B45309]">
-                    020 29970416
+                  <a href="tel:+912029970416" className="font-mono hover:text-[#9B5539]">
+                    +91-20-29970416
                   </a>
                 </li>
                 <li>
                   <a
                     href="mailto:ceo@mecf.in"
-                    className="hover:text-[#0F172A] break-all"
+                    className="hover:text-[#C89446] break-all"
                   >
                     ceo@mecf.in
                   </a>
                   <span className="mx-1.5">·</span>
                   <a
                     href="mailto:gm@mecf.in"
-                    className="hover:text-[#0F172A] break-all"
+                    className="hover:text-[#C89446] break-all"
                   >
                     gm@mecf.in
                   </a>
                 </li>
-                <li className="pt-1 text-[11px] leading-relaxed text-[#475569]">
-                  Plot J/P-8, MIDC Bhosari, Telco Road, Ganesh Nagar, Pune - 411026
+                <li className="pt-1 text-[11px] leading-relaxed text-white/65">
+                  MECF, J/P-8, MIDC Bhosari, Telco Road, Ganesh Nagar, Pune 411026, Maharashtra, India
                 </li>
               </ul>
             </div>
           </div>
         </div>
 
-        <hr className="my-10 border-[#E2E8F0]" />
+        <hr className="my-10 border-white/15" />
 
-        <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-[#475569]">
+        <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-white/55">
           <p>Copyright &copy; 2026 MCCIA Electronic Cluster Foundation. All Rights Reserved.</p>
-          <p>Section 8 SPV · MeitY EMC &amp; GoM · NABL ISO/IEC 17025 Accredited</p>
+          <ul className="flex flex-wrap items-center gap-y-1">
+            {['Section 8 SPV', 'MeitY EMC & GoM', 'NABL ISO/IEC 17025 Accredited'].map((item, idx) => (
+              <li key={item} className={idx > 0 ? 'ml-2 border-l border-white/20 pl-2' : ''}>
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

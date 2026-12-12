@@ -56,7 +56,7 @@ export function ScrollInstrumentRail() {
   return (
     <aside
       aria-label="Page section indicator"
-      className="hidden xl:flex fixed right-4 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-2.5 rounded-full border border-[#E2E8F0] bg-white/90 px-2.5 py-3 shadow-xs backdrop-blur-sm select-none"
+      className="hidden xl:flex fixed right-4 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-2.5 rounded-full border border-[#D9DFDA] bg-white/90 px-2.5 py-3 shadow-xs backdrop-blur-sm select-none"
     >
       {WAYPOINTS.map((wp) => {
         const isActive = activeId === wp.id;
@@ -70,8 +70,8 @@ export function ScrollInstrumentRail() {
             <span
               className={`font-mono text-[10px] tracking-wider transition-all duration-200 ${
                 isActive
-                  ? 'text-[#0F172A] font-semibold opacity-100'
-                  : 'text-[#475569] opacity-0 group-hover:opacity-100'
+                  ? 'text-[#263241] font-semibold opacity-100'
+                  : 'text-[#667085] opacity-0 group-hover:opacity-100'
               }`}
             >
               {wp.index} {wp.label}
@@ -79,8 +79,8 @@ export function ScrollInstrumentRail() {
             <span
               className={`block h-2 w-2 rounded-full border transition-all duration-200 ${
                 isActive
-                  ? 'border-[#B45309] bg-[#B45309] scale-125'
-                  : 'border-[#475569]/50 bg-white group-hover:border-[#B45309]'
+                  ? 'border-[#9B5539] bg-[#9B5539] scale-125'
+                  : 'border-[#667085]/50 bg-white group-hover:border-[#9B5539]'
               }`}
             />
           </button>

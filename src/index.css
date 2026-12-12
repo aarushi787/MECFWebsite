@@ -7,20 +7,29 @@
 }
 
 :root {
-  --mecf-ink: #0F172A;
-  --mecf-muted: #475569;
-  --mecf-emerald: #B45309;
-  --mecf-emerald-dark: #237A5E;
+  --mecf-ink: #263241;
+  --mecf-muted: #667085;
+  --mecf-emerald: #9B5539;
+  --mecf-emerald-dark: #72402D;
   --mecf-amber: #C89446;
-  --mecf-stone: #F8FAFC;
-  --mecf-surface: #F8FAFC;
-  --mecf-border: #E2E8F0;
+  --mecf-stone: #F4F6F3;
+  --mecf-surface: #F4F6F3;
+  --mecf-border: #D9DFDA;
+
+  /* Chamber Dark — reserved for interactive/signature moments (hero, simulator) */
+  --mecf-chamber: #090D16;
+  --mecf-chamber-raised: #11182A;
+  --mecf-chamber-line: rgba(255, 255, 255, 0.12);
+  --mecf-chamber-text: #E7ECF5;
+  --mecf-chamber-muted: #8894A8;
+  --mecf-cyan: #45D4E0;
+  --mecf-amber-bright: #E0A94A;
 }
 
 @layer base {
   html {
     background-color: #FFFFFF;
-    color: #0F172A;
+    color: #263241;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
   }
@@ -88,6 +97,67 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Continuous partner marquee; falls back to a static wrapped row under reduced motion. */
+@keyframes mecf-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: mecf-marquee 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+  }
+
+  .marquee-dup {
+    display: none;
+  }
+}
+
+/* PCB journey choreography: copper traces draw in, field rings pulse outward. */
+@keyframes mecf-trace-draw {
+  from {
+    stroke-dashoffset: 240;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.trace-draw {
+  stroke-dasharray: 240;
+  animation: mecf-trace-draw 900ms ease-out forwards;
+}
+
+@keyframes mecf-field-pulse {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.94);
+  }
+  70% {
+    opacity: 0.15;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+}
+
+.field-pulse {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: mecf-field-pulse 2.2s ease-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -12,7 +12,7 @@ export function AboutStorySection() {
         <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
           {/* Left MECF Facility Exterior Portrait */}
           <div className="lg:col-span-5">
-            <div className="aspect-[3/4] h-full w-full overflow-hidden rounded-xl">
+            <div className="aspect-[3/4] h-full w-full overflow-hidden rounded-md">
               <ResilientImage
                 src={ASSETS.facilityExterior}
                 alt="Entrance and signage of the MCCIA Electronic Cluster Foundation facility at MIDC Bhosari, Pune"
@@ -25,7 +25,7 @@ export function AboutStorySection() {
           <div className="flex flex-col justify-center lg:col-span-7 lg:pl-8">
             <h2
               id="ab-h"
-              className="font-display text-4xl font-bold tracking-tight text-[#0F172A] text-balance md:text-5xl"
+              className="font-display text-4xl font-bold tracking-tight text-[#263241] text-balance md:text-5xl"
               style={{ lineHeight: 1.02 }}
             >
               Approved Common Facility
@@ -33,16 +33,16 @@ export function AboutStorySection() {
               Centre by MCCIA
             </h2>
 
-            <ol className="mt-10 divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]">
+            <ol className="mt-10 divide-y divide-[#D9DFDA] border-t border-b border-[#D9DFDA]">
               {GOVERNANCE_TIMELINE.map((item) => (
                 <li
                   key={item.yr}
                   className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-6"
                 >
-                  <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#B45309] sm:col-span-3">
+                  <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#9B5539] sm:col-span-3">
                     {item.yr}
                   </span>
-                  <span className="text-base leading-relaxed text-[#475569] sm:col-span-9">
+                  <span className="text-base leading-relaxed text-[#667085] sm:col-span-9">
                     {item.note}
                   </span>
                 </li>

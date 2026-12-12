@@ -41,7 +41,7 @@ export function MediaAndPressSection() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="mb-9">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F172A] md:text-4xl">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-[#263241] md:text-4xl">
               Inside our MIDC Bhosari labs
             </h2>
           </div>
@@ -62,7 +62,7 @@ export function MediaAndPressSection() {
                     : 'h-[320px] self-center aspect-[16/9]'
                 }`}
               >
-                <div className="relative h-full w-full overflow-hidden rounded-xl">
+                <div className="relative h-full w-full overflow-hidden rounded-md">
                   <ResilientImage
                     src={item.image}
                     alt={item.title}
@@ -71,7 +71,7 @@ export function MediaAndPressSection() {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#111215]/85 via-transparent to-transparent" />
 
                   {/* Centered circular brass inspect affordance */}
-                  <span className="absolute left-1/2 top-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[#B45309] bg-white/90 text-[#B45309] transition-colors group-hover:bg-[#B45309] group-hover:text-[#0F172A]">
+                  <span className="absolute left-1/2 top-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[#9B5539] bg-white/90 text-[#9B5539] transition-colors group-hover:bg-[#9B5539] group-hover:text-[#263241]">
                     <Play className="ml-0.5 h-5 w-5 fill-current" />
                   </span>
 
@@ -98,7 +98,7 @@ export function MediaAndPressSection() {
               type="button"
               onClick={() => scrollHighlights(-1)}
               aria-label="Previous lab"
-              className="grid h-9 w-9 place-items-center rounded-full border-2 border-[#B45309] text-[#B45309] hover:border-[#B45309] hover:bg-[#B45309]/10 cursor-pointer"
+              className="grid h-9 w-9 place-items-center rounded-full border-2 border-[#9B5539] text-[#9B5539] hover:border-[#9B5539] hover:bg-[#9B5539]/10 cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -106,7 +106,7 @@ export function MediaAndPressSection() {
               type="button"
               onClick={() => scrollHighlights(1)}
               aria-label="Next lab"
-              className="grid h-9 w-9 place-items-center rounded-full border-2 border-[#B45309] text-[#B45309] hover:border-[#B45309] hover:bg-[#B45309]/10 cursor-pointer"
+              className="grid h-9 w-9 place-items-center rounded-full border-2 border-[#9B5539] text-[#9B5539] hover:border-[#9B5539] hover:bg-[#9B5539]/10 cursor-pointer"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -122,14 +122,14 @@ export function MediaAndPressSection() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F172A] md:text-4xl">
+              <h2 className="font-display text-3xl font-bold tracking-tight text-[#263241] md:text-4xl">
                 Engineered for Speed, Precision &amp; Economy
               </h2>
             </div>
 
             <a
               href="#enquire"
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#0F172A] hover:text-[#B45309]"
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#263241] hover:text-[#9B5539]"
             >
               <span>Plan a facility visit</span>
             </a>
@@ -141,7 +141,7 @@ export function MediaAndPressSection() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveAdvantage(item)}
-                className="group relative aspect-[3/4] overflow-hidden rounded-xl shadow-sm bg-white text-left cursor-pointer"
+                className="group relative aspect-[3/4] overflow-hidden rounded-md shadow-sm bg-white text-left cursor-pointer"
               >
                 <ResilientImage
                   src={item.image}
@@ -165,14 +165,14 @@ export function MediaAndPressSection() {
         className="bg-white py-20"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <p className="text-center text-sm font-medium text-[#475569]">
+          <p className="text-center text-sm font-medium text-[#667085]">
             Operated in partnership with global &amp; national leaders
           </p>
           <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-5">
             {OPERATING_PARTNERS.map((partner) => (
               <li
                 key={partner}
-                className="font-display text-base font-semibold tracking-wider uppercase text-[#0F172A]/70 transition-colors hover:text-[#B45309] md:text-lg"
+                className="font-display text-base font-semibold tracking-wider uppercase text-[#263241]/70 transition-colors hover:text-[#9B5539] md:text-lg"
               >
                 {partner}
               </li>
@@ -191,31 +191,31 @@ export function MediaAndPressSection() {
           onClick={() => setActiveHighlight(null)}
         >
           <div
-            className="relative w-full max-w-2xl border border-[#E2E8F0] bg-white p-6 shadow-2xl"
+            className="relative w-full max-w-2xl border border-[#D9DFDA] bg-white p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setActiveHighlight(null)}
               aria-label="Close facility highlight"
-              className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-lg border border-[#B45309] text-[#0F172A] hover:text-[#B45309] cursor-pointer"
+              className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-lg border border-[#9B5539] text-[#263241] hover:text-[#9B5539] cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
-            <p className="text-xs uppercase tracking-widest text-[#475569]">
+            <p className="text-xs uppercase tracking-widest text-[#667085]">
               {activeHighlight.floor} · {activeHighlight.metric}
             </p>
-            <h3 className="mt-1 font-display text-2xl font-bold text-[#0F172A]">
+            <h3 className="mt-1 font-display text-2xl font-bold text-[#263241]">
               {activeHighlight.title}
             </h3>
-            <div className="mt-4 aspect-[16/9] overflow-hidden border border-[#E2E8F0]">
+            <div className="mt-4 aspect-[16/9] overflow-hidden border border-[#D9DFDA]">
               <ResilientImage
                 src={activeHighlight.image}
                 alt={activeHighlight.title}
                 className="h-full w-full object-cover"
               />
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-[#475569]">
+            <p className="mt-4 text-sm leading-relaxed text-[#667085]">
               {activeHighlight.summary}
             </p>
           </div>
@@ -232,14 +232,14 @@ export function MediaAndPressSection() {
           onClick={() => setActiveAdvantage(null)}
         >
           <div
-            className="relative grid w-full max-w-3xl grid-cols-1 border border-[#E2E8F0] bg-white shadow-2xl md:grid-cols-12"
+            className="relative grid w-full max-w-3xl grid-cols-1 border border-[#D9DFDA] bg-white shadow-2xl md:grid-cols-12"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setActiveAdvantage(null)}
               aria-label="Close advantage detail"
-              className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-lg border border-[#B45309] bg-white/95 text-[#0F172A] hover:text-[#B45309] cursor-pointer"
+              className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-lg border border-[#9B5539] bg-white/95 text-[#263241] hover:text-[#9B5539] cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
@@ -252,20 +252,20 @@ export function MediaAndPressSection() {
             </div>
             <div className="flex flex-col justify-between p-7 md:col-span-6">
               <div>
-                <p className="text-xs uppercase tracking-widest text-[#475569]">
+                <p className="text-xs uppercase tracking-widest text-[#667085]">
                   MECF Pune · {activeAdvantage.tag}
                 </p>
-                <h3 className="mt-2 font-display text-xl font-bold text-[#0F172A]">
+                <h3 className="mt-2 font-display text-xl font-bold text-[#263241]">
                   {activeAdvantage.title}
                 </h3>
-                <p className="mt-4 text-sm leading-relaxed text-[#475569]">
+                <p className="mt-4 text-sm leading-relaxed text-[#667085]">
                   {activeAdvantage.caption}
                 </p>
               </div>
               <a
                 href="#enquire"
                 onClick={() => setActiveAdvantage(null)}
-                className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-[#B45309] hover:text-[#0F172A]"
+                className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-[#9B5539] hover:text-[#263241]"
               >
                 <span>Request Testing Quote</span>
               </a>

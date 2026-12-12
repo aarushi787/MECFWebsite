@@ -50,26 +50,26 @@ export function ContactPage({ onNavigate, preselectedNote }: ContactPageProps) {
   return (
     <div className="pb-16">
       {/* Header Banner with Breadcrumbs */}
-      <section className="bg-[#F8FAFC] pt-12 pb-14 border-b border-[#E2E8F0]">
+      <section className="bg-[#263241] pt-12 pb-14 border-b border-[#263241]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <nav className="flex items-center gap-1.5 text-xs text-[#64748B] mb-6">
+          <nav className="flex items-center gap-1.5 text-xs text-white/55 mb-6">
             <button
               type="button"
               onClick={() => onNavigate && onNavigate('home')}
-              className="hover:text-[#B45309] transition-colors cursor-pointer"
+              className="hover:text-[#9B5539] transition-colors cursor-pointer"
             >
               Home
             </button>
             <ChevronRight className="w-3.5 h-3.5 text-[#CBD5E1]" />
-            <span className="text-[#4EAE87] font-medium">Contact</span>
+            <span className="text-[#C89446] font-medium">Contact</span>
           </nav>
-          <span className="text-xs font-bold uppercase tracking-wider text-[#B45309]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#C89446]">
             Book A Facility
           </span>
-          <h1 className="mt-2 text-3xl sm:text-5xl font-extrabold text-[#0F172A] max-w-4xl leading-tight">
+          <h1 className="mt-2 text-3xl sm:text-5xl font-extrabold text-white max-w-4xl leading-tight">
             Discuss Your Test Requirements With Us
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-[#475569] max-w-2xl leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-white/75 max-w-2xl leading-relaxed">
             Book a chamber slot on a pay-per-use basis, open to every industry, MSME, startup
             and institution. Direct access to lab chamber scheduling, facility operations, and
             executive leadership.
@@ -83,35 +83,35 @@ export function ContactPage({ onNavigate, preselectedNote }: ContactPageProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Form Column */}
             <div className="lg:col-span-7">
-              <span className="text-xs font-medium tracking-[0.16em] uppercase text-[#475569]">
+              <span className="text-xs font-medium tracking-[0.16em] uppercase text-[#667085]">
                 Enquire Us
               </span>
-              <h2 className="mt-2 font-display text-3xl font-bold text-[#0F172A]">
+              <h2 className="mt-2 font-display text-3xl font-bold text-[#263241]">
                 Chamber Slot &amp; Testing Enquiry
               </h2>
-              <p className="mt-2 text-sm text-[#475569]">
+              <p className="mt-2 text-sm text-[#667085]">
                 Our Pune test coordination team responds within 24 business hours with chamber availability and a pay-per-use rate quote.
               </p>
 
               {submitted ? (
-                <div className="mt-8 border border-[#B45309] bg-[#FFFFFF] p-8">
-                  <div className="flex items-center gap-3 text-[#B45309]">
+                <div className="mt-8 border border-[#9B5539] bg-[#FFFFFF] p-8">
+                  <div className="flex items-center gap-3 text-[#9B5539]">
                     <CheckCircle2 className="h-6 w-6" />
-                    <h3 className="font-display text-xl font-bold text-[#0F172A]">
+                    <h3 className="font-display text-xl font-bold text-[#263241]">
                       Your email app should now be open
                     </h3>
                   </div>
-                  <p className="mt-3 text-sm text-[#475569] leading-relaxed">
-                    Thank you, <strong className="text-[#0F172A]">{name}</strong>. We've pre-filled an email to our
-                    team with your request for <strong className="text-[#0F172A]">{chamberType}</strong> — please hit
+                  <p className="mt-3 text-sm text-[#667085] leading-relaxed">
+                    Thank you, <strong className="text-[#263241]">{name}</strong>. We've pre-filled an email to our
+                    team with your request for <strong className="text-[#263241]">{chamberType}</strong> — please hit
                     send from your mail app to complete it. Our Pune laboratory engineering team will then reply to{' '}
-                    <span className="font-mono text-[#B45309]">{email}</span> or call{' '}
-                    <span className="font-mono text-[#B45309]">{phone || 'your phone'}</span> with chamber availability
+                    <span className="font-mono text-[#9B5539]">{email}</span> or call{' '}
+                    <span className="font-mono text-[#9B5539]">{phone || 'your phone'}</span> with chamber availability
                     and official quotation.
                   </p>
-                  <p className="mt-3 text-xs text-[#475569]">
+                  <p className="mt-3 text-xs text-[#667085]">
                     For urgent bookings, call Pratik Pardeshi directly at{' '}
-                    <a href="tel:+919975606686" className="font-mono text-[#B45309] font-bold">
+                    <a href="tel:+919975606686" className="font-mono text-[#9B5539] font-bold">
                       +91 99756 06686
                     </a>.
                   </p>
@@ -125,7 +125,7 @@ export function ContactPage({ onNavigate, preselectedNote }: ContactPageProps) {
                       setOrganization('');
                       setMessage('');
                     }}
-                    className="mt-6 rounded-lg border border-[#B45309] bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#0F172A] hover:bg-[#B45309]/10 transition-colors cursor-pointer"
+                    className="mt-6 rounded-lg border border-[#9B5539] bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#263241] hover:bg-[#9B5539]/10 transition-colors cursor-pointer"
                   >
                     Submit Another Request
                   </button>
@@ -133,7 +133,7 @@ export function ContactPage({ onNavigate, preselectedNote }: ContactPageProps) {
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-mono uppercase text-[#475569] mb-1">
+                    <label className="block text-xs font-mono uppercase text-[#667085] mb-1">
                       Full Name *
                     </label>
                     <input
@@ -142,12 +142,12 @@ export function ContactPage({ onNavigate, preselectedNote }: ContactPageProps) {
                       placeholder="e.g. Rajesh Sharma"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full border border-[#D4D1C8] px-4 py-3 text-sm text-[#0F172A] outline-none focus:border-[#B45309]"
+                      className="w-full border border-[#D4D1C8] px-4 py-3 text-sm text-[#263241] outline-none focus:border-[#9B5539]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono uppercase text-[#475569] mb-1">
+                    <label className="block text-xs font-mono uppercase text-[#667085] mb-1">
                       Official Email *
                     </label>
                     <input
@@ -156,12 +156,12 @@ export function ContactPage({ onNavigate, preselectedNote }: ContactPageProps) {
                       placeholder="e.g. rsharma@company.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full border border-[#D4D1C8] px-4 py-3 text-sm text-[#0F172A] outline-none focus:border-[#B45309]"
+                      className="w-full border border-[#D4D1C8] px-4 py-3 text-sm text-[#263241] outline-none focus:border-[#9B5539]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono uppercase text-[#475569] mb-1">
+                    <label className="block text-xs font-mono uppercase text-[#667085] mb-1">
                       Phone / Mobile *
                     </label>
                     <input
@@ -169,12 +169,12 @@ export function ContactPage({ onNavigate, preselectedNote }: ContactPageProps) {
                       placeholder="e.g. +91 98765 43210"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full border border-[#D4D1C8] px-4 py-3 text-sm font-mono text-[#0F172A] outline-none focus:border-[#B45309]"
+                      className="w-full border border-[#D4D1C8] px-4 py-3 text-sm font-mono text-[#263241] outline-none focus:border-[#9B5539]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono uppercase text-[#475569] mb-1">
+                    <label className="block text-xs font-mono uppercase text-[#667085] mb-1">
                       Organization / Company
                     </label>
                     <input
@@ -182,18 +182,18 @@ export function ContactPage({ onNavigate, preselectedNote }: ContactPageProps) {
                       placeholder="e.g. Acme Tech Pvt Ltd"
                       value={organization}
                       onChange={(e) => setOrganization(e.target.value)}
-                      className="w-full border border-[#D4D1C8] px-4 py-3 text-sm text-[#0F172A] outline-none focus:border-[#B45309]"
+                      className="w-full border border-[#D4D1C8] px-4 py-3 text-sm text-[#263241] outline-none focus:border-[#9B5539]"
                     />
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-mono uppercase text-[#475569] mb-1">
+                    <label className="block text-xs font-mono uppercase text-[#667085] mb-1">
                       Target Laboratory / Chamber
                     </label>
                     <select
                       value={chamberType}
                       onChange={(e) => setChamberType(e.target.value)}
-                      className="w-full border border-[#D4D1C8] bg-white px-4 py-3 text-sm text-[#0F172A] outline-none focus:border-[#B45309]"
+                      className="w-full border border-[#D4D1C8] bg-white px-4 py-3 text-sm text-[#263241] outline-none focus:border-[#9B5539]"
                     >
                       <option value="10m Semi-Anechoic Chamber (EMC/EMI)">10m Semi-Anechoic Chamber (9 kHz to 40 GHz)</option>
                       <option value="Climatic Environmental Chambers (-70°C to +180°C)">Climatic Environmental Chambers (-70°C to +180°C, 10%–98% RH)</option>
@@ -206,7 +206,7 @@ export function ContactPage({ onNavigate, preselectedNote }: ContactPageProps) {
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-mono uppercase text-[#475569] mb-1">
+                    <label className="block text-xs font-mono uppercase text-[#667085] mb-1">
                       Testing Standards, Sample Dimensions &amp; Remarks
                     </label>
                     <textarea
@@ -214,12 +214,12 @@ export function ContactPage({ onNavigate, preselectedNote }: ContactPageProps) {
                       placeholder="Specify your standards (e.g. CISPR 25, IEC 60601, MIL-STD), expected test duration, or special requirements..."
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="w-full border border-[#D4D1C8] p-4 text-sm text-[#0F172A] outline-none focus:border-[#B45309]"
+                      className="w-full border border-[#D4D1C8] p-4 text-sm text-[#263241] outline-none focus:border-[#9B5539]"
                     />
                   </div>
 
                   {errorMsg && (
-                    <div className="sm:col-span-2 flex items-center gap-2 border border-[#B45309] bg-[#B45309]/10 px-4 py-3 text-sm text-[#B45309]">
+                    <div className="sm:col-span-2 flex items-center gap-2 border border-[#9B5539] bg-[#9B5539]/10 px-4 py-3 text-sm text-[#9B5539]">
                       <AlertCircle className="h-4 w-4 shrink-0" />
                       <span>{errorMsg}</span>
                     </div>
@@ -228,7 +228,7 @@ export function ContactPage({ onNavigate, preselectedNote }: ContactPageProps) {
                   <div className="sm:col-span-2">
                     <button
                       type="submit"
-                      className="w-full rounded-lg border border-[#B45309] bg-[#B45309] py-3.5 text-xs font-semibold uppercase tracking-wider text-[#0F172A] hover:bg-[#E3A772] transition-colors cursor-pointer flex items-center justify-center gap-2"
+                      className="w-full rounded-lg border border-[#9B5539] bg-[#9B5539] py-3.5 text-xs font-semibold uppercase tracking-wider text-[#263241] hover:bg-[#C98A65] transition-colors cursor-pointer flex items-center justify-center gap-2"
                     >
                       <span>Submit Testing Request</span>
                       <ArrowRight className="h-4 w-4" />
@@ -240,40 +240,40 @@ export function ContactPage({ onNavigate, preselectedNote }: ContactPageProps) {
 
             {/* Direct Operations & Technical Team Contacts */}
             <div className="lg:col-span-5 space-y-8">
-              <div className="border border-[#B45309] p-8 bg-[#FFFFFF]">
-                <h3 className="font-display text-xl font-bold text-[#0F172A] mb-2">
+              <div className="border border-[#9B5539] p-8 bg-[#FFFFFF]">
+                <h3 className="font-display text-xl font-bold text-[#263241] mb-2">
                   Our Operations &amp; Technical Team
                 </h3>
-                <p className="text-xs text-[#475569] mb-6">
+                <p className="text-xs text-[#667085] mb-6">
                   Direct contacts for lab chamber scheduling, test quotes, facility maintenance, and accounts.
                 </p>
 
                 <div className="space-y-6">
                   {OPERATIONS_TEAM.map((contact) => (
-                    <div key={contact.name} className="border-b border-[#E2E8F0] pb-5 last:border-0 last:pb-0">
+                    <div key={contact.name} className="border-b border-[#D9DFDA] pb-5 last:border-0 last:pb-0">
                       <div className="flex items-center justify-between">
-                        <h4 className="font-display text-base font-bold text-[#0F172A]">
+                        <h4 className="font-display text-base font-bold text-[#263241]">
                           {contact.name}
                         </h4>
-                        <span className="font-mono text-[10px] uppercase font-bold text-[#475569] bg-[#575652]/10 px-2 py-0.5">
+                        <span className="font-mono text-[10px] uppercase font-bold text-[#667085] bg-[#575652]/10 px-2 py-0.5">
                           {contact.role}
                         </span>
                       </div>
-                      <p className="text-xs text-[#475569] mt-0.5">{contact.department}</p>
+                      <p className="text-xs text-[#667085] mt-0.5">{contact.department}</p>
 
                       <div className="mt-2.5 flex flex-wrap gap-4 text-xs font-mono">
                         <a
                           href={`mailto:${contact.email}`}
-                          className="text-[#0F172A] hover:text-[#B45309] hover:underline flex items-center gap-1.5"
+                          className="text-[#263241] hover:text-[#9B5539] hover:underline flex items-center gap-1.5"
                         >
-                          <Mail className="h-3.5 w-3.5 text-[#475569]" />
+                          <Mail className="h-3.5 w-3.5 text-[#667085]" />
                           <span>{contact.email}</span>
                         </a>
                         <a
                           href={`tel:${contact.phone.replace(/[^0-9+]/g, '')}`}
-                          className="text-[#0F172A] hover:underline flex items-center gap-1.5 font-bold"
+                          className="text-[#263241] hover:underline flex items-center gap-1.5 font-bold"
                         >
-                          <Phone className="h-3.5 w-3.5 text-[#475569]" />
+                          <Phone className="h-3.5 w-3.5 text-[#667085]" />
                           <span>{contact.phone}</span>
                         </a>
                       </div>
@@ -285,22 +285,36 @@ export function ContactPage({ onNavigate, preselectedNote }: ContactPageProps) {
               {/* Physical Facility Location Card */}
               <div className="bg-white shadow-sm p-8">
                 <div className="flex items-start gap-3">
-                  <MapPin className="h-5 w-5 text-[#475569] shrink-0 mt-0.5" />
+                  <MapPin className="h-5 w-5 text-[#667085] shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="font-display text-base font-bold text-[#0F172A]">
+                    <h4 className="font-display text-base font-bold text-[#263241]">
                       MECF Common Facility Centre
                     </h4>
-                    <p className="mt-1 text-xs text-[#475569] leading-relaxed">
-                      Plot J/P-8, MIDC Bhosari, Telco Road,<br />
-                      Ganesh Nagar, Pune – 411026, Maharashtra, India.
+                    <p className="mt-1 text-xs text-[#667085] leading-relaxed">
+                      MECF, J/P-8, MIDC Bhosari, Telco Road,<br />
+                      Ganesh Nagar, Pune 411026, Maharashtra, India
                     </p>
-                    <p className="mt-2 text-xs text-[#475569]">
-                      Landline: <a href="tel:02029970416" className="font-mono text-[#0F172A]">020 29970416</a>
+                    <p className="mt-2 text-xs text-[#667085]">
+                      Phone: <a href="tel:+912029970416" className="font-mono text-[#263241] hover:text-[#9B5539]">+91-20-29970416</a>
                     </p>
-                    <p className="mt-1 text-[11px] font-mono text-[#475569]">
+                    <p className="mt-1 text-xs text-[#667085]">
+                      Email: <a href="mailto:ceo@mecf.in" className="text-[#263241] hover:text-[#9B5539]">ceo@mecf.in</a>
+                    </p>
+                    <p className="mt-1 text-[11px] font-mono text-[#667085]">
                       Monday – Friday: 09:00 AM – 05:00 PM IST
                     </p>
                   </div>
+                </div>
+
+                {/* Embedded Map centred on MIDC Bhosari, Pune */}
+                <div className="mt-5 overflow-hidden border border-[#D9DFDA]">
+                  <iframe
+                    title="MECF MIDC Bhosari, Pune Location Map"
+                    src="https://www.google.com/maps?q=MIDC+Bhosari+Telco+Road+Pune+411026&output=embed"
+                    className="h-56 w-full border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
                 </div>
               </div>
             </div>

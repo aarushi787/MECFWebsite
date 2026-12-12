@@ -96,8 +96,8 @@ export function ParallaxFacilityTour() {
                 transform: 'translate(-50%, 0)',
               }}
             >
-              <div className="border border-[#B45309]/60 bg-[#111215]/70 px-4 py-3 backdrop-blur-sm">
-                <p className="font-mono text-sm font-semibold text-[#B45309]">{layer.label}</p>
+              <div className="border border-[#9B5539]/60 bg-[#111215]/70 px-4 py-3 backdrop-blur-sm">
+                <p className="font-mono text-sm font-semibold text-[#9B5539]">{layer.label}</p>
                 <p className="mt-1 text-xs text-white/80">{layer.value}</p>
               </div>
             </div>

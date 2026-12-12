@@ -1,179 +1,264 @@
 import { useEffect, useRef, useState } from 'react';
-import { gsap, ScrollTrigger } from '../engine/scroll';
+import { BOARD_JOURNEY } from '../data/konkData';
 import { prefersReducedMotion } from '../engine/env';
-import { JOURNEY_STAGES } from '../data/konkData';
-import { ResilientImage } from './ResilientImage';
 
-export function JourneyOfBoardSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const solderRef = useRef<HTMLDivElement>(null);
-  const copperRef = useRef<HTMLDivElement>(null);
-  const componentsRef = useRef<HTMLDivElement>(null);
-  const veilRef = useRef<HTMLDivElement>(null);
+interface JourneyOfBoardSectionProps {
+  onBookStage?: (stageTitle: string) => void;
+}
+
+export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const reducedMotion = prefersReducedMotion();
-  const activeStage = JOURNEY_STAGES[activeIndex];
+  const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const currentStage = BOARD_JOURNEY[activeIndex] ?? BOARD_JOURNEY[0];
+  const animate = !prefersReducedMotion();
 
   useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || reducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: section,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: true,
-        onUpdate: (self) => {
-          const explode = self.progress;
-          if (solderRef.current) solderRef.current.style.transform = `translateZ(${(explode * -70).toFixed(1)}px)`;
-          if (copperRef.current) copperRef.current.style.transform = `translateZ(${(explode * -20).toFixed(1)}px)`;
-          if (componentsRef.current) componentsRef.current.style.transform = `translateZ(${(explode * 65).toFixed(1)}px)`;
-          if (veilRef.current) {
-            veilRef.current.style.transform = `translateZ(${(explode * 140).toFixed(1)}px) scale(0.78)`;
-            veilRef.current.style.opacity = explode > 0.75 ? '0.9' : '0';
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const idx = Number(entry.target.getAttribute('data-stage-index'));
+            if (!Number.isNaN(idx)) setActiveIndex(idx);
           }
-          const idx = Math.min(JOURNEY_STAGES.length - 1, Math.floor(self.progress * JOURNEY_STAGES.length));
-          setActiveIndex((prev) => (prev === idx ? prev : idx));
-        },
-      });
-    }, section);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
-
-  if (reducedMotion) {
-    return (
-      <section aria-label="Journey of a Board" className="bg-white py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F172A] md:text-4xl">
-            From schematic to certified product
-          </h2>
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {JOURNEY_STAGES.map((stage) => (
-              <div key={stage.id} className="border border-[#E2E8F0] bg-white p-6">
-                <div className="aspect-[4/3] overflow-hidden mb-5">
-                  <ResilientImage
-                    src={stage.image}
-                    alt={stage.imageAlt}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <span className="font-mono text-xs text-[#B45309]">{stage.num}</span>
-                <h3 className="mt-1 font-display text-xl font-bold text-[#0F172A]">{stage.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#475569]">{stage.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+        }
+      },
+      { rootMargin: '-38% 0px -45% 0px', threshold: 0.1 },
     );
-  }
+
+    cardRefs.current.forEach((el) => el && observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
-      ref={sectionRef}
-      aria-label="Journey of a Board — from design to certification"
-      className="relative h-[520vh] bg-[#F8FAFC]"
+      aria-label="Journey of a Board — five stages under one roof"
+      className="relative w-full bg-[var(--mecf-chamber)] py-20 text-[var(--mecf-chamber-text)] md:py-24"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
-        <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center gap-10 px-4 sm:px-8 md:flex-row md:items-center md:gap-20 lg:gap-24">
-          {/* Exploded PCB layer stack */}
-          <div
-            aria-hidden="true"
-            className="relative mx-auto h-[260px] w-full max-w-[380px] shrink-0 md:h-[340px] md:w-[38%]"
-            style={{ perspective: '1200px' }}
-          >
-            <div
-              className="relative h-full w-full"
-              style={{
-                transformStyle: 'preserve-3d',
-                transform: 'rotateX(52deg) rotateZ(-32deg)',
-              }}
-            >
-              {/* Solder mask (base board) */}
-              <div
-                ref={solderRef}
-                className="absolute inset-0 rounded-lg border border-[#1F6B52] bg-[#B45309] shadow-2xl"
-              />
-              {/* Copper trace layer */}
-              <div
-                ref={copperRef}
-                className="absolute inset-[6%] rounded-md border border-[#B2693F]/40 bg-[#C89446]/90"
-                style={{
-                  backgroundImage:
-                    'repeating-linear-gradient(90deg, rgba(38,50,65,0.35) 0 2px, transparent 2px 14px), repeating-linear-gradient(0deg, rgba(38,50,65,0.35) 0 2px, transparent 2px 14px)',
-                }}
-              />
-              {/* Component layer */}
-              <div ref={componentsRef} className="absolute inset-[6%] grid grid-cols-6 grid-rows-5 gap-2 p-3">
-                {Array.from({ length: 14 }).map((_, i) => (
-                  <div
-                    key={i}
-                    className="rounded-sm border border-[#111215]/30 bg-[#0F172A]"
-                    style={{ gridColumn: `${(i % 6) + 1} / span 1`, gridRow: `${Math.floor(i / 6) + 1} / span 1` }}
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        <div className="max-w-3xl">
+          <p className="font-mono text-xs uppercase tracking-widest text-[var(--mecf-cyan)]">
+            Journey of a Board &mdash; Five Stages Under One Roof
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--mecf-chamber-text)] sm:text-4xl">
+            From raw schematic to NABL-certified hardware without leaving Pune.
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-[var(--mecf-chamber-muted)] sm:text-base">
+            Scroll through how a single PCB moves across MECF&rsquo;s operating partners &mdash;
+            revealing and resolving invisible electromagnetic, thermal, and mechanical risks at
+            every floor.
+          </p>
+        </div>
+
+        <div className="mt-14 grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+          {/* Sticky PCB visualizer — pure CSS sticky, so mobile just falls back to normal flow */}
+          <div className="lg:col-span-5 lg:sticky lg:top-24">
+            <div className="overflow-hidden rounded-2xl border border-[var(--mecf-chamber-line)] bg-[var(--mecf-chamber-raised)] p-6 shadow-2xl">
+              <div className="flex items-center justify-between border-b border-[var(--mecf-chamber-line)] pb-4">
+                <div className="flex items-center gap-2">
+                  <span
+                    className="h-2.5 w-2.5 rounded-full transition-colors duration-300"
+                    style={{ backgroundColor: currentStage.accentColor }}
                   />
-                ))}
+                  <span className="font-mono text-xs font-semibold text-[var(--mecf-chamber-text)]">
+                    Stage {currentStage.step} / 05
+                  </span>
+                </div>
+                <span
+                  className="rounded border px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider transition-colors duration-300"
+                  style={{
+                    borderColor: `color-mix(in srgb, ${currentStage.accentColor} 40%, transparent)`,
+                    backgroundColor: `color-mix(in srgb, ${currentStage.accentColor} 14%, transparent)`,
+                    color: currentStage.accentColor,
+                  }}
+                >
+                  {currentStage.badgeText}
+                </span>
               </div>
-              {/* Facility veil showing current stage photo */}
-              <div
-                ref={veilRef}
-                className="absolute inset-0 overflow-hidden rounded-lg opacity-0 md:opacity-100"
-                style={{ opacity: 0 }}
-              >
-                <ResilientImage
-                  src={activeStage.image}
-                  alt={activeStage.imageAlt}
-                  className="h-full w-full object-cover"
-                />
+
+              <div className="relative my-6 flex items-center justify-center rounded-xl border border-[var(--mecf-chamber-line)] bg-[var(--mecf-chamber)] p-5">
+                <svg viewBox="0 0 360 230" className="h-auto w-full max-w-[340px]" role="img" aria-label={`Stage ${currentStage.step}: ${currentStage.title}`}>
+                  <defs>
+                    <pattern id="pcbGrid" width="18" height="18" patternUnits="userSpaceOnUse">
+                      <path d="M 18 0 L 0 0 0 18" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
+                    </pattern>
+                  </defs>
+                  <rect width="360" height="230" fill="url(#pcbGrid)" rx="8" />
+
+                  {/* Stage 04: vibration axis arrows */}
+                  <g className="transition-opacity duration-500" opacity={activeIndex === 3 ? 1 : 0.12}>
+                    <path d="M 24 65 L 24 165 M 18 73 L 24 65 L 30 73 M 18 157 L 24 165 L 30 157" stroke="#F08A6C" strokeWidth="1.8" fill="none" />
+                    <path d="M 336 65 L 336 165 M 330 73 L 336 65 L 342 73 M 330 157 L 336 165 L 342 157" stroke="#F08A6C" strokeWidth="1.8" fill="none" />
+                  </g>
+
+                  <rect x="52" y="38" width="256" height="154" rx="10" fill="var(--mecf-chamber-raised)" stroke={currentStage.accentColor} strokeWidth="1.8" className="transition-colors duration-500" />
+
+                  {[[64, 50], [296, 50], [64, 180], [296, 180]].map(([cx, cy], i) => (
+                    <circle key={i} cx={cx} cy={cy} r="4" fill="var(--mecf-chamber)" stroke="#64748B" strokeWidth="1.5" />
+                  ))}
+
+                  <g
+                    key={`traces-${activeIndex}`}
+                    stroke={activeIndex === 0 ? 'var(--mecf-cyan)' : '#334155'}
+                    strokeWidth="2"
+                    fill="none"
+                    className="transition-colors duration-500"
+                  >
+                    <path className={animate ? 'trace-draw' : undefined} d="M 95 85 L 145 85 L 160 100" />
+                    <path className={animate ? 'trace-draw' : undefined} style={{ animationDelay: '60ms' }} d="M 95 105 L 138 105 L 152 115" />
+                    <path className={animate ? 'trace-draw' : undefined} style={{ animationDelay: '120ms' }} d="M 208 105 L 255 105 L 270 90" />
+                    <path className={animate ? 'trace-draw' : undefined} style={{ animationDelay: '180ms' }} d="M 208 125 L 250 125 L 265 145" />
+                    <path className={animate ? 'trace-draw' : undefined} style={{ animationDelay: '240ms' }} d="M 180 142 L 180 172 L 225 172" />
+                  </g>
+
+                  <rect x="152" y="88" width="56" height="56" rx="6" fill="var(--mecf-chamber)" stroke={currentStage.accentColor} strokeWidth="1.6" />
+                  <text x="180" y="119" textAnchor="middle" fontSize="9" fontWeight="600" fill="var(--mecf-chamber-text)" fontFamily="var(--font-mono)">
+                    DUT CORE
+                  </text>
+
+                  <rect x="74" y="74" width="34" height="44" rx="4" fill="var(--mecf-chamber)" stroke="#475569" strokeWidth="1.2" />
+                  <text x="91" y="99" textAnchor="middle" fontSize="8" fill="var(--mecf-chamber-muted)" fontFamily="var(--font-mono)">
+                    SMPS
+                  </text>
+
+                  <rect x="256" y="78" width="36" height="74" rx="4" fill="var(--mecf-chamber)" stroke="#475569" strokeWidth="1.2" />
+                  <text x="274" y="118" textAnchor="middle" fontSize="8" fill="var(--mecf-chamber-muted)" fontFamily="var(--font-mono)">
+                    I/O
+                  </text>
+
+                  {(activeIndex === 0 || activeIndex === 1) && (
+                    <g key={`rings-${activeIndex}`} fill="none" stroke={currentStage.accentColor}>
+                      <circle cx="180" cy="116" r="44" strokeWidth="1.2" strokeDasharray="4 3" />
+                      <circle className={animate ? 'field-pulse' : undefined} cx="180" cy="116" r="44" strokeWidth="1.2" />
+                      <circle cx="91" cy="96" r="28" strokeWidth="1.1" strokeDasharray="3 3" />
+                      <circle className={animate ? 'field-pulse' : undefined} cx="91" cy="96" r="28" strokeWidth="1.1" style={{ animationDelay: '0.6s' }} />
+                    </g>
+                  )}
+
+                  {activeIndex === 2 && (
+                    <g fill="none" stroke="var(--mecf-cyan)" strokeWidth="1.4">
+                      <path d="M 120 26 Q 180 12 240 26" />
+                      <path d="M 100 18 Q 180 0 260 18" opacity="0.6" />
+                      <path d="M 120 204 Q 180 218 240 204" />
+                    </g>
+                  )}
+
+                  {activeIndex === 3 && (
+                    <circle cx="180" cy="116" r="54" fill="#F08A6C" fillOpacity="0.16" stroke="#F08A6C" strokeWidth="1.2" />
+                  )}
+
+                  {activeIndex === 4 && (
+                    <g transform="translate(248, 140)">
+                      <circle cx="24" cy="24" r="22" fill="color-mix(in srgb, var(--mecf-cyan) 20%, var(--mecf-chamber))" stroke="var(--mecf-cyan)" strokeWidth="2" />
+                      <path d="M 15 24 L 21 30 L 34 17" fill="none" stroke="var(--mecf-cyan)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </g>
+                  )}
+                </svg>
+              </div>
+
+              <div className="space-y-3">
+                <p className="text-xs font-medium text-[var(--mecf-chamber-muted)]">{currentStage.partner}</p>
+                <div className="rounded-xl border border-[var(--mecf-chamber-line)] bg-[var(--mecf-chamber)] p-3.5">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--mecf-chamber-muted)]">
+                    What becomes visible
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-[var(--mecf-chamber-text)]">
+                    {currentStage.invisibleReveal}
+                  </p>
+                </div>
+
+                {/* Vernier-scale stage scrubber: hairline ruler with a gliding active marker */}
+                <div className="relative pt-3">
+                  <div className="relative h-8">
+                    <div className="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 bg-[var(--mecf-chamber-line)]" />
+                    <div
+                      className="absolute top-1/2 h-2.5 w-2.5 -translate-y-1/2 -translate-x-1/2 rounded-full transition-[left] duration-300 ease-out"
+                      style={{
+                        left: `${(activeIndex / (BOARD_JOURNEY.length - 1)) * 100}%`,
+                        backgroundColor: currentStage.accentColor,
+                        boxShadow: `0 0 0 4px color-mix(in srgb, ${currentStage.accentColor} 20%, transparent)`,
+                      }}
+                    />
+                    {BOARD_JOURNEY.map((stage, idx) => {
+                      const leftPct = (idx / (BOARD_JOURNEY.length - 1)) * 100;
+                      return (
+                        <button
+                          key={stage.id}
+                          type="button"
+                          aria-label={`Jump to stage ${stage.step}: ${stage.title}`}
+                          onClick={() => cardRefs.current[idx]?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+                          className="absolute top-0 flex h-full -translate-x-1/2 cursor-pointer flex-col items-center justify-between py-1"
+                          style={{ left: `${leftPct}%` }}
+                        >
+                          <span className={`h-2 w-px ${idx <= activeIndex ? 'bg-[var(--mecf-cyan)]' : 'bg-[var(--mecf-chamber-line)]'}`} />
+                          <span className={`font-mono text-[9px] ${idx === activeIndex ? 'text-[var(--mecf-chamber-text)]' : 'text-[var(--mecf-chamber-muted)]'}`}>
+                            {stage.step}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Stage copy */}
-          <div className="relative md:flex-1">
-            <div className="relative min-h-[180px] md:min-h-[220px]">
-              {JOURNEY_STAGES.map((stage, i) => (
+          <div className="space-y-6 lg:col-span-7">
+            {BOARD_JOURNEY.map((stage, index) => {
+              const isActive = index === activeIndex;
+              return (
                 <div
                   key={stage.id}
-                  aria-hidden={i !== activeIndex}
-                  className="absolute inset-0 transition-opacity duration-300"
-                  style={{ opacity: i === activeIndex ? 1 : 0 }}
-                >
-                  <span className="font-mono text-xs text-[#475569]">{stage.num} / 05</span>
-                  <h2
-                    className="mt-2 font-display font-bold tracking-tight text-[#0F172A] text-balance"
-                    style={{ fontSize: 'clamp(2rem, 4vw, 3.25rem)', lineHeight: 1.05 }}
-                  >
-                    {stage.title}
-                  </h2>
-                  <p className="mt-5 max-w-lg text-base leading-relaxed text-[#475569]">
-                    {stage.body}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            {/* Interactive stage index rail */}
-            <div className="mt-10 flex flex-wrap items-center gap-2">
-              {JOURNEY_STAGES.map((stage, i) => (
-                <button
-                  key={stage.id}
-                  type="button"
-                  onClick={() => setActiveIndex(i)}
-                  aria-label={`Jump to stage ${stage.num}: ${stage.title}`}
-                  className={`flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
-                    i === activeIndex
-                      ? 'border-[#B45309] bg-[#B45309] text-white font-semibold'
-                      : i < activeIndex
-                        ? 'border-[#B45309]/40 bg-[#B45309]/10 text-[#0F172A]'
-                        : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#B45309]'
+                  ref={(el) => {
+                    cardRefs.current[index] = el;
+                  }}
+                  data-stage-index={index}
+                  className={`rounded-2xl border p-6 transition-all duration-300 sm:p-8 ${
+                    isActive
+                      ? 'border-[var(--mecf-cyan)]/50 bg-[var(--mecf-chamber-raised)] shadow-xl'
+                      : 'border-[var(--mecf-chamber-line)] bg-[var(--mecf-chamber-raised)]/40 opacity-80'
                   }`}
                 >
-                  <span>{stage.num}</span>
-                </button>
-              ))}
-            </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-bold tracking-widest text-[var(--mecf-cyan)]">
+                      Step {stage.step} &middot; {stage.floorTag}
+                    </span>
+                    <span className="rounded-md border border-[var(--mecf-chamber-line)] bg-[var(--mecf-chamber)] px-2.5 py-1 font-mono text-[11px] text-[var(--mecf-chamber-muted)]">
+                      {stage.partner}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-3 font-display text-xl font-bold text-[var(--mecf-chamber-text)] sm:text-2xl">
+                    {stage.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--mecf-chamber-muted)] sm:text-base">
+                    {stage.description}
+                  </p>
+
+                  <dl className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {stage.metrics.map((m) => (
+                      <div key={m.label} className="rounded-xl border border-[var(--mecf-chamber-line)] bg-[var(--mecf-chamber)] px-4 py-3">
+                        <dt className="font-mono text-[10px] uppercase tracking-wider text-[var(--mecf-chamber-muted)]">
+                          {m.label}
+                        </dt>
+                        <dd className="mt-0.5 font-mono text-xs font-semibold text-[var(--mecf-chamber-text)]">
+                          {m.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  {onBookStage && (
+                    <button
+                      type="button"
+                      onClick={() => onBookStage(stage.title)}
+                      className="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--mecf-cyan)] hover:text-white cursor-pointer"
+                    >
+                      Schedule {stage.floorTag} Slot
+                    </button>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

@@ -39,6 +39,7 @@ export interface SectorItem {
   image: string;
   summary: string;
   scope: string[];
+  riskNote: string;
 }
 
 export interface TestingVertical {
@@ -307,6 +308,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
     summary:
       'Tier-1 OEMs and ODMs requiring fast-track BIS CRS, CE, and FCC regulatory testing with NABL-accredited export validity.',
     scope: ['BIS CRS', 'CE & FCC Compliance', '10m SAC Radiated', 'Safety Verification'],
+    riskNote: 'Shipment holds or customs rejection when BIS CRS, CE, or FCC paperwork is incomplete at export.',
   },
   {
     id: 'rd-teams',
@@ -318,6 +320,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
     summary:
       'Design verification, thermal stress debugging, and pre-compliance testing during prototype phases before formal type approval.',
     scope: ['Pre-Compliance Debugging', 'Thermal Profiling', 'On-Site Support', 'Pay-Per-Use'],
+    riskNote: 'Discovering a radiated-emissions or thermal failure only after enclosure tooling is already cut.',
   },
   {
     id: 'automotive-ev',
@@ -329,6 +332,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
     summary:
       'Automotive electronics, Battery Management Systems (BMS), dashboard clusters, and motor controllers tested to CISPR 25 and ISO 16750.',
     scope: ['CISPR 25 EMC', 'ISO 16750 Environmental', 'BMS Validation', '3.5T Vibration'],
+    riskNote: 'HV inverter switching noise coupling into CAN/LIN buses, or failing homologation on vibration.',
   },
   {
     id: 'medical-healthcare',
@@ -340,6 +344,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
     summary:
       'IEC 60601-1 safety and EMC certification for patient monitoring, diagnostic devices, and clinical instrumentation.',
     scope: ['IEC 60601-1 Safety', 'Medical EMC', 'Leakage & Isolation', 'NABL Reports'],
+    riskNote: 'RF interference disrupting life-critical sensor accuracy in a clinical environment.',
   },
   {
     id: 'military-aerospace',
@@ -351,6 +356,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
     summary:
       'High-reliability ruggedization per MIL-STD-810G, MIL-STD-461, and JSS 55555 environmental and EMI standards.',
     scope: ['MIL-STD-810G', 'MIL-STD-461 EMC', 'JSS 55555', 'Shock & Extreme Temp'],
+    riskNote: 'High-frequency susceptibility or mechanical resonance failure discovered under mission shock.',
   },
   {
     id: 'startups-incubators',
@@ -362,6 +368,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
     summary:
       'Cost-effective pay-per-use testing access without massive capital investment in proprietary lab chambers.',
     scope: ['Zero Annual Commitment', 'Chamber Hour Booking', 'Open to All Industry', 'Fast Turnaround'],
+    riskNote: 'Burning seed runway on overseas shipping and repeated third-party re-test fees.',
   },
   {
     id: 'academic-research',
@@ -373,6 +380,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
     summary:
       'Support for applied research, PhD investigations, and indigenous product development programs.',
     scope: ['RF Measurement', 'CAE Simulation', 'Prototype Verification', 'Research Grants'],
+    riskNote: 'Lack of calibrated anechoic validation delaying grant milestones or publication deadlines.',
   },
   {
     id: 'it-audio-video',
@@ -384,6 +392,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
     summary:
       'IEC 62368-1 compliance for consumer electronics, networking gear, computing peripherals, and displays.',
     scope: ['IEC 62368-1', 'Conducted Emissions', 'ESD & Surge', 'Safety Testing'],
+    riskNote: 'High-speed bus clock harmonics exceeding Class B residential conducted-emission limits.',
   },
   {
     id: 'household-appliances',
@@ -395,6 +404,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
     summary:
       'IEC 60335 compliance covering safety, ingress protection, and power efficiency for consumer white goods.',
     scope: ['IEC 60335 Safety', 'IP68 Immersion', 'Thermal Cycling', 'Power Efficiency'],
+    riskNote: 'Inverter-motor harmonics or power-line flicker failing Indian and export grid norms.',
   },
   {
     id: 'lab-test-measurement',
@@ -406,6 +416,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
     summary:
       'Rental instrumentation and calibration services to elevate lab testing precision and accelerate debugging.',
     scope: ['Instrument Rental', 'Calibration Support', 'Solar Simulation', 'Pre-Compliance'],
+    riskNote: 'Measurement drift from uncalibrated bench instruments masking a real design fault.',
   },
 ];
 
@@ -1061,6 +1072,102 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     imageAlt: 'TÜV Rheinland certification and reporting desk at MECF Pune',
     fromPct: 80,
     toPct: 100,
+  },
+];
+
+export interface BoardStage {
+  id: string;
+  step: string;
+  partner: string;
+  floorTag: string;
+  title: string;
+  invisibleReveal: string;
+  description: string;
+  metrics: { label: string; value: string }[];
+  accentColor: string;
+  badgeText: string;
+}
+
+export const BOARD_JOURNEY: BoardStage[] = [
+  {
+    id: 'simulation',
+    step: '01',
+    partner: '3D Engineering Automation LLP',
+    floorTag: 'Design & Virtual Validation',
+    title: '3D Electromagnetic & Thermal Simulation',
+    invisibleReveal: 'Reveals current-loop bottlenecks & thermal hotspots before copper is etched.',
+    description:
+      'Before cutting a single prototype board, validate high-speed trace impedance, return-path discontinuities, and enclosure shielding effectiveness using the Ansys Electronic Enterprises suite and 3D EM modeling.',
+    metrics: [
+      { label: 'Toolchain', value: 'Ansys · PCB / FPGA / EDA' },
+      { label: 'Outcome', value: 'Fewer board respins' },
+    ],
+    accentColor: 'var(--mecf-cyan)',
+    badgeText: 'EM Field Mapping',
+  },
+  {
+    id: 'pre-compliance',
+    step: '02',
+    partner: 'Cyronics Instruments Pvt. Ltd.',
+    floorTag: 'Pre-Compliance & Rework Bench',
+    title: 'Near-Field Diagnostics & SMT / BGA Rework',
+    invisibleReveal: 'Pinpoints radiating IC pins & filter gaps early — before formal chamber time is booked.',
+    description:
+      'Probe the populated PCB with RF spectrum analyzers and near-field scanners. Swap chokes, add shielding, or rework BGA/SMT components on-site at MIDC Bhosari the same day.',
+    metrics: [
+      { label: 'Capabilities', value: 'Pre-Compliance EMI · RF' },
+      { label: 'Focus', value: 'Find problems early' },
+    ],
+    accentColor: 'var(--mecf-amber-bright)',
+    badgeText: 'Probe Diagnostics',
+  },
+  {
+    id: 'emc-chamber',
+    step: '03',
+    partner: 'TÜV Rheinland India Pvt. Ltd.',
+    floorTag: '10m Semi-Anechoic Chamber',
+    title: 'Full-Compliance EMI / EMC Validation',
+    invisibleReveal: 'Measures radiated & conducted emissions across 9 kHz – 40 GHz in zero-reflection space.',
+    description:
+      'Execute accredited radiated/conducted emissions, RF immunity, ESD, EFT/surge, automotive transients, and 3-phase voltage dip testing inside the 10-metre semi-anechoic chamber.',
+    metrics: [
+      { label: 'Frequency span', value: '9 kHz – 40 GHz' },
+      { label: 'Chamber class', value: '10m Semi-Anechoic' },
+    ],
+    accentColor: 'var(--mecf-cyan)',
+    badgeText: '10m Chamber Active',
+  },
+  {
+    id: 'environmental',
+    step: '04',
+    partner: 'MECF Environmental & Mechanical Labs',
+    floorTag: 'Climatic, IP & Vibration Floors',
+    title: 'Extreme Thermal, Ingress & 3.5T Shaker Stress',
+    invisibleReveal: 'Exposes solder fatigue, seal leaks & mechanical resonance under real field loads.',
+    description:
+      'Subject hardware to rapid thermal cycling (-70°C to +180°C), IPX1–IPX8 water & IP5X–IP6X dust ingress, and 3.5-Ton electrodynamic vibration from 5 Hz to 3000 Hz.',
+    metrics: [
+      { label: 'Climatic / IP', value: '-70°C to +180°C · IP68' },
+      { label: 'Vibration', value: '3.5-Ton · 5–3000 Hz' },
+    ],
+    accentColor: '#F08A6C',
+    badgeText: 'Stress Envelope',
+  },
+  {
+    id: 'certification',
+    step: '05',
+    partner: 'NABL ISO/IEC 17025 Accredited Output',
+    floorTag: 'Global Market Access',
+    title: 'Export-Ready Compliance Documentation',
+    invisibleReveal: 'Turns validated test telemetry into globally accepted certification reports.',
+    description:
+      'Leave MIDC Bhosari with NABL-accredited test reports recognized for BIS CRS, CE marking, FCC, CISPR, IEC, and MIL-STD approvals — without shipping prototypes overseas.',
+    metrics: [
+      { label: 'Accreditation', value: 'NABL ISO/IEC 17025' },
+      { label: 'Marks supported', value: 'BIS · CE · FCC · MIL-STD' },
+    ],
+    accentColor: 'var(--mecf-cyan)',
+    badgeText: 'Certified Pass',
   },
 ];
 

@@ -49,7 +49,7 @@ export function TypeLedHeadline() {
         <h2
           ref={headlineRef}
           aria-hidden="true"
-          className="font-display tracking-tight text-[#0F172A]"
+          className="font-display tracking-tight text-[#263241]"
           style={{
             fontSize: 'clamp(4.5rem, 20vw, 14rem)',
             lineHeight: 0.92,
@@ -64,7 +64,7 @@ export function TypeLedHeadline() {
         <svg
           aria-hidden="true"
           viewBox="0 0 600 40"
-          className="mx-auto mt-4 h-6 w-full max-w-xl text-[#B45309]"
+          className="mx-auto mt-4 h-6 w-full max-w-xl text-[#9B5539]"
           fill="none"
         >
           <path
@@ -79,7 +79,7 @@ export function TypeLedHeadline() {
           />
         </svg>
 
-        <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-[#475569] md:text-base">
+        <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-[#667085] md:text-base">
           Maximizing potential. Enabling innovation. Competitive &amp; faster. Facilitating
           industry — four pillars, one approved Common Facility Centre at MIDC Bhosari, Pune.
         </p>

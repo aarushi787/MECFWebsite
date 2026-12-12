@@ -6,6 +6,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Navbar, PageId } from './components/Navbar';
 import { Footer } from './components/EnquiryAndFooter';
+import { ScrollWaveformIndicator } from './components/ScrollWaveformIndicator';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { OriginPage } from './pages/OriginPage';
@@ -13,6 +14,7 @@ import { ServicesPage } from './pages/ServicesPage';
 import { OperatingPartnersPage } from './pages/OperatingPartnersPage';
 import { CompliancePage } from './pages/CompliancePage';
 import { ContactPage } from './pages/ContactPage';
+import { EmcEmiDatasheetPage } from './pages/EmcEmiDatasheetPage';
 import { playLeave, playEnter } from './engine/transition';
 import { resetScroll, refreshScroll } from './engine/scroll';
 
@@ -24,6 +26,10 @@ export default function App() {
   // Synchronize initial page with URL hash and listen for browser back/forward navigation
   useEffect(() => {
     const handleHashChange = () => {
+      if (window.location.pathname === '/facilities/emc-emi-environment') {
+        setCurrentPage('emc-emi-environment');
+        return;
+      }
       const hash = window.location.hash.replace('#', '') as PageId;
       const validPages: PageId[] = [
         'home',
@@ -33,6 +39,7 @@ export default function App() {
         'operating-partners',
         'compliance',
         'contact',
+        'emc-emi-environment',
       ];
       if (validPages.includes(hash)) {
         setCurrentPage(hash);
@@ -45,7 +52,7 @@ export default function App() {
   }, []);
 
   const navigateTo = (pageId: string) => {
-    const validPages: PageId[] = [
+      const validPages: PageId[] = [
       'home',
       'about',
       'origin',
@@ -53,6 +60,7 @@ export default function App() {
       'operating-partners',
       'compliance',
       'contact',
+      'emc-emi-environment',
     ];
     if (!validPages.includes(pageId as PageId) || pageId === currentPage || isTransitioning.current) {
       return;
@@ -103,9 +111,31 @@ export default function App() {
         {currentPage === 'contact' && (
           <ContactPage onNavigate={navigateTo} preselectedNote={enquiryNote} />
         )}
+        {currentPage === 'emc-emi-environment' && (
+          <EmcEmiDatasheetPage onEnquire={handleEnquireWithNote} />
+        )}
       </main>
 
       <Footer onNavigate={navigateTo} />
+
+      <ScrollWaveformIndicator />
+
+      <div className="fixed bottom-0 inset-x-0 z-[60] grid grid-cols-2 border-t border-[#263241]/15 bg-white p-2 sm:hidden">
+        <button
+          type="button"
+          onClick={() => navigateTo('compliance')}
+          className="min-h-[44px] border-r border-[#D9DFDA] text-sm font-semibold text-[#263241]"
+        >
+          Search Standards
+        </button>
+        <button
+          type="button"
+          onClick={() => navigateTo('contact')}
+          className="min-h-[44px] ml-2 rounded-md bg-[#263241] text-sm font-semibold text-white"
+        >
+          Request a Quote
+        </button>
+      </div>
     </div>
   );
 }

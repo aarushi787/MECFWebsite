@@ -61,7 +61,7 @@ export function AboutImageCarousel() {
 
   return (
     <div
-      className="relative aspect-[4/5] overflow-hidden rounded-xl"
+      className="relative aspect-[4/5] overflow-hidden rounded-md"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -96,8 +96,8 @@ export function AboutImageCarousel() {
               aria-label={`Show slide ${i + 1}: ${slide.caption}`}
               aria-current={i === index}
               onClick={() => goTo(i)}
-              className={`h-1.5 rounded-full border border-[#B45309] transition-all cursor-pointer ${
-                i === index ? 'w-6 bg-[#B45309]' : 'w-1.5 bg-white/70 hover:bg-[#B45309]/70'
+              className={`h-1.5 rounded-full border border-[#9B5539] transition-all cursor-pointer ${
+                i === index ? 'w-6 bg-[#9B5539]' : 'w-1.5 bg-white/70 hover:bg-[#9B5539]/70'
               }`}
             />
           ))}

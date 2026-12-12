@@ -56,14 +56,17 @@ plan as a supporting interaction) rather than competing concepts.
 
 ## System
 
-- **Palette** (already established in `src/index.css` `:root`, kept as-is — it earns its
-  restraint: a credible green/ink pair, not an AI-default gradient):
+- **Palette** (established in `src/index.css` `:root` — a credible ink/terracotta pair, not
+  an AI-default gradient; the accent moved from green to a rust/terracotta since the first
+  pass, so the `--mecf-emerald*` variable names are a legacy label, not a color description):
   - `--mecf-ink: #263241` (ground text / headings)
   - `--mecf-muted: #667085` (body / secondary)
-  - `--mecf-emerald: #2F9C78` (accent / CTA / active state)
-  - `--mecf-emerald-dark: #237A5E`
+  - `--mecf-emerald: #9B5539` (accent / CTA / active state — a rust/terracotta, despite the
+    variable name)
+  - `--mecf-emerald-dark: #72402D`
   - `--mecf-amber: #C89446` (secondary accent — copper/circuit motif, used sparingly)
-  - `--mecf-stone` / `--mecf-surface` / `--mecf-border`: neutral grounds and hairlines
+  - `--mecf-stone` / `--mecf-surface: #F4F6F3` (neutral ground) · `--mecf-border: #D9DFDA`
+    (hairlines)
 - **Type:** Archivo (display + body, now loaded as a true variable axis `wght@100..900` so
   `TypeLedHeadline` can thicken live on scroll) + JetBrains Mono for specs/labels/numerals.
   Display sizes use `clamp()` fluid scale; mono is used only for data (frequencies, tonnage,
