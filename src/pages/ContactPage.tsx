@@ -1,5 +1,5 @@
 ﻿import { FormEvent, useEffect, useState } from 'react';
-import { ArrowRight, CheckCircle2, AlertCircle, Phone, Mail, MapPin, Clock, Building2, User, ChevronRight } from 'lucide-react';
+import { ArrowRight, CheckCircle2, AlertCircle, Phone, Mail, MapPin, Clock, Building2, User } from 'lucide-react';
 import { OPERATIONS_TEAM } from '../data/konkData';
 import { useReveal, useStaggerReveal } from '../engine/reveal';
 
@@ -54,20 +54,9 @@ export function ContactPage({ onNavigate, preselectedNote }: ContactPageProps) {
 
   return (
     <div className="pb-16">
-      {/* Header Banner with Breadcrumbs */}
+      {/* Header Banner */}
       <section className="bg-[#0F1E36] pt-12 pb-14 border-b border-[#0F1E36]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <nav className="flex items-center gap-1.5 text-xs text-white/55 mb-6">
-            <button
-              type="button"
-              onClick={() => onNavigate && onNavigate('home')}
-              className="hover:text-[#1E3A63] transition-colors cursor-pointer"
-            >
-              Home
-            </button>
-            <ChevronRight className="w-3.5 h-3.5 text-[#CBD5E1]" />
-            <span className="text-[#C89446] font-medium">Contact</span>
-          </nav>
           <span className="text-xs font-bold uppercase tracking-wider text-[#C89446]">
             Book A Facility
           </span>

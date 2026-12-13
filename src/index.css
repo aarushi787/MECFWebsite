@@ -43,6 +43,25 @@
   --mecf-obsidian-line: rgba(232, 237, 247, 0.12);
   --mecf-obsidian-text: #E8EDF7;
   --mecf-obsidian-muted: rgba(232, 237, 247, 0.62);
+
+  /* Operating Partners — "Editorial Precision & Architectural Blueprint":
+     the light consortium-intro section bridging into the obsidian spotlight. */
+  --mecf-blueprint-bg: #F8FAFC;
+  --mecf-blueprint-line: #E2E8F0;
+  --mecf-blueprint-border: #CBD5E1;
+  --mecf-blueprint-hover: #F1F5F9;
+  --mecf-blueprint-active: #0B162C;
+  --mecf-blueprint-ink: #0F172A;
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--mecf-blueprint-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--mecf-blueprint-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.corner-cut {
+  clip-path: polygon(0 4px, 4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%);
 }
 
 /* Hallmark · redesign: full · scope: Operating Partners page only · waive 26a

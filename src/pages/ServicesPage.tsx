@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react';
-import { Check, Phone, ChevronRight, AlertTriangle, Mail } from 'lucide-react';
+import { Check, Phone, AlertTriangle, Mail } from 'lucide-react';
 import { TESTING_VERTICALS, CHAMBER_SPECS, OPERATIONS_TEAM } from '../data/konkData';
 import { ResilientImage } from '../components/ResilientImage';
 import { useReveal, useStaggerReveal } from '../engine/reveal';
@@ -38,20 +38,9 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
 
   return (
     <div className="pb-16">
-      {/* Header Banner with Breadcrumbs */}
+      {/* Header Banner */}
       <section className="bg-[#0F1E36] pt-12 pb-14 border-b border-[#0F1E36]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <nav className="flex items-center gap-1.5 text-xs text-white/55 mb-6">
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
-              className="hover:text-[#1E3A63] transition-colors cursor-pointer"
-            >
-              Home
-            </button>
-            <ChevronRight className="w-3.5 h-3.5 text-[#CBD5E1]" />
-            <span className="text-[#C89446] font-medium">Services</span>
-          </nav>
           <span className="text-xs font-bold uppercase tracking-wider text-[#C89446]">
             Laboratory Infrastructure
           </span>

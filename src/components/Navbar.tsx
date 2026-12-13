@@ -73,10 +73,10 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
+      className={`sticky top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
         stuck
-          ? 'border-b border-[#DCE3EC]/80 bg-white/95 backdrop-blur-md shadow-xs'
-          : 'border-b border-[#DCE3EC]/50 bg-white/90 backdrop-blur-md'
+          ? 'border-b border-[var(--mecf-border)]/80 bg-[var(--mecf-chamber)]/95 backdrop-blur-md shadow-xs'
+          : 'border-b border-[var(--mecf-border)]/50 bg-[var(--mecf-chamber)]/90 backdrop-blur-md'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between py-2.5">
@@ -87,17 +87,17 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             e.preventDefault();
             handleLinkClick('home');
           }}
-          className="flex items-center gap-3 shrink-0 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A63]"
+          className="flex items-center gap-3 shrink-0 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mecf-emerald)]"
         >
           <MecfMonogram
             variant="ink"
             className="h-10 sm:h-12 w-auto transition-transform hover:scale-[1.02]"
           />
           <span className="hidden sm:flex flex-col leading-none">
-            <span className="font-display font-bold text-sm tracking-wide text-[#0F1E36]">
+            <span className="font-display font-bold text-sm tracking-wide text-[var(--mecf-ink)]">
               MECF
             </span>
-            <span className="text-[10px] font-mono text-[#1E3A63]">Pune</span>
+            <span className="text-[10px] font-mono text-[var(--mecf-emerald)]">Pune</span>
           </span>
         </a>
 
@@ -115,8 +115,8 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                 }}
                 className={`text-xs xl:text-sm font-semibold tracking-wide transition-colors relative py-1 whitespace-nowrap focus-visible:outline-none ${
                   isActive
-                    ? 'text-[#1E3A63] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#1E3A63]'
-                    : 'text-[#2D3748] hover:text-[#1E3A63]'
+                    ? 'text-[var(--mecf-emerald)] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--mecf-emerald)]'
+                    : 'text-[var(--mecf-chamber-muted)] hover:text-[var(--mecf-emerald)]'
                 }`}
               >
                 {item.label}
@@ -129,9 +129,9 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
         <div className="flex items-center gap-3 shrink-0 ml-4">
           <a
             href="tel:+919975606686"
-            className="hidden xl:inline-flex items-center gap-2 border-r border-[#DCE3EC] pr-3 font-mono text-[11px] text-[#667085] hover:text-[#0F1E36] transition-colors"
+            className="hidden xl:inline-flex items-center gap-2 border-r border-[var(--mecf-border)] pr-3 font-mono text-[11px] text-[var(--mecf-muted)] hover:text-[var(--mecf-ink)] transition-colors"
           >
-            <span className="font-medium text-[#0F1E36]">+91 99756 06686</span>
+            <span className="font-medium text-[var(--mecf-ink)]">+91 99756 06686</span>
           </a>
 
           <button
@@ -139,7 +139,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             type="button"
             onClick={() => handleLinkClick('contact')}
             style={{ transition: 'transform 0.15s ease-out' }}
-            className="hidden sm:inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[#1E3A63] hover:bg-[#0F1E36] px-4 py-2 text-xs font-semibold text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs will-change-transform"
+            className="hidden sm:inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[var(--mecf-emerald)] hover:bg-[var(--mecf-ink)] px-4 py-2 text-xs font-semibold text-[var(--mecf-chamber)] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs will-change-transform"
           >
             <Phone className="h-3.5 w-3.5" />
             <span>Enquire Us</span>
@@ -150,7 +150,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex h-10 w-10 items-center justify-center border border-[#DCE3EC] bg-white text-[#0F1E36] transition-colors hover:border-[#1E3A63] lg:hidden cursor-pointer rounded-lg"
+            className="inline-flex h-10 w-10 items-center justify-center border border-[var(--mecf-border)] bg-[var(--mecf-chamber)] text-[var(--mecf-ink)] transition-colors hover:border-[var(--mecf-emerald)] lg:hidden cursor-pointer rounded-lg"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -159,14 +159,14 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#DCE3EC] bg-white px-4 sm:px-6 lg:px-10 py-6 lg:hidden max-h-[85vh] overflow-y-auto">
-          <div className="flex items-center gap-3 pb-4 mb-3 border-b border-[#DCE3EC]">
+        <div className="border-t border-[var(--mecf-border)] bg-[var(--mecf-chamber)] px-4 sm:px-6 lg:px-10 py-6 lg:hidden max-h-[85vh] overflow-y-auto">
+          <div className="flex items-center gap-3 pb-4 mb-3 border-b border-[var(--mecf-border)]">
             <MecfMonogram variant="ink" className="h-10 w-auto" />
             <div>
-              <p className="font-display font-bold text-sm tracking-wide text-[#0F1E36]">
+              <p className="font-display font-bold text-sm tracking-wide text-[var(--mecf-ink)]">
                 MECF PUNE
               </p>
-              <p className="text-[11px] font-mono text-[#1E3A63]">
+              <p className="text-[11px] font-mono text-[var(--mecf-emerald)]">
                 MeitY-Approved Testing CFC
               </p>
             </div>
@@ -183,11 +183,11 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                     e.preventDefault();
                     handleLinkClick(item.id);
                   }}
-                  className={`flex min-h-[46px] items-center gap-4 border-b border-[#DCE3EC]/60 text-base font-medium ${
-                    isActive ? 'text-[#1E3A63] font-bold' : 'text-[#0F1E36] hover:text-[#1E3A63]'
+                  className={`flex min-h-[46px] items-center gap-4 border-b border-[var(--mecf-border)]/60 text-base font-medium ${
+                    isActive ? 'text-[var(--mecf-emerald)] font-bold' : 'text-[var(--mecf-ink)] hover:text-[var(--mecf-emerald)]'
                   }`}
                 >
-                  <span className="font-mono text-xs text-[#1E3A63]">0{idx + 1}</span>
+                  <span className="font-mono text-xs text-[var(--mecf-emerald)]">0{idx + 1}</span>
                   <span>{item.label}</span>
                 </a>
               );
@@ -195,7 +195,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             <button
               type="button"
               onClick={() => handleLinkClick('contact')}
-              className="mt-4 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-[#1E3A63] px-4 py-3 text-sm font-semibold text-white"
+              className="mt-4 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-[var(--mecf-emerald)] px-4 py-3 text-sm font-semibold text-[var(--mecf-chamber)]"
             >
               <Phone className="h-4 w-4" />
               <span>Enquire Us</span>

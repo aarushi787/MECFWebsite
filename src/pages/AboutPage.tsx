@@ -1,4 +1,4 @@
-﻿import { Building2, Target, Eye, Shield, Users, CheckCircle, ArrowRight, Phone, Mail, Award, Check, ChevronRight } from 'lucide-react';
+﻿import { Building2, Target, Eye, Shield, Users, CheckCircle, ArrowRight, Phone, Mail, Award, Check } from 'lucide-react';
 import {
   ASSETS,
   EXECUTIVE_BOARD,

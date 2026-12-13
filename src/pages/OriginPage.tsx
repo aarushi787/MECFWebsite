@@ -1,4 +1,4 @@
-﻿import { Landmark, Award, Globe, ShieldCheck, ArrowRight, CheckCircle2, TrendingUp, Layers, ChevronRight } from 'lucide-react';
+﻿import { Landmark, Award, Globe, ShieldCheck, ArrowRight, CheckCircle2, TrendingUp, Layers } from 'lucide-react';
 import { ORIGIN_MILESTONES, PROJECT_FUNDING_BREAKDOWN, ASSETS } from '../data/konkData';
 import { ResilientImage } from '../components/ResilientImage';
 import { useReveal, useStaggerReveal } from '../engine/reveal';
@@ -15,20 +15,9 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
 
   return (
     <div className="pb-16">
-      {/* Header Banner with Breadcrumbs */}
+      {/* Header Banner */}
       <section className="bg-[#F7F9FC] pt-12 pb-14 border-b border-[#DCE3EC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <nav className="flex items-center gap-1.5 text-xs text-[#64748B] mb-6">
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
-              className="hover:text-[#1E3A63] transition-colors cursor-pointer"
-            >
-              Home
-            </button>
-            <ChevronRight className="w-3.5 h-3.5 text-[#CBD5E1]" />
-            <span className="text-[#237A5E] font-medium">Origin</span>
-          </nav>
           <span className="text-xs font-bold uppercase tracking-wider text-[#1E3A63]">
             Background &amp; The EMC Scheme
           </span>

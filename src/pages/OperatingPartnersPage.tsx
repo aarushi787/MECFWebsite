@@ -1,9 +1,7 @@
-﻿import { useId, useState } from 'react';
-import { ArrowRight, Check, ShieldCheck, ChevronRight } from 'lucide-react';
-import { PARTNER_PROFILES, DetailedPartner } from '../data/konkData';
-import { ResilientImage } from '../components/ResilientImage';
-import { PartnerDrawer } from '../components/PartnerDrawer';
-import { useReveal, useStaggerReveal } from '../engine/reveal';
+﻿import { useId } from 'react';
+import { ArrowRight, Check, ShieldCheck } from 'lucide-react';
+import { PARTNER_PROFILES } from '../data/konkData';
+import { useStaggerReveal } from '../engine/reveal';
 
 interface OperatingPartnersPageProps {
   onNavigate: (pageId: string) => void;
@@ -16,23 +14,10 @@ const PARTNER_LOGOS: Record<string, string> = {
   '3d-eng': '/assets/images/partners/3d-engineering-logo.png',
 };
 
-// The lifecycle order the bento grid traces: virtual simulation, through
-// pre-compliance debugging, to global TIC certification, to governance —
-// the real sequence a client's product moves through at MECF.
-const LIFECYCLE_ORDER = ['3d-eng', 'cyronics', 'tuv', 'mccia', 'meity-gom'];
-const LIFECYCLE_STAGE: Record<string, string> = {
-  '3d-eng': 'Virtual CAE simulation',
-  cyronics: 'Pre-compliance & debugging',
-  tuv: 'Global TIC certification',
-  mccia: 'Industry governance',
-  'meity-gom': 'National governance',
-};
-
-function bentoSpanFor(partnerId: string): string {
-  if (partnerId === 'tuv') return 'md:col-span-4 md:row-span-2';
-  if (partnerId === '3d-eng' || partnerId === 'cyronics') return 'md:col-span-3';
-  return 'md:col-span-2';
-}
+// Row 1: the three technical operating partners who run a bookable facility.
+// Row 2: the two institutional/governance partners behind the SPV itself.
+const TECHNICAL_PARTNER_IDS = ['tuv', 'cyronics', '3d-eng'];
+const INSTITUTIONAL_PARTNER_IDS = ['mccia', 'meity-gom'];
 
 // Decorative, abstract 9 kHz – 40 GHz telemetry motif for the hero backdrop —
 // not a data readout, so it carries no measurement claim.
@@ -88,24 +73,20 @@ function TelemetryGrid() {
 }
 
 export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: OperatingPartnersPageProps) {
-  const [selectedPartnerId, setSelectedPartnerId] = useState(PARTNER_PROFILES[0].id);
-  const [drawerPartner, setDrawerPartner] = useState<DetailedPartner | null>(null);
-
-  const activePartner =
-    PARTNER_PROFILES.find((p) => p.id === selectedPartnerId) ?? PARTNER_PROFILES[0];
-
-  const bentoPartners = LIFECYCLE_ORDER.map((id) => PARTNER_PROFILES.find((p) => p.id === id)).filter(
-    (p): p is DetailedPartner => Boolean(p)
+  const technicalPartners = TECHNICAL_PARTNER_IDS.map((id) => PARTNER_PROFILES.find((p) => p.id === id)).filter(
+    (p): p is (typeof PARTNER_PROFILES)[number] => Boolean(p)
+  );
+  const institutionalPartners = INSTITUTIONAL_PARTNER_IDS.map((id) => PARTNER_PROFILES.find((p) => p.id === id)).filter(
+    (p): p is (typeof PARTNER_PROFILES)[number] => Boolean(p)
   );
 
-  const selectPartner = (id: string) => {
-    setSelectedPartnerId(id);
-    document.getElementById('consortium-spotlight')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const scrollToGrid = () => {
+    document.getElementById('consortium-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const trustBarRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 16, stagger: 0.06 });
-  const spotlightRef = useReveal<HTMLDivElement>({ y: 20 });
-  const cardsGridRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 24, stagger: 0.08 });
+  const technicalGridRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 24, stagger: 0.08 });
+  const institutionalGridRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 24, stagger: 0.08 });
 
   return (
     <div className="pb-16">
@@ -113,18 +94,6 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
       <section className="relative overflow-hidden bg-[var(--mecf-obsidian)] pt-12 pb-16 border-b border-[var(--mecf-obsidian-line)]">
         <TelemetryGrid />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-8">
-          <nav className="flex items-center gap-1.5 text-xs text-[var(--mecf-obsidian-muted)] mb-8">
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
-              className="hover:text-white transition-colors cursor-pointer"
-            >
-              Home
-            </button>
-            <ChevronRight className="w-3.5 h-3.5 text-[var(--mecf-obsidian-muted)]" />
-            <span className="text-[var(--mecf-amber)]">Operating Partners</span>
-          </nav>
-
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-8">
               <span className="font-mono text-xs text-[var(--mecf-amber)]">
@@ -151,13 +120,8 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
                     key={lead.id}
                     type="button"
                     data-reveal-item
-                    onClick={() => selectPartner(lead.id)}
-                    aria-current={selectedPartnerId === lead.id}
-                    className={`group flex items-center justify-between gap-4 rounded-full border px-5 py-3 transition-[border-color,background-color,transform] duration-200 ease-out hover:-translate-y-0.5 cursor-pointer ${
-                      selectedPartnerId === lead.id
-                        ? 'border-[var(--mecf-amber)] bg-white/5'
-                        : 'border-[var(--mecf-obsidian-line)] bg-transparent hover:border-white/30'
-                    }`}
+                    onClick={scrollToGrid}
+                    className="group flex items-center justify-between gap-4 rounded-full border border-[var(--mecf-obsidian-line)] bg-transparent px-5 py-3 transition-[border-color,background-color,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-white/30 cursor-pointer"
                   >
                     <img src={lead.logo} alt={lead.alt} className="h-6 w-auto object-contain" />
                     <span className="font-mono text-[11px] text-[var(--mecf-obsidian-muted)] group-hover:text-white">
@@ -171,266 +135,187 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
         </div>
       </section>
 
-      {/* Operating Consortium Intro */}
-      <section className="py-20 md:py-24 bg-white">
+      {/* Operating framework strip — light "Editorial Precision & Architectural Blueprint" */}
+      <section className="blueprint-grid py-16 md:py-20 bg-[var(--mecf-blueprint-bg)] border-b border-[var(--mecf-blueprint-line)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-7">
-              <span className="text-xs text-[var(--mecf-muted)]">
-                A unique operating framework
-              </span>
-              <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold text-[var(--mecf-ink)]">
-                Public infrastructure meets private technical excellence
-              </h2>
-              <p className="mt-6 text-base text-[var(--mecf-muted)] leading-relaxed">
-                Rather than building a standard testing laboratory with generic equipment, MECF partnered
-                with domain specialists. Each partner manages and operates the specific facility where
-                they hold undisputed global or national leadership.
+          <span className="text-xs text-[var(--mecf-muted)]">
+            A unique operating framework
+          </span>
+          <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold text-[var(--mecf-ink)] max-w-3xl">
+            Public infrastructure meets private technical excellence
+          </h2>
+          <p className="mt-4 text-base text-[var(--mecf-muted)] leading-relaxed max-w-3xl">
+            Rather than building a standard testing laboratory with generic equipment, MECF partnered
+            with domain specialists. Each partner manages and operates the specific facility where
+            they hold undisputed global or national leadership.
+          </p>
+
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="corner-cut bg-white border border-[var(--mecf-blueprint-border)] p-5">
+              <h4 className="font-mono text-[11px] tracking-wide text-[var(--mecf-muted)]">
+                01 // GLOBAL TIC VALIDITY
+              </h4>
+              <h4 className="mt-1 font-display text-sm font-bold text-[var(--mecf-ink)]">Global TIC validity</h4>
+              <p className="mt-1 text-xs text-[var(--mecf-muted)] leading-relaxed">
+                Chamber testing run by TÜV Rheinland carries immediate international credibility.
               </p>
-              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="bg-white shadow-sm p-4">
-                  <h4 className="font-display text-sm font-bold text-[var(--mecf-ink)]">Global TIC validity</h4>
-                  <p className="mt-1 text-xs text-[var(--mecf-muted)]">
-                    Chamber testing run by TÜV Rheinland carries immediate international credibility.
-                  </p>
-                </div>
-                <div className="bg-white shadow-sm p-4">
-                  <h4 className="font-display text-sm font-bold text-[var(--mecf-ink)]">Not-for-profit rates</h4>
-                  <p className="mt-1 text-xs text-[var(--mecf-muted)]">
-                    Operated under Section 8 guidelines, open to all industry on a uniform pay-per-use basis.
-                  </p>
-                </div>
-              </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="bg-white shadow-sm p-8">
-                <h3 className="font-display text-xl font-bold text-[var(--mecf-ink)] mb-4">
-                  The MECF consortium
-                </h3>
-                <div className="flex flex-col gap-2.5">
-                  {PARTNER_PROFILES.map((partner) => (
-                    <button
-                      key={partner.id}
-                      type="button"
-                      onClick={() => setSelectedPartnerId(partner.id)}
-                      aria-pressed={partner.id === selectedPartnerId}
-                      className={`w-full rounded-full border px-4 py-2.5 text-left transition-[border-color,background-color,color,transform] duration-200 ease-out hover:-translate-y-0.5 cursor-pointer ${
-                        partner.id === selectedPartnerId
-                          ? 'border-[var(--mecf-emerald)] bg-[var(--mecf-emerald)] text-white'
-                          : 'border-[var(--mecf-border)] bg-white text-[var(--mecf-muted)] hover:border-[var(--mecf-emerald)] hover:text-[var(--mecf-ink)]'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="text-sm font-medium">{partner.name}</span>
-                        <span
-                          className={`font-mono text-[10px] shrink-0 ${
-                            partner.id === selectedPartnerId ? 'text-white/70' : 'text-[var(--mecf-muted)]'
-                          }`}
-                        >
-                          {partner.badge}
-                        </span>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </div>
+            <div className="corner-cut bg-white border border-[var(--mecf-blueprint-border)] p-5">
+              <h4 className="font-mono text-[11px] tracking-wide text-[var(--mecf-muted)]">
+                02 // NOT-FOR-PROFIT RATES
+              </h4>
+              <h4 className="mt-1 font-display text-sm font-bold text-[var(--mecf-ink)]">Not-for-profit rates</h4>
+              <p className="mt-1 text-xs text-[var(--mecf-muted)] leading-relaxed">
+                Operated under Section 8 guidelines, open to all industry on a uniform pay-per-use basis.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Spotlight on selected partner — obsidian technical blueprint panel */}
-      <section id="consortium-spotlight" className="py-20 md:py-24 bg-white scroll-mt-20">
+      {/* The MECF consortium — full-visibility architectural bento grid, all 5 partners at once */}
+      <section id="consortium-grid" className="py-20 md:py-24 bg-white scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div
-            ref={spotlightRef}
-            key={activePartner.id}
-            className="rounded-2xl border border-[var(--mecf-obsidian-line)] bg-[var(--mecf-obsidian)] p-8 md:p-12"
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-              <div className="lg:col-span-7">
-                <div className="flex flex-wrap items-center justify-between gap-4 mb-2">
-                  <span className="inline-flex items-center gap-2 font-mono text-xs text-[var(--mecf-obsidian-muted)]">
-                    <span
-                      aria-hidden="true"
-                      className="status-glow h-1.5 w-1.5 rounded-full bg-[var(--mecf-cyan)]"
-                    />
-                    {activePartner.badge}
-                  </span>
-                  {PARTNER_LOGOS[activePartner.id] && (
-                    <img
-                      src={PARTNER_LOGOS[activePartner.id]}
-                      alt={activePartner.name}
-                      className="h-8 w-auto object-contain brightness-0 invert opacity-90"
-                    />
-                  )}
-                </div>
-                <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold text-white">
-                  {activePartner.name}
-                </h2>
-                <p className="mt-1 text-xs font-mono text-[var(--mecf-obsidian-muted)]">{activePartner.role}</p>
+          <span className="text-xs text-[var(--mecf-muted)]">The MECF consortium</span>
+          <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold text-[var(--mecf-ink)]">
+            Five partners, one unified facility
+          </h2>
 
-                <p className="mt-6 text-base text-[var(--mecf-obsidian-muted)] leading-relaxed">
-                  {activePartner.description}
+          {/* Row 1: technical operating partners */}
+          <div ref={technicalGridRef} className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {technicalPartners.map((partner, idx) => {
+              const logo = PARTNER_LOGOS[partner.id];
+              return (
+                <div
+                  key={partner.id}
+                  data-reveal-item
+                  className="corner-cut flex flex-col bg-white border border-[var(--mecf-blueprint-border)] p-6 transition-colors duration-200 hover:border-[var(--mecf-blueprint-active)]"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-mono text-[11px] text-[var(--mecf-muted)]">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    {logo && (
+                      <div className="h-7 w-20 bg-white p-1 rounded border border-[var(--mecf-blueprint-border)] flex items-center justify-center shrink-0">
+                        <img src={logo} alt={partner.name} className="h-full w-auto object-contain" />
+                      </div>
+                    )}
+                  </div>
+
+                  <h3 className="mt-3 font-display text-lg font-bold text-[var(--mecf-ink)] leading-snug">
+                    {partner.name}
+                  </h3>
+                  <p className="mt-1 font-mono text-[10px] tracking-wide uppercase text-[var(--mecf-muted)]">
+                    {partner.badge}
+                  </p>
+
+                  <p className="mt-4 text-sm text-[var(--mecf-muted)] leading-relaxed">
+                    {partner.description}
+                  </p>
+
+                  <div className="mt-5">
+                    <h4 className="font-mono text-[10px] uppercase tracking-wide text-[var(--mecf-muted)] mb-2">
+                      Facilities &amp; scope
+                    </h4>
+                    <ul className="space-y-1.5">
+                      {partner.scope.map((item) => (
+                        <li key={item} className="flex items-start gap-2 text-xs text-[var(--mecf-ink)] leading-relaxed">
+                          <Check className="h-3.5 w-3.5 text-[var(--mecf-cyan)] shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-5">
+                    <h4 className="font-mono text-[10px] uppercase tracking-wide text-[var(--mecf-muted)] mb-2">
+                      Accreditations &amp; capabilities
+                    </h4>
+                    <div className="flex flex-wrap gap-1.5">
+                      {partner.capabilities.map((item) => (
+                        <span
+                          key={item}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--mecf-amber)]/40 bg-[var(--mecf-amber)]/10 px-2.5 py-1 text-[11px] text-[var(--mecf-amber)]"
+                        >
+                          <ShieldCheck className="h-3 w-3 shrink-0" />
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-auto pt-5">
+                    <button
+                      type="button"
+                      onClick={() => onEnquireWithNote(`Enquiry regarding services by ${partner.name}`)}
+                      className="group inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--mecf-ink)] hover:text-[var(--mecf-blueprint-active)] cursor-pointer"
+                    >
+                      <span>Request consultation</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Row 2: institutional and governance partners */}
+          <div ref={institutionalGridRef} className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {institutionalPartners.map((partner, idx) => (
+              <div
+                key={partner.id}
+                data-reveal-item
+                className="corner-cut flex flex-col bg-white border border-[var(--mecf-blueprint-border)] p-6 transition-colors duration-200 hover:border-[var(--mecf-blueprint-active)]"
+              >
+                <span className="font-mono text-[11px] text-[var(--mecf-muted)]">
+                  {String(idx + 4).padStart(2, '0')}
+                </span>
+
+                <h3 className="mt-3 font-display text-lg font-bold text-[var(--mecf-ink)] leading-snug">
+                  {partner.name}
+                </h3>
+                <p className="mt-1 font-mono text-[10px] tracking-wide uppercase text-[var(--mecf-muted)]">
+                  {partner.badge}
                 </p>
 
-                <div className="mt-8">
-                  <h4 className="text-xs font-mono text-white font-semibold mb-3">
-                    Facilities &amp; testing scope operated at MECF
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {activePartner.scope.map((item) => (
-                      <span
-                        key={item}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--mecf-obsidian-line)] bg-white/5 px-3 py-1.5 text-xs text-white"
-                      >
-                        <Check className="h-3.5 w-3.5 text-[var(--mecf-cyan)] shrink-0" />
-                        {item}
-                      </span>
-                    ))}
+                <p className="mt-4 text-sm text-[var(--mecf-muted)] leading-relaxed">
+                  {partner.description}
+                </p>
+
+                <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <h4 className="font-mono text-[10px] uppercase tracking-wide text-[var(--mecf-muted)] mb-2">
+                      Scope
+                    </h4>
+                    <ul className="space-y-1.5">
+                      {partner.scope.map((item) => (
+                        <li key={item} className="flex items-start gap-2 text-xs text-[var(--mecf-ink)] leading-relaxed">
+                          <Check className="h-3.5 w-3.5 text-[var(--mecf-cyan)] shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="font-mono text-[10px] uppercase tracking-wide text-[var(--mecf-muted)] mb-2">
+                      Capabilities
+                    </h4>
+                    <ul className="space-y-1.5">
+                      {partner.capabilities.map((item) => (
+                        <li key={item} className="flex items-start gap-2 text-xs text-[var(--mecf-ink)] leading-relaxed">
+                          <ShieldCheck className="h-3.5 w-3.5 text-[var(--mecf-amber)] shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
-
-                <div className="mt-8">
-                  <h4 className="text-xs font-mono text-white font-semibold mb-3">
-                    Key accreditations &amp; capabilities
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {activePartner.capabilities.map((item) => (
-                      <span
-                        key={item}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--mecf-amber)]/40 bg-[var(--mecf-amber)]/10 px-3 py-1.5 text-xs text-[var(--mecf-amber)]"
-                      >
-                        <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-8 pt-4 border-t border-[var(--mecf-obsidian-line)]">
-                  <button
-                    type="button"
-                    onClick={() => onEnquireWithNote(`Enquiry regarding services by ${activePartner.name}`)}
-                    className="rounded-lg border border-[var(--mecf-amber)] bg-[var(--mecf-amber)] px-6 py-3 text-xs font-semibold text-[var(--mecf-obsidian)] hover:brightness-110 transition-[filter] cursor-pointer"
-                  >
-                    Request consultation with {activePartner.name}
-                  </button>
-                </div>
               </div>
-
-              <div className="group lg:col-span-5">
-                <div className="aspect-[4/3] overflow-hidden rounded-xl border border-[var(--mecf-obsidian-line)]">
-                  <ResilientImage
-                    src={activePartner.image}
-                    alt={activePartner.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                  />
-                </div>
-                <div className="mt-6 rounded-xl border border-[var(--mecf-obsidian-line)] bg-white/5 p-5">
-                  <h4 className="font-display text-sm font-bold text-white">Facility location</h4>
-                  <p className="mt-1 text-xs text-[var(--mecf-obsidian-muted)] leading-relaxed">
-                    MECF Common Facility Centre, J/P-8, MIDC Bhosari, Telco Road, Ganesh Nagar, Pune - 411026
-                  </p>
-                  <p className="mt-2 text-xs font-mono text-[var(--mecf-obsidian-muted)]">
-                    Direct coordination via MECF Helpdesk
-                  </p>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
-
-      {/* Product lifecycle flow — asymmetric bento grid, PCB trace order */}
-      <section className="py-20 md:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <p className="text-xs text-[var(--mecf-muted)]">All ecosystem partners</p>
-            <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold text-[var(--mecf-ink)]">
-              Unified expertise across the product lifecycle
-            </h2>
-          </div>
-
-          <div className="relative">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
-              className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
-            >
-              <path
-                d="M 25 10 L 25 16 L 75 16 L 75 22 M 33 22 L 33 58 M 83 36 L 83 46 L 83 46 L 83 70"
-                fill="none"
-                stroke="var(--mecf-amber)"
-                strokeOpacity="0.35"
-                strokeWidth="0.4"
-                style={{ ['--trace-length' as string]: 520 }}
-                className="bento-trace-draw"
-              />
-            </svg>
-
-            <div ref={cardsGridRef} className="relative grid grid-cols-1 md:grid-cols-6 gap-6 auto-rows-fr">
-              {bentoPartners.map((partner) => {
-                const logo = PARTNER_LOGOS[partner.id];
-                const isLarge = partner.id === 'tuv';
-
-                return (
-                  <div
-                    key={partner.id}
-                    data-reveal-item
-                    className={`group border border-transparent bg-white shadow-sm hover:shadow-md hover:border-[var(--mecf-border)] hover:-translate-y-1 rounded-xl p-7 flex flex-col justify-between transition-[border-color,box-shadow,transform] ${bentoSpanFor(
-                      partner.id
-                    )}`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-3 mb-4">
-                        <span className="font-mono text-[11px] text-[var(--mecf-cyan)]">
-                          {LIFECYCLE_STAGE[partner.id]}
-                        </span>
-                        {logo && (
-                          <div className="h-8 w-24 bg-white p-1 rounded border border-[var(--mecf-border)] flex items-center justify-center shrink-0">
-                            <img src={logo} alt={partner.name} className="h-full w-auto object-contain" />
-                          </div>
-                        )}
-                      </div>
-                      <h3 className={`font-display font-bold text-[var(--mecf-ink)] mt-1 ${isLarge ? 'text-2xl' : 'text-xl'}`}>
-                        {partner.name}
-                      </h3>
-                      <p className="text-xs font-mono text-[var(--mecf-muted)] mt-0.5">{partner.role}</p>
-                      <p className="text-sm text-[var(--mecf-muted)] mt-4 leading-relaxed">
-                        {partner.description}
-                      </p>
-                    </div>
-
-                    <div className="mt-6 pt-4 border-t border-[var(--mecf-border)]">
-                      <button
-                        type="button"
-                        onClick={() => setDrawerPartner(partner)}
-                        className="text-xs font-semibold text-[var(--mecf-ink)] hover:text-[var(--mecf-emerald)] inline-flex items-center gap-1 cursor-pointer"
-                      >
-                        <span>Inspect details &amp; scope</span>
-                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" />
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <PartnerDrawer
-        partner={drawerPartner}
-        onClose={() => setDrawerPartner(null)}
-        onEnquire={(note) => {
-          setDrawerPartner(null);
-          onEnquireWithNote(note);
-        }}
-      />
     </div>
   );
 }

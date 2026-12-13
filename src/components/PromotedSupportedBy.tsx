@@ -1,41 +1,60 @@
-import { INSTITUTIONAL_PROMOTERS } from '../data/konkData';
+import { INSTITUTIONAL_PROMOTERS, OPERATING_PARTNERS } from '../data/konkData';
 import { ResilientImage } from './ResilientImage';
+import { useStaggerReveal } from '../engine/reveal';
+
+type TrustEntry = {
+  key: string;
+  name: string;
+  role: string;
+  logo?: string;
+};
+
+const TRUST_ENTRIES: TrustEntry[] = [
+  ...INSTITUTIONAL_PROMOTERS.map((item) => ({
+    key: item.id,
+    name: item.name,
+    role: 'Institutional promoter',
+    logo: item.logo,
+  })),
+  ...OPERATING_PARTNERS.map((item) => ({
+    key: item.name,
+    name: item.name,
+    role: item.role,
+    logo: item.logo,
+  })),
+];
 
 export function PromotedSupportedBy() {
-  return (
-    <section aria-label="Promoted and supported by" className="w-full border-b border-rule bg-paper py-12">
-      <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="mb-7 flex items-center gap-4">
-          <p className="text-sm font-semibold text-ink whitespace-nowrap">Promoted and supported by</p>
-          <div className="h-px flex-1 bg-rule" aria-hidden="true" />
-        </div>
+  const rowRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]');
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {INSTITUTIONAL_PROMOTERS.map((item) => (
+  return (
+    <section
+      aria-label="Institutional and operating partners"
+      className="w-full border-b border-[var(--mecf-blueprint-border)] py-14"
+      style={{ backgroundColor: 'var(--mecf-blueprint-bg)' }}
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        <p className="font-mono text-xs text-[var(--mecf-emerald)]">Promoted and operated with</p>
+
+        <div
+          ref={rowRef}
+          className="mt-8 grid grid-cols-2 gap-px border border-[var(--mecf-blueprint-border)] bg-[var(--mecf-blueprint-border)] sm:grid-cols-3 lg:grid-cols-6"
+        >
+          {TRUST_ENTRIES.map((item) => (
             <div
-              key={item.id}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-card border border-rule bg-paper px-6 py-6 text-center transition-colors hover:bg-paper-2"
+              key={item.key}
+              data-reveal-item
+              className="flex flex-col items-center justify-center gap-3 bg-[var(--mecf-blueprint-bg)] px-4 py-7 text-center"
             >
-              <span
-                className="absolute inset-x-0 top-0 h-0.5 scale-x-0 bg-ink transition-transform duration-200 group-hover:scale-x-100"
-                aria-hidden="true"
-              />
-              <div className="mx-auto flex h-14 w-36 items-center justify-center">
+              <div className="flex h-10 w-full items-center justify-center">
                 <ResilientImage
                   src={item.logo}
                   alt={item.name}
-                  className="h-12 w-auto max-w-[9rem] object-contain"
+                  className="h-9 w-auto max-w-[7rem] object-contain"
                   fallbackTitle={item.name}
                 />
               </div>
-
-              <div className="my-4 h-px w-full bg-rule" aria-hidden="true" />
-
-              <div>
-                <h3 className="flex min-h-[2.75rem] items-center justify-center text-sm font-semibold leading-snug text-ink">
-                  {item.name}
-                </h3>
-              </div>
+              <p className="text-xs leading-snug text-[var(--mecf-chamber-muted)]">{item.role}</p>
             </div>
           ))}
         </div>
