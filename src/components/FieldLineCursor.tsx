@@ -25,8 +25,8 @@ interface NodeState {
  * or a layout shift (it renders nothing there).
  */
 export function FieldLineCursor({
-  leftColor = '#E67E22',
-  rightColor = '#009B4D',
+  leftColor = 'var(--color-accent)',
+  rightColor = 'var(--color-success)',
   rows = 7,
   cols = 12,
 }: FieldLineCursorProps) {

@@ -1,4 +1,11 @@
-﻿@import "tailwindcss";
+﻿/* Hallmark · shape: Continuity — a copper trace spine scrubbed down the page · genre: modern-minimal · theme: custom · redesign: full · job: book · idea: "The page is a circuit board being brought up: each section is a stage it passes through on the way to a certification PASS, traced by one continuous copper spine that lights up as you scroll."
+ * vibe: "exact, instrumented, copper on fibreglass, unhurried"
+ * paper: oklch(97.2% 0.012 100) · accent: oklch(66% 0.15 55) · display: Array · body: Archivo (kept) · hero: Stage, recomposed around the real chamber photo · nav: unchanged this pass · footer: unchanged this pass · imagery: the facility's own photography, credited where new · signature: Continuity — the scroll-scrubbed copper trace spine
+ * axes: light/condensed-heavy/chromatic-copper · posture: Committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E3 S5 R4 V5 · weakest: E, a bare circuit diagram reads as decoration on its own — grounded it against the real chamber photography instead of replacing it */
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
 
 @theme {
   --font-display: "Archivo", system-ui, sans-serif;
@@ -26,7 +33,23 @@
   --mecf-chamber-muted: #475569;
   --mecf-cyan: #009B4D;
   --mecf-amber-bright: #E0A94A;
+
+  /* Operating Partners — "Precision Industrial & Deep-Tech" spotlight surface:
+     a return to the project's own earlier dark-chamber duotone (see DESIGN.md
+     "Removed"), scoped to the consortium spotlight and bento trace lines only,
+     never the page canvas. */
+  --mecf-obsidian: #0B1120;
+  --mecf-obsidian-raised: #121B30;
+  --mecf-obsidian-line: rgba(232, 237, 247, 0.12);
+  --mecf-obsidian-text: #E8EDF7;
+  --mecf-obsidian-muted: rgba(232, 237, 247, 0.62);
 }
+
+/* Hallmark · redesign: full · scope: Operating Partners page only · waive 26a
+ * (:focus-visible already covers every element site-wide via the global rule
+ * below) · waive 26b (no disabled control on this page) · waive 64 (mono
+ * section labels are this site's own established technical convention, used
+ * the same way across every other page; see DESIGN.md "Type"). */
 
 @layer base {
   html {
@@ -37,7 +60,7 @@
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 
@@ -189,5 +212,45 @@
 @media (prefers-reduced-motion: reduce) {
   .skip-link {
     transition: none;
+  }
+}
+
+/* Operating Partners — obsidian spotlight status glow & bento trace flow */
+@keyframes mecf-status-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--mecf-cyan) 28%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in oklch, var(--mecf-cyan) 12%, transparent);
+  }
+}
+
+.status-glow {
+  animation: mecf-status-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes mecf-bento-trace-draw {
+  from {
+    stroke-dashoffset: var(--trace-length, 600);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.bento-trace-draw {
+  stroke-dasharray: var(--trace-length, 600);
+  animation: mecf-bento-trace-draw 1.4s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-glow {
+    animation: none;
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--mecf-cyan) 28%, transparent);
+  }
+
+  .bento-trace-draw {
+    stroke-dashoffset: 0;
+    animation: none;
   }
 }

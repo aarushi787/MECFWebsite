@@ -1187,7 +1187,7 @@ export const BOARD_JOURNEY: BoardStage[] = [
       { label: 'Climatic / IP', value: '-70°C to +180°C · IP68' },
       { label: 'Vibration', value: '3.5-Ton · 5–3000 Hz' },
     ],
-    accentColor: '#F08A6C',
+    accentColor: 'var(--color-accent)',
     badgeText: 'Stress Envelope',
   },
   {

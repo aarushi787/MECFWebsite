@@ -9,7 +9,7 @@ export function QualityBeyondSection({ onExploreFacilities }: QualityBeyondSecti
   return (
     <section
       aria-labelledby="bk-h"
-      className="relative min-h-[70vh] overflow-hidden bg-white py-24 md:py-28"
+      className="relative min-h-[70dvh] overflow-hidden bg-paper py-24 md:py-28"
     >
       {/* Full-bleed Shock & Vibration Lab Backdrop with Daylight Architectural Veil */}
       <div className="absolute inset-0">
@@ -20,11 +20,13 @@ export function QualityBeyondSection({ onExploreFacilities }: QualityBeyondSecti
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-white via-white/88 to-white/45"
+          className="absolute inset-0"
+          style={{ background: 'linear-gradient(to right, var(--color-paper), color-mix(in oklab, var(--color-paper) 88%, transparent), color-mix(in oklab, var(--color-paper) 45%, transparent))' }}
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-white/75"
+          className="absolute inset-0"
+          style={{ background: 'linear-gradient(to top, var(--color-paper), transparent, color-mix(in oklab, var(--color-paper) 75%, transparent))' }}
         />
       </div>
 
@@ -32,12 +34,12 @@ export function QualityBeyondSection({ onExploreFacilities }: QualityBeyondSecti
         <div className="max-w-2xl">
           <h2
             id="bk-h"
-            className="mt-4 font-display font-bold tracking-tight text-[#0F1E36] text-balance"
+            className="mt-4 font-display font-bold tracking-tight text-ink text-balance"
             style={{ fontSize: 'clamp(2.25rem, 4.5vw, 3.75rem)', lineHeight: 1.05 }}
           >
             Four floors of testing infrastructure under one roof
           </h2>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#667085] md:text-lg">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg">
             Approved under MeitY&rsquo;s Electronics Manufacturing Cluster (EMC) scheme, MCCIA
             Electronic Cluster Foundation (MECF) delivers NABL-accredited testing for Indian
             manufacturers, MSMEs, startups, and multinationals with pay-per-use flexibility and
@@ -47,9 +49,9 @@ export function QualityBeyondSection({ onExploreFacilities }: QualityBeyondSecti
             <button
               type="button"
               onClick={onExploreFacilities}
-              className="mt-8 inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#1E3A63] bg-[#1E3A63] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2B4A78] cursor-pointer"
+              className="mt-8 inline-flex min-h-[46px] items-center gap-2 rounded-card border border-ink bg-ink px-6 py-3 text-sm font-semibold text-paper transition-colors hover:bg-ink-2 cursor-pointer"
             >
-              Explore Facilities &rarr;
+              Explore facilities
             </button>
           )}
         </div>

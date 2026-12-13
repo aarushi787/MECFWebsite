@@ -83,11 +83,11 @@ function PcbTraceDivider() {
       aria-hidden="true"
       preserveAspectRatio="none"
     >
-      <path d="M0 10 H140 L155 2 H245 L260 10 H400" fill="none" stroke="#DCE3EC" strokeWidth="1.5" />
-      <path d="M0 10 H140" fill="none" stroke="#E67E22" strokeWidth="2" strokeLinecap="round" />
-      <path d="M260 10 H400" fill="none" stroke="#009B4D" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="140" cy="10" r="3" fill="#E67E22" />
-      <circle cx="260" cy="10" r="3" fill="#009B4D" />
+      <path d="M0 10 H140 L155 2 H245 L260 10 H400" fill="none" stroke="var(--color-rule)" strokeWidth="1.5" />
+      <path d="M0 10 H140" fill="none" stroke="var(--color-accent)" strokeWidth="2" strokeLinecap="round" />
+      <path d="M260 10 H400" fill="none" stroke="var(--color-success)" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="140" cy="10" r="3" fill="var(--color-accent)" />
+      <circle cx="260" cy="10" r="3" fill="var(--color-success)" />
     </svg>
   );
 }
@@ -115,20 +115,18 @@ export function FourTradesSection({ onEnquireTrade }: FourTradesSectionProps) {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <div>
-          <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#009B4D]">
-            Our Testing Partners
-          </span>
           <h2
             id="svc-h"
-            className="mt-3 font-display text-4xl font-bold tracking-tight text-[#0F1E36] md:text-5xl"
+            className="font-display text-4xl font-bold tracking-tight text-ink md:text-5xl"
             style={{ lineHeight: 0.98 }}
           >
             Integrated product testing
             <br />
             with our operating partners
           </h2>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#667085] md:text-base">
-            From rapid prototyping to global compliance — powered by world-class labs and expertise.
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted md:text-base">
+            From rapid prototyping to global compliance, powered by our three operating partners&rsquo;
+            labs and expertise.
           </p>
           <PcbTraceDivider />
         </div>
@@ -144,10 +142,10 @@ export function FourTradesSection({ onEnquireTrade }: FourTradesSectionProps) {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setActiveId(filter.vertical)}
-                className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 font-mono text-[11px] font-semibold transition-colors ${
+                className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
                   isActive
-                    ? 'border-[#1E3A63] bg-[#1E3A63] text-white'
-                    : 'border-[#DCE3EC] bg-white text-[#1E3A63] hover:border-[#1E3A63]'
+                    ? 'border-ink bg-ink text-white'
+                    : 'border-rule bg-paper text-ink hover:border-ink'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -160,23 +158,23 @@ export function FourTradesSection({ onEnquireTrade }: FourTradesSectionProps) {
         {/* Main Partner Showcase */}
         <div className="mt-10 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
           {/* Left: Partner Navigation */}
-          <ol className="flex gap-4 overflow-x-auto pb-2 lg:col-span-3 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-r lg:border-[#DCE3EC] lg:pb-0 lg:pr-5">
+          <ol className="flex gap-4 overflow-x-auto pb-2 lg:col-span-3 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-r lg:border-rule lg:pb-0 lg:pr-5">
             {TESTING_VERTICALS.map((vertical) => {
               const isSelected = vertical.id === activeId;
               const meta = NAV_META[vertical.id];
               return (
-                <li key={vertical.id} className="shrink-0 lg:shrink lg:border-b lg:border-[#DCE3EC] lg:last:border-b-0">
+                <li key={vertical.id} className="shrink-0 lg:shrink lg:border-b lg:border-rule lg:last:border-b-0">
                   <button
                     type="button"
                     aria-current={isSelected}
                     onClick={() => setActiveId(vertical.id)}
                     className={`group flex w-56 items-start gap-3 text-left lg:w-full lg:py-5 ${
-                      isSelected ? 'text-[#0F1E36]' : 'text-[#667085] hover:text-[#0F1E36]'
+                      isSelected ? 'text-ink' : 'text-muted hover:text-ink'
                     }`}
                   >
                     <span
                       className={`font-mono text-sm font-bold tabular-nums transition-colors ${
-                        isSelected ? 'text-[#E67E22]' : 'text-[#9AA5B5]'
+                        isSelected ? 'text-accent-ink' : 'text-muted'
                       }`}
                     >
                       {vertical.index}
@@ -185,11 +183,11 @@ export function FourTradesSection({ onEnquireTrade }: FourTradesSectionProps) {
                       <span className="block text-sm font-semibold leading-snug">
                         {meta.partnerName}
                       </span>
-                      <span className="mt-0.5 block text-xs text-[#667085]">{meta.focus}</span>
+                      <span className="mt-0.5 block text-xs text-muted">{meta.focus}</span>
                     </span>
                     <span
                       className={`mt-0.5 hidden h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors lg:flex ${
-                        isSelected ? 'border-[#E67E22] bg-[#E67E22] text-white' : 'border-[#DCE3EC] text-[#9AA5B5]'
+                        isSelected ? 'border-accent bg-accent text-white' : 'border-rule text-muted'
                       }`}
                     >
                       <ChevronRight className="h-3 w-3" />
@@ -202,21 +200,21 @@ export function FourTradesSection({ onEnquireTrade }: FourTradesSectionProps) {
 
           {/* Centre: Large Laboratory Image */}
           <div className="relative lg:col-span-5">
-            <figure className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#0F1E36]">
+            <figure className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-ink">
               <ResilientImage
                 src={activeVertical.image}
                 alt={activeVertical.imageAlt}
-                className="h-full w-full object-cover transition-opacity duration-300"
+                className="h-full w-full object-cover"
                 fallbackTitle={activeVertical.title}
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
-                <span className="font-mono text-[11px] font-medium text-white/90">
-                  {activeVertical.index} · {activeMeta.partnerName} — {activeVertical.title}
+                <span className="text-xs font-medium text-white/90">
+                  {activeMeta.partnerName}, {activeVertical.title}
                 </span>
               </div>
             </figure>
             <div className="mt-3 flex items-center justify-between">
-              <span className="text-xs text-[#667085]">
+              <span className="text-xs text-muted">
                 Viewing {activeIndex + 1} of {TESTING_VERTICALS.length}
               </span>
               <div className="flex gap-2">
@@ -224,7 +222,7 @@ export function FourTradesSection({ onEnquireTrade }: FourTradesSectionProps) {
                   type="button"
                   aria-label="Previous partner"
                   onClick={() => stepVertical(-1)}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DCE3EC] text-[#1E3A63] transition-colors hover:border-[#1E3A63]"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-rule text-ink transition-colors hover:border-ink"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -232,7 +230,7 @@ export function FourTradesSection({ onEnquireTrade }: FourTradesSectionProps) {
                   type="button"
                   aria-label="Next partner"
                   onClick={() => stepVertical(1)}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DCE3EC] text-[#1E3A63] transition-colors hover:border-[#1E3A63]"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-rule text-ink transition-colors hover:border-ink"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -241,24 +239,24 @@ export function FourTradesSection({ onEnquireTrade }: FourTradesSectionProps) {
           </div>
 
           {/* Right: Partner Information */}
-          <div className="flex flex-col justify-between rounded-xl border border-[#DCE3EC] bg-white p-6 lg:col-span-4">
+          <div className="flex flex-col justify-between rounded-xl border border-rule bg-paper p-6 lg:col-span-4">
             <div>
               <img src={activeMeta.logo} alt={activeMeta.partnerName} className="h-7 w-auto object-contain" />
-              <h3 className="mt-4 font-display text-xl font-bold text-[#0F1E36]">{activeVertical.title}</h3>
-              <p className="mt-1 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#667085]">
+              <h3 className="mt-4 font-display text-xl font-bold text-ink">{activeVertical.title}</h3>
+              <p className="mt-1 text-xs font-medium text-muted">
                 {activeVertical.partner}
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-[#667085]">{activeVertical.blurb}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{activeVertical.blurb}</p>
 
-              <dl className="mt-5 space-y-3 border-t border-[#DCE3EC] pt-4">
+              <dl className="mt-5 space-y-3 border-t border-rule pt-4">
                 {SPEC_HIGHLIGHTS[activeVertical.id].map((spec) => {
                   const Icon = spec.icon;
                   return (
                     <div key={spec.label} className="flex items-center gap-3">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F7F9FC] text-[#1E3A63]">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-paper-2 text-ink-2">
                         <Icon className="h-4 w-4" />
                       </span>
-                      <dd className="text-sm font-medium text-[#0F1E36]">{spec.label}</dd>
+                      <dd className="text-sm font-medium text-ink">{spec.label}</dd>
                     </div>
                   );
                 })}
@@ -268,9 +266,9 @@ export function FourTradesSection({ onEnquireTrade }: FourTradesSectionProps) {
             <button
               type="button"
               onClick={() => onEnquireTrade(activeVertical.title)}
-              className="mt-6 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#1E3A63] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#132642]"
+              className="mt-6 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:opacity-90"
             >
-              Book Facility
+              Book facility
               <ArrowUpRight className="h-4 w-4" />
             </button>
           </div>
@@ -287,7 +285,7 @@ export function FourTradesSection({ onEnquireTrade }: FourTradesSectionProps) {
                 key={id}
                 type="button"
                 onClick={() => setActiveId(id)}
-                className="group flex flex-col overflow-hidden rounded-xl border border-[#DCE3EC] bg-white text-left transition-shadow hover:shadow-md"
+                className="group flex flex-col overflow-hidden rounded-xl border border-rule bg-paper text-left transition-shadow hover:shadow-card"
               >
                 <figure className="aspect-[4/3] w-full overflow-hidden">
                   <ResilientImage
@@ -298,44 +296,44 @@ export function FourTradesSection({ onEnquireTrade }: FourTradesSectionProps) {
                   />
                 </figure>
                 <div className="flex flex-1 flex-col p-4">
-                  <span className="text-sm font-semibold text-[#0F1E36]">{meta.partnerName}</span>
-                  <span className="mt-1 text-xs leading-relaxed text-[#667085]">{vertical.blurb}</span>
+                  <span className="text-sm font-semibold text-ink">{meta.partnerName}</span>
+                  <span className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">{vertical.blurb}</span>
                   <div className="mt-3 flex items-center justify-between">
-                    <span className="rounded-full bg-[#F7F9FC] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#1E3A63]">
+                    <span className="rounded-pill bg-paper-2 px-2.5 py-1 text-[11px] font-semibold text-ink-2">
                       {BENTO_PILLS[id]}
                     </span>
-                    <ArrowUpRight className="h-4 w-4 text-[#9AA5B5] transition-colors group-hover:text-[#1E3A63]" />
+                    <ArrowUpRight className="h-4 w-4 text-muted transition-colors group-hover:text-ink" />
                   </div>
                 </div>
               </button>
             );
           })}
 
-          <div className="flex flex-col justify-center rounded-xl border border-[#1E3A63]/15 bg-[#F7F9FC] p-5">
+          <div className="flex flex-col justify-center rounded-xl border border-rule bg-paper-2 p-5">
             <svg viewBox="0 0 64 32" className="h-8 w-16" aria-hidden="true">
-              <path d="M4 20 L18 20 L24 14" fill="none" stroke="#E67E22" strokeWidth="2.5" strokeLinecap="round" />
-              <path d="M60 20 L46 20 L40 14" fill="none" stroke="#009B4D" strokeWidth="2.5" strokeLinecap="round" />
-              <path d="M24 14 L28 18 L32 14 L36 18 L40 14" fill="none" stroke="#1E3A63" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M4 20 L18 20 L24 14" fill="none" stroke="var(--color-accent)" strokeWidth="2.5" strokeLinecap="round" />
+              <path d="M60 20 L46 20 L40 14" fill="none" stroke="var(--color-success)" strokeWidth="2.5" strokeLinecap="round" />
+              <path d="M24 14 L28 18 L32 14 L36 18 L40 14" fill="none" stroke="var(--color-ink-2)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            <h4 className="mt-3 font-display text-base font-bold text-[#0F1E36]">
-              Your One-Stop Testing Partner
+            <h4 className="mt-3 font-display text-base font-bold text-ink">
+              Your one-stop testing partner
             </h4>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#667085]">
+            <p className="mt-1.5 text-xs leading-relaxed text-muted">
               Collaborating with global partners to bring your ideas to market with confidence.
             </p>
           </div>
         </div>
 
         {/* Interactive Technical Specifications Preview */}
-        <div className="mt-16 border border-[#DCE3EC] bg-[#FFFFFF] p-6 md:p-8">
-          <div className="flex flex-col justify-between gap-4 border-b border-[#DCE3EC] pb-5 lg:flex-row lg:items-center">
+        <div className="mt-16 border-t border-rule pt-10">
+          <div className="flex flex-col justify-between gap-4 pb-5 lg:flex-row lg:items-center">
             <div>
-              <div className="flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-[#667085]">
+              <div className="flex items-center gap-2 text-xs font-medium text-muted">
                 <Sliders className="h-3.5 w-3.5" />
-                <span>Technical Specifications</span>
+                <span>Technical specifications</span>
               </div>
-              <p className="mt-1.5 font-display text-xl font-semibold text-[#0F1E36]">
-                Chamber capability at one view.
+              <p className="mt-1.5 font-display text-xl font-semibold text-ink">
+                Chamber capability at one view
               </p>
             </div>
 
@@ -347,15 +345,15 @@ export function FourTradesSection({ onEnquireTrade }: FourTradesSectionProps) {
                     key={chamber.id}
                     type="button"
                     onClick={() => setSelectedChamberId(chamber.id)}
-                    className={`relative min-h-[38px] rounded-lg border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                    className={`relative min-h-[38px] rounded-lg border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                       active
-                        ? 'border-[#1E3A63] bg-[#1E3A63] text-white font-semibold shadow-sm'
-                        : 'border-[#DCE3EC] bg-white text-[#0F1E36] hover:border-[#1E3A63]'
+                        ? 'border-ink bg-ink text-white font-semibold'
+                        : 'border-rule bg-paper text-ink hover:border-ink'
                     }`}
                   >
                     {chamber.name}
                     {active && (
-                      <span className="absolute inset-x-3 -bottom-[7px] h-0.5 rounded-full bg-[#E67E22]" aria-hidden="true" />
+                      <span className="absolute inset-x-3 -bottom-[7px] h-0.5 rounded-full bg-accent" aria-hidden="true" />
                     )}
                   </button>
                 );
@@ -364,56 +362,47 @@ export function FourTradesSection({ onEnquireTrade }: FourTradesSectionProps) {
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="border-l-4 border-[#E67E22] bg-white p-4 shadow-sm">
-              <div className="flex items-center gap-2 text-[#E67E22]">
+            <div className="rounded-card border border-rule bg-paper p-4">
+              <div className="flex items-center gap-2 text-ink-2">
                 <Radio className="h-4 w-4" />
-                <p className="text-[11px] font-semibold uppercase tracking-wider">
-                  {activeChamber.rangeLabel}
-                </p>
+                <p className="text-xs font-semibold">{activeChamber.rangeLabel}</p>
               </div>
-              <p className="mt-2 font-mono text-xl font-medium tabular-nums text-[#0F1E36]">
+              <p className="mt-2 font-mono text-xl font-medium tabular-nums text-accent-ink">
                 {activeChamber.rangeValue}
               </p>
-              <p className="mt-1 font-mono text-xs text-[#667085]">NABL Accredited</p>
+              <p className="mt-1 text-xs text-muted">NABL accredited</p>
             </div>
 
-            <div className="border-l-4 border-[#009B4D] bg-white p-4 shadow-sm">
-              <div className="flex items-center gap-2 text-[#009B4D]">
+            <div className="rounded-card border border-rule bg-paper p-4">
+              <div className="flex items-center gap-2 text-ink-2">
                 <Layers className="h-4 w-4" />
-                <p className="text-[11px] font-semibold uppercase tracking-wider">Standards</p>
+                <p className="text-xs font-semibold">Standards</p>
               </div>
-              <p className="mt-2 font-mono text-sm font-medium text-[#0F1E36]">
-                {activeChamber.standards}
-              </p>
-              <ul className="mt-1 flex items-center text-xs text-[#667085]">
+              <p className="mt-2 font-mono text-sm font-medium text-ink">{activeChamber.standards}</p>
+              <ul className="mt-1 flex items-center text-xs text-muted">
                 {['BIS', 'CE', 'FCC'].map((cert, idx) => (
-                  <li
-                    key={cert}
-                    className={idx > 0 ? 'ml-2 border-l border-[#DCE3EC] pl-2' : ''}
-                  >
+                  <li key={cert} className={idx > 0 ? 'ml-2 border-l border-rule pl-2' : ''}>
                     {cert}
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="border-l-4 border-[#1E3A63] bg-white p-4 shadow-sm">
-              <div className="flex items-center gap-2 text-[#1E3A63]">
+            <div className="rounded-card border border-rule bg-paper p-4">
+              <div className="flex items-center gap-2 text-ink-2">
                 <Calendar className="h-4 w-4" />
-                <p className="text-[11px] font-semibold uppercase tracking-wider">Scheduling</p>
+                <p className="text-xs font-semibold">Scheduling</p>
               </div>
-              <p className="mt-2 font-display text-sm font-semibold text-[#0F1E36]">
-                {activeChamber.turnaround}
-              </p>
-              <p className="mt-1 text-xs text-[#667085]">Pay-Per-Use</p>
+              <p className="mt-2 font-display text-sm font-semibold text-ink">{activeChamber.turnaround}</p>
+              <p className="mt-1 text-xs text-muted">Pay-per-use</p>
             </div>
 
-            <div className="border-l-4 border-[#009B4D] bg-white p-4 shadow-sm">
-              <div className="flex items-center gap-2 text-[#009B4D]">
+            <div className="rounded-card border border-rule bg-paper p-4">
+              <div className="flex items-center gap-2 text-ink-2">
                 <ShieldCheck className="h-4 w-4" />
-                <p className="text-[11px] font-semibold uppercase tracking-wider">Chamber Scope</p>
+                <p className="text-xs font-semibold">Chamber scope</p>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-[#667085]">{activeChamber.description}</p>
+              <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted">{activeChamber.description}</p>
             </div>
           </div>
 
