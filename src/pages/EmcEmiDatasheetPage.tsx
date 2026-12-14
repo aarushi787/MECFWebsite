@@ -66,7 +66,7 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps) {
   return (
     <div className="pb-16 bg-white text-[var(--mecf-ink)]">
       {/* Light architectural header / datasheet title */}
-      <section className="blueprint-grid bg-[var(--mecf-blueprint-bg)] border-b border-[var(--mecf-blueprint-line)] py-14 md:py-20">
+      <section className="bg-[var(--mecf-blueprint-bg)] border-b border-[var(--mecf-blueprint-line)] py-14 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <p className="font-mono text-xs text-[var(--mecf-blueprint-active)]">
             MECF-CFC / DS-04 &middot; EMC / EMI laboratory

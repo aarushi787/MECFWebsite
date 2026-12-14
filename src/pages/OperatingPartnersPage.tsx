@@ -136,7 +136,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
       </section>
 
       {/* Operating framework strip — light "Editorial Precision & Architectural Blueprint" */}
-      <section className="blueprint-grid py-16 md:py-20 bg-[var(--mecf-blueprint-bg)] border-b border-[var(--mecf-blueprint-line)]">
+      <section className="py-16 md:py-20 bg-[var(--mecf-blueprint-bg)] border-b border-[var(--mecf-blueprint-line)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <span className="text-xs text-[var(--mecf-muted)]">
             A unique operating framework

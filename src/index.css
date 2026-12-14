@@ -61,12 +61,6 @@
   --mecf-blueprint-warm: #F5F3EA;
 }
 
-.blueprint-grid {
-  background-image:
-    linear-gradient(to right, var(--mecf-blueprint-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--mecf-blueprint-line) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
 .corner-cut {
   clip-path: polygon(0 4px, 4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%);
 }

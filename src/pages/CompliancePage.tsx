@@ -176,7 +176,7 @@ export function CompliancePage({ onNavigate, onEnquireWithNote }: CompliancePage
   return (
     <div className="pb-16">
       {/* Light architectural header */}
-      <section className="blueprint-grid bg-[var(--mecf-blueprint-bg)] border-b border-[var(--mecf-blueprint-line)] py-16 md:py-20">
+      <section className="bg-[var(--mecf-blueprint-bg)] border-b border-[var(--mecf-blueprint-line)] py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <span className="font-mono text-xs text-[var(--mecf-blueprint-active)]">MECF / Regulatory scope</span>
           <h1

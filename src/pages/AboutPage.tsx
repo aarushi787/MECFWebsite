@@ -27,7 +27,7 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
   return (
     <div className="pb-16">
       {/* Section 01: Institutional hero & mandate */}
-      <section className="blueprint-grid bg-[var(--mecf-blueprint-bg)] border-b border-[var(--mecf-blueprint-line)] py-16 md:py-20">
+      <section className="bg-[var(--mecf-blueprint-bg)] border-b border-[var(--mecf-blueprint-line)] py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-7 space-y-6">
