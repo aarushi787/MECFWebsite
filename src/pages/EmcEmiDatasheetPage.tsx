@@ -196,7 +196,7 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps) {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search standards (e.g. CISPR 32)"
                 aria-label="Search standards"
-                className="w-full rounded-lg border border-[var(--mecf-blueprint-border)] bg-[var(--mecf-blueprint-bg)] py-2 pl-9 pr-3 text-xs text-[var(--mecf-ink)] outline-none focus-visible:border-[var(--mecf-blueprint-active)]"
+                className="w-full border border-[var(--mecf-blueprint-border)] bg-[var(--mecf-blueprint-bg)] py-2 pl-9 pr-3 text-xs text-[var(--mecf-ink)] outline-none focus-visible:border-[var(--mecf-blueprint-active)]"
               />
             </div>
           </div>
@@ -209,13 +209,13 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps) {
                 type="button"
                 onClick={() => setFamilyFilter(fam)}
                 aria-pressed={familyFilter === fam}
-                className={`rounded-md border px-3 py-1.5 font-mono text-xs transition-colors cursor-pointer ${
+                className={`rounded-lg border px-3 py-1.5 font-mono text-xs transition-colors cursor-pointer ${
                   familyFilter === fam
                     ? 'border-[var(--mecf-blueprint-active)] bg-[var(--mecf-blueprint-active)] text-white font-semibold'
                     : 'border-[var(--mecf-blueprint-border)] bg-white text-[var(--mecf-muted)] hover:border-[var(--mecf-blueprint-active)]'
                 }`}
               >
-                {fam === 'ALL' ? 'All Families' : fam}
+                {fam === 'ALL' ? 'All families' : fam}
               </button>
             ))}
           </div>
