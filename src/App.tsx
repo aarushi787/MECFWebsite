@@ -14,6 +14,9 @@ import { resetScroll, refreshScroll } from './engine/scroll';
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const OriginPage = lazy(() => import('./pages/OriginPage').then((m) => ({ default: m.OriginPage })));
 const ServicesPage = lazy(() => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })));
+const TestPlannerPage = lazy(() =>
+  import('./pages/TestPlannerPage').then((m) => ({ default: m.TestPlannerPage }))
+);
 const OperatingPartnersPage = lazy(() =>
   import('./pages/OperatingPartnersPage').then((m) => ({ default: m.OperatingPartnersPage }))
 );
@@ -41,6 +44,7 @@ export default function App() {
         'about',
         'origin',
         'services',
+        'test-planner',
         'operating-partners',
         'compliance',
         'contact',
@@ -62,6 +66,7 @@ export default function App() {
       'about',
       'origin',
       'services',
+      'test-planner',
       'operating-partners',
       'compliance',
       'contact',
@@ -109,6 +114,9 @@ export default function App() {
           {currentPage === 'origin' && <OriginPage onNavigate={navigateTo} />}
           {currentPage === 'services' && (
             <ServicesPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
+          )}
+          {currentPage === 'test-planner' && (
+            <TestPlannerPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
           )}
           {currentPage === 'operating-partners' && (
             <OperatingPartnersPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />

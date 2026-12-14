@@ -37,6 +37,7 @@ export type PageId =
   | 'about'
   | 'origin'
   | 'services'
+  | 'test-planner'
   | 'operating-partners'
   | 'compliance'
   | 'contact'
@@ -44,8 +45,10 @@ export type PageId =
 
 export const NAV_PAGES: { id: PageId; label: string }[] = [
   { id: 'services', label: 'Services' },
+  { id: 'test-planner', label: 'Test planner' },
   { id: 'compliance', label: 'Standards' },
   { id: 'about', label: 'About' },
+  { id: 'origin', label: 'Origin' },
   { id: 'operating-partners', label: 'Partners' },
 ];
 
