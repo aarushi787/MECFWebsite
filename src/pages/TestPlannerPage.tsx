@@ -159,7 +159,7 @@ export function TestPlannerPage({ onNavigate, onEnquireWithNote }: TestPlannerPa
                         setSectorId(s.id);
                         setStep(1);
                       }}
-                      className="text-left border border-[var(--mecf-blueprint-border)] bg-white p-4 transition-colors hover:border-[var(--mecf-blueprint-active)] cursor-pointer"
+                      className="card-interactive text-left border border-[var(--mecf-blueprint-border)] bg-white p-4 hover:border-[var(--mecf-blueprint-active)] cursor-pointer"
                     >
                       <span className="font-mono text-[10px] text-[var(--mecf-muted)]">{s.index}</span>
                       <p className="mt-1 font-display text-sm font-bold text-[var(--mecf-ink)] leading-snug">
@@ -195,7 +195,7 @@ export function TestPlannerPage({ onNavigate, onEnquireWithNote }: TestPlannerPa
                         setStageId(prompt.id);
                         setStep(2);
                       }}
-                      className="text-left border bg-white p-5 transition-colors cursor-pointer"
+                      className="card-interactive text-left border bg-white p-5 cursor-pointer"
                       style={{ borderColor: 'var(--mecf-blueprint-border)' }}
                       onMouseEnter={(e) => (e.currentTarget.style.borderColor = STAGE_ACCENT[prompt.id])}
                       onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'var(--mecf-blueprint-border)')}
@@ -233,7 +233,7 @@ export function TestPlannerPage({ onNavigate, onEnquireWithNote }: TestPlannerPa
                         setTimeline(t.id);
                         setStep(3);
                       }}
-                      className="border border-[var(--mecf-blueprint-border)] bg-white px-5 py-4 text-sm font-semibold text-[var(--mecf-ink)] transition-colors hover:border-[var(--mecf-blueprint-active)] cursor-pointer"
+                      className="card-interactive border border-[var(--mecf-blueprint-border)] bg-white px-5 py-4 text-sm font-semibold text-[var(--mecf-ink)] hover:border-[var(--mecf-blueprint-active)] cursor-pointer"
                     >
                       {t.label}
                     </button>

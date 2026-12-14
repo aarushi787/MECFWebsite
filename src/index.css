@@ -110,6 +110,29 @@
   }
 }
 
+/* Interactive-card hover language. Reserved for cards that are genuinely
+ * clickable (a choice that advances a flow or navigates), to distinguish
+ * them from purely informational cards, which keep the plain border-colour
+ * hover used sitewide. A lift + soft shadow reads as "pick me", not "look
+ * at me". */
+.card-interactive {
+  transition:
+    border-color 150ms ease-out,
+    transform 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+
+.card-interactive:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px -14px rgba(11, 22, 44, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-interactive:hover {
+    transform: none;
+  }
+}
+
 /* Hallmark · redesign: full · scope: Operating Partners, Home pages · waive 26a
  * (:focus-visible already covers every element site-wide via the global rule
  * below) · waive 26b (no disabled control on these pages).
