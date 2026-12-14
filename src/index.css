@@ -88,6 +88,28 @@
   opacity: 0.55;
 }
 
+/* Home hero: a slow, near-imperceptible Ken Burns drift on the chamber photo so
+ * the hero reads as a live facility rather than a static photograph pasted
+ * behind text. Disabled entirely under prefers-reduced-motion. */
+@keyframes mecf-hero-ken-burns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.04);
+  }
+}
+
+.hero-ken-burns {
+  animation: mecf-hero-ken-burns 20s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ken-burns {
+    animation: none;
+  }
+}
+
 /* Hallmark · redesign: full · scope: Operating Partners, Home pages · waive 26a
  * (:focus-visible already covers every element site-wide via the global rule
  * below) · waive 26b (no disabled control on these pages).
