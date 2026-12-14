@@ -94,27 +94,27 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div ref={statsRef} className="grid grid-cols-2 lg:grid-cols-4 gap-5">
             <div data-reveal-item className="bg-white border border-[var(--mecf-blueprint-border)] p-6 transition-colors hover:border-[var(--mecf-blueprint-active)]">
-              <span className="font-mono text-xs text-[var(--mecf-muted)] block">MeitY Grant-in-Aid</span>
+              <span className="font-mono text-xs text-[var(--mecf-muted)] block">MeitY grant-in-aid</span>
               <span className="font-display text-3xl font-bold text-[var(--mecf-ink)] mt-2 block">₹50.0 Cr</span>
-              <p className="text-xs text-[var(--mecf-muted)] mt-1">Direct Central Grant (74.6%)</p>
+              <p className="text-xs text-[var(--mecf-muted)] mt-1">Direct central grant (74.6%)</p>
             </div>
 
             <div data-reveal-item className="bg-white border border-[var(--mecf-blueprint-border)] p-6 transition-colors hover:border-[var(--mecf-blueprint-active)]">
-              <span className="font-mono text-xs text-[var(--mecf-muted)] block">Maharashtra State Govt</span>
+              <span className="font-mono text-xs text-[var(--mecf-muted)] block">Maharashtra state government</span>
               <span className="font-display text-3xl font-bold text-[var(--mecf-ink)] mt-2 block">₹6.70 Cr</span>
-              <p className="text-xs text-[var(--mecf-muted)] mt-1">State Electronics Policy (10.0%)</p>
+              <p className="text-xs text-[var(--mecf-muted)] mt-1">State electronics policy (10.0%)</p>
             </div>
 
             <div data-reveal-item className="bg-white border border-[var(--mecf-blueprint-border)] p-6 transition-colors hover:border-[var(--mecf-blueprint-active)]">
               <span className="font-mono text-xs text-[var(--mecf-muted)] block">Industry &amp; MCCIA</span>
               <span className="font-display text-3xl font-bold text-[var(--mecf-ink)] mt-2 block">₹10.30 Cr</span>
-              <p className="text-xs text-[var(--mecf-muted)] mt-1">+ 2,500 sq. m. Prime Land</p>
+              <p className="text-xs text-[var(--mecf-muted)] mt-1">+ 2,500 sq. m. prime land</p>
             </div>
 
             <div data-reveal-item className="border border-[var(--mecf-blueprint-active)] bg-white p-6 transition-colors">
-              <span className="font-mono text-xs text-[var(--mecf-muted)] block">Operational Asset Base</span>
+              <span className="font-mono text-xs text-[var(--mecf-muted)] block">Operational asset base</span>
               <span className="font-display text-3xl font-bold text-[var(--mecf-blueprint-active)] mt-2 block">₹71.0 Cr</span>
-              <p className="text-xs text-[var(--mecf-muted)] mt-1">World-Class Testing CFC</p>
+              <p className="text-xs text-[var(--mecf-muted)] mt-1">World-class testing CFC</p>
             </div>
           </div>
         </div>

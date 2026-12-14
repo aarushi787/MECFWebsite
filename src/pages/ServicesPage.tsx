@@ -62,7 +62,7 @@ function StageSignature({ id }: { id: TestingVertical['id'] }) {
       <div className="mt-3 max-w-[220px]">
         <div
           className="h-1.5 w-full rounded-full"
-          style={{ background: 'linear-gradient(to right, #3B6FA6, var(--mecf-blueprint-border) 45%, var(--mecf-amber))' }}
+          style={{ background: 'linear-gradient(to right, var(--mecf-cold), var(--mecf-blueprint-border) 45%, var(--mecf-amber))' }}
         />
         <div className="mt-1 flex items-center justify-between font-mono text-[10px] text-[var(--mecf-muted)]">
           <span>-70&deg;C</span>

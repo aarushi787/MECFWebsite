@@ -98,7 +98,7 @@ export default function App() {
 
       <Navbar currentPage={currentPage} onNavigate={navigateTo} />
 
-      <main id="main" tabIndex={-1} className="flex-grow outline-none">
+      <main id="main" tabIndex={-1} className="flex-grow">
         <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
           {currentPage === 'home' && (
             <HomePage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />

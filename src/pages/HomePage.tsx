@@ -75,6 +75,18 @@ const JOURNEY_META: Record<
   },
 };
 
+// One accent per stage, drawn from the site's own established tokens (the same
+// amber/cold-blue/amber-bright already used for these verticals' material
+// signatures on the Services page) so the journey reads as five distinct stages
+// instead of one repeated green, without inventing a new palette.
+const STAGE_ACCENT: Record<(typeof TESTING_VERTICALS)[number]['id'] | 'outcome', string> = {
+  simulation: 'var(--mecf-amber)',
+  measurement: 'var(--mecf-cyan)',
+  safety: 'var(--mecf-cold)',
+  emc: 'var(--mecf-amber-bright)',
+  outcome: 'var(--mecf-cyan)',
+};
+
 const JOURNEY_OUTCOME_STEP = {
   tag: 'Certified Pass',
   stageLabel: 'Step 05 · Global market access',
@@ -189,6 +201,7 @@ export function HomePage({ onNavigate, onEnquireWithNote }: HomePageProps) {
 
   const journeySteps = [
     ...lifecycleVerticals.map((v, idx) => ({
+      id: v.id as (typeof TESTING_VERTICALS)[number]['id'] | 'outcome',
       stageLabel: `Step 0${idx + 1} · ${v.title}`,
       title: v.title,
       partner: v.partner,
@@ -201,6 +214,7 @@ export function HomePage({ onNavigate, onEnquireWithNote }: HomePageProps) {
       onAction: () => onEnquireWithNote(JOURNEY_META[v.id].note),
     })),
     {
+      id: 'outcome' as (typeof TESTING_VERTICALS)[number]['id'] | 'outcome',
       ...JOURNEY_OUTCOME_STEP,
       onAction: () => onNavigate('compliance'),
     },
@@ -364,16 +378,27 @@ export function HomePage({ onNavigate, onEnquireWithNote }: HomePageProps) {
           <div ref={lifecycleRef} className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Sticky stage visual */}
             <div data-reveal-item className="lg:col-span-5 lg:sticky lg:top-28 h-max">
-              <div className="border border-[var(--mecf-cyan)]/35 bg-white p-5">
+              <div
+                className="border bg-white p-5 transition-colors duration-200"
+                style={{ borderColor: `color-mix(in srgb, ${STAGE_ACCENT[activeJourneyStep.id]} 35%, transparent)` }}
+              >
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-2 font-mono text-[11px] text-[var(--mecf-ink)]">
                     <span
                       aria-hidden="true"
-                      className="h-2 w-2 rounded-full bg-[var(--mecf-cyan)] motion-safe:animate-pulse motion-reduce:animate-none"
+                      className="h-2 w-2 rounded-full motion-safe:animate-pulse motion-reduce:animate-none"
+                      style={{ backgroundColor: STAGE_ACCENT[activeJourneyStep.id] }}
                     />
                     Stage {String(journeyStep + 1).padStart(2, '0')} / 05
                   </span>
-                  <span className="rounded-full border border-[var(--mecf-cyan)]/40 bg-[var(--mecf-cyan)]/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-[var(--mecf-cyan)]">
+                  <span
+                    className="rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold transition-colors duration-200"
+                    style={{
+                      borderColor: `color-mix(in srgb, ${STAGE_ACCENT[activeJourneyStep.id]} 40%, transparent)`,
+                      backgroundColor: `color-mix(in srgb, ${STAGE_ACCENT[activeJourneyStep.id]} 10%, transparent)`,
+                      color: STAGE_ACCENT[activeJourneyStep.id],
+                    }}
+                  >
                     {activeJourneyStep.tag}
                   </span>
                 </div>
@@ -408,16 +433,15 @@ export function HomePage({ onNavigate, onEnquireWithNote }: HomePageProps) {
                       className="group flex flex-col items-center gap-1.5 cursor-pointer"
                     >
                       <span
-                        className={`h-2 w-2 rounded-full transition-colors duration-200 ${
-                          journeyStep === idx
-                            ? 'bg-[var(--mecf-cyan)]'
-                            : 'bg-[var(--mecf-blueprint-border)] group-hover:bg-[var(--mecf-cyan)]/50'
-                        }`}
+                        className="h-2 w-2 rounded-full transition-colors duration-200"
+                        style={{
+                          backgroundColor:
+                            journeyStep === idx ? STAGE_ACCENT[step.id] : 'var(--mecf-blueprint-border)',
+                        }}
                       />
                       <span
-                        className={`font-mono text-[10px] ${
-                          journeyStep === idx ? 'text-[var(--mecf-cyan)]' : 'text-[var(--mecf-muted)]'
-                        }`}
+                        className="font-mono text-[10px] transition-colors duration-200"
+                        style={{ color: journeyStep === idx ? STAGE_ACCENT[step.id] : 'var(--mecf-muted)' }}
                       >
                         {String(idx + 1).padStart(2, '0')}
                       </span>
@@ -436,12 +460,15 @@ export function HomePage({ onNavigate, onEnquireWithNote }: HomePageProps) {
                     journeyCardRefs.current[idx] = el;
                   }}
                   data-reveal-item
-                  className={`border bg-white p-6 md:p-7 flex flex-col transition-colors duration-200 ${
-                    journeyStep === idx ? 'border-[var(--mecf-cyan)]' : 'border-[var(--mecf-blueprint-border)]'
-                  }`}
+                  className="border bg-white p-6 md:p-7 flex flex-col transition-colors duration-200"
+                  style={{
+                    borderColor: journeyStep === idx ? STAGE_ACCENT[step.id] : 'var(--mecf-blueprint-border)',
+                  }}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] text-[var(--mecf-cyan)]">{step.stageLabel}</span>
+                    <span className="font-mono text-[11px]" style={{ color: STAGE_ACCENT[step.id] }}>
+                      {step.stageLabel}
+                    </span>
                     <span className="rounded-full border border-[var(--mecf-blueprint-border)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--mecf-muted)]">
                       {step.partner}
                     </span>
@@ -469,7 +496,8 @@ export function HomePage({ onNavigate, onEnquireWithNote }: HomePageProps) {
                   <button
                     type="button"
                     onClick={step.onAction}
-                    className="group mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--mecf-cyan)] cursor-pointer self-start"
+                    className="group mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-semibold cursor-pointer self-start"
+                    style={{ color: STAGE_ACCENT[step.id] }}
                   >
                     <span>{step.ctaLabel}</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" />
@@ -556,15 +584,20 @@ export function HomePage({ onNavigate, onEnquireWithNote }: HomePageProps) {
           <div ref={consortiumRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
             {PARTNER_PROFILES.map((partner) => {
               const logo = PARTNER_LOGOS[partner.id];
+              const isCompactLogo = partner.id === 'tuv' || partner.id === 'cyronics' || partner.id === '3d-eng';
               return (
                 <div
                   key={partner.id}
                   data-reveal-item
-                  className="bg-white border border-[var(--mecf-blueprint-border)] p-8 flex flex-col items-center text-center transition-colors duration-200 hover:border-[var(--mecf-blueprint-active)]"
+                  className="rounded-xl bg-white border border-[var(--mecf-blueprint-border)] p-8 flex flex-col items-center text-center transition-colors duration-200 hover:border-[var(--mecf-blueprint-active)]"
                 >
                   {logo && (
-                    <div className="h-20 flex items-center justify-center">
-                      <img src={logo} alt={partner.name} className="max-h-16 w-auto object-contain" />
+                    <div className="h-24 flex items-center justify-center">
+                      <img
+                        src={logo}
+                        alt={partner.name}
+                        className={`w-auto object-contain ${isCompactLogo ? 'max-h-24' : 'max-h-16'}`}
+                      />
                     </div>
                   )}
                   <div className="mt-6 w-full border-t border-[var(--mecf-blueprint-border)]" />

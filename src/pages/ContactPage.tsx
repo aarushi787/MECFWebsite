@@ -208,7 +208,11 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                   </div>
 
                   {errorMsg && (
-                    <div className="sm:col-span-2 flex items-center gap-2 border border-[var(--mecf-blueprint-active)] bg-[var(--mecf-blueprint-hover)] px-4 py-3 text-sm text-[var(--mecf-ink)]">
+                    <div
+                      role="alert"
+                      aria-live="assertive"
+                      className="sm:col-span-2 flex items-center gap-2 border border-[var(--mecf-blueprint-active)] bg-[var(--mecf-blueprint-hover)] px-4 py-3 text-sm text-[var(--mecf-ink)]"
+                    >
                       <AlertCircle className="h-4 w-4 shrink-0" />
                       <span>{errorMsg}</span>
                     </div>
