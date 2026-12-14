@@ -39,7 +39,7 @@ export function AboutStorySection() {
                   key={item.yr}
                   className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-6"
                 >
-                  <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#1E3A63] sm:col-span-3">
+                  <span className="font-mono text-xs font-medium tabular-nums text-[#1E3A63] sm:col-span-3">
                     {item.yr}
                   </span>
                   <span className="text-base leading-relaxed text-[#667085] sm:col-span-9">

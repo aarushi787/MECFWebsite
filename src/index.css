@@ -8,30 +8,34 @@
 @import "./base.css" layer(base);
 
 @theme {
-  --font-display: "Archivo", system-ui, sans-serif;
-  --font-sans: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 :root {
-  --mecf-ink: #0F1E36;
-  --mecf-muted: #667085;
+  /* Light architectural system — exact values shared by Home, Services and
+     Operating Partners (and future pages); see .hallmark/preflight notes. */
+  --mecf-ink: #0B162C;
+  --mecf-muted: #475569;
   --mecf-emerald: #1E3A63;
   --mecf-emerald-dark: #132642;
-  --mecf-amber: #C89446;
+  --mecf-amber: #D88A45;
   --mecf-stone: #F7F9FC;
   --mecf-surface: #F7F9FC;
   --mecf-border: #DCE3EC;
 
-  /* Cleanroom / Braun precision — signature moments (hero, simulator, PCB journey)
-     now live on the same white canvas as the rest of the site instead of a dark
-     chamber backdrop; names kept as-is since every component already references them. */
+  /* Cleanroom / Braun precision — signature moments (hero, PCB journey) now live
+     on the same white canvas as the rest of the site instead of a dark chamber
+     backdrop; names kept as-is since every component already references them.
+     The EMC spectrum simulator's own plotting surface is the one exception,
+     intentionally dark (see --mecf-obsidian below) per MECF-MASTERPLAN.md #5. */
   --mecf-chamber: #FFFFFF;
   --mecf-chamber-raised: #F7F9FC;
   --mecf-chamber-line: #DCE3EC;
   --mecf-chamber-text: #0F1E36;
   --mecf-chamber-muted: #475569;
-  --mecf-cyan: #009B4D;
+  --mecf-cyan: #477B60;
   --mecf-amber-bright: #E0A94A;
 
   /* Operating Partners — "Precision Industrial & Deep-Tech" spotlight surface:
@@ -43,6 +47,7 @@
   --mecf-obsidian-line: rgba(232, 237, 247, 0.12);
   --mecf-obsidian-text: #E8EDF7;
   --mecf-obsidian-muted: rgba(232, 237, 247, 0.62);
+  --mecf-obsidian-trace: #6EE7B7;
 
   /* Operating Partners — "Editorial Precision & Architectural Blueprint":
      the light consortium-intro section bridging into the obsidian spotlight. */
@@ -52,6 +57,7 @@
   --mecf-blueprint-hover: #F1F5F9;
   --mecf-blueprint-active: #0B162C;
   --mecf-blueprint-ink: #0F172A;
+  --mecf-blueprint-warm: #F5F3EA;
 }
 
 .blueprint-grid {
@@ -64,11 +70,35 @@
   clip-path: polygon(0 4px, 4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%);
 }
 
-/* Hallmark · redesign: full · scope: Operating Partners page only · waive 26a
+/* Signature detail (unslop pass): a single frequency-sweep hairline, the one
+ * recurring device standing in for the "blueprint-grid" backdrop that used to
+ * repeat on every section of every page. Used once per page, not tiled. */
+.freq-sweep {
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--mecf-amber) 15%,
+    var(--mecf-amber) 20%,
+    transparent 22%,
+    transparent 38%,
+    var(--mecf-amber) 40%,
+    var(--mecf-amber) 46%,
+    transparent 48%,
+    transparent 70%,
+    var(--mecf-amber) 73%,
+    var(--mecf-amber) 76%,
+    transparent 78%,
+    transparent 100%
+  );
+  opacity: 0.55;
+}
+
+/* Hallmark · redesign: full · scope: Operating Partners, Home pages · waive 26a
  * (:focus-visible already covers every element site-wide via the global rule
- * below) · waive 26b (no disabled control on this page) · waive 64 (mono
- * section labels are this site's own established technical convention, used
- * the same way across every other page; see DESIGN.md "Type"). */
+ * below) · waive 26b (no disabled control on these pages).
+ * Unslop pass: uppercase-tracked mono labels removed sitewide (previously
+ * waived under 64); mono is now reserved for genuinely technical content
+ * (specs, frequencies, serials, table data) per DESIGN.md "Type". */
 
 @layer base {
   html {

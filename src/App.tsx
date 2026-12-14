@@ -3,20 +3,25 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { Navbar, PageId } from './components/Navbar';
 import { Footer } from './components/EnquiryAndFooter';
 import { ScrollWaveformIndicator } from './components/ScrollWaveformIndicator';
 import { HomePage } from './pages/HomePage';
-import { AboutPage } from './pages/AboutPage';
-import { OriginPage } from './pages/OriginPage';
-import { ServicesPage } from './pages/ServicesPage';
-import { OperatingPartnersPage } from './pages/OperatingPartnersPage';
-import { CompliancePage } from './pages/CompliancePage';
-import { ContactPage } from './pages/ContactPage';
-import { EmcEmiDatasheetPage } from './pages/EmcEmiDatasheetPage';
 import { playLeave, playEnter } from './engine/transition';
 import { resetScroll, refreshScroll } from './engine/scroll';
+
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const OriginPage = lazy(() => import('./pages/OriginPage').then((m) => ({ default: m.OriginPage })));
+const ServicesPage = lazy(() => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })));
+const OperatingPartnersPage = lazy(() =>
+  import('./pages/OperatingPartnersPage').then((m) => ({ default: m.OperatingPartnersPage }))
+);
+const CompliancePage = lazy(() => import('./pages/CompliancePage').then((m) => ({ default: m.CompliancePage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const EmcEmiDatasheetPage = lazy(() =>
+  import('./pages/EmcEmiDatasheetPage').then((m) => ({ default: m.EmcEmiDatasheetPage }))
+);
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageId>('home');
@@ -94,46 +99,50 @@ export default function App() {
       <Navbar currentPage={currentPage} onNavigate={navigateTo} />
 
       <main id="main" tabIndex={-1} className="flex-grow outline-none">
-        {currentPage === 'home' && (
-          <HomePage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
-        )}
-        {currentPage === 'about' && <AboutPage onNavigate={navigateTo} />}
-        {currentPage === 'origin' && <OriginPage onNavigate={navigateTo} />}
-        {currentPage === 'services' && (
-          <ServicesPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
-        )}
-        {currentPage === 'operating-partners' && (
-          <OperatingPartnersPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
-        )}
-        {currentPage === 'compliance' && (
-          <CompliancePage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
-        )}
-        {currentPage === 'contact' && (
-          <ContactPage onNavigate={navigateTo} preselectedNote={enquiryNote} />
-        )}
-        {currentPage === 'emc-emi-environment' && (
-          <EmcEmiDatasheetPage onEnquire={handleEnquireWithNote} />
-        )}
+        <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
+          {currentPage === 'home' && (
+            <HomePage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
+          )}
+          {currentPage === 'about' && (
+            <AboutPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
+          )}
+          {currentPage === 'origin' && <OriginPage onNavigate={navigateTo} />}
+          {currentPage === 'services' && (
+            <ServicesPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
+          )}
+          {currentPage === 'operating-partners' && (
+            <OperatingPartnersPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
+          )}
+          {currentPage === 'compliance' && (
+            <CompliancePage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
+          )}
+          {currentPage === 'contact' && (
+            <ContactPage onNavigate={navigateTo} preselectedNote={enquiryNote} />
+          )}
+          {currentPage === 'emc-emi-environment' && (
+            <EmcEmiDatasheetPage onEnquire={handleEnquireWithNote} />
+          )}
+        </Suspense>
       </main>
 
       <Footer onNavigate={navigateTo} />
 
       <ScrollWaveformIndicator />
 
-      <div className="fixed bottom-0 inset-x-0 z-[60] grid grid-cols-2 border-t border-[#0F1E36]/15 bg-white p-2 sm:hidden">
+      <div className="fixed bottom-0 inset-x-0 z-[60] grid grid-cols-2 border-t border-[var(--mecf-ink)]/15 bg-white p-2 sm:hidden">
         <button
           type="button"
           onClick={() => navigateTo('compliance')}
-          className="min-h-[44px] border-r border-[#DCE3EC] text-sm font-semibold text-[#0F1E36]"
+          className="min-h-[44px] border-r border-[var(--mecf-blueprint-border)] text-sm font-semibold text-[var(--mecf-ink)]"
         >
-          Search Standards
+          Search standards
         </button>
         <button
           type="button"
           onClick={() => navigateTo('contact')}
-          className="min-h-[44px] ml-2 rounded-md bg-[#0F1E36] text-sm font-semibold text-white"
+          className="min-h-[44px] ml-2 rounded-md bg-[var(--mecf-ink)] text-sm font-semibold text-white"
         >
-          Quick Quote
+          Quick quote
         </button>
       </div>
     </div>

@@ -30,10 +30,16 @@ export function ScrollWaveformIndicator() {
   useEffect(() => {
     if (prefersReducedMotion()) return;
 
-    const tick = () => {
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - doc.clientHeight;
-      const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    let maxScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    let pending = false;
+
+    const recomputeMax = () => {
+      maxScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    };
+
+    const render = () => {
+      pending = false;
+      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
 
       phase.current += 0.08 + progress * 0.12;
       const amplitude = 2 + progress * 8;
@@ -41,12 +47,21 @@ export function ScrollWaveformIndicator() {
       if (pathRef.current) pathRef.current.setAttribute('d', buildWavePath(phase.current, amplitude));
       if (fillRef.current) fillRef.current.setAttribute('width', (progress * W).toFixed(1));
       if (labelRef.current) labelRef.current.textContent = `SCROLL · ${Math.round(progress * 100)}%`;
-
-      rafId.current = requestAnimationFrame(tick);
     };
-    rafId.current = requestAnimationFrame(tick);
+
+    const onScroll = () => {
+      if (pending) return;
+      pending = true;
+      rafId.current = requestAnimationFrame(render);
+    };
+
+    render();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', recomputeMax, { passive: true });
     return () => {
       if (rafId.current) cancelAnimationFrame(rafId.current);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', recomputeMax);
     };
   }, []);
 

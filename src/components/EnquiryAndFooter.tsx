@@ -7,7 +7,7 @@ interface FooterProps {
 
 export function Footer({ onNavigate }: FooterProps) {
   return (
-    <footer className="border-t border-[#0F1E36] bg-[#0F1E36] pb-24 pt-14 text-white sm:pb-14">
+    <footer className="border-t border-[var(--mecf-ink)] bg-[var(--mecf-ink)] pb-24 pt-14 text-white sm:pb-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Column 1: Brand & Charter */}
@@ -23,7 +23,7 @@ export function Footer({ onNavigate }: FooterProps) {
               Monday – Friday, 09:00 AM – 05:00 PM IST
             </p>
             <div className="mt-4">
-              <span className="inline-block rounded-md px-2.5 py-1 text-[11px] font-medium text-[#C89446] bg-white/5 border border-white/15">
+              <span className="inline-block rounded-md px-2.5 py-1 text-[11px] font-medium text-[var(--mecf-amber)] bg-white/5 border border-white/15">
                 Section 8 Non-Profit SPV · MeitY EMC Scheme
               </span>
             </div>
@@ -43,7 +43,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     <button
                       type="button"
                       onClick={() => onNavigate(item.page)}
-                      className="text-left hover:text-[#C89446] transition-colors cursor-pointer"
+                      className="text-left hover:text-[var(--mecf-amber)] transition-colors cursor-pointer"
                     >
                       {item.label}
                     </button>
@@ -63,7 +63,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     <button
                       type="button"
                       onClick={() => onNavigate(item.page)}
-                      className="text-left hover:text-[#C89446] transition-colors cursor-pointer"
+                      className="text-left hover:text-[var(--mecf-amber)] transition-colors cursor-pointer"
                     >
                       {item.label}
                     </button>
@@ -80,27 +80,27 @@ export function Footer({ onNavigate }: FooterProps) {
                 <li>
                   <a
                     href="tel:+919975606686"
-                    className="font-mono text-white hover:text-[#C89446] font-bold"
+                    className="font-mono text-white hover:text-[var(--mecf-amber)] font-bold"
                   >
                     +91 99756 06686
                   </a>
                 </li>
                 <li>
-                  <a href="tel:+912029970416" className="font-mono hover:text-[#1E3A63]">
+                  <a href="tel:+912029970416" className="font-mono hover:text-[var(--mecf-amber)]">
                     +91-20-29970416
                   </a>
                 </li>
                 <li>
                   <a
                     href="mailto:ceo@mecf.in"
-                    className="hover:text-[#C89446] break-all"
+                    className="hover:text-[var(--mecf-amber)] break-all"
                   >
                     ceo@mecf.in
                   </a>
                   <span className="mx-1.5">·</span>
                   <a
                     href="mailto:gm@mecf.in"
-                    className="hover:text-[#C89446] break-all"
+                    className="hover:text-[var(--mecf-amber)] break-all"
                   >
                     gm@mecf.in
                   </a>
@@ -116,7 +116,7 @@ export function Footer({ onNavigate }: FooterProps) {
         <hr className="my-10 border-white/15" />
 
         <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-white/55">
-          <p>Copyright &copy; 2026 MCCIA Electronic Cluster Foundation. All Rights Reserved.</p>
+          <p className="text-white/55">Copyright &copy; 2026 MCCIA Electronic Cluster Foundation. All Rights Reserved.</p>
           <ul className="flex flex-wrap items-center gap-y-1">
             {['Section 8 SPV', 'MeitY EMC & GoM', 'NABL ISO/IEC 17025 Accredited'].map((item, idx) => (
               <li key={item} className={idx > 0 ? 'ml-2 border-l border-white/20 pl-2' : ''}>

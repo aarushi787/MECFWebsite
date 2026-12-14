@@ -152,9 +152,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
 
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="corner-cut bg-white border border-[var(--mecf-blueprint-border)] p-5">
-              <h4 className="font-mono text-[11px] tracking-wide text-[var(--mecf-muted)]">
-                01 // GLOBAL TIC VALIDITY
-              </h4>
+              <span className="font-mono text-[11px] text-[var(--mecf-muted)]">01</span>
               <h4 className="mt-1 font-display text-sm font-bold text-[var(--mecf-ink)]">Global TIC validity</h4>
               <p className="mt-1 text-xs text-[var(--mecf-muted)] leading-relaxed">
                 Chamber testing run by TÜV Rheinland carries immediate international credibility.
@@ -162,9 +160,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
             </div>
 
             <div className="corner-cut bg-white border border-[var(--mecf-blueprint-border)] p-5">
-              <h4 className="font-mono text-[11px] tracking-wide text-[var(--mecf-muted)]">
-                02 // NOT-FOR-PROFIT RATES
-              </h4>
+              <span className="font-mono text-[11px] text-[var(--mecf-muted)]">02</span>
               <h4 className="mt-1 font-display text-sm font-bold text-[var(--mecf-ink)]">Not-for-profit rates</h4>
               <p className="mt-1 text-xs text-[var(--mecf-muted)] leading-relaxed">
                 Operated under Section 8 guidelines, open to all industry on a uniform pay-per-use basis.
@@ -206,7 +202,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
                   <h3 className="mt-3 font-display text-lg font-bold text-[var(--mecf-ink)] leading-snug">
                     {partner.name}
                   </h3>
-                  <p className="mt-1 font-mono text-[10px] tracking-wide uppercase text-[var(--mecf-muted)]">
+                  <p className="mt-1 font-mono text-[10px] text-[var(--mecf-muted)]">
                     {partner.badge}
                   </p>
 
@@ -215,7 +211,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
                   </p>
 
                   <div className="mt-5">
-                    <h4 className="font-mono text-[10px] uppercase tracking-wide text-[var(--mecf-muted)] mb-2">
+                    <h4 className="font-mono text-[10px] text-[var(--mecf-muted)] mb-2">
                       Facilities &amp; scope
                     </h4>
                     <ul className="space-y-1.5">
@@ -229,7 +225,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
                   </div>
 
                   <div className="mt-5">
-                    <h4 className="font-mono text-[10px] uppercase tracking-wide text-[var(--mecf-muted)] mb-2">
+                    <h4 className="font-mono text-[10px] text-[var(--mecf-muted)] mb-2">
                       Accreditations &amp; capabilities
                     </h4>
                     <div className="flex flex-wrap gap-1.5">
@@ -275,7 +271,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
                 <h3 className="mt-3 font-display text-lg font-bold text-[var(--mecf-ink)] leading-snug">
                   {partner.name}
                 </h3>
-                <p className="mt-1 font-mono text-[10px] tracking-wide uppercase text-[var(--mecf-muted)]">
+                <p className="mt-1 font-mono text-[10px] text-[var(--mecf-muted)]">
                   {partner.badge}
                 </p>
 
@@ -285,7 +281,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
 
                 <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <h4 className="font-mono text-[10px] uppercase tracking-wide text-[var(--mecf-muted)] mb-2">
+                    <h4 className="font-mono text-[10px] text-[var(--mecf-muted)] mb-2">
                       Scope
                     </h4>
                     <ul className="space-y-1.5">
@@ -298,7 +294,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
                     </ul>
                   </div>
                   <div>
-                    <h4 className="font-mono text-[10px] uppercase tracking-wide text-[var(--mecf-muted)] mb-2">
+                    <h4 className="font-mono text-[10px] text-[var(--mecf-muted)] mb-2">
                       Capabilities
                     </h4>
                     <ul className="space-y-1.5">
