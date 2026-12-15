@@ -173,7 +173,7 @@ export function CinematicHero({ onNavigate }: CinematicHeroProps) {
             </button>
             <button
               type="button"
-              onClick={() => scrollToTarget('#services')}
+              onClick={() => onNavigate('services')}
               className="inline-flex min-h-[48px] items-center rounded-lg border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5 cursor-pointer"
             >
               Explore our capabilities

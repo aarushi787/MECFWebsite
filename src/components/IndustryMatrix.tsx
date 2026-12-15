@@ -1,120 +1,145 @@
-﻿import { useState } from 'react';
-import { INDUSTRY_SECTORS } from '../data/konkData';
+﻿import { useEffect, useRef } from 'react';
+import {
+  ArrowUpRight,
+  Car,
+  Cpu,
+  FlaskConical,
+  Gauge,
+  GraduationCap,
+  HeartPulse,
+  Home as HomeIcon,
+  MonitorSmartphone,
+  Rocket,
+  ShieldCheck,
+  type LucideIcon,
+} from 'lucide-react';
+import { ASSETS, INDUSTRY_SECTORS } from '../data/konkData';
+import { ResilientImage } from './ResilientImage';
+import { revealOnScroll } from '../engine/reveal';
 
 interface IndustryMatrixProps {
-  onSelectSectorForQuote: (sectorName: string) => void;
+  onNavigate: (pageId: string) => void;
 }
 
-export function IndustryMatrix({ onSelectSectorForQuote }: IndustryMatrixProps) {
-  const [selectedId, setSelectedId] = useState(INDUSTRY_SECTORS[0].id);
-  const activeSector = INDUSTRY_SECTORS.find((s) => s.id === selectedId) ?? INDUSTRY_SECTORS[0];
+export const SECTOR_ICONS: Record<string, LucideIcon> = {
+  'electronic-manufacturers': Cpu,
+  'rd-teams': FlaskConical,
+  'automotive-ev': Car,
+  'medical-healthcare': HeartPulse,
+  'military-aerospace': ShieldCheck,
+  'startups-incubators': Rocket,
+  'academic-research': GraduationCap,
+  'it-audio-video': MonitorSmartphone,
+  'household-appliances': HomeIcon,
+  'lab-test-measurement': Gauge,
+};
+
+export function IndustryMatrix({ onNavigate }: IndustryMatrixProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!sectionRef.current) return;
+    return revealOnScroll(sectionRef.current, '[data-reveal]', { y: 22, stagger: 0.08 });
+  }, []);
 
   return (
-    <section aria-label="Ten industry segments and their compliance path" className="w-full border-b border-[#DCE3EC] bg-white py-20 md:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 border-b border-[#DCE3EC] pb-8 lg:flex-row lg:items-end">
-          <div className="max-w-2xl space-y-3">
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#1E3A63]">
-              Ten Industry Segments &middot; Standard-to-Lab Mapping
-            </p>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F1E36] sm:text-4xl">
-              Select your sector to map its exact compliance path.
-            </h2>
-            <p className="text-sm leading-relaxed text-[#667085] sm:text-base">
-              Every vertical faces distinct regulatory thresholds. Choose an industry to see the
-              governing standards and the Bhosari labs configured to test them.
-            </p>
-          </div>
-          <p className="font-mono text-xs text-[#667085]">NABL Accredited &middot; BIS &middot; CE &middot; FCC &middot; MIL-STD</p>
+    <section
+      ref={sectionRef}
+      aria-label="Ten industry segments and their compliance path"
+      className="relative w-full overflow-hidden border-b border-[#DCE3EC] bg-white py-20 md:py-24"
+    >
+      <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.035]" aria-hidden="true">
+        <defs>
+          <pattern id="industry-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+            <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#0F1E36" strokeWidth="0.6" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#industry-grid)" />
+      </svg>
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-8">
+        <div data-reveal className="max-w-2xl space-y-3">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#477B60]">
+            Industries We Serve
+          </p>
+          <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F1E36] sm:text-4xl">
+            Ten Industry Segments, One Facility
+          </h2>
+          <p className="text-sm leading-relaxed text-[#667085] sm:text-base">
+            A quick look at who MECF tests for. The full standard-to-lab mapping for each
+            industry lives in the Test Planner and on the Services page.
+          </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:col-span-7">
-            {INDUSTRY_SECTORS.map((sector) => {
-              const isSelected = sector.id === activeSector.id;
+        {/* Industry overview — a short, non-interactive marquee: icon, title and
+            category only. Detailed standards and lab-capability breakdowns live on
+            the Test Planner / Services pages, not duplicated here. */}
+        <div
+          data-reveal
+          className="marquee-group relative mt-10 -mx-4 overflow-hidden px-4 sm:mx-0 sm:px-0 [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]"
+        >
+          <div className="marquee-track flex w-max gap-4 py-2">
+            {[...INDUSTRY_SECTORS, ...INDUSTRY_SECTORS].map((sector, i) => {
+              const Icon = SECTOR_ICONS[sector.id] ?? Cpu;
               return (
-                <button
-                  key={sector.id}
-                  type="button"
-                  onMouseEnter={() => setSelectedId(sector.id)}
-                  onClick={() => setSelectedId(sector.id)}
-                  className={`flex cursor-pointer items-center justify-between rounded-xl border px-4 py-3.5 text-left transition-all ${
-                    isSelected ? 'border-[#0F1E36] bg-[#0F1E36] text-white shadow-md' : 'border-[#DCE3EC] bg-white text-[#0F1E36] hover:border-[#1E3A63]'
-                  }`}
+                <div
+                  key={`${sector.id}-${i}`}
+                  aria-hidden={i >= INDUSTRY_SECTORS.length}
+                  className="group flex w-[260px] shrink-0 items-center gap-3 rounded-xl border border-[#DCE3EC] bg-white p-4 transition-colors hover:border-[#D88A45]/40 hover:bg-[#F7F9FC]"
                 >
-                  <span className="flex items-center gap-3">
-                    <span className={`font-mono text-xs font-bold ${isSelected ? 'text-[#1E3A63]' : 'text-[#667085]'}`}>
-                      {sector.index.split(' / ')[0]}
-                    </span>
-                    <span className="text-sm font-semibold">{sector.title}</span>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F7F9FC] text-[#667085] transition-colors group-hover:text-[#1E3A63]">
+                    <Icon className="h-4.5 w-4.5" />
                   </span>
-                  <span className={`font-mono text-xs ${isSelected ? 'text-[#1E3A63]' : 'text-[#667085]'}`}>&rarr;</span>
-                </button>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold leading-snug text-[#0F1E36]">{sector.title}</p>
+                    <p className="mt-0.5 truncate font-mono text-[10px] uppercase tracking-wider text-[#667085]">
+                      {sector.category}
+                    </p>
+                  </div>
+                </div>
               );
             })}
           </div>
+        </div>
 
-          <div className="lg:col-span-5">
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-[#DCE3EC] bg-white p-6 shadow-sm sm:p-8">
-              <div className="space-y-5">
-                <div className="flex items-center justify-between border-b border-[#DCE3EC] pb-4">
-                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#1E3A63]">
-                    Sector {activeSector.index.split(' / ')[0]} Dossier
-                  </span>
-                  <span className="rounded-full bg-[#F7F9FC] px-3 py-1 font-mono text-[11px] font-medium text-[#0F1E36]">
-                    Pay-Per-Use
-                  </span>
-                </div>
-
-                <div>
-                  <h3 className="font-display text-2xl font-bold text-[#0F1E36]">{activeSector.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#667085]">{activeSector.summary}</p>
-                </div>
-
-                <div>
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#667085]">
-                    Applicable Standards
-                  </p>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {activeSector.standards.split(' · ').map((std) => (
-                      <span key={std} className="rounded-md border border-[#DCE3EC] bg-[#F7F9FC] px-2.5 py-1 font-mono text-xs font-semibold text-[#0F1E36]">
-                        {std}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#667085]">
-                    Mapped Bhosari Capability
-                  </p>
-                  <ul className="mt-2 space-y-1.5 text-xs font-medium text-[#0F1E36]">
-                    {activeSector.scope.map((item) => (
-                      <li key={item} className="flex items-center gap-2">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#1E3A63]" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="rounded-xl border border-[#C89446]/40 bg-[#C89446]/10 p-3.5">
-                  <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#8A6327]">
-                    Primary Compliance Risk
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#5E4A1F]">{activeSector.riskNote}</p>
-                </div>
-              </div>
-
-              <div className="mt-6 border-t border-[#DCE3EC] pt-4">
-                <button
-                  type="button"
-                  onClick={() => onSelectSectorForQuote(activeSector.title)}
-                  className="w-full cursor-pointer rounded-xl bg-[#1E3A63] py-3.5 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-[#2B4A78]"
-                >
-                  Request {activeSector.title} Test Quote
-                </button>
-              </div>
+        {/* Bottom CTA */}
+        <div
+          data-reveal
+          className="mt-8 grid grid-cols-1 overflow-hidden rounded-2xl border border-[#DCE3EC] lg:grid-cols-2"
+        >
+          <div className="relative hidden lg:block">
+            <ResilientImage
+              src={ASSETS.facilityExterior}
+              alt="MECF Common Facility Centre, MIDC Bhosari, Pune"
+              className="h-full w-full object-cover"
+              fallbackTitle="MECF Common Facility Centre"
+            />
+            <div className="absolute inset-0 bg-[#0B162C]/45" aria-hidden="true" />
+          </div>
+          <div className="flex flex-col justify-center gap-4 bg-[#F7F9FC] p-8 sm:p-10">
+            <h3 className="font-display text-2xl font-bold text-[#0F1E36]">
+              Partner with MECF for Your Compliance Needs
+            </h3>
+            <p className="text-sm leading-relaxed text-[#667085]">
+              Connect with our team to discuss your testing requirements and laboratory
+              capabilities.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() => onNavigate('services')}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#1E3A63] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2B4A78] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A63] focus-visible:ring-offset-2"
+              >
+                Explore Our Services
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('contact')}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#DCE3EC] bg-white px-5 py-3 text-sm font-semibold text-[#0F1E36] transition-colors hover:border-[#1E3A63] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A63] focus-visible:ring-offset-2"
+              >
+                Get in Touch
+              </button>
             </div>
           </div>
         </div>

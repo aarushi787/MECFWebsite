@@ -1,6 +1,6 @@
 ﻿import { useEffect, useRef, useState } from 'react';
-import { Check, Phone, Mail, ChevronDown } from 'lucide-react';
-import { TESTING_VERTICALS, CHAMBER_SPECS, OPERATIONS_TEAM, type TestingVertical } from '../data/konkData';
+import { Check, Phone, Mail, ChevronDown, ArrowRight } from 'lucide-react';
+import { ASSETS, TESTING_VERTICALS, CHAMBER_SPECS, OPERATIONS_TEAM, type TestingVertical } from '../data/konkData';
 import { EmcSpectrumSimulator } from '../components/EmcSpectrumSimulator';
 import { ResilientImage } from '../components/ResilientImage';
 import { useReveal, useStaggerReveal } from '../engine/reveal';
@@ -152,49 +152,80 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
 
   const whyMecfRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 20, stagger: 0.07 });
   const matrixRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 20, stagger: 0.06 });
+  const journeyRef = useReveal<HTMLDivElement>({ y: 16 });
   const ctaRef = useReveal<HTMLDivElement>({ y: 20 });
 
   return (
     <div className="pb-16">
-      {/* Light architectural hero */}
+      {/* Light architectural hero — elegant split layout, not a generic centered hero */}
       <section className="bg-[var(--mecf-blueprint-bg)] border-b border-[var(--mecf-blueprint-line)] py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <span className="font-mono text-xs text-[var(--mecf-blueprint-active)]">MECF / Engineering infrastructure</span>
-          <h1
-            className="mt-3 font-display font-bold tracking-tight text-[var(--mecf-ink)] text-balance max-w-3xl"
-            style={{ fontSize: 'clamp(2.25rem, 4.8vw, 3.75rem)', lineHeight: 1.05 }}
-          >
-            From first design to final validation.
-          </h1>
-          <p className="mt-5 max-w-2xl text-base md:text-lg text-[var(--mecf-muted)] leading-relaxed">
-            An integrated electronics engineering ecosystem bringing simulation, pre-compliance
-            testing, environmental screening and EMI/EMC validation under one roof.
-          </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-7">
+              <span className="font-mono text-xs text-[var(--mecf-blueprint-active)]">MECF / Engineering infrastructure</span>
+              <h1
+                className="mt-3 font-display font-bold tracking-tight text-[var(--mecf-ink)] text-balance"
+                style={{ fontSize: 'clamp(2.25rem, 4.8vw, 3.75rem)', lineHeight: 1.05 }}
+              >
+                From first design to final validation.
+              </h1>
+              <p className="mt-5 max-w-xl text-base md:text-lg text-[var(--mecf-muted)] leading-relaxed">
+                An integrated electronics engineering ecosystem bringing simulation, pre-compliance
+                testing, environmental screening and EMI/EMC validation under one roof.
+              </p>
 
-          <div className="mt-8 flex flex-wrap gap-4">
-            <button
-              type="button"
-              onClick={() => scrollToStage(STAGE_ORDER[0].sectionId)}
-              className="rounded-lg border border-[var(--mecf-blueprint-active)] bg-[var(--mecf-blueprint-active)] px-6 py-3.5 text-sm font-semibold text-white hover:brightness-110 transition-[filter] cursor-pointer"
-            >
-              Explore our facilities
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('contact')}
-              className="inline-flex items-center gap-2 rounded-lg border border-[var(--mecf-blueprint-border)] bg-white px-6 py-3.5 text-sm font-semibold text-[var(--mecf-ink)] hover:border-[var(--mecf-blueprint-active)] transition-colors cursor-pointer"
-            >
-              Discuss your testing requirements
-            </button>
+              {/* Small four-stage indicator */}
+              <div className="mt-7 flex flex-wrap items-center gap-2 font-mono text-[11px] text-[var(--mecf-muted)]">
+                {STAGE_ORDER.map((stage, idx) => (
+                  <span key={stage.id} className="flex items-center gap-2">
+                    <span className="text-[var(--mecf-blueprint-active)]">{String(idx + 1).padStart(2, '0')}</span>
+                    <span>{stage.stageLabel.replace(/^Stage \d+ \/\/ /, '')}</span>
+                    {idx < STAGE_ORDER.length - 1 && <ArrowRight className="h-3 w-3 text-[var(--mecf-blueprint-border)]" />}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-8 flex flex-wrap gap-4">
+                <button
+                  type="button"
+                  onClick={() => scrollToStage(STAGE_ORDER[0].sectionId)}
+                  className="rounded-lg border border-[var(--mecf-blueprint-active)] bg-[var(--mecf-blueprint-active)] px-6 py-3.5 text-sm font-semibold text-white hover:brightness-110 transition-[filter] cursor-pointer"
+                >
+                  Explore our facilities
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('contact')}
+                  className="inline-flex items-center gap-2 rounded-lg border border-[var(--mecf-blueprint-border)] bg-white px-6 py-3.5 text-sm font-semibold text-[var(--mecf-ink)] hover:border-[var(--mecf-blueprint-active)] transition-colors cursor-pointer"
+                >
+                  Discuss your testing requirements
+                </button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="relative border border-[var(--mecf-blueprint-border)] bg-white p-2">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2px]">
+                  <ResilientImage
+                    src={ASSETS.anechoicChamber}
+                    alt="Inside the MECF 10m Semi-Anechoic EMI/EMC Chamber"
+                    className="h-full w-full object-cover"
+                    fetchPriority="high"
+                  />
+                  {/* Subtle technical corner markers */}
+                  <div className="pointer-events-none absolute inset-3 border border-white/25" aria-hidden="true" />
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* 4-column numbered value props */}
+          {/* Horizontal editorial strip of the four existing value props */}
           <div
             ref={whyMecfRef}
-            className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--mecf-blueprint-border)] border border-[var(--mecf-blueprint-border)]"
+            className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--mecf-blueprint-border)] border border-[var(--mecf-blueprint-border)]"
           >
             {WHY_MECF.map((item) => (
-              <div key={item.n} data-reveal-item className="bg-white p-6">
+              <div key={item.n} data-reveal-item className="bg-white px-6 py-5">
                 <span className="font-mono text-xs font-bold text-[var(--mecf-blueprint-active)]">{item.n}</span>
                 <h3 className="mt-1 font-display text-sm font-bold text-[var(--mecf-ink)]">{item.label}</h3>
                 <p className="mt-2 text-xs text-[var(--mecf-muted)] leading-relaxed">{item.note}</p>
@@ -232,7 +263,10 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
         const vertical = TESTING_VERTICALS.find((v) => v.id === stage.id);
         if (!vertical) return null;
         const expert = findContact(vertical.expertContact);
-        const imageFirst = idx % 2 === 1;
+        // Stage01 image-left, Stage02 content-left/image-right, Stage03 image-left,
+        // Stage04 is the large immersive EMC chamber (still image-left, plus the
+        // full-width simulator below it).
+        const imageFirst = idx % 2 === 0;
 
         return (
           <section
@@ -342,6 +376,39 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
         );
       })}
 
+      {/* Engineering journey connection — ties the four stages together without
+          repeating their full descriptions. */}
+      <section className="py-16 md:py-20 bg-[var(--mecf-ink)] overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-white max-w-xl">
+            From design intent to compliance confidence.
+          </h2>
+
+          <div ref={journeyRef} className="mt-12 relative">
+            <div className="absolute left-0 right-0 top-[18px] h-px bg-white/15" aria-hidden="true">
+              <div className="journey-line-fill h-full bg-[var(--mecf-cyan)]" />
+            </div>
+            <div className="relative grid grid-cols-2 md:grid-cols-4 gap-6">
+              {STAGE_ORDER.map((stage) => (
+                <button
+                  key={stage.id}
+                  type="button"
+                  onClick={() => scrollToStage(stage.sectionId)}
+                  className="group flex flex-col items-start text-left cursor-pointer"
+                >
+                  <span className="flex h-[18px] w-[18px] items-center justify-center rounded-full border-2 border-[var(--mecf-cyan)] bg-[var(--mecf-ink)] font-mono text-[9px] font-bold text-[var(--mecf-cyan)] transition-colors group-hover:bg-[var(--mecf-cyan)] group-hover:text-white">
+                    {String(STAGE_ORDER.indexOf(stage) + 1).padStart(2, '0')}
+                  </span>
+                  <span className="mt-3 font-mono text-[11px] text-white/50">
+                    {stage.navLabel.replace(/^\d+ /, '')}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Facility comparison matrix */}
       <section className="py-20 md:py-24 bg-white border-y border-[var(--mecf-blueprint-border)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
@@ -353,19 +420,19 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
             Find the right testing infrastructure for your product development requirements.
           </p>
 
-          <div ref={matrixRef} className="mt-10 overflow-x-auto">
-            <table className="w-full min-w-[720px] border-collapse">
+          <div ref={matrixRef} className="mt-10 overflow-x-auto border border-[var(--mecf-blueprint-border)]">
+            <table className="w-full min-w-[760px] border-collapse">
               <thead>
-                <tr className="border-b border-[var(--mecf-blueprint-border)] text-left">
-                  <th className="py-3 pr-4 font-mono text-[11px] text-[var(--mecf-muted)]">Facility / vertical</th>
+                <tr className="border-b border-[var(--mecf-blueprint-border)] bg-[var(--mecf-blueprint-bg)] text-left">
+                  <th className="py-3 pl-5 pr-4 font-mono text-[11px] text-[var(--mecf-muted)]">Facility / vertical</th>
                   <th className="py-3 pr-4 font-mono text-[11px] text-[var(--mecf-muted)]">Key equipment &amp; capabilities</th>
                   <th className="py-3 pr-4 font-mono text-[11px] text-[var(--mecf-muted)]">Booking unit</th>
                   <th className="py-3 pr-4 font-mono text-[11px] text-[var(--mecf-muted)]">Typical turnaround</th>
-                  <th className="py-3 font-mono text-[11px] text-[var(--mecf-muted)]">Lead engineer</th>
+                  <th className="py-3 pr-5 font-mono text-[11px] text-[var(--mecf-muted)]">Lead engineer</th>
                 </tr>
               </thead>
               <tbody>
-                {STAGE_ORDER.map((stage) => {
+                {STAGE_ORDER.map((stage, idx) => {
                   const vertical = TESTING_VERTICALS.find((v) => v.id === stage.id);
                   if (!vertical) return null;
                   const expert = findContact(vertical.expertContact);
@@ -373,11 +440,18 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
                     <tr
                       key={vertical.id}
                       data-reveal-item
-                      className="border-b border-[var(--mecf-blueprint-line)] hover:bg-[var(--mecf-blueprint-bg)] transition-colors"
+                      className="border-b border-[var(--mecf-blueprint-line)] last:border-b-0 hover:bg-[var(--mecf-blueprint-bg)] transition-colors"
                     >
-                      <td className="py-4 pr-4 align-top">
-                        <p className="text-sm font-semibold text-[var(--mecf-ink)]">{vertical.title}</p>
-                        <p className="mt-0.5 font-mono text-[11px] text-[var(--mecf-muted)]">{vertical.partner}</p>
+                      <td className="py-4 pl-5 pr-4 align-top">
+                        <div className="flex items-start gap-3">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--mecf-blueprint-active)] font-mono text-[10px] font-bold text-white">
+                            {String(idx + 1).padStart(2, '0')}
+                          </span>
+                          <div>
+                            <p className="text-sm font-semibold text-[var(--mecf-ink)]">{vertical.title}</p>
+                            <p className="mt-0.5 font-mono text-[11px] text-[var(--mecf-muted)]">{vertical.partner}</p>
+                          </div>
+                        </div>
                       </td>
                       <td className="py-4 pr-4 align-top">
                         <ul className="space-y-1">
@@ -392,7 +466,7 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
                       <td className="py-4 pr-4 align-top font-mono text-[11px] text-[var(--mecf-muted)]">
                         Contact lab for confirmation
                       </td>
-                      <td className="py-4 align-top text-xs text-[var(--mecf-ink)]">{expert?.name ?? '—'}</td>
+                      <td className="py-4 pr-5 align-top text-xs text-[var(--mecf-ink)]">{expert?.name ?? '—'}</td>
                     </tr>
                   );
                 })}
@@ -413,7 +487,7 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
           <div ref={ctaRef} className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
             <div>
               <h2 className="font-display text-3xl md:text-4xl font-bold text-white leading-tight max-w-2xl">
-                Your next engineering challenge starts here.
+                Have a product to validate?
               </h2>
               <p className="mt-3 text-sm text-white/75 max-w-xl leading-relaxed">
                 Connect with our technical team to identify the right facility, testing capability
@@ -430,7 +504,7 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
                 onClick={() => onEnquireWithNote('General testing requirement enquiry')}
                 className="rounded-lg border border-[var(--mecf-amber)] bg-[var(--mecf-amber)] px-6 py-3.5 text-sm font-semibold text-[var(--mecf-ink)] hover:brightness-110 transition-[filter] cursor-pointer"
               >
-                Enquire about testing
+                Discuss your testing requirements
               </button>
               <button
                 type="button"

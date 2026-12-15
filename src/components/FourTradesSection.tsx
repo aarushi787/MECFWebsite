@@ -3,21 +3,17 @@ import {
   Activity,
   ArrowUpRight,
   Box,
-  Calendar,
   ChevronLeft,
   ChevronRight,
   Cpu,
   Droplets,
-  Layers,
   Radio,
   Search,
-  ShieldCheck,
-  Sliders,
   Thermometer,
   Zap,
   type LucideIcon,
 } from 'lucide-react';
-import { ASSETS, CHAMBER_SPECS, TESTING_VERTICALS, TestingVertical } from '../data/konkData';
+import { ASSETS, TESTING_VERTICALS, TestingVertical } from '../data/konkData';
 import { ResilientImage } from './ResilientImage';
 
 interface FourTradesSectionProps {
@@ -93,13 +89,10 @@ function PcbTraceDivider() {
 
 export function FourTradesSection({ onEnquireTrade }: FourTradesSectionProps) {
   const [activeId, setActiveId] = useState<VerticalId>('safety');
-  const [selectedChamberId, setSelectedChamberId] = useState(CHAMBER_SPECS[0].id);
 
   const activeIndex = TESTING_VERTICALS.findIndex((v) => v.id === activeId);
   const activeVertical = TESTING_VERTICALS[activeIndex] ?? TESTING_VERTICALS[0];
   const activeMeta = NAV_META[activeVertical.id];
-  const activeChamber =
-    CHAMBER_SPECS.find((c) => c.id === selectedChamberId) ?? CHAMBER_SPECS[0];
 
   const stepVertical = (direction: 1 | -1) => {
     const nextIndex = (activeIndex + direction + TESTING_VERTICALS.length) % TESTING_VERTICALS.length;
@@ -276,7 +269,7 @@ export function FourTradesSection({ onEnquireTrade }: FourTradesSectionProps) {
         </div>
 
         {/* Supporting Partner Bento Grid */}
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {BENTO_IDS.map((id) => {
             const vertical = TESTING_VERTICALS.find((v) => v.id === id);
             if (!vertical) return null;
@@ -309,112 +302,6 @@ export function FourTradesSection({ onEnquireTrade }: FourTradesSectionProps) {
               </button>
             );
           })}
-
-          <div className="flex flex-col justify-center rounded-xl border border-[#1E3A63]/15 bg-[#F7F9FC] p-5">
-            <svg viewBox="0 0 64 32" className="h-8 w-16" aria-hidden="true">
-              <path d="M4 20 L18 20 L24 14" fill="none" stroke="#E67E22" strokeWidth="2.5" strokeLinecap="round" />
-              <path d="M60 20 L46 20 L40 14" fill="none" stroke="#009B4D" strokeWidth="2.5" strokeLinecap="round" />
-              <path d="M24 14 L28 18 L32 14 L36 18 L40 14" fill="none" stroke="#1E3A63" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <h4 className="mt-3 font-display text-base font-bold text-[#0F1E36]">
-              Your One-Stop Testing Partner
-            </h4>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#667085]">
-              Collaborating with global partners to bring your ideas to market with confidence.
-            </p>
-          </div>
-        </div>
-
-        {/* Interactive Technical Specifications Preview */}
-        <div className="mt-16 border border-[#DCE3EC] bg-[#FFFFFF] p-6 md:p-8">
-          <div className="flex flex-col justify-between gap-4 border-b border-[#DCE3EC] pb-5 lg:flex-row lg:items-center">
-            <div>
-              <div className="flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-[#667085]">
-                <Sliders className="h-3.5 w-3.5" />
-                <span>Technical Specifications</span>
-              </div>
-              <p className="mt-1.5 font-display text-xl font-semibold text-[#0F1E36]">
-                Chamber capability at one view.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {CHAMBER_SPECS.map((chamber) => {
-                const active = chamber.id === selectedChamberId;
-                return (
-                  <button
-                    key={chamber.id}
-                    type="button"
-                    onClick={() => setSelectedChamberId(chamber.id)}
-                    className={`relative min-h-[38px] rounded-lg border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                      active
-                        ? 'border-[#1E3A63] bg-[#1E3A63] text-white font-semibold shadow-sm'
-                        : 'border-[#DCE3EC] bg-white text-[#0F1E36] hover:border-[#1E3A63]'
-                    }`}
-                  >
-                    {chamber.name}
-                    {active && (
-                      <span className="absolute inset-x-3 -bottom-[7px] h-0.5 rounded-full bg-[#E67E22]" aria-hidden="true" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="border-l-4 border-[#E67E22] bg-white p-4 shadow-sm">
-              <div className="flex items-center gap-2 text-[#E67E22]">
-                <Radio className="h-4 w-4" />
-                <p className="text-[11px] font-semibold uppercase tracking-wider">
-                  {activeChamber.rangeLabel}
-                </p>
-              </div>
-              <p className="mt-2 font-mono text-xl font-medium tabular-nums text-[#0F1E36]">
-                {activeChamber.rangeValue}
-              </p>
-              <p className="mt-1 font-mono text-xs text-[#667085]">NABL Accredited</p>
-            </div>
-
-            <div className="border-l-4 border-[#009B4D] bg-white p-4 shadow-sm">
-              <div className="flex items-center gap-2 text-[#009B4D]">
-                <Layers className="h-4 w-4" />
-                <p className="text-[11px] font-semibold uppercase tracking-wider">Standards</p>
-              </div>
-              <p className="mt-2 font-mono text-sm font-medium text-[#0F1E36]">
-                {activeChamber.standards}
-              </p>
-              <ul className="mt-1 flex items-center text-xs text-[#667085]">
-                {['BIS', 'CE', 'FCC'].map((cert, idx) => (
-                  <li
-                    key={cert}
-                    className={idx > 0 ? 'ml-2 border-l border-[#DCE3EC] pl-2' : ''}
-                  >
-                    {cert}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="border-l-4 border-[#1E3A63] bg-white p-4 shadow-sm">
-              <div className="flex items-center gap-2 text-[#1E3A63]">
-                <Calendar className="h-4 w-4" />
-                <p className="text-[11px] font-semibold uppercase tracking-wider">Scheduling</p>
-              </div>
-              <p className="mt-2 font-display text-sm font-semibold text-[#0F1E36]">
-                {activeChamber.turnaround}
-              </p>
-              <p className="mt-1 text-xs text-[#667085]">Pay-Per-Use</p>
-            </div>
-
-            <div className="border-l-4 border-[#009B4D] bg-white p-4 shadow-sm">
-              <div className="flex items-center gap-2 text-[#009B4D]">
-                <ShieldCheck className="h-4 w-4" />
-                <p className="text-[11px] font-semibold uppercase tracking-wider">Chamber Scope</p>
-              </div>
-              <p className="mt-2 text-xs leading-relaxed text-[#667085]">{activeChamber.description}</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>

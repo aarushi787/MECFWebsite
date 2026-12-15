@@ -343,3 +343,54 @@
     animation: none;
   }
 }
+
+/* Industry segment marquee: a continuous, pauseable horizontal drift. The
+ * track holds the sector list twice back to back, so translating exactly
+ * -50% loops seamlessly regardless of card count or width. */
+@keyframes mecf-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: mecf-marquee-scroll 48s linear infinite;
+}
+
+.marquee-group:hover .marquee-track,
+.marquee-track:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Services page — engineering journey connector: a thin line that fills
+ * left-to-right once the section scrolls into view (reveal.ts's useReveal
+ * triggers the parent's fade-in, this just draws the line under it). */
+@keyframes mecf-journey-line-fill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.journey-line-fill {
+  width: 0%;
+  animation: mecf-journey-line-fill 1.6s ease-out 0.3s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-line-fill {
+    width: 100%;
+    animation: none;
+  }
+}

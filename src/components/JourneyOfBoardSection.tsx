@@ -36,10 +36,7 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <div className="max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-widest text-[var(--mecf-cyan)]">
-            Journey of a Board &mdash; Five Stages Under One Roof
-          </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--mecf-chamber-text)] sm:text-4xl">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--mecf-chamber-text)] sm:text-4xl">
             From raw schematic to NABL-certified hardware without leaving Pune.
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[var(--mecf-chamber-muted)] sm:text-base">
