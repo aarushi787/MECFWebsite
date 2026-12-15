@@ -1,13 +1,16 @@
-﻿import { useEffect, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
+import { CinematicHero } from '../components/CinematicHero';
+import { InstitutionalIntroSection } from '../components/InstitutionalIntroSection';
+import { ConsortiumSection } from '../components/ConsortiumSection';
+import { ComplianceTeaserSection } from '../components/ComplianceTeaserSection';
 import { QualityBeyondSection } from '../components/QualityBeyondSection';
 import { IndustryMatrix } from '../components/IndustryMatrix';
 import { FourTradesSection } from '../components/FourTradesSection';
-import { ResilientImage } from '../components/ResilientImage';
-import { FieldLineCursor } from '../components/FieldLineCursor';
 import { JourneyOfBoardSection } from '../components/JourneyOfBoardSection';
-import { PromotedSupportedBy } from '../components/PromotedSupportedBy';
-import { ASSETS, CORE_ADVANTAGES, GOVERNANCE_TIMELINE, OPERATING_PARTNERS } from '../data/konkData';
+import { ResilientImage } from '../components/ResilientImage';
+import { ASSETS, CORE_ADVANTAGES, GOVERNANCE_TIMELINE } from '../data/konkData';
 import { prefersReducedMotion } from '../engine/env';
+import { revealOnScroll } from '../engine/reveal';
 
 interface HomePageProps {
   onNavigate: (pageId: string) => void;
@@ -57,146 +60,40 @@ function StatTile({ target, label, format }: { target: number; label: string; fo
 }
 
 export function HomePage({ onNavigate, onEnquireWithNote }: HomePageProps) {
+  const aboutRef = useRef<HTMLElement>(null);
+  const advantagesRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const cleanups: Array<() => void> = [];
+    if (aboutRef.current) cleanups.push(revealOnScroll(aboutRef.current, '[data-reveal]', { y: 20, stagger: 0.07 }));
+    if (advantagesRef.current) cleanups.push(revealOnScroll(advantagesRef.current, '[data-reveal]', { y: 20, stagger: 0.07 }));
+    return () => cleanups.forEach((fn) => fn());
+  }, []);
+
   return (
     <div>
-      {/* Hero — Cleanroom white canvas, headline left / framed chamber photo right */}
-      <section id="top" className="relative overflow-hidden bg-[var(--mecf-chamber)] border-b border-[var(--mecf-chamber-line)]">
-        <FieldLineCursor />
-
-        {/* Subtle MECF-inspired corner trace accents */}
-        <svg
-          viewBox="0 0 200 120"
-          className="pointer-events-none absolute -top-2 -left-2 hidden h-28 w-44 opacity-60 sm:block"
-          aria-hidden="true"
-        >
-          <path d="M0 60 H60 L80 30 H140" fill="none" stroke="#E67E22" strokeWidth="1.5" />
-          <path d="M0 90 H40 L60 70 H120" fill="none" stroke="#DCE3EC" strokeWidth="1.5" />
-          <circle cx="140" cy="30" r="2.5" fill="#E67E22" />
-        </svg>
-        <svg
-          viewBox="0 0 200 120"
-          className="pointer-events-none absolute -top-2 -right-2 hidden h-28 w-44 scale-x-[-1] opacity-60 sm:block"
-          aria-hidden="true"
-        >
-          <path d="M0 60 H60 L80 30 H140" fill="none" stroke="#009B4D" strokeWidth="1.5" />
-          <path d="M0 90 H40 L60 70 H120" fill="none" stroke="#DCE3EC" strokeWidth="1.5" />
-          <circle cx="140" cy="30" r="2.5" fill="#009B4D" />
-        </svg>
-
-        <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-20 sm:px-6 md:py-28 lg:grid-cols-12 lg:gap-12 lg:px-10">
-          <div className="lg:col-span-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--mecf-chamber-line)] bg-[var(--mecf-chamber-raised)] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--mecf-cyan)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--mecf-cyan)]" aria-hidden="true" />
-              MIDC Bhosari &middot; 10m Chamber Online
-            </span>
-
-            <h1
-              className="mt-6 max-w-xl font-display font-bold tracking-tight text-[var(--mecf-chamber-text)] text-balance"
-              style={{ fontSize: 'clamp(2.5rem, 5.5vw, 4.5rem)', lineHeight: 1.03 }}
-            >
-              Compliance testing without the overseas queue.
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-[var(--mecf-chamber-muted)] md:text-lg">
-              MECF runs India&rsquo;s MeitY-approved Common Facility Centre at MIDC Bhosari, Pune
-              &mdash; a 10m semi-anechoic chamber, climatic and vibration labs, and NABL-accredited
-              reports accepted for BIS CRS, CE, FCC, CISPR and MIL-STD. Book by the hour; no
-              membership, no capex.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={() => onNavigate('contact')}
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#1E3A63] bg-[#1E3A63] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2B4A78] cursor-pointer"
-              >
-                Book Lab / Chamber Slot &rarr;
-              </button>
-              <a
-                href="tel:+919975606686"
-                className="inline-flex min-h-[46px] items-center rounded-lg border border-[var(--mecf-chamber-line)] bg-transparent px-6 py-3 font-mono text-sm text-[var(--mecf-chamber-text)] transition-colors hover:border-[var(--mecf-cyan)] hover:text-[var(--mecf-cyan)]"
-              >
-                Call +91 99756 06686
-              </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-[var(--mecf-chamber-line)] bg-[var(--mecf-chamber-raised)] p-2.5 shadow-xl shadow-slate-200/60">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[var(--mecf-chamber-text)]">
-                <ResilientImage
-                  src={ASSETS.anechoicChamber}
-                  alt="10m semi-anechoic EMI/EMC chamber at the MECF facility, MIDC Bhosari"
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute top-3 left-3 flex items-center gap-2 rounded-md bg-[var(--mecf-chamber-text)]/80 px-2.5 py-1 font-mono text-[10px] font-medium text-white backdrop-blur">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  <span>10M SEMI-ANECHOIC CHAMBER</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Section 01 — Cinematic hero: PCB -> laboratory -> MECF facility */}
+      <CinematicHero onNavigate={onNavigate} />
 
       {/* MECF at a Glance */}
-      <section aria-label="MECF at a glance" className="border-y border-[#DCE3EC] bg-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-[#DCE3EC] px-4 sm:px-6 lg:px-10 md:grid-cols-4">
+      <section id="glance" aria-label="MECF at a glance" className="border-y border-[#CBD5E1] bg-white">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-[#CBD5E1] px-4 sm:px-6 lg:px-10 md:grid-cols-4">
           {STATS_AT_A_GLANCE.map(({ target, label, format }) => (
             <StatTile key={label} target={target} label={label} format={format} />
           ))}
         </div>
       </section>
 
-      {/* Operating Partners — three evenly distributed technical partner cards */}
-      <section aria-label="Operating partners" className="bg-[#F7F9FC] border-b border-[#DCE3EC] py-10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-          <div className="flex items-center justify-center gap-3">
-            <span className="h-px w-8 bg-[#DCE3EC]" aria-hidden="true" />
-            <p className="text-center font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1E3A63]/75">
-              Operated in partnership with technical leaders
-            </p>
-            <span className="h-px w-8 bg-[#DCE3EC]" aria-hidden="true" />
-          </div>
+      {/* Section 02 — Institutional introduction */}
+      <InstitutionalIntroSection onNavigate={onNavigate} />
 
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {OPERATING_PARTNERS.map((partner) => (
-              <div
-                key={partner.name}
-                className="flex items-center gap-3 rounded-xl border border-[#DCE3EC] bg-white px-5 py-4"
-              >
-                {partner.logo ? (
-                  <ResilientImage
-                    src={partner.logo}
-                    alt={partner.name}
-                    className="h-8 w-auto max-w-[72px] shrink-0 object-contain"
-                  />
-                ) : (
-                  <span
-                    className="h-2 w-2 shrink-0 rounded-full"
-                    style={{ backgroundColor: partner.dotColor }}
-                    aria-hidden="true"
-                  />
-                )}
-                <div className="min-w-0">
-                  <div className="truncate font-mono text-xs font-bold tracking-wide text-[#0F1E36] uppercase">
-                    {partner.name}
-                  </div>
-                  <div className="truncate font-mono text-[10px] tracking-widest text-[#667085] uppercase">
-                    {partner.role}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Section 04 — MECF Consortium: five partners, one unified facility */}
+      <ConsortiumSection />
 
-      {/* Promoted & Supported By — institutional backers (MeitY, Govt. of Maharashtra, MCCIA) */}
-      <PromotedSupportedBy />
-
-      {/* Journey of a Board — sticky narrative, Design -> Pre-Compliance -> EMC -> Environmental -> Certification */}
+      {/* Section 03 — Journey of a Board — sticky narrative, Design -> Pre-Compliance -> EMC -> Environmental -> Certification */}
       <JourneyOfBoardSection onBookStage={onEnquireWithNote} />
 
-      {/* Testing & Engineering Verticals */}
+      {/* Section 05 & 06 — Engineering Capabilities + Featured EMC Spectrum Simulator */}
       <div id="section-chambers">
         <FourTradesSection onEnquireTrade={onEnquireWithNote} />
       </div>
@@ -211,81 +108,124 @@ export function HomePage({ onNavigate, onEnquireWithNote }: HomePageProps) {
         <IndustryMatrix onSelectSectorForQuote={onEnquireWithNote} />
       </div>
 
-      {/* How MECF Came to Be */}
-      <section aria-label="How MECF came to be" className="bg-white py-20 md:py-24">
+      {/* Section 07 — Compliance & Standards teaser */}
+      <ComplianceTeaserSection onNavigate={onNavigate} />
+
+      {/* Section 08 — About MECF: how MECF came to be */}
+      <section ref={aboutRef} aria-label="About MECF — how MECF came to be" className="bg-[#F8FAFC] py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F1E36] md:text-4xl">
-            How MECF came to be
-          </h2>
-          <ol className="mt-10 grid grid-cols-1 gap-8 border-t border-[#DCE3EC] pt-8 md:grid-cols-5 md:gap-6">
+          <div data-reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#477B60]">
+                About MECF
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#0B162C] md:text-4xl">
+                A shared vision. A unified engineering ecosystem.
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('about')}
+              className="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#0B162C] cursor-pointer"
+            >
+              <span className="border-b border-transparent pb-0.5 transition-colors group-hover:border-[#0B162C]">
+                Learn more
+              </span>
+              <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
+                &rarr;
+              </span>
+            </button>
+          </div>
+
+          <ol className="mt-10 grid grid-cols-1 gap-8 border-t border-[#CBD5E1] pt-8 md:grid-cols-5 md:gap-6">
             {GOVERNANCE_TIMELINE.map((step, idx) => (
               <li
                 key={step.yr}
-                className="md:border-l md:border-[#DCE3EC] md:pl-6 first:md:border-l-0 first:md:pl-0"
+                data-reveal
+                className="md:border-l md:border-[#CBD5E1] md:pl-6 first:md:border-l-0 first:md:pl-0"
               >
-                <span className="font-mono text-xs text-[#1E3A63]">0{idx + 1}</span>
-                <p className="mt-2 font-display text-lg font-bold text-[#0F1E36]">{step.yr}</p>
-                <p className="mt-2 text-sm leading-relaxed text-[#667085]">{step.note}</p>
+                <span className="font-mono text-xs text-[#477B60]">0{idx + 1}</span>
+                <p className="mt-2 font-display text-lg font-bold text-[#0B162C]">{step.yr}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#475569]">{step.note}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* Core Advantages + Closing CTA */}
-      <section id="section-specs" className="bg-[#FFFFFF] py-20 md:py-24">
+      {/* Core Advantages */}
+      <section ref={advantagesRef} id="section-specs" className="bg-white py-20 md:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F1E36] md:text-4xl">
+          <div data-reveal className="text-center max-w-2xl mx-auto mb-14">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-[#0B162C] md:text-4xl">
               Engineered to replace overseas testing dependencies
             </h2>
           </div>
 
-          <div className="border-t border-b border-[#DCE3EC] divide-y divide-[#DCE3EC] bg-white">
+          <div data-reveal className="border-t border-b border-[#CBD5E1] divide-y divide-[#CBD5E1] bg-white">
             {CORE_ADVANTAGES.map((adv) => (
               <div
                 key={adv.id}
                 className="grid grid-cols-1 md:grid-cols-12 gap-4 py-5 px-4 sm:px-6 items-baseline"
               >
                 <div className="md:col-span-5 flex flex-wrap items-baseline gap-3">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#1E3A63]">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#477B60]">
                     {adv.tag}
                   </span>
-                  <h3 className="font-display text-base font-bold text-[#0F1E36]">{adv.title}</h3>
+                  <h3 className="font-display text-base font-bold text-[#0B162C]">{adv.title}</h3>
                 </div>
-                <p className="md:col-span-7 text-sm text-[#667085] leading-relaxed">{adv.caption}</p>
+                <p className="md:col-span-7 text-sm text-[#475569] leading-relaxed">{adv.caption}</p>
               </div>
             ))}
           </div>
+        </div>
+      </section>
 
-          {/* Banner CTA */}
-          <div className="mt-14 border border-[#1E3A63] bg-white p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-            <div>
-              <span className="text-xs uppercase tracking-wider text-[#667085]">
-                Section 8 Non-Profit SPV
-              </span>
-              <h3 className="mt-1 font-display text-2xl md:text-3xl font-bold text-[#0F1E36]">
-                Ready to book your testing slot or enquire with us?
-              </h3>
-              <p className="mt-2 text-sm text-[#667085] max-w-xl">
-                Consult with our engineering desk at MIDC Bhosari. Walk-ins and sample drops welcome.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-4 shrink-0">
-              <button
-                type="button"
-                onClick={() => onNavigate('contact')}
-                className="rounded-lg border border-[#1E3A63] bg-[#1E3A63] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#0F1E36] hover:bg-[#2B4A78] transition-colors cursor-pointer"
-              >
-                Book a Testing Slot
-              </button>
-              <a
-                href="tel:+919975606686"
-                className="inline-flex items-center rounded-lg border border-[#1E3A63] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#0F1E36] hover:bg-[#1E3A63]/10 transition-colors"
-              >
-                Call +91 99756 06686
-              </a>
-            </div>
+      {/* Section 10 — Final CTA: architectural, dark, built from real facility imagery */}
+      <section aria-label="Let's build what's next" className="relative isolate overflow-hidden bg-[#0B162C] py-20 md:py-28">
+        <div className="absolute inset-0">
+          <ResilientImage
+            src={ASSETS.facilityExterior}
+            alt="MECF Common Facility Centre, MIDC Bhosari, Pune"
+            className="h-full w-full object-cover object-center opacity-30"
+            fallbackTitle="MECF Common Facility Centre"
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B162C] via-[#0B162C]/85 to-[#0B162C]/60" aria-hidden="true" />
+        <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.1]" aria-hidden="true">
+          <defs>
+            <pattern id="final-cta-grid" width="42" height="42" patternUnits="userSpaceOnUse">
+              <path d="M 42 0 L 0 0 0 42" fill="none" stroke="#F5F3EA" strokeWidth="0.6" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#final-cta-grid)" />
+        </svg>
+
+        <div className="relative mx-auto flex max-w-5xl flex-col items-center px-4 text-center sm:px-8">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#D88A45]">
+            Section 8 Non-Profit SPV
+          </span>
+          <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] md:text-5xl">
+            Let&rsquo;s build what&rsquo;s next.
+          </h2>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#CBD5E1]">
+            Connect with MECF to explore engineering capabilities, testing infrastructure, and
+            collaboration opportunities at MIDC Bhosari, Pune.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => onNavigate('contact')}
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-[#D88A45] px-7 py-3.5 text-sm font-semibold text-[#0B162C] transition-colors hover:bg-[#E8A266] cursor-pointer"
+            >
+              Get in touch <span aria-hidden="true">&rarr;</span>
+            </button>
+            <a
+              href="tel:+919975606686"
+              className="inline-flex min-h-[48px] items-center rounded-lg border border-white/25 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5"
+            >
+              Call +91 99756 06686
+            </a>
           </div>
         </div>
       </section>

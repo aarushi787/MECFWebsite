@@ -53,7 +53,7 @@ export interface TestingVertical {
   platforms: string[];
   details: string[];
   riskNote: string;
-  expertContact: 'ketan' | 'pratik';
+  expertContact: 'ketan' | 'vardhaman';
 }
 
 export interface FacilityHighlight {
@@ -487,7 +487,7 @@ export const TESTING_VERTICALS: TestingVertical[] = [
     ],
     riskNote:
       'Paying for a formal chamber slot before pre-compliance debugging means every board respin to fix an EMI peak burns a second paid booking — find and fix the peak on the bench first.',
-    expertContact: 'pratik',
+    expertContact: 'vardhaman',
   },
   {
     id: 'simulation',
@@ -508,7 +508,7 @@ export const TESTING_VERTICALS: TestingVertical[] = [
     ],
     riskNote:
       'Committing to a board layout without EM/thermal simulation risks discovering a current-loop or hotspot issue only after copper is etched — a far costlier fix than a simulation pass.',
-    expertContact: 'pratik',
+    expertContact: 'vardhaman',
   },
 ];
 
@@ -602,34 +602,6 @@ export const CORE_ADVANTAGES: AdvantageCard[] = [
     tag: 'MIDC Bhosari, Pune',
     caption: 'From lower-ground shock & vibration to second-floor EMI/EMC chamber and CAD/CAE simulation.',
     image: ASSETS.anechoicChamber,
-  },
-];
-
-export interface OperatingPartner {
-  name: string;
-  role: string;
-  dotColor: string;
-  logo?: string;
-}
-
-export const OPERATING_PARTNERS: OperatingPartner[] = [
-  {
-    name: 'TÜV Rheinland (India) Pvt. Ltd.',
-    role: '10m Chamber · Safety · Shaker',
-    dotColor: '#009B4D',
-    logo: ASSETS.partnerTuv,
-  },
-  {
-    name: 'Cyronics Instruments Pvt. Ltd.',
-    role: 'Pre-Compliance · RF · SMT Rework',
-    dotColor: '#E67E22',
-    logo: ASSETS.partnerCyronics,
-  },
-  {
-    name: '3D Engineering Automation LLP',
-    role: 'Ansys 3D EM · Thermal · EDA',
-    dotColor: '#E67E22',
-    logo: ASSETS.partner3D,
   },
 ];
 
@@ -821,8 +793,8 @@ export const OPERATIONS_TEAM: TeamContact[] = [
     image: '/assets/images/team/nikhil-jain.jpg',
   },
   {
-    initial: 'P',
-    name: 'Pratik Pardeshi',
+    initial: 'V',
+    name: 'Vardhaman Jain',
     role: 'Executive Contact & Business Support',
     department: 'MCCIA Liaison & Operations Support',
     email: 'gm@mecf.in',
@@ -1386,30 +1358,42 @@ export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
   },
 ];
 
-export interface InstitutionalPromoter {
+export interface PartnerCard {
   id: string;
   name: string;
-  accentColor: string;
+  tagline: string;
   logo: string;
 }
 
-export const INSTITUTIONAL_PROMOTERS: InstitutionalPromoter[] = [
+export const OPERATED_AND_SUPPORTED_BY: PartnerCard[] = [
   {
-    id: 'meity',
-    name: 'Ministry of Electronics & IT (MeitY), Govt. of India',
-    accentColor: '#E67E22',
-    logo: ASSETS.institutionalMeity,
+    id: 'tuv',
+    name: 'TÜV Rheinland (India) Pvt. Ltd.',
+    tagline: 'Global TIC Leader',
+    logo: ASSETS.partnerTuv,
   },
   {
-    id: 'maharashtra',
-    name: 'Government of Maharashtra',
-    accentColor: '#1E3A63',
-    logo: ASSETS.institutionalMaharashtra,
+    id: 'cyronics',
+    name: 'Cyronics Instruments Pvt. Ltd.',
+    tagline: 'Precision Instrumentation',
+    logo: ASSETS.partnerCyronics,
   },
   {
-    id: 'mccia',
-    name: 'Mahratta Chamber of Commerce, Industries & Agriculture',
-    accentColor: '#009B4D',
+    id: '3d-engineering',
+    name: '3D Engineering Automation LLP',
+    tagline: 'Virtual Engineering & CAE',
+    logo: ASSETS.partner3D,
+  },
+  {
+    id: 'mccia-card',
+    name: 'MCCIA (Mahratta Chamber of Commerce, Industries and Agriculture)',
+    tagline: 'Founding Chamber · 1934',
     logo: ASSETS.institutionalMccia,
+  },
+  {
+    id: 'meity-maharashtra',
+    name: 'MeitY & Government of Maharashtra',
+    tagline: 'National Infrastructure Asset',
+    logo: ASSETS.institutionalMeity,
   },
 ];

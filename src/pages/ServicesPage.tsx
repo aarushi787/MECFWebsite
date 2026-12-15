@@ -10,10 +10,10 @@ const WHY_MECF = [
   { n: '04', label: 'NABL Global Acceptance', note: 'Reports accepted for BIS CRS, CE, FCC, CISPR, IEC and MIL-STD.' },
 ];
 
-function findContact(id: 'ketan' | 'pratik') {
+function findContact(id: 'ketan' | 'vardhaman') {
   return id === 'ketan'
     ? OPERATIONS_TEAM.find((t) => t.name.includes('Ketan'))
-    : OPERATIONS_TEAM.find((t) => t.name === 'Pratik Pardeshi');
+    : OPERATIONS_TEAM.find((t) => t.name === 'Vardhaman Jain');
 }
 
 interface ServicesPageProps {

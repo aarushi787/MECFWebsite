@@ -59,6 +59,9 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
   const [stuck, setStuck] = useState(false);
   const quoteBtnRef = useMagneticHover<HTMLButtonElement>();
 
+  // Only the home hero is a dark, full-bleed photograph — everywhere else the navbar stays solid.
+  const transparent = currentPage === 'home' && !stuck && !mobileOpen;
+
   useEffect(() => {
     const onScroll = () => setStuck(window.scrollY > 20);
     onScroll();
@@ -73,10 +76,12 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        stuck
-          ? 'border-b border-[#DCE3EC]/80 bg-white/95 backdrop-blur-md shadow-xs'
-          : 'border-b border-[#DCE3EC]/50 bg-white/90 backdrop-blur-md'
+      className={`inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        transparent
+          ? 'absolute border-b border-transparent bg-transparent'
+          : stuck
+            ? 'sticky border-b border-[#DCE3EC]/80 bg-white/95 backdrop-blur-md shadow-xs'
+            : 'sticky border-b border-[#DCE3EC]/50 bg-white/90 backdrop-blur-md'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between py-2.5">
@@ -90,14 +95,20 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           className="flex items-center gap-3 shrink-0 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A63]"
         >
           <MecfMonogram
-            variant="ink"
+            variant={transparent ? 'light' : 'ink'}
             className="h-10 sm:h-12 w-auto transition-transform hover:scale-[1.02]"
           />
           <span className="hidden sm:flex flex-col leading-none">
-            <span className="font-display font-bold text-sm tracking-wide text-[#0F1E36]">
+            <span
+              className={`font-display font-bold text-sm tracking-wide transition-colors ${
+                transparent ? 'text-white' : 'text-[#0F1E36]'
+              }`}
+            >
               MECF
             </span>
-            <span className="text-[10px] font-mono text-[#1E3A63]">Pune</span>
+            <span className={`text-[10px] font-mono transition-colors ${transparent ? 'text-white/70' : 'text-[#1E3A63]'}`}>
+              Pune
+            </span>
           </span>
         </a>
 
@@ -114,9 +125,13 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                   handleLinkClick(item.id);
                 }}
                 className={`text-xs xl:text-sm font-semibold tracking-wide transition-colors relative py-1 whitespace-nowrap focus-visible:outline-none ${
-                  isActive
-                    ? 'text-[#1E3A63] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#1E3A63]'
-                    : 'text-[#2D3748] hover:text-[#1E3A63]'
+                  transparent
+                    ? isActive
+                      ? 'text-white after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#D88A45]'
+                      : 'text-white/75 hover:text-white'
+                    : isActive
+                      ? 'text-[#1E3A63] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#1E3A63]'
+                      : 'text-[#2D3748] hover:text-[#1E3A63]'
                 }`}
               >
                 {item.label}
@@ -129,17 +144,27 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
         <div className="flex items-center gap-3 shrink-0 ml-4">
           <a
             href="tel:+919975606686"
-            className="hidden xl:inline-flex items-center gap-2 border-r border-[#DCE3EC] pr-3 font-mono text-[11px] text-[#667085] hover:text-[#0F1E36] transition-colors"
+            className={`hidden xl:inline-flex items-center gap-2 border-r pr-3 font-mono text-[11px] transition-colors ${
+              transparent
+                ? 'border-white/20 text-white/70 hover:text-white'
+                : 'border-[#DCE3EC] text-[#667085] hover:text-[#0F1E36]'
+            }`}
           >
-            <span className="font-medium text-[#0F1E36]">+91 99756 06686</span>
+            <span className={`font-medium transition-colors ${transparent ? 'text-white' : 'text-[#0F1E36]'}`}>
+              +91 99756 06686
+            </span>
           </a>
 
           <button
             ref={quoteBtnRef}
             type="button"
             onClick={() => handleLinkClick('contact')}
-            style={{ transition: 'transform 0.15s ease-out' }}
-            className="hidden sm:inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[#1E3A63] hover:bg-[#0F1E36] px-4 py-2 text-xs font-semibold text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs will-change-transform"
+            style={{ transition: 'transform 0.15s ease-out, background-color 0.3s ease' }}
+            className={`hidden sm:inline-flex min-h-[38px] items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer shadow-xs will-change-transform ${
+              transparent
+                ? 'bg-[#D88A45] text-[#0B162C] hover:bg-[#E8A266]'
+                : 'bg-[#1E3A63] text-white hover:bg-[#0F1E36]'
+            }`}
           >
             <Phone className="h-3.5 w-3.5" />
             <span>Enquire Us</span>
@@ -150,7 +175,11 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex h-10 w-10 items-center justify-center border border-[#DCE3EC] bg-white text-[#0F1E36] transition-colors hover:border-[#1E3A63] lg:hidden cursor-pointer rounded-lg"
+            className={`inline-flex h-10 w-10 items-center justify-center border transition-colors lg:hidden cursor-pointer rounded-lg ${
+              transparent
+                ? 'border-white/25 bg-white/5 text-white hover:border-white/60'
+                : 'border-[#DCE3EC] bg-white text-[#0F1E36] hover:border-[#1E3A63]'
+            }`}
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

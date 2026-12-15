@@ -110,7 +110,7 @@ export function ContactPage({ onNavigate, preselectedNote }: ContactPageProps) {
                     and official quotation.
                   </p>
                   <p className="mt-3 text-xs text-[#667085]">
-                    For urgent bookings, call Pratik Pardeshi directly at{' '}
+                    For urgent bookings, call Vardhaman Jain directly at{' '}
                     <a href="tel:+919975606686" className="font-mono text-[#1E3A63] font-bold">
                       +91 99756 06686
                     </a>.
