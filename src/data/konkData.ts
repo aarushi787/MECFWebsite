@@ -916,7 +916,7 @@ export const PARTNER_PROFILES: DetailedPartner[] = [
       'Hands-on RF Diagnostic Assistance',
       'Power Quality, Harmonics & Flicker Analysis',
     ],
-    image: '/assets/images/facility/smt-line.jpg',
+    image: '/assets/images/facility/bench-oscilloscope-engineer.jpg',
   },
   {
     id: '3d-eng',

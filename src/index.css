@@ -18,8 +18,13 @@
      Operating Partners (and future pages); see .hallmark/preflight notes. */
   --mecf-ink: #0B162C;
   --mecf-muted: #475569;
-  --mecf-emerald: #1E3A63;
-  --mecf-emerald-dark: #132642;
+  /* Site-wide audit: this was navy (#1E3A63) despite the "emerald" name, which made the
+     global header's active-link and primary CTA color the only navy accent on a site whose
+     every other page uses forest green (--mecf-cyan, #477B60) as the primary action color.
+     Retargeted to match --mecf-cyan so the header is visually consistent with the rest of
+     the site; the variable is kept (not renamed) since it is Navbar.tsx's only consumer. */
+  --mecf-emerald: #477B60;
+  --mecf-emerald-dark: #35604A;
   --mecf-amber: #D88A45;
   --mecf-stone: #F7F9FC;
   --mecf-surface: #F7F9FC;
