@@ -1159,7 +1159,7 @@ export const BOARD_JOURNEY: BoardStage[] = [
       { label: 'Climatic / IP', value: '-70°C to +180°C · IP68' },
       { label: 'Vibration', value: '3.5-Ton · 5–3000 Hz' },
     ],
-    accentColor: '#F08A6C',
+    accentColor: 'var(--color-accent)',
     badgeText: 'Stress Envelope',
   },
   {
@@ -1395,5 +1395,49 @@ export const OPERATED_AND_SUPPORTED_BY: PartnerCard[] = [
     name: 'MeitY & Government of Maharashtra',
     tagline: 'National Infrastructure Asset',
     logo: ASSETS.institutionalMeity,
+  },
+];
+
+export interface FacilityShowcaseItem {
+  id: string;
+  index: string;
+  title: string;
+  capabilities: string[];
+  image: string;
+  imageAlt: string;
+}
+
+export const FACILITY_SHOWCASE: FacilityShowcaseItem[] = [
+  {
+    id: 'emc-rf',
+    index: '01',
+    title: 'EMC & RF Testing',
+    capabilities: ['Electromagnetic compatibility', 'RF testing capabilities', 'EMI/EMS testing'],
+    image: ASSETS.anechoicChamber,
+    imageAlt: '10m Semi-Anechoic EMI/EMC Chamber at MECF Pune',
+  },
+  {
+    id: 'environmental-climatic',
+    index: '02',
+    title: 'Environmental & Climatic Testing',
+    capabilities: ['Temperature testing', 'Humidity testing', 'Environmental simulation'],
+    image: ASSETS.climaticChambers,
+    imageAlt: 'Walk-in climatic and environmental test chambers at MECF Pune',
+  },
+  {
+    id: 'vibration-safety',
+    index: '03',
+    title: 'Vibration & Electrical Safety',
+    capabilities: ['Vibration testing', 'Mechanical reliability', 'Electrical safety evaluation'],
+    image: ASSETS.vibrationShaker,
+    imageAlt: '3.5-Ton electrodynamic vibration shaker and shock test rig at MECF Pune',
+  },
+  {
+    id: 'design-simulation',
+    index: '04',
+    title: 'Engineering Design & Simulation',
+    capabilities: ['Electromagnetic simulation', 'Thermal simulation', 'PCB and FPGA design support'],
+    image: ASSETS.designPrototype,
+    imageAlt: 'Design and prototype simulation centre at MECF Pune',
   },
 ];

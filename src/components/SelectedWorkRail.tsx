@@ -202,8 +202,8 @@ export function SelectedWorkRail({ onEnquireProject }: SelectedWorkRailProps) {
                   {activeSector.summary}
                 </p>
                 <div className="mt-6 border-t border-[#DCE3EC] pt-4">
-                  <p className="text-xs font-medium uppercase tracking-wider text-[#667085]">
-                    Standards &amp; Testing Scope
+                  <p className="text-xs font-medium text-[#667085]">
+                    Standards &amp; testing scope
                   </p>
                   <ul className="mt-2 flex flex-wrap items-center gap-y-1 text-xs leading-relaxed text-[#0F1E36]">
                     {activeSector.scope.map((item, idx) => (
@@ -228,7 +228,7 @@ export function SelectedWorkRail({ onEnquireProject }: SelectedWorkRailProps) {
                   }}
                   className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#1E3A63] bg-[#1E3A63] px-5 py-2.5 text-xs font-semibold text-[#0F1E36] hover:bg-[#2B4A78] cursor-pointer"
                 >
-                  <span>Request a Testing Quote</span>
+                  <span>Request a testing quote</span>
                 </button>
               </div>
             </div>
@@ -251,8 +251,8 @@ export function SelectedWorkRail({ onEnquireProject }: SelectedWorkRailProps) {
           >
             <div className="flex items-center justify-between border-b border-[#DCE3EC] pb-5">
               <div>
-                <p className="text-xs uppercase tracking-[0.16em] text-[#667085]">
-                  Industry Coverage
+                <p className="text-xs text-[#667085]">
+                  Industry coverage
                 </p>
                 <h3 className="mt-1 font-display text-2xl font-bold text-[#0F1E36]">
                   All Industry Segments Served (10)

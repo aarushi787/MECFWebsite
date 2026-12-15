@@ -155,31 +155,34 @@ export function EmcSpectrumSimulator({ chamberName, onBookBenchTime }: EmcSpectr
   const tooltipTopPct = (markerY / H) * 100;
 
   return (
-    <div className="rounded-xl border border-[#DCE3EC] bg-[#F7F9FC] p-5 md:p-7">
+    <div className="border border-[var(--mecf-blueprint-border)] bg-white p-5 md:p-7">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#667085]">
-            Interactive Preview &middot; 9 kHz &ndash; 40 GHz
+          <p className="text-xs text-[var(--mecf-muted)]">
+            Interactive preview, 9 kHz to 40 GHz
           </p>
-          <p className="mt-1 font-display text-lg font-semibold text-[#0F1E36]">
+          <p className="mt-1 font-display text-lg font-semibold text-[var(--mecf-ink)]">
             EMC emission spectrum simulator
           </p>
         </div>
-        <span className="rounded-full border border-[#E0A94A]/50 bg-[#E0A94A]/10 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#C89446]">
-          Illustrative simulation &mdash; not real chamber test data
+        <span
+          className="border px-3 py-1 text-[11px] font-medium"
+          style={{ borderColor: 'var(--mecf-amber)', backgroundColor: '#FFFBEB', color: '#B45309' }}
+        >
+          Illustrative simulation, not real chamber test data
         </span>
       </div>
 
       {/* Standard preset selector */}
       <div className="mt-5 flex flex-wrap items-center gap-3">
-        <label htmlFor="emc-preset" className="font-mono text-[11px] uppercase tracking-wider text-[#667085]">
-          Standard Preset
+        <label htmlFor="emc-preset" className="text-xs font-medium text-[var(--mecf-muted)]">
+          Standard preset
         </label>
         <select
           id="emc-preset"
           value={presetId}
           onChange={(e) => setPresetId(e.target.value as (typeof STANDARD_PRESETS)[number]['id'])}
-          className="min-h-[36px] cursor-pointer rounded-lg border border-[#DCE3EC] bg-white px-3 py-1.5 font-mono text-xs font-medium text-[#0F1E36] focus:border-[#1E3A63] focus:outline-none"
+          className="min-h-[36px] border border-[var(--mecf-blueprint-border)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--mecf-ink)] focus:border-[var(--mecf-blueprint-active)] focus:outline-none"
         >
           {STANDARD_PRESETS.map((preset) => (
             <option key={preset.id} value={preset.id}>
@@ -187,7 +190,7 @@ export function EmcSpectrumSimulator({ chamberName, onBookBenchTime }: EmcSpectr
             </option>
           ))}
         </select>
-        <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#9AA5B5]">
+        <span className="inline-flex items-center gap-1 text-xs text-[var(--mecf-muted)]">
           <Info className="h-3 w-3" />
           Illustrative reference line, not an official regulatory limit
         </span>
@@ -200,21 +203,21 @@ export function EmcSpectrumSimulator({ chamberName, onBookBenchTime }: EmcSpectr
             key={range}
             type="button"
             onClick={() => setTimeRange(range)}
-            className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
+            className={`inline-flex items-center gap-1 border px-2.5 py-1 text-[11px] font-medium transition-colors ${
               timeRange === range
-                ? 'border-[#1E3A63] bg-[#1E3A63] text-white'
-                : 'border-[#DCE3EC] bg-white text-[#667085] hover:border-[#1E3A63]'
+                ? 'border-[var(--mecf-blueprint-active)] bg-[var(--mecf-blueprint-active)] text-white'
+                : 'border-[var(--mecf-blueprint-border)] bg-white text-[var(--mecf-muted)] hover:border-[var(--mecf-blueprint-active)]'
             }`}
           >
             {range === 'Custom' && <Calendar className="h-3 w-3" />}
             {range}
           </button>
         ))}
-        <span className="font-mono text-[10px] text-[#9AA5B5]">Illustrative — no historical log connected</span>
+        <span className="text-xs text-[var(--mecf-muted)]">Illustrative, no historical log connected</span>
       </div>
 
       <div
-        className="relative mt-5 overflow-hidden rounded-lg bg-white"
+        className="relative mt-5 overflow-hidden bg-[var(--mecf-obsidian)]"
         onPointerEnter={() => setShowTooltip(true)}
         onPointerLeave={() => setShowTooltip(false)}
       >
@@ -230,8 +233,8 @@ export function EmcSpectrumSimulator({ chamberName, onBookBenchTime }: EmcSpectr
         >
           {[20, 40, 60, 80].map((db) => (
             <g key={db}>
-              <line x1={PAD_L} y1={dbToY(db)} x2={W - PAD_R} y2={dbToY(db)} stroke="#DCE3EC" strokeWidth={1} />
-              <text x={PAD_L - 8} y={dbToY(db) + 4} textAnchor="end" fontSize="11" fill="#9AA5B5" fontFamily="var(--font-mono)">
+              <line x1={PAD_L} y1={dbToY(db)} x2={W - PAD_R} y2={dbToY(db)} stroke="var(--mecf-obsidian-line)" strokeWidth={1} />
+              <text x={PAD_L - 8} y={dbToY(db) + 4} textAnchor="end" fontSize="11" fill="var(--mecf-obsidian-muted)" fontFamily="var(--font-mono)">
                 {db}
               </text>
             </g>
@@ -243,58 +246,58 @@ export function EmcSpectrumSimulator({ chamberName, onBookBenchTime }: EmcSpectr
             const anchor = isFirst ? 'start' : isLast ? 'end' : 'middle';
             return (
               <g key={tick.label}>
-                <line x1={x} y1={PAD_T} x2={x} y2={PAD_T + PLOT_H} stroke="#DCE3EC" strokeWidth={1} />
-                <text x={x} y={H - 10} textAnchor={anchor} fontSize="11" fill="#9AA5B5" fontFamily="var(--font-mono)">
+                <line x1={x} y1={PAD_T} x2={x} y2={PAD_T + PLOT_H} stroke="var(--mecf-obsidian-line)" strokeWidth={1} />
+                <text x={x} y={H - 10} textAnchor={anchor} fontSize="11" fill="var(--mecf-obsidian-muted)" fontFamily="var(--font-mono)">
                   {tick.label}
                 </text>
               </g>
             );
           })}
 
-          <line x1={PAD_L} y1={limitY} x2={W - PAD_R} y2={limitY} stroke="#E67E22" strokeWidth={2} strokeDasharray="7 6" />
-          <path d={tracePath} fill="none" stroke="#009B4D" strokeWidth={2.4} strokeLinejoin="round" style={{ transition: 'd 50ms linear' }} />
+          <line x1={PAD_L} y1={limitY} x2={W - PAD_R} y2={limitY} stroke="var(--mecf-amber-bright)" strokeWidth={2} strokeDasharray="7 6" />
+          <path d={tracePath} fill="none" stroke="var(--mecf-obsidian-trace)" strokeWidth={2.4} strokeLinejoin="round" style={{ transition: 'd 50ms linear' }} />
 
-          <line x1={markerX} y1={PAD_T} x2={markerX} y2={PAD_T + PLOT_H} stroke="#1E3A63" strokeOpacity={0.25} strokeWidth={1} />
-          <circle cx={markerX} cy={PAD_T} r={3.5} fill="#1E3A63" />
-          <circle cx={markerX} cy={PAD_T + PLOT_H} r={3.5} fill="#1E3A63" />
-          <circle cx={markerX} cy={markerY} r={6} fill={passing ? '#009B4D' : '#E67E22'} style={{ transition: 'cy 120ms ease, fill 200ms ease' }} />
+          <line x1={markerX} y1={PAD_T} x2={markerX} y2={PAD_T + PLOT_H} stroke="var(--mecf-obsidian-text)" strokeOpacity={0.3} strokeWidth={1} />
+          <circle cx={markerX} cy={PAD_T} r={3.5} fill="var(--mecf-obsidian-text)" />
+          <circle cx={markerX} cy={PAD_T + PLOT_H} r={3.5} fill="var(--mecf-obsidian-text)" />
+          <circle cx={markerX} cy={markerY} r={6} fill={passing ? 'var(--mecf-obsidian-trace)' : 'var(--mecf-amber-bright)'} style={{ transition: 'cy 120ms ease, fill 200ms ease' }} />
         </svg>
 
         {showTooltip && (
           <div
-            className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-[calc(100%+10px)] whitespace-nowrap rounded-lg bg-[#0F1E36] px-3 py-1.5 text-center font-mono text-xs text-white shadow-lg"
+            className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-[calc(100%+10px)] whitespace-nowrap bg-[var(--mecf-obsidian-raised)] px-3 py-1.5 text-center text-xs text-[var(--mecf-obsidian-text)] shadow-lg"
             style={{ left: `${tooltipLeftPct}%`, top: `${tooltipTopPct}%` }}
           >
-            <div className="font-semibold">{formatFreq(currentFreqHz)}</div>
-            <div className="text-[11px] text-white/70">{activeDb.toFixed(1)} dB&micro;V/m</div>
+            <div className="font-mono font-semibold tabular-nums">{formatFreq(currentFreqHz)}</div>
+            <div className="font-mono text-[11px] tabular-nums text-[var(--mecf-obsidian-muted)]">{activeDb.toFixed(1)} dB&micro;V/m</div>
           </div>
         )}
       </div>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-4 font-mono text-[11px]">
-          <span className="flex items-center gap-1.5 text-[#E67E22]">
-            <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-[#E67E22]" />
+          <span className="flex items-center gap-1.5" style={{ color: '#B45309' }}>
+            <span className="inline-block h-0.5 w-4 border-t-2 border-dashed" style={{ borderColor: 'var(--mecf-amber)' }} />
             {activePreset.label} reference (illustrative)
           </span>
-          <span className="flex items-center gap-1.5 text-[#009B4D]">
-            <span className="inline-block h-2 w-2 rounded-full bg-[#009B4D]" />
+          <span className="flex items-center gap-1.5 text-[var(--mecf-cyan)]">
+            <span className="inline-block h-2 w-2 rounded-full bg-[var(--mecf-cyan)]" />
             Measured trace (dB&micro;V/m)
           </span>
         </div>
-        <span className="font-mono text-[11px] text-[#667085]">RBW 120 kHz &middot; Quasi-Peak</span>
+        <span className="text-xs text-[var(--mecf-muted)]">RBW 120 kHz, quasi-peak</span>
       </div>
 
-      <div className="mt-2 flex items-center gap-1.5 font-mono text-[10px] text-[#9AA5B5]">
+      <div className="mt-2 flex items-center gap-1.5 text-xs text-[var(--mecf-muted)]">
         <Info className="h-3 w-3" />
         Drag on the graph, or use the slider below, to inspect any frequency point.
       </div>
 
       <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-[#667085]">
+          <div className="flex items-center justify-between text-xs font-medium text-[var(--mecf-muted)]">
             <label htmlFor="emc-freq-slider">Drag receiver frequency probe</label>
-            <span className="text-[#009B4D]">{formatFreq(currentFreqHz)}</span>
+            <span className="font-mono tabular-nums text-[var(--mecf-cyan)]">{formatFreq(currentFreqHz)}</span>
           </div>
           <input
             id="emc-freq-slider"
@@ -307,8 +310,8 @@ export function EmcSpectrumSimulator({ chamberName, onBookBenchTime }: EmcSpectr
               setT(Number(e.target.value));
               setShowTooltip(true);
             }}
-            className="mt-2 h-2 w-full cursor-pointer appearance-none rounded-full bg-[#DCE3EC]"
-            style={{ accentColor: '#009B4D' }}
+            className="mt-2 h-2 w-full appearance-none rounded-full bg-[var(--mecf-blueprint-border)]"
+            style={{ accentColor: 'var(--mecf-cyan)' }}
             aria-valuetext={formatFreq(currentFreqHz)}
           />
           <div className="mt-3 flex flex-wrap gap-2">
@@ -317,7 +320,7 @@ export function EmcSpectrumSimulator({ chamberName, onBookBenchTime }: EmcSpectr
                 key={jump.label}
                 type="button"
                 onClick={() => setT((jump.log - MIN_LOG) / (MAX_LOG - MIN_LOG))}
-                className="rounded-md border border-[#DCE3EC] px-2.5 py-1 font-mono text-[11px] text-[#667085] transition-colors hover:border-[#009B4D] hover:text-[#009B4D]"
+                className="border border-[var(--mecf-blueprint-border)] px-2.5 py-1 text-[11px] text-[var(--mecf-muted)] transition-colors hover:border-[var(--mecf-cyan)] hover:text-[var(--mecf-cyan)]"
               >
                 Jump: {jump.label}
               </button>
@@ -325,61 +328,64 @@ export function EmcSpectrumSimulator({ chamberName, onBookBenchTime }: EmcSpectr
           </div>
         </div>
 
-        <div className="rounded-lg border border-[#DCE3EC] bg-white p-4 lg:col-span-5">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-[#667085]">Diagnostic signature</p>
-          <p className="mt-1 text-xs leading-relaxed text-[#0F1E36]">{reading.note}</p>
+        <div className="border border-[var(--mecf-blueprint-border)] bg-[var(--mecf-blueprint-warm)] p-4 lg:col-span-5">
+          <p className="text-xs font-medium text-[var(--mecf-muted)]">Diagnostic signature</p>
+          <p className="mt-1 text-xs leading-relaxed text-[var(--mecf-ink)]">{reading.note}</p>
         </div>
       </div>
 
       {/* Divided telemetry row — EMI filter | peak level | margin | status */}
-      <div className="mt-5 flex flex-col gap-4 border-t border-[#DCE3EC] pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:divide-x sm:divide-[#DCE3EC]">
+      <div className="mt-5 flex flex-col gap-4 border-t border-[var(--mecf-blueprint-border)] pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:divide-x sm:divide-[var(--mecf-blueprint-border)]">
         <div className="sm:pr-5">
           <button
             type="button"
             role="switch"
             aria-checked={filterOn}
             onClick={() => setFilterOn((v) => !v)}
-            className={`inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-lg border px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider transition-colors ${
+            className="inline-flex min-h-[40px] items-center gap-2 border px-4 py-2 text-xs font-semibold transition-colors"
+            style={
               filterOn
-                ? 'border-[#009B4D] bg-[#009B4D]/10 text-[#009B4D]'
-                : 'border-[#E67E22]/50 bg-[#E67E22]/10 text-[#E67E22]'
-            }`}
+                ? { borderColor: 'var(--mecf-cyan)', backgroundColor: 'rgba(71, 123, 96, 0.1)', color: 'var(--mecf-cyan)' }
+                : { borderColor: 'var(--mecf-amber)', backgroundColor: '#FFFBEB', color: '#B45309' }
+            }
           >
-            <span className={`h-2 w-2 rounded-full ${filterOn ? 'bg-[#009B4D]' : 'bg-[#E67E22]'}`} />
-            EMI Filter + Shielding: {filterOn ? 'On — Common-Mode Choke + Shielding' : 'Off — Unfiltered Prototype'}
+            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: filterOn ? 'var(--mecf-cyan)' : 'var(--mecf-amber)' }} />
+            EMI filter + shielding: {filterOn ? 'on, common-mode choke and shielding' : 'off, unfiltered prototype'}
           </button>
         </div>
 
         <div className="sm:px-5">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-[#667085]">Peak Level</p>
-          <p className="mt-1 font-mono text-base font-semibold tabular-nums text-[#0F1E36]">
+          <p className="text-xs font-medium text-[var(--mecf-muted)]">Peak level</p>
+          <p className="mt-1 font-mono text-base font-semibold tabular-nums text-[var(--mecf-ink)]">
             {activeDb.toFixed(1)} dB&micro;V/m
           </p>
         </div>
 
         <div className="sm:px-5">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-[#667085]">Margin to Limit</p>
-          <p className={`mt-1 font-mono text-base font-semibold tabular-nums ${passing ? 'text-[#009B4D]' : 'text-[#E67E22]'}`}>
+          <p className="text-xs font-medium text-[var(--mecf-muted)]">Margin to limit</p>
+          <p
+            className="mt-1 font-mono text-base font-semibold tabular-nums"
+            style={{ color: passing ? 'var(--mecf-cyan)' : '#B45309' }}
+          >
             {margin >= 0 ? '+' : '−'}
             {Math.abs(margin).toFixed(1)} dB
           </p>
         </div>
 
         <div className="sm:pl-5">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-[#667085]">Status</p>
+          <p className="text-xs font-medium text-[var(--mecf-muted)]">Status</p>
           <p
-            className={`mt-1 inline-flex items-center gap-1.5 font-mono text-sm font-bold ${
-              passing ? 'text-[#009B4D]' : 'text-[#E67E22]'
-            }`}
+            className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold"
+            style={{ color: passing ? 'var(--mecf-cyan)' : '#B45309' }}
           >
             {passing ? <CheckCircle2 className="h-4 w-4" /> : <XCircle className="h-4 w-4" />}
-            {passing ? 'PASS · COMPLIANT' : 'FAIL · OVER LIMIT'}
+            {passing ? 'Pass, compliant' : 'Fail, over limit'}
           </p>
         </div>
       </div>
 
-      <div className="mt-5 flex flex-col gap-3 border-t border-[#DCE3EC] pt-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-md text-[11px] leading-relaxed text-[#667085]">
+      <div className="mt-5 flex flex-col gap-3 border-t border-[var(--mecf-blueprint-border)] pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="max-w-md text-[11px] leading-relaxed text-[var(--mecf-muted)]">
           Educational model illustrating how pre-compliance debugging with Cyronics resolves peaks
           before a TÜV Rheinland 10m chamber run. Mitigation response shown is illustrative, not a
           guaranteed real-world test outcome.
@@ -388,9 +394,9 @@ export function EmcSpectrumSimulator({ chamberName, onBookBenchTime }: EmcSpectr
           <button
             type="button"
             onClick={() => onBookBenchTime(noteText)}
-            className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#1E3A63] px-5 py-3 text-center font-mono text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#2B4A78] cursor-pointer"
+            className="inline-flex shrink-0 items-center justify-center border border-[var(--mecf-blueprint-active)] bg-[var(--mecf-blueprint-active)] px-5 py-3 text-center text-xs font-semibold text-white transition-[filter] hover:brightness-110"
           >
-            Book Pre-Compliance Bench Time &rarr;
+            Book bench time
           </button>
         )}
       </div>

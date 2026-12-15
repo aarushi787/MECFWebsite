@@ -6,6 +6,8 @@ interface ResilientImageProps {
   alt: string;
   className?: string;
   fallbackTitle?: string;
+  loading?: 'lazy' | 'eager';
+  fetchPriority?: 'high' | 'low' | 'auto';
 }
 
 export function ResilientImage({
@@ -13,6 +15,8 @@ export function ResilientImage({
   alt,
   className = '',
   fallbackTitle = 'MECF Pune Testing Facility',
+  loading,
+  fetchPriority,
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -39,6 +43,8 @@ export function ResilientImage({
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}
+      loading={loading}
+      fetchPriority={fetchPriority}
     />
   );
 }

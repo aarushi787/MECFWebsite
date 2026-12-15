@@ -83,7 +83,7 @@ export function AboutImageCarousel() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#111215]/80 via-[#111215]/25 to-transparent px-5 pt-12 pb-4"
         >
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white">
+          <p className="font-mono text-[11px] text-white">
             {SLIDES[index].caption}
           </p>
         </div>
