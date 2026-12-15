@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef } from 'react';
 import { CinematicHero } from '../components/CinematicHero';
 import { InstitutionalIntroSection } from '../components/InstitutionalIntroSection';
 import { ConsortiumSection } from '../components/ConsortiumSection';
@@ -9,54 +9,11 @@ import { FourTradesSection } from '../components/FourTradesSection';
 import { JourneyOfBoardSection } from '../components/JourneyOfBoardSection';
 import { ResilientImage } from '../components/ResilientImage';
 import { ASSETS, CORE_ADVANTAGES, GOVERNANCE_TIMELINE } from '../data/konkData';
-import { prefersReducedMotion } from '../engine/env';
 import { revealOnScroll } from '../engine/reveal';
 
 interface HomePageProps {
   onNavigate: (pageId: string) => void;
   onEnquireWithNote: (note: string) => void;
-}
-
-const STATS_AT_A_GLANCE: { target: number; label: string; format: (n: number) => string }[] = [
-  { target: 4, label: 'Floors of testing infrastructure', format: (n) => String(n).padStart(2, '0') },
-  { target: 10, label: 'Industry segments served', format: (n) => String(n).padStart(2, '0') },
-  { target: 3, label: 'Specialized operating partners', format: (n) => String(n).padStart(2, '0') },
-  { target: 0, label: 'Individual capex — pay-per-use', format: (n) => `₹${n}` },
-];
-
-function useCountUp(target: number, duration = 900): number {
-  const [value, setValue] = useState(target);
-
-  useEffect(() => {
-    if (prefersReducedMotion()) {
-      setValue(target);
-      return;
-    }
-    let raf = 0;
-    const t0 = performance.now();
-    const tick = (now: number) => {
-      const p = Math.min(1, (now - t0) / duration);
-      setValue(Math.round(target * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [target, duration]);
-
-  return value;
-}
-
-function StatTile({ target, label, format }: { target: number; label: string; format: (n: number) => string }) {
-  const count = useCountUp(target);
-
-  return (
-    <div className="px-3 py-7 sm:px-5">
-      <p className="font-display text-3xl font-bold tabular-nums text-[#0F1E36] md:text-4xl">
-        {format(count)}
-      </p>
-      <p className="mt-1 text-[13px] leading-tight text-[#667085]">{label}</p>
-    </div>
-  );
 }
 
 export function HomePage({ onNavigate, onEnquireWithNote }: HomePageProps) {
@@ -75,17 +32,10 @@ export function HomePage({ onNavigate, onEnquireWithNote }: HomePageProps) {
       {/* Section 01 — Cinematic hero: PCB -> laboratory -> MECF facility */}
       <CinematicHero onNavigate={onNavigate} />
 
-      {/* MECF at a Glance */}
-      <section id="glance" aria-label="MECF at a glance" className="border-y border-[#CBD5E1] bg-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-[#CBD5E1] px-4 sm:px-6 lg:px-10 md:grid-cols-4">
-          {STATS_AT_A_GLANCE.map(({ target, label, format }) => (
-            <StatTile key={label} target={target} label={label} format={format} />
-          ))}
-        </div>
-      </section>
-
       {/* Section 02 — Institutional introduction */}
-      <InstitutionalIntroSection onNavigate={onNavigate} />
+      <div id="glance">
+        <InstitutionalIntroSection onNavigate={onNavigate} />
+      </div>
 
       {/* Section 04 — MECF Consortium: five partners, one unified facility */}
       <ConsortiumSection />

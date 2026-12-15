@@ -19,7 +19,6 @@ import {
 } from 'lucide-react';
 import { ASSETS, CHAMBER_SPECS, TESTING_VERTICALS, TestingVertical } from '../data/konkData';
 import { ResilientImage } from './ResilientImage';
-import { EmcSpectrumSimulator } from './EmcSpectrumSimulator';
 
 interface FourTradesSectionProps {
   onEnquireTrade: (tradeTitle: string) => void;
@@ -415,13 +414,6 @@ export function FourTradesSection({ onEnquireTrade }: FourTradesSectionProps) {
               </div>
               <p className="mt-2 text-xs leading-relaxed text-[#667085]">{activeChamber.description}</p>
             </div>
-          </div>
-
-          <div className="mt-6">
-            <EmcSpectrumSimulator
-              chamberName={activeChamber.name}
-              onBookBenchTime={(note) => onEnquireTrade(note)}
-            />
           </div>
         </div>
       </div>
