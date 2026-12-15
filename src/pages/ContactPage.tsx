@@ -104,7 +104,7 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                     with chamber availability and official quotation.
                   </p>
                   <p className="mt-3 text-xs text-[var(--mecf-muted)]">
-                    For urgent bookings, call Pratik Pardeshi directly at{' '}
+                    For urgent bookings, call Vardhaman Jain directly at{' '}
                     <a href="tel:+919975606686" className="font-mono text-[var(--mecf-blueprint-active)] font-bold">
                       +91 99756 06686
                     </a>

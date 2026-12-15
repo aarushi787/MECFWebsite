@@ -80,10 +80,10 @@ function StageSignature({ id }: { id: TestingVertical['id'] }) {
   );
 }
 
-function findContact(id: 'ketan' | 'pratik') {
+function findContact(id: 'ketan' | 'vardhaman') {
   return id === 'ketan'
     ? OPERATIONS_TEAM.find((t) => t.name.includes('Ketan'))
-    : OPERATIONS_TEAM.find((t) => t.name === 'Pratik Pardeshi');
+    : OPERATIONS_TEAM.find((t) => t.name === 'Vardhaman Jain');
 }
 
 interface ServicesPageProps {

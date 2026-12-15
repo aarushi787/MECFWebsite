@@ -62,6 +62,9 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
   const [stuck, setStuck] = useState(false);
   const quoteBtnRef = useMagneticHover<HTMLButtonElement>();
 
+  // Only the home hero is a dark, full-bleed photograph — everywhere else the navbar stays solid.
+  const transparent = currentPage === 'home' && !stuck && !mobileOpen;
+
   useEffect(() => {
     const onScroll = () => setStuck(window.scrollY > 20);
     onScroll();
@@ -76,10 +79,12 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
-        stuck
-          ? 'border-b border-[var(--mecf-border)]/80 bg-[var(--mecf-chamber)]/95 backdrop-blur-md shadow-xs'
-          : 'border-b border-[var(--mecf-border)]/50 bg-[var(--mecf-chamber)]/90 backdrop-blur-md'
+      className={`inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
+        transparent
+          ? 'absolute border-b border-transparent bg-transparent'
+          : stuck
+            ? 'sticky border-b border-[var(--mecf-border)]/80 bg-[var(--mecf-chamber)]/95 backdrop-blur-md shadow-xs'
+            : 'sticky border-b border-[var(--mecf-border)]/50 bg-[var(--mecf-chamber)]/90 backdrop-blur-md'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between py-2.5">
@@ -93,14 +98,20 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           className="flex items-center gap-3 shrink-0 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mecf-emerald)]"
         >
           <MecfMonogram
-            variant="ink"
+            variant={transparent ? 'light' : 'ink'}
             className="h-10 sm:h-12 w-auto transition-transform hover:scale-[1.02]"
           />
           <span className="hidden sm:flex flex-col leading-none">
-            <span className="font-display font-bold text-sm tracking-wide text-[var(--mecf-ink)]">
+            <span
+              className={`font-display font-bold text-sm tracking-wide transition-colors ${
+                transparent ? 'text-white' : 'text-[var(--mecf-ink)]'
+              }`}
+            >
               MECF
             </span>
-            <span className="text-[10px] font-mono text-[var(--mecf-emerald)]">Pune</span>
+            <span className={`text-[10px] font-mono transition-colors ${transparent ? 'text-white/70' : 'text-[var(--mecf-emerald)]'}`}>
+              Pune
+            </span>
           </span>
         </a>
 
@@ -117,9 +128,13 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                   handleLinkClick(item.id);
                 }}
                 className={`text-xs xl:text-sm font-semibold tracking-wide transition-colors relative py-1 whitespace-nowrap focus-visible:outline-none ${
-                  isActive
-                    ? 'text-[var(--mecf-emerald)] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--mecf-emerald)]'
-                    : 'text-[var(--mecf-chamber-muted)] hover:text-[var(--mecf-emerald)]'
+                  transparent
+                    ? isActive
+                      ? 'text-white after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--mecf-amber)]'
+                      : 'text-white/75 hover:text-white'
+                    : isActive
+                      ? 'text-[var(--mecf-emerald)] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--mecf-emerald)]'
+                      : 'text-[var(--mecf-chamber-muted)] hover:text-[var(--mecf-emerald)]'
                 }`}
               >
                 {item.label}
@@ -132,17 +147,27 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
         <div className="flex items-center gap-3 shrink-0 ml-4">
           <a
             href="tel:+919975606686"
-            className="hidden xl:inline-flex items-center gap-2 border-r border-[var(--mecf-border)] pr-3 font-mono text-[11px] text-[var(--mecf-muted)] hover:text-[var(--mecf-ink)] transition-colors"
+            className={`hidden xl:inline-flex items-center gap-2 border-r pr-3 font-mono text-[11px] transition-colors ${
+              transparent
+                ? 'border-white/20 text-white/70 hover:text-white'
+                : 'border-[var(--mecf-border)] text-[var(--mecf-muted)] hover:text-[var(--mecf-ink)]'
+            }`}
           >
-            <span className="font-medium text-[var(--mecf-ink)]">+91 99756 06686</span>
+            <span className={`font-medium transition-colors ${transparent ? 'text-white' : 'text-[var(--mecf-ink)]'}`}>
+              +91 99756 06686
+            </span>
           </a>
 
           <button
             ref={quoteBtnRef}
             type="button"
             onClick={() => handleLinkClick('contact')}
-            style={{ transition: 'transform 0.15s ease-out' }}
-            className="hidden sm:inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[var(--mecf-emerald)] hover:bg-[var(--mecf-ink)] px-4 py-2 text-xs font-semibold text-[var(--mecf-chamber)] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs will-change-transform"
+            style={{ transition: 'transform 0.15s ease-out, background-color 0.3s ease' }}
+            className={`hidden sm:inline-flex min-h-[38px] items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer shadow-xs will-change-transform ${
+              transparent
+                ? 'bg-[var(--mecf-amber)] text-[var(--mecf-ink)] hover:brightness-110'
+                : 'bg-[var(--mecf-emerald)] text-[var(--mecf-chamber)] hover:bg-[var(--mecf-ink)]'
+            }`}
           >
             <Phone className="h-3.5 w-3.5" />
             <span>Enquire Us</span>
@@ -153,7 +178,11 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex h-10 w-10 items-center justify-center border border-[var(--mecf-border)] bg-[var(--mecf-chamber)] text-[var(--mecf-ink)] transition-colors hover:border-[var(--mecf-emerald)] lg:hidden cursor-pointer rounded-lg"
+            className={`inline-flex h-10 w-10 items-center justify-center border transition-colors lg:hidden cursor-pointer rounded-lg ${
+              transparent
+                ? 'border-white/25 bg-white/5 text-white hover:border-white/60'
+                : 'border-[var(--mecf-border)] bg-[var(--mecf-chamber)] text-[var(--mecf-ink)] hover:border-[var(--mecf-emerald)]'
+            }`}
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
