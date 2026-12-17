@@ -1,9 +1,16 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Minus, Plus, RotateCcw, Search } from 'lucide-react';
-import { CATEGORIES, STAGE_OF, STANDARDS, LAB_STAGES, standardAnchor } from '../../data/complianceContent';
+import {
+  CATEGORIES,
+  STAGE_OF,
+  STANDARDS,
+  LAB_STAGES,
+  applicabilityOf,
+  standardAnchor,
+} from '../../data/complianceContent';
 import type { ComplianceStandard } from '../../data/konkData';
 import { CapabilityFact, DeliverableFact, FacilityFact } from './StandardFacts';
-import { BTN_PRIMARY, EnquireButton, FOCUS_RING, PAGE_GUTTER, SectionHead } from './ui';
+import { BTN_PRIMARY, EnquireButton, FOCUS_RING, PAGE_GUTTER, SECTION_PAD, SectionHead } from './ui';
 
 interface StandardsLibraryProps {
   openCode: string | null;
@@ -17,6 +24,33 @@ function matches(standard: ComplianceStandard, term: string): boolean {
   if (!term) return true;
   const text = `${standard.code} ${standard.category} ${standard.scope} ${standard.description} ${standard.deliverables}`;
   return text.toLowerCase().includes(term);
+}
+
+/** Product families and industries linked to a standard, or an explicit "no verified link" line. */
+function Applicability({ code }: { code: string }) {
+  const { families, industries } = applicabilityOf(code);
+  if (families.length === 0 && industries.length === 0) {
+    return <span className="text-[var(--mecf-muted)]">No product family or industry linked in project data.</span>;
+  }
+  return (
+    <>
+      {families.length > 0 && (
+        <span className="block">
+          <span className="text-[var(--mecf-muted)]">Products: </span>
+          {families.join(', ')}
+        </span>
+      )}
+      {industries.length > 0 && (
+        <span className="mt-1.5 block">
+          <span className="text-[var(--mecf-muted)]">Industries: </span>
+          {industries.join(', ')}
+        </span>
+      )}
+      <span className="mt-1.5 block text-[13px] text-[var(--mecf-muted)]">
+        Applicability depends on product, intended use and market.
+      </span>
+    </>
+  );
 }
 
 function Detail({ label, children }: { label: string; children: ReactNode }) {
@@ -80,6 +114,9 @@ function StandardRow({ standard, isOpen, onToggle, onEnquire }: RowProps) {
           </Detail>
           <Detail label="Short explanation">{standard.description}</Detail>
           <Detail label="Testing scope">{standard.scope}</Detail>
+          <Detail label="Applies to">
+            <Applicability code={standard.code} />
+          </Detail>
           <Detail label="MECF capability">
             <CapabilityFact code={standard.code} />
           </Detail>
@@ -132,7 +169,7 @@ export function StandardsLibrary({ openCode, onOpenChange, onEnquire }: Standard
   }, [openCode]);
 
   return (
-    <section id="library" className="bg-white py-16 sm:py-20 lg:py-28 scroll-mt-[90px]">
+    <section id="library" className={`bg-white ${SECTION_PAD} scroll-mt-[90px]`}>
       <div className={PAGE_GUTTER}>
         <SectionHead
           label="Standards library"
@@ -153,10 +190,26 @@ export function StandardsLibrary({ openCode, onOpenChange, onEnquire }: Standard
             />
           </div>
 
+          {/* Phones: one compact category menu instead of nine chips */}
+          <label className="mt-4 block sm:hidden">
+            <span className="sr-only">Filter standards by category</span>
+            <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className={`h-12 w-full border border-[var(--mecf-blueprint-border)] bg-white px-3.5 text-[15px] font-semibold text-[var(--mecf-ink)] ${FOCUS_RING}`}
+            >
+              {['All', ...CATEGORIES].map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat === 'All' ? 'All categories' : cat} ({countFor(cat)})
+                </option>
+              ))}
+            </select>
+          </label>
+
           <div
             role="group"
             aria-label="Filter standards by category"
-            className="-mx-5 mt-4 flex gap-2 overflow-x-auto px-5 pb-1.5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+            className="mt-4 hidden gap-2 sm:flex sm:flex-wrap"
           >
             {['All', ...CATEGORIES].map((cat) => {
               const isActive = category === cat;

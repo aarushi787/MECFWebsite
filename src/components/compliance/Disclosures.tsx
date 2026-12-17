@@ -1,5 +1,5 @@
 import { DOCUMENTS, type InstitutionalDocument } from '../../data/complianceContent';
-import { FOCUS_RING, PAGE_GUTTER, ReviewMarker, SectionHead } from './ui';
+import { FOCUS_RING, PAGE_GUTTER, ReviewMarker, SectionHead, SECTION_PAD } from './ui';
 
 function DocumentThumb() {
   return (
@@ -67,7 +67,7 @@ function DocumentRow({ doc }: { doc: InstitutionalDocument }) {
 
 export function Disclosures() {
   return (
-    <section id="documents" className="bg-white py-16 sm:py-20 lg:py-28 scroll-mt-[90px]">
+    <section id="documents" className={`bg-white ${SECTION_PAD} scroll-mt-[90px]`}>
       <div className={PAGE_GUTTER}>
         <SectionHead
           label="Institutional disclosures"

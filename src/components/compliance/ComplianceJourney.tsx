@@ -2,7 +2,7 @@ import { useRef, useState, type KeyboardEvent } from 'react';
 import { Check } from 'lucide-react';
 import { JOURNEY, SHORT_CODE } from '../../data/complianceContent';
 import { ResilientImage } from '../ResilientImage';
-import { FOCUS_RING, PAGE_GUTTER, SectionHead } from './ui';
+import { FOCUS_RING, PAGE_GUTTER, SectionHead, SECTION_PAD } from './ui';
 
 const DEFAULT_STAGE = 2;
 
@@ -34,7 +34,7 @@ export function ComplianceJourney({ onViewStandard }: ComplianceJourneyProps) {
   };
 
   return (
-    <section id="journey" className="bg-[var(--mecf-ink)] py-16 sm:py-20 lg:py-28 scroll-mt-[90px]">
+    <section id="journey" className={`bg-[var(--mecf-ink)] ${SECTION_PAD} scroll-mt-[90px]`}>
       <div className={PAGE_GUTTER}>
         <SectionHead
           isDark

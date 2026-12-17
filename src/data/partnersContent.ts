@@ -198,3 +198,9 @@ export const JOURNEY_STAGES: readonly JourneyStage[] = [
     where: 'EMI EMC Lab · Second floor',
   },
 ];
+
+/** "03 Environmental & Mechanical Testing" style label for a service stage number. */
+export function stageLabel(stageNumber: StageNumber): string {
+  const stage = JOURNEY_STAGES.find((s) => s.n === stageNumber);
+  return stage ? `${stage.n} ${stage.title}` : stageNumber;
+}

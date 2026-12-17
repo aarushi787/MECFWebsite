@@ -1,8 +1,9 @@
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
+import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import {
-  JOURNEY_STAGES,
   PARTNERS,
   SHOW_REVIEW_PLACEHOLDERS,
+  stageLabel,
   type ConsortiumPartner,
   type PartnerId,
 } from '../../data/partnersContent';
@@ -87,11 +88,6 @@ function NavButton({ direction, label, onClick }: { direction: 'prev' | 'next'; 
       {direction === 'next' && <ArrowRight aria-hidden="true" className="h-4 w-4" />}
     </button>
   );
-}
-
-function stageLabel(stageNumber: string): string {
-  const stage = JOURNEY_STAGES.find((s) => s.n === stageNumber);
-  return stage ? `${stage.n} ${stage.title}` : stageNumber;
 }
 
 interface ProfileSlideProps {
@@ -207,7 +203,139 @@ function ProfileSlide({ partner, index }: ProfileSlideProps) {
   );
 }
 
+/** Keeps `index` in step with the slider's scroll position, however the scroll was caused. */
+function useSliderIndex(ref: RefObject<HTMLDivElement | null>, onIndex: (index: number) => void): void {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let frame = 0;
+    const handleScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => onIndex(Math.round(el.scrollLeft / el.clientWidth)));
+    };
+    el.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      el.removeEventListener('scroll', handleScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [ref, onIndex]);
+}
+
+const DRAG_THRESHOLD_PX = 6;
+
+/** Mouse drag-to-swipe. Touch already swipes natively; buttons and links keep their normal click. */
+function useMouseDrag(ref: RefObject<HTMLDivElement | null>): void {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let isDown = false;
+    let isDragging = false;
+    let startX = 0;
+    let startLeft = 0;
+
+    const handleDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if ((e.target as HTMLElement).closest('button, a, input')) return;
+      isDown = true;
+      isDragging = false;
+      startX = e.clientX;
+      startLeft = el.scrollLeft;
+    };
+    const handleMove = (e: PointerEvent) => {
+      if (!isDown) return;
+      const dx = e.clientX - startX;
+      if (!isDragging) {
+        if (Math.abs(dx) < DRAG_THRESHOLD_PX) return;
+        isDragging = true;
+        el.style.scrollSnapType = 'none';
+        el.style.scrollBehavior = 'auto';
+        el.style.cursor = 'grabbing';
+        el.style.userSelect = 'none';
+      }
+      el.scrollLeft = startLeft - dx;
+    };
+    const handleUp = () => {
+      if (!isDown) return;
+      isDown = false;
+      if (!isDragging) return;
+      isDragging = false;
+      el.style.cursor = '';
+      el.style.userSelect = '';
+      el.style.scrollBehavior = '';
+      el.style.scrollSnapType = '';
+      slideTo(Math.min(COUNT - 1, Math.max(0, Math.round(el.scrollLeft / el.clientWidth))));
+    };
+
+    el.addEventListener('pointerdown', handleDown);
+    window.addEventListener('pointermove', handleMove);
+    window.addEventListener('pointerup', handleUp);
+    window.addEventListener('pointercancel', handleUp);
+    return () => {
+      el.removeEventListener('pointerdown', handleDown);
+      window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('pointerup', handleUp);
+      window.removeEventListener('pointercancel', handleUp);
+    };
+  }, [ref]);
+}
+
+function StepButton({ direction, onClick }: { direction: 'prev' | 'next'; onClick: () => void }) {
+  const Icon = direction === 'prev' ? ChevronLeft : ChevronRight;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={direction === 'prev' ? 'Previous partner profile' : 'Next partner profile'}
+      className="flex h-11 w-11 flex-none cursor-pointer items-center justify-center border border-[var(--mecf-ink)] bg-white text-[var(--mecf-ink)] transition-colors hover:bg-[var(--mecf-ink)] hover:text-white"
+    >
+      <Icon aria-hidden="true" className="h-5 w-5" />
+    </button>
+  );
+}
+
+/** Always-visible slider control: previous, one tab per partner, next. Stays pinned while the slides are on screen. */
+function ProfileBar({ index }: { index: number }) {
+  const goTo = (target: number) => slideTo((target + COUNT) % COUNT);
+  return (
+    <div className="sticky top-24 z-20 mt-6 border-y border-[var(--mecf-blueprint-border)] bg-white/95 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-7xl items-center gap-3 px-5 py-3 sm:px-10">
+        <StepButton direction="prev" onClick={() => goTo(index - 1)} />
+        <nav
+          aria-label="Partner profiles"
+          className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto [scrollbar-width:none]"
+        >
+          {PARTNERS.map((p, i) => {
+            const isCurrent = i === index;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => goTo(i)}
+                aria-current={isCurrent ? 'true' : undefined}
+                className={`flex min-h-[44px] flex-none cursor-pointer items-center gap-2 border-b-[3px] px-3 text-left transition-colors ${
+                  isCurrent
+                    ? 'border-[var(--mecf-amber)] text-[var(--mecf-ink)]'
+                    : 'border-transparent text-[var(--mecf-muted)] hover:text-[var(--mecf-ink)]'
+                }`}
+              >
+                <span className="font-mono text-xs text-[var(--mecf-emerald-dark)]">{p.number}</span>
+                <span className="hidden whitespace-nowrap font-display text-sm font-bold md:inline">{p.name}</span>
+              </button>
+            );
+          })}
+        </nav>
+        <StepButton direction="next" onClick={() => goTo(index + 1)} />
+      </div>
+    </div>
+  );
+}
+
 export function PartnerProfiles() {
+  const sliderRef = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  useSliderIndex(sliderRef, setIndex);
+  useMouseDrag(sliderRef);
+
   return (
     <section aria-labelledby="profiles-heading" className="border-t border-[var(--mecf-blueprint-border)] bg-white">
       <div className="mx-auto max-w-7xl px-5 pb-2 pt-14 sm:px-10 md:pt-[72px] lg:px-10 lg:pt-24">
@@ -223,15 +351,17 @@ export function PartnerProfiles() {
           shown.
         </p>
         <p className="mt-4 font-mono text-xs text-[var(--mecf-muted)]">
-          Prev and Next slide horizontally between partners. On touch screens, swipe.
+          Use the arrows or tabs to slide horizontally between partners. Swipe on touch screens, or drag with the mouse.
         </p>
       </div>
+      <ProfileBar index={index} />
       <div
+        ref={sliderRef}
         data-profile-slider
         role="region"
         aria-label="Partner profiles, scroll horizontally"
         tabIndex={0}
-        className="mt-6 flex scroll-mt-24 snap-x snap-mandatory items-stretch overflow-x-auto [scrollbar-width:none] motion-safe:scroll-smooth [&::-webkit-scrollbar]:hidden"
+        className="flex cursor-grab scroll-mt-40 snap-x snap-mandatory items-stretch overflow-x-auto [scrollbar-width:none] motion-safe:scroll-smooth [&::-webkit-scrollbar]:hidden"
       >
         {PARTNERS.map((partner, i) => (
           <ProfileSlide key={partner.id} partner={partner} index={i} />

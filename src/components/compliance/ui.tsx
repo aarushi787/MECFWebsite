@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { SHOW_REVIEW_MARKERS } from '../../data/complianceContent';
 
 export const BTN_PRIMARY =
@@ -12,6 +12,35 @@ export const FOCUS_RING =
   'focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--mecf-amber)]';
 
 export const PAGE_GUTTER = 'mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-16';
+/** Vertical rhythm shared by every section; tighter on phones so the page is shorter. */
+export const SECTION_PAD = 'py-12 sm:py-20 lg:py-28';
+
+interface CollapsibleOnMobileProps {
+  label: string;
+  children: ReactNode;
+  defaultOpen?: boolean;
+}
+
+/** Always open from the md breakpoint up; on phones the body folds behind a toggle to shorten the page. */
+export function CollapsibleOnMobile({ label, children, defaultOpen = false }: CollapsibleOnMobileProps) {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
+  return (
+    <>
+      <button
+        type="button"
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen((open) => !open)}
+        className={`mt-7 flex min-h-[52px] w-full items-center justify-between border border-[var(--mecf-ink)] bg-white px-4 text-left text-sm font-semibold text-[var(--mecf-ink)] cursor-pointer md:hidden ${FOCUS_RING}`}
+      >
+        <span>
+          {isOpen ? 'Hide' : 'Show'} {label}
+        </span>
+        <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+      </button>
+      <div className={`${isOpen ? 'block' : 'hidden'} md:block`}>{children}</div>
+    </>
+  );
+}
 
 interface EnquireButtonProps {
   label: string;

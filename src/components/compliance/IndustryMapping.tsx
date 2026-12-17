@@ -10,7 +10,7 @@ import {
   STAGE_OF,
   type StageId,
 } from '../../data/complianceContent';
-import { FOCUS_RING, NoMappingChip, PAGE_GUTTER, SectionHead } from './ui';
+import { FOCUS_RING, NoMappingChip, PAGE_GUTTER, SectionHead, SECTION_PAD } from './ui';
 
 interface IndustryMappingProps {
   onViewStandard: (code: string) => void;
@@ -84,7 +84,7 @@ export function IndustryMapping({ onViewStandard }: IndustryMappingProps) {
   const active = SECTORS.find((s) => s.id === activeId) ?? SECTORS[0];
 
   return (
-    <section id="industries" className="bg-[var(--mecf-blueprint-bg)] py-16 sm:py-20 lg:py-28 scroll-mt-[90px]">
+    <section id="industries" className={`bg-[var(--mecf-blueprint-bg)] ${SECTION_PAD} scroll-mt-[90px]`}>
       <div className={PAGE_GUTTER}>
         <SectionHead
           label="Industry to standard"

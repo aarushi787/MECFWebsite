@@ -8,7 +8,16 @@ import {
   type ProductFamily,
 } from '../../data/complianceContent';
 import { CapabilityFact, DeliverableFact, FacilityFact } from './StandardFacts';
-import { BTN_PRIMARY, EnquireButton, FOCUS_RING, NoMappingChip, PAGE_GUTTER, ReviewMarker, SectionHead } from './ui';
+import {
+  BTN_PRIMARY,
+  EnquireButton,
+  FOCUS_RING,
+  NoMappingChip,
+  PAGE_GUTTER,
+  ReviewMarker,
+  SECTION_PAD,
+  SectionHead,
+} from './ui';
 
 interface ProductPassportProps {
   onEnquire: (note: string) => void;
@@ -16,6 +25,48 @@ interface ProductPassportProps {
 }
 
 const firstCode = (family: ProductFamily): string => family.codes[0];
+
+type StepNumber = 1 | 2 | 3;
+
+const STEPS = [
+  { n: 1, title: 'Select', detail: 'Product category' },
+  { n: 2, title: 'Identify', detail: 'Relevant standards' },
+  { n: 3, title: 'Inspect', detail: 'Testing considerations' },
+  { n: 4, title: 'Enquire', detail: 'Talk to MECF' },
+] as const;
+
+/** The four-stage path through the passport. Done steps are ticked; the current one is amber. */
+function Stepper({ current }: { current: StepNumber }) {
+  return (
+    <ol aria-label="Product Passport steps" className="mt-8 grid grid-cols-4 gap-2 sm:gap-4 lg:mt-10">
+      {STEPS.map((s) => {
+        const isDone = s.n < current;
+        const isCurrent = s.n === current;
+        return (
+          <li
+            key={s.n}
+            aria-current={isCurrent ? 'step' : undefined}
+            className={`border-t-[3px] pt-3 ${
+              isCurrent
+                ? 'border-[var(--mecf-amber)]'
+                : isDone
+                  ? 'border-[var(--mecf-emerald)]'
+                  : 'border-[var(--mecf-blueprint-border)]'
+            }`}
+          >
+            <span className="font-mono text-[11px] text-[var(--mecf-emerald-dark)]">
+              {isDone ? '✓' : String(s.n).padStart(2, '0')}
+            </span>
+            <span className="mt-0.5 block font-display text-[15px] font-extrabold leading-tight text-[var(--mecf-ink)] sm:text-lg">
+              {s.title}
+            </span>
+            <span className="mt-0.5 hidden text-[13px] text-[var(--mecf-muted)] sm:block">{s.detail}</span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 
 function matchesQuery(family: ProductFamily, query: string): boolean {
   if (!query) return true;
@@ -44,7 +95,7 @@ function Passport({ family, code, onEnquire, onViewInLibrary }: PassportProps) {
   if (!standard) return null;
   return (
     <article
-      className="relative border border-[var(--mecf-blueprint-border)] bg-white"
+      className="relative border border-[var(--mecf-blueprint-border)] bg-white shadow-[0_24px_60px_-28px_rgba(11,22,44,0.45)]"
       aria-label={`Product passport: ${standard.code}`}
     >
       <div className="flex items-center justify-between bg-[var(--mecf-ink)] px-4 py-3.5 text-white sm:px-6">
@@ -95,7 +146,10 @@ function Passport({ family, code, onEnquire, onViewInLibrary }: PassportProps) {
             <NoMappingChip /> Component-level mapping is limited to the standard shown.
           </p>
         )}
-        <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-[var(--mecf-blueprint-border)] pt-6">
+        <p className="mt-6 border-t border-[var(--mecf-blueprint-border)] pt-5 font-mono text-xs text-[var(--mecf-emerald-dark)]">
+          Step 4 · Enquire
+        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-4">
           <EnquireButton
             label="Enquire about this standard"
             note={`Testing enquiry for standard: ${standard.code}`}
@@ -119,6 +173,7 @@ export function ProductPassport({ onEnquire, onViewInLibrary }: ProductPassportP
   const [familyIndex, setFamilyIndex] = useState(DEFAULT_FAMILY);
   const [code, setCode] = useState(() => firstCode(PRODUCT_FAMILIES[DEFAULT_FAMILY]));
   const [query, setQuery] = useState('');
+  const [progress, setProgress] = useState<StepNumber>(1);
 
   const family = PRODUCT_FAMILIES[familyIndex];
   const term = query.trim().toLowerCase();
@@ -131,18 +186,24 @@ export function ProductPassport({ onEnquire, onViewInLibrary }: ProductPassportP
   const chooseFamily = (index: number) => {
     setFamilyIndex(index);
     setCode(firstCode(PRODUCT_FAMILIES[index]));
+    setProgress(2);
+  };
+  const chooseStandard = (next: string) => {
+    setCode(next);
+    setProgress(3);
   };
   const step = (delta: number) => {
     const count = family.codes.length;
-    setCode(family.codes[(position + delta + count) % count]);
+    chooseStandard(family.codes[(position + delta + count) % count]);
   };
   const reset = () => {
     setQuery('');
     chooseFamily(DEFAULT_FAMILY);
+    setProgress(1);
   };
 
   return (
-    <section id="passport" className="bg-[var(--mecf-blueprint-warm)] py-16 sm:py-20 lg:py-28 scroll-mt-[90px]">
+    <section id="passport" className={`bg-[var(--mecf-blueprint-warm)] ${SECTION_PAD} scroll-mt-[90px]`}>
       <div className={PAGE_GUTTER}>
         <SectionHead
           label="Product Passport"
@@ -152,6 +213,7 @@ export function ProductPassport({ onEnquire, onViewInLibrary }: ProductPassportP
         <p className="mt-3.5 max-w-[660px] text-sm text-[var(--mecf-muted)]">
           Families are starting points. Not every product type has a verified standard mapping in project data.
         </p>
+        <Stepper current={progress} />
 
         <div className="mt-10 grid items-start gap-8 lg:mt-12 lg:grid-cols-[5fr_7fr] lg:gap-12">
           <div className="min-w-0">
@@ -167,7 +229,9 @@ export function ProductPassport({ onEnquire, onViewInLibrary }: ProductPassportP
               />
             </div>
 
-            <p className="mb-3 mt-7 font-mono text-xs text-[var(--mecf-emerald-dark)]">Step 1 · Product family</p>
+            <p className="mb-3 mt-7 font-mono text-xs text-[var(--mecf-emerald-dark)]">
+              Step 1 · Select your product category
+            </p>
             {visible.length > 0 ? (
               <ul className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1.5 sm:mx-0 sm:px-0 lg:flex-col lg:overflow-visible">
                 {visible.map(({ f, i }) => {
@@ -205,7 +269,9 @@ export function ProductPassport({ onEnquire, onViewInLibrary }: ProductPassportP
               </p>
             )}
 
-            <p className="mb-3 mt-7 font-mono text-xs text-[var(--mecf-emerald-dark)]">Step 2 · Standard</p>
+            <p className="mb-3 mt-7 font-mono text-xs text-[var(--mecf-emerald-dark)]">
+              Step 2 · Identify relevant standards
+            </p>
             <ul className="flex flex-col gap-2">
               {family.codes.map((c) => {
                 const isSelected = c === code;
@@ -213,7 +279,7 @@ export function ProductPassport({ onEnquire, onViewInLibrary }: ProductPassportP
                   <li key={c}>
                     <button
                       type="button"
-                      onClick={() => setCode(c)}
+                      onClick={() => chooseStandard(c)}
                       aria-pressed={isSelected}
                       className={`flex min-h-[44px] w-full flex-col gap-0.5 border px-3.5 py-3 text-left transition-colors cursor-pointer ${FOCUS_RING} ${
                         isSelected
@@ -266,7 +332,9 @@ export function ProductPassport({ onEnquire, onViewInLibrary }: ProductPassportP
           </div>
 
           <div className="min-w-0" aria-live="polite">
-            <p className="mb-3 font-mono text-xs text-[var(--mecf-emerald-dark)]">Your passport</p>
+            <p className="mb-3 font-mono text-xs text-[var(--mecf-emerald-dark)]">
+              Step 3 · Inspect testing considerations
+            </p>
             <Passport family={family} code={code} onEnquire={onEnquire} onViewInLibrary={onViewInLibrary} />
             <p className="mt-4 border-l-2 border-[var(--mecf-amber)] pl-3.5 text-[13px] leading-relaxed text-[var(--mecf-muted)]">
               {REGULATORY_NOTE}

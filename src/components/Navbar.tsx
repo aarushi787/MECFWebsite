@@ -156,21 +156,8 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           })}
         </nav>
 
-        {/* Lab Desk Readout, Action Button & Mobile Menu Toggle */}
+        {/* Action Button & Mobile Menu Toggle */}
         <div className="flex items-center gap-3 shrink-0 ml-4">
-          <a
-            href="tel:+919975606686"
-            className={`hidden xl:inline-flex items-center gap-2 border-r pr-3 font-mono text-[11px] transition-colors ${
-              transparent
-                ? 'border-white/20 text-white/70 hover:text-white'
-                : 'border-[var(--mecf-border)] text-[var(--mecf-muted)] hover:text-[var(--mecf-ink)]'
-            }`}
-          >
-            <span className={`font-medium transition-colors ${transparent ? 'text-white' : 'text-[var(--mecf-ink)]'}`}>
-              +91 99756 06686
-            </span>
-          </a>
-
           <button
             ref={quoteBtnRef}
             type="button"

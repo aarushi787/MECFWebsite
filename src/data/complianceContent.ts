@@ -249,3 +249,16 @@ export const HERO_STATS = {
   categories: CATEGORIES.length,
   industries: INDUSTRY_SECTORS.length,
 } as const;
+
+export interface Applicability {
+  readonly families: readonly string[];
+  readonly industries: readonly string[];
+}
+
+/** Product families and industries that the project data links to a standard. Empty lists mean no verified link. */
+export function applicabilityOf(code: string): Applicability {
+  return {
+    families: PRODUCT_FAMILIES.filter((f) => f.codes.includes(code)).map((f) => f.name),
+    industries: INDUSTRY_SECTORS.filter((s) => SECTOR_STANDARDS[s.id]?.includes(code)).map((s) => s.title),
+  };
+}
