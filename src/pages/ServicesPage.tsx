@@ -3,7 +3,7 @@ import { ASSETS } from '../data/konkData';
 import { FacilityExplorer } from '../components/services/FacilityExplorer';
 import { ServiceSelector, ServicesGallery, StandardsReference } from '../components/services/ServicesExtras';
 import { StageSections } from '../components/services/StageSections';
-import { StageTimeline } from '../components/services/StageTimeline';
+import { STAGES } from '../data/servicesContent';
 import { ResilientImage } from '../components/ResilientImage';
 
 // The EmcSpectrumSimulator component is intentionally not rendered on the public
@@ -67,7 +67,7 @@ function ServicesHero({ onNavigate, onEnquire }: { onNavigate: (id: string) => v
               </button>
               <button
                 type="button"
-                onClick={() => jumpToSection('stages')}
+                onClick={() => jumpToSection(STAGES[0].sectionId)}
                 className="inline-flex min-h-[50px] cursor-pointer items-center rounded-[2px] border border-white/45 px-6 text-[15px] font-semibold text-[#E8EDF7] transition-colors hover:bg-white/10"
               >
                 Explore capabilities
@@ -144,7 +144,6 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
   return (
     <div>
       <ServicesHero onNavigate={onNavigate} onEnquire={onEnquireWithNote} />
-      <StageTimeline onJump={jumpToSection} />
       <StageSections onEnquire={onEnquireWithNote} />
       <FacilityExplorer />
       <ServicesGallery />
