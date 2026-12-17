@@ -8,6 +8,8 @@
 @import "./base.css" layer(base);
 
 @theme {
+  /* Wider page container: shrinks the left/right margins on large screens site-wide. */
+  --container-7xl: 90rem;
   --font-display: "Manrope", system-ui, sans-serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -17,6 +19,7 @@
   /* Light architectural system — exact values shared by Home, Services and
      Operating Partners (and future pages); see .hallmark/preflight notes. */
   --mecf-ink: #0B162C;
+  --mecf-navy-2: #172943;
   --mecf-muted: #475569;
   /* Site-wide audit: this was navy (#1E3A63) despite the "emerald" name, which made the
      global header's active-link and primary CTA color the only navy accent on a site whose

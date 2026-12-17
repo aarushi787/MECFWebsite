@@ -310,7 +310,6 @@ export function CompliancePage({ onNavigate, onEnquireWithNote }: CompliancePage
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-7">
-              <span className="font-mono text-xs text-[var(--mecf-blueprint-active)]">MECF / Regulatory scope</span>
               <h1
                 className="mt-3 font-display font-bold tracking-tight text-[var(--mecf-ink)] text-balance"
                 style={{ fontSize: 'clamp(2.25rem, 4.8vw, 3.75rem)', lineHeight: 1.05 }}

@@ -165,7 +165,6 @@ export function OperatingPartnersPage({ onEnquireWithNote }: OperatingPartnersPa
         <div className="relative max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div ref={heroTextRef} className="lg:col-span-7">
-              <span className="font-mono text-xs text-[var(--mecf-amber)]">MECF / Strategic consortium</span>
               <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-[var(--mecf-obsidian-line)] px-3 py-1">
                 <span className="font-mono text-[11px] text-[var(--mecf-obsidian-muted)]">9 kHz – 40 GHz</span>
               </div>

@@ -80,8 +80,8 @@ export function ConsortiumSection() {
         </div>
 
         <div data-reveal className="mx-auto mt-14 flex justify-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/15 bg-white/5">
-            <MecfMonogram variant="light" className="h-9 w-auto" />
+          <div className="flex h-28 w-28 md:h-32 md:w-32 items-center justify-center rounded-full border border-white/15 bg-white/5">
+            <MecfMonogram variant="light" className="h-16 md:h-[4.5rem] w-auto" />
           </div>
         </div>
 

@@ -39,7 +39,7 @@ export function HomePage({ onNavigate, onEnquireWithNote }: HomePageProps) {
       <JourneyOfBoardSection onBookStage={onEnquireWithNote} />
 
       {/* Section 05 — Industries We Serve: a short visual overview, detailed
-          standard-to-lab mapping lives on the Test Planner / Services pages */}
+          standard-to-lab mapping lives on the Services page */}
       <div id="section-sectors">
         <IndustryMatrix onNavigate={onNavigate} />
       </div>

@@ -32,7 +32,6 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             <div ref={heroTextRef} className="lg:col-span-7">
-              <span className="font-mono text-xs text-[var(--mecf-blueprint-active)]">MECF / Background &amp; the EMC scheme</span>
               <h1
                 className="mt-3 font-display font-bold tracking-tight text-[var(--mecf-ink)] text-balance"
                 style={{ fontSize: 'clamp(2rem, 4.2vw, 3.25rem)', lineHeight: 1.08 }}

@@ -67,13 +67,13 @@ export function IndustryMatrix({ onNavigate }: IndustryMatrixProps) {
           </h2>
           <p className="text-sm leading-relaxed text-[#667085] sm:text-base">
             A quick look at who MECF tests for. The full standard-to-lab mapping for each
-            industry lives in the Test Planner and on the Services page.
+            industry lives on the Services page.
           </p>
         </div>
 
         {/* Industry overview — a short, non-interactive marquee: icon, title and
             category only. Detailed standards and lab-capability breakdowns live on
-            the Test Planner / Services pages, not duplicated here. */}
+            the Services page, not duplicated here. */}
         <div
           data-reveal
           className="marquee-group relative mt-10 -mx-4 overflow-hidden px-4 sm:mx-0 sm:px-0 [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]"
