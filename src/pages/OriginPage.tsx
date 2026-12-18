@@ -1,6 +1,9 @@
 ﻿import { BadgeCheck, Banknote, Building2, Landmark } from 'lucide-react';
 import { ORIGIN_MILESTONES, PROJECT_FUNDING_BREAKDOWN, ASSETS } from '../data/konkData';
+import { motion, useScroll } from 'framer-motion';
 import { ResilientImage } from '../components/ResilientImage';
+import { CountUp } from '../motion/CountUp';
+import { HoverZoom } from '../motion/HoverZoom';
 import { useReveal, useStaggerReveal } from '../engine/reveal';
 
 interface OriginPageProps {
@@ -23,6 +26,7 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
   const statsRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 20, stagger: 0.08 });
   const tableRef = useReveal<HTMLDivElement>({ y: 20 });
   const milestonesRef = useReveal<HTMLDivElement>({ y: 16 });
+  const { scrollYProgress } = useScroll({ target: milestonesRef, offset: ['start 80%', 'end 60%'] });
   const ctaRef = useReveal<HTMLDivElement>({ y: 20 });
 
   return (
@@ -109,13 +113,13 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
 
             <div ref={policyImageRef} className="lg:col-span-5">
               <div className="border border-[var(--mecf-blueprint-border)] bg-white p-2">
-                <div className="aspect-[4/5] overflow-hidden rounded-[2px]">
+                <HoverZoom className="aspect-[4/5] rounded-[2px]">
                   <ResilientImage
                     src={ASSETS.anechoicChamber}
                     alt="MECF EMI/EMC Laboratory at MIDC Bhosari, Pune"
                     className="h-full w-full object-cover object-[95%_50%]"
                   />
-                </div>
+                </HoverZoom>
               </div>
               <div className="mt-4 border-l-2 border-[var(--mecf-blueprint-active)] pl-4 text-xs text-[var(--mecf-muted)]">
                 <p className="font-semibold text-[var(--mecf-ink)]">MECF EMI/EMC Laboratory at MIDC Bhosari, Pune</p>
@@ -132,19 +136,19 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
           <div ref={statsRef} className="grid grid-cols-2 lg:grid-cols-4 gap-5">
             <div data-reveal-item className="bg-white border border-[var(--mecf-blueprint-border)] p-6 transition-colors hover:border-[var(--mecf-blueprint-active)]">
               <span className="font-mono text-xs text-[var(--mecf-muted)] block">MeitY grant-in-aid</span>
-              <span className="font-display text-3xl font-bold text-[var(--mecf-ink)] mt-2 block">₹50.00 Cr</span>
+              <span className="font-display text-3xl font-bold text-[var(--mecf-ink)] mt-2 block"><CountUp prefix="₹" value={50} decimals={2} suffix=" Cr" /></span>
               <p className="text-xs text-[var(--mecf-muted)] mt-1">Direct central grant (74.6%)</p>
             </div>
 
             <div data-reveal-item className="bg-white border border-[var(--mecf-blueprint-border)] p-6 transition-colors hover:border-[var(--mecf-blueprint-active)]">
               <span className="font-mono text-xs text-[var(--mecf-muted)] block">Maharashtra state government</span>
-              <span className="font-display text-3xl font-bold text-[var(--mecf-ink)] mt-2 block">₹6.70 Cr</span>
+              <span className="font-display text-3xl font-bold text-[var(--mecf-ink)] mt-2 block"><CountUp prefix="₹" value={6.7} decimals={2} suffix=" Cr" /></span>
               <p className="text-xs text-[var(--mecf-muted)] mt-1">State electronics policy (10.0%)</p>
             </div>
 
             <div data-reveal-item className="bg-white border border-[var(--mecf-blueprint-border)] p-6 transition-colors hover:border-[var(--mecf-blueprint-active)]">
               <span className="font-mono text-xs text-[var(--mecf-muted)] block">Industry &amp; MCCIA</span>
-              <span className="font-display text-3xl font-bold text-[var(--mecf-ink)] mt-2 block">₹10.30 Cr</span>
+              <span className="font-display text-3xl font-bold text-[var(--mecf-ink)] mt-2 block"><CountUp prefix="₹" value={10.3} decimals={2} suffix=" Cr" /></span>
               <p className="text-xs text-[var(--mecf-muted)] mt-1">15.4% contribution</p>
             </div>
 
@@ -154,7 +158,7 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
               style={{ borderColor: 'var(--mecf-amber)', backgroundColor: '#FFFBEB' }}
             >
               <span className="font-mono text-xs text-[var(--mecf-muted)] block">Operational asset base</span>
-              <span className="font-display text-3xl font-bold mt-2 block" style={{ color: '#8A4F16' }}>₹71.00 Cr</span>
+              <span className="font-display text-3xl font-bold mt-2 block" style={{ color: '#8A4F16' }}><CountUp prefix="₹" value={71} decimals={2} suffix=" Cr" /></span>
               <p className="text-xs text-[var(--mecf-muted)] mt-1">World-class testing CFC</p>
             </div>
           </div>
@@ -240,7 +244,12 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
               <div className="journey-line-fill h-full bg-[var(--mecf-blueprint-active)]" />
             </div>
             {/* Vertical connecting line, mobile/tablet only */}
-            <div className="absolute left-[22px] top-0 bottom-0 w-px bg-[var(--mecf-blueprint-border)] lg:hidden" aria-hidden="true" />
+            <div className="absolute left-[22px] top-0 bottom-0 w-px bg-[var(--mecf-blueprint-border)] lg:hidden" aria-hidden="true">
+              <motion.div
+                className="h-full w-full origin-top bg-[var(--mecf-blueprint-active)]"
+                style={{ scaleY: scrollYProgress }}
+              />
+            </div>
 
             <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-4 lg:gap-6">
               {ORIGIN_MILESTONES.map((m) => {

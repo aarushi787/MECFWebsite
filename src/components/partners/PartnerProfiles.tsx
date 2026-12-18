@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import {
   PARTNERS,
@@ -8,6 +9,7 @@ import {
   type PartnerId,
 } from '../../data/partnersContent';
 import { prefersReducedMotion } from '../../engine/env';
+import { LAYOUT } from '../../motion/tokens';
 import { ResilientImage } from '../ResilientImage';
 import { PartnerLogo } from './PartnerLogo';
 
@@ -312,12 +314,19 @@ function ProfileBar({ index }: { index: number }) {
                 type="button"
                 onClick={() => goTo(i)}
                 aria-current={isCurrent ? 'true' : undefined}
-                className={`flex min-h-[44px] flex-none cursor-pointer items-center gap-2 border-b-[3px] px-3 text-left transition-colors ${
+                className={`relative flex min-h-[44px] flex-none cursor-pointer items-center gap-2 px-3 text-left transition-colors ${
                   isCurrent
-                    ? 'border-[var(--mecf-amber)] text-[var(--mecf-ink)]'
-                    : 'border-transparent text-[var(--mecf-muted)] hover:text-[var(--mecf-ink)]'
+                    ? 'text-[var(--mecf-ink)]'
+                    : 'text-[var(--mecf-muted)] hover:text-[var(--mecf-ink)]'
                 }`}
               >
+                {isCurrent && (
+                  <motion.span
+                    layoutId="partner-tab-indicator"
+                    transition={LAYOUT}
+                    className="absolute inset-x-0 bottom-0 h-[3px] bg-[var(--mecf-amber)]"
+                  />
+                )}
                 <span className="font-mono text-xs text-[var(--mecf-emerald-dark)]">{p.number}</span>
                 <span className="hidden whitespace-nowrap font-display text-sm font-bold md:inline">{p.name}</span>
               </button>

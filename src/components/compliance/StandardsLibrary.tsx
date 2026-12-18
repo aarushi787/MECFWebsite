@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Minus, Plus, RotateCcw, Search } from 'lucide-react';
 import {
   CATEGORIES,
@@ -10,6 +11,7 @@ import {
 } from '../../data/complianceContent';
 import type { ComplianceStandard } from '../../data/konkData';
 import { CapabilityFact, DeliverableFact, FacilityFact } from './StandardFacts';
+import { LAYOUT } from '../../motion/tokens';
 import { BTN_PRIMARY, EnquireButton, FOCUS_RING, PAGE_GUTTER, SECTION_PAD, SectionHead } from './ui';
 
 interface StandardsLibraryProps {
@@ -74,7 +76,15 @@ function StandardRow({ standard, isOpen, onToggle, onEnquire }: RowProps) {
   const anchor = standardAnchor(standard.code);
   const panelId = `${anchor}-panel`;
   return (
-    <li id={anchor} className="scroll-mt-[110px] border-b border-[var(--mecf-blueprint-border)]">
+    <motion.li
+      id={anchor}
+      layout="position"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={LAYOUT}
+      className="scroll-mt-[110px] border-b border-[var(--mecf-blueprint-border)]"
+    >
       <button
         type="button"
         onClick={onToggle}
@@ -136,7 +146,7 @@ function StandardRow({ standard, isOpen, onToggle, onEnquire }: RowProps) {
           />
         </div>
       </div>
-    </li>
+    </motion.li>
   );
 }
 
@@ -219,14 +229,21 @@ export function StandardsLibrary({ openCode, onOpenChange, onEnquire }: Standard
                   type="button"
                   onClick={() => setCategory(cat)}
                   aria-pressed={isActive}
-                  className={`inline-flex min-h-[40px] shrink-0 items-center gap-2 whitespace-nowrap border px-3.5 text-sm font-semibold transition-colors cursor-pointer ${FOCUS_RING} ${
+                  className={`relative inline-flex min-h-[40px] shrink-0 items-center gap-2 whitespace-nowrap border px-3.5 text-sm font-semibold transition-colors cursor-pointer ${FOCUS_RING} ${
                     isActive
-                      ? 'border-[var(--mecf-ink)] bg-[var(--mecf-ink)] text-white'
+                      ? 'border-[var(--mecf-ink)] text-white'
                       : 'border-[var(--mecf-blueprint-border)] bg-white text-[var(--mecf-ink)] hover:border-[var(--mecf-ink)]'
                   }`}
                 >
-                  {cat}
-                  <span className="font-mono text-[11px] opacity-70">{countFor(cat)}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="standards-filter-pill"
+                      transition={LAYOUT}
+                      className="absolute inset-0 bg-[var(--mecf-ink)]"
+                    />
+                  )}
+                  <span className="relative">{cat}</span>
+                  <span className="relative font-mono text-[11px] opacity-70">{countFor(cat)}</span>
                 </button>
               );
             })}
@@ -262,15 +279,17 @@ export function StandardsLibrary({ openCode, onOpenChange, onEnquire }: Standard
 
           {visible.length > 0 ? (
             <ul>
-              {visible.map((s) => (
-                <StandardRow
-                  key={s.code}
-                  standard={s}
-                  isOpen={openCode === s.code}
-                  onToggle={() => onOpenChange(openCode === s.code ? null : s.code)}
-                  onEnquire={onEnquire}
-                />
-              ))}
+              <AnimatePresence initial={false}>
+                {visible.map((s) => (
+                  <StandardRow
+                    key={s.code}
+                    standard={s}
+                    isOpen={openCode === s.code}
+                    onToggle={() => onOpenChange(openCode === s.code ? null : s.code)}
+                    onEnquire={onEnquire}
+                  />
+                ))}
+              </AnimatePresence>
             </ul>
           ) : (
             <div className="border border-[var(--mecf-blueprint-border)] bg-[var(--mecf-blueprint-bg)] px-6 py-12 text-center">

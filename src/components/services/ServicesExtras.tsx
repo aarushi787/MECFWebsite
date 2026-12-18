@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { ASSETS } from '../../data/konkData';
 import { STANDARD_CODES } from '../../data/servicesContent';
 import { ResilientImage } from '../ResilientImage';
+import { HoverZoom } from '../../motion/HoverZoom';
 
 const SECTION_PAD = 'mx-auto max-w-7xl px-5 py-16 sm:px-10 md:py-[88px] lg:px-10 lg:py-28';
 const EYEBROW = 'mb-4 font-mono text-xs tracking-wide';
@@ -19,7 +20,9 @@ interface GalleryFigureProps {
 function GalleryFigure({ src, alt, caption, heightClass, position }: GalleryFigureProps) {
   return (
     <figure className="relative m-0">
-      <ResilientImage src={src} alt={alt} loading="lazy" className={`block w-full object-cover ${heightClass} ${position}`} />
+      <HoverZoom>
+        <ResilientImage src={src} alt={alt} loading="lazy" className={`block w-full object-cover ${heightClass} ${position}`} />
+      </HoverZoom>
       <figcaption className="absolute bottom-0 left-0 border-t-2 border-[var(--mecf-amber)] bg-[var(--mecf-ink)] px-3.5 py-2.5 font-mono text-xs text-[#E8EDF7]">
         {caption}
       </figcaption>

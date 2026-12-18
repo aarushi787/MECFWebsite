@@ -3,6 +3,7 @@ import { ASSETS } from '../data/konkData';
 import { FacilityExplorer } from '../components/services/FacilityExplorer';
 import { ServiceSelector, ServicesGallery, StandardsReference } from '../components/services/ServicesExtras';
 import { StageSections } from '../components/services/StageSections';
+import { ServiceOrbit } from '../components/orbit/ServiceOrbit';
 import { STAGES } from '../data/servicesContent';
 import { ResilientImage } from '../components/ResilientImage';
 
@@ -141,6 +142,7 @@ export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProp
   return (
     <div>
       <ServicesHero onNavigate={onNavigate} onEnquire={onEnquireWithNote} />
+      <ServiceOrbit onNavigate={onNavigate} onExplore={jumpToSection} />
       <StageSections onEnquire={onEnquireWithNote} />
       <FacilityExplorer />
       <ServicesGallery />

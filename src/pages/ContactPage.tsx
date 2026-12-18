@@ -109,7 +109,7 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                   className="group inline-flex items-center gap-2 rounded-lg bg-[var(--mecf-cyan)] px-6 py-3 text-sm font-semibold text-white hover:brightness-110 transition-[filter] cursor-pointer"
                 >
                   <span>Go to the enquiry form</span>
-                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" />
+                  <ArrowRight className="h-4 w-4" />
                 </button>
                 <a
                   href={LAB_DESK_TEL}
@@ -328,7 +328,7 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                       className="group w-full rounded-lg border border-[var(--mecf-cyan)] bg-[var(--mecf-cyan)] py-3.5 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed transition-[filter] cursor-pointer flex items-center justify-center gap-2"
                     >
                       <span>Submit testing request</span>
-                      <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" />
+                      <ArrowRight className="h-4 w-4" />
                     </button>
                     <p className="mt-3 text-xs text-[var(--mecf-muted)] leading-relaxed">
                       Submitting this form opens a pre-filled email in your own mail application. Your
@@ -525,7 +525,7 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
               className="group inline-flex items-center gap-2 rounded-lg bg-[var(--mecf-cyan)] px-6 py-3 text-sm font-semibold text-white hover:brightness-110 transition-[filter] cursor-pointer"
             >
               <span>Enquire Us</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" />
+              <ArrowRight className="h-4 w-4" />
             </button>
             <a
               href={LAB_DESK_TEL}

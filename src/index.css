@@ -402,3 +402,15 @@
     animation: none;
   }
 }
+
+/* Precision-instrument arrow nudge: translateX(4px) on hover, transform only. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, button) svg.lucide-arrow-right,
+  .arrow-shift {
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :is(a, button):hover svg.lucide-arrow-right,
+  :is(a, button):hover .arrow-shift {
+    transform: translateX(4px);
+  }
+}

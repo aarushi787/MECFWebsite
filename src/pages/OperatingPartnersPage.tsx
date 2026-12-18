@@ -7,6 +7,7 @@ import { IdentityDoors } from '../components/partners/IdentityDoors';
 import { PartnerLogo } from '../components/partners/PartnerLogo';
 import { PartnerProfiles, openPartnerProfile } from '../components/partners/PartnerProfiles';
 import { ResilientImage } from '../components/ResilientImage';
+import { HoverZoom } from '../motion/HoverZoom';
 
 interface OperatingPartnersPageProps {
   onNavigate: (pageId: string) => void;
@@ -128,7 +129,9 @@ function ShowcaseFigure({
 }) {
   return (
     <div className="relative">
-      <ResilientImage src={src} alt={alt} className={`block w-full object-cover ${className}`} />
+      <HoverZoom>
+        <ResilientImage src={src} alt={alt} className={`block w-full object-cover ${className}`} />
+      </HoverZoom>
       <span className="absolute bottom-0 left-0 max-w-[92%] border-t-2 border-[var(--mecf-amber)] bg-[var(--mecf-ink)] px-3.5 py-2.5 font-mono text-xs text-[#E8EDF7]">
         {caption}
       </span>

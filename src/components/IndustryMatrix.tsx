@@ -87,7 +87,7 @@ export function IndustryMatrix({ onNavigate }: IndustryMatrixProps) {
             the Services page, not duplicated here. */}
         <div
           data-reveal
-          className="marquee-group relative mt-10 -mx-4 overflow-hidden px-4 sm:mx-0 sm:px-0 [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]"
+          className="marquee-group relative mt-10 -mx-4 overflow-hidden px-4 sm:mx-0 sm:px-0 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
         >
           <div className="marquee-track flex w-max gap-4 py-2">
             {[...INDUSTRY_SECTORS, ...INDUSTRY_SECTORS].map((sector, i) => {
