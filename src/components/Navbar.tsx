@@ -163,11 +163,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             type="button"
             onClick={() => handleLinkClick('contact')}
             style={{ transition: 'transform 0.15s ease-out, background-color 0.3s ease' }}
-            className={`hidden sm:inline-flex min-h-[38px] items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer shadow-xs will-change-transform ${
-              transparent
-                ? 'bg-[var(--mecf-amber)] text-[var(--mecf-ink)] hover:brightness-110'
-                : 'bg-[var(--mecf-emerald)] text-[var(--mecf-chamber)] hover:bg-[var(--mecf-ink)]'
-            }`}
+            className="hidden sm:inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[var(--mecf-amber)] px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer text-[var(--mecf-ink)] shadow-xs will-change-transform hover:brightness-110"
           >
             <Phone className="h-3.5 w-3.5" />
             <span>Enquire Us</span>
@@ -227,7 +223,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             <button
               type="button"
               onClick={() => handleLinkClick('contact')}
-              className="mt-4 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-[var(--mecf-emerald)] px-4 py-3 text-sm font-semibold text-[var(--mecf-chamber)]"
+              className="mt-4 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-[var(--mecf-amber)] px-4 py-3 text-sm font-semibold text-[var(--mecf-ink)]"
             >
               <Phone className="h-4 w-4" />
               <span>Enquire Us</span>

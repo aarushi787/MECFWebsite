@@ -83,9 +83,6 @@ function ServicesHero({ onNavigate, onEnquire }: { onNavigate: (id: string) => v
             />
             <Annotation left="80%" top="66%" side="left">3.5-Ton shaker</Annotation>
             <Annotation left="20%" top="36%" side="right">Climatic chamber</Annotation>
-            <svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none" className="absolute -bottom-px left-0 h-2.5 w-full">
-              <path d="M0 9 H40 L46 1 H100" fill="none" stroke="var(--mecf-amber)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-            </svg>
             <span className="absolute right-0 top-0 border-b-2 border-[var(--mecf-amber)] bg-[var(--mecf-ink)] px-4 py-3 font-mono text-xs text-white">
               04 stages · one campus
             </span>

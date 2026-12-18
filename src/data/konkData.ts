@@ -232,9 +232,9 @@ export const TUNNEL_MARKS: TunnelMark[] = [
   {
     id: 'm',
     kicker: 'Pillar M · Core Acronym Framework',
-    title: 'Maximizing Potential',
+    title: 'Maximising Potential',
     description:
-      "Maximizing the potential for Electronic Ecosystem's growth in and around the region.",
+      'Maximising the growth potential of the regional electronics ecosystem.',
     fromPct: 9,
     toPct: 23,
   },
@@ -261,7 +261,7 @@ export const TUNNEL_MARKS: TunnelMark[] = [
     kicker: 'Pillar F · MSME & Startup Empowerment',
     title: 'Facilitating Industry',
     description:
-      'Facilitating wider range of industry like MSMEs & start-ups to save cost and time in product development.',
+      'Helping MSMEs, startups and OEMs reduce product development cost and time.',
     fromPct: 67,
     toPct: 82,
   },
@@ -608,7 +608,7 @@ export const CORE_ADVANTAGES: AdvantageCard[] = [
 export const GOVERNANCE_TIMELINE = [
   {
     yr: 'SPV',
-    note: 'Incorporated as a Section 8 Organization by the Mahratta Chamber of Commerce, Industries and Agriculture (MCCIA).',
+    note: 'Incorporated as a Section 8 Organisation by the Mahratta Chamber of Commerce, Industries and Agriculture (MCCIA).',
   },
   {
     yr: 'MeitY',
@@ -624,7 +624,7 @@ export const GOVERNANCE_TIMELINE = [
   },
   {
     yr: 'Facility',
-    note: 'Four floors of testing labs at MECF, J/P-8, MIDC Bhosari, Telco Road, Ganesh Nagar, Pune - 411026.',
+    note: 'Four floors of testing labs at MECF, J/P-8, MIDC Bhosari, Telco Road, Ganesh Nagar, Pune 411026.',
   },
 ];
 
@@ -676,6 +676,8 @@ export interface BoardMember {
   role: string;
   organization: string;
   image?: string;
+  /** Portrait is pre-cropped on a white matte; blend it into the card background. */
+  hasWhiteMatte?: boolean;
 }
 
 export interface CommitteeMember {
@@ -713,7 +715,7 @@ export const EXECUTIVE_BOARD: BoardMember[] = [
     name: 'Shri Prashant Girbane',
     role: 'Director General',
     organization: 'MCCIA',
-    image: '/assets/images/team/girbane.jpg.jpeg',
+    image: '/assets/images/team/girbane.jpg',
   },
   {
     name: 'Shri Pradeep Bhargava',
@@ -760,6 +762,7 @@ export const EXECUTIVE_BOARD: BoardMember[] = [
     role: 'Director',
     organization: 'Renu Electronics Pvt. Ltd.',
     image: '/assets/images/team/bhagwat.jpg',
+    hasWhiteMatte: true,
   },
   {
     name: 'Nikhil Jain',
@@ -776,7 +779,7 @@ export const EXECUTIVE_BOARD: BoardMember[] = [
 ];
 
 export const EXECUTIVE_COMMITTEE: CommitteeMember[] = [
-  { sr: 1, name: 'Shri Prashant Girbane', role: 'Director', organization: 'MCCIA' },
+  { sr: 1, name: 'Shri Prashant Girbane', role: 'Director General', organization: 'MCCIA' },
   { sr: 2, name: 'Shri Sunil Sapre', role: 'Director', organization: 'Persistent Systems' },
   { sr: 3, name: 'Shri Narayan Bedarkar', role: 'Director', organization: 'SBEM Pvt. Ltd.' },
   { sr: 4, name: 'Nikhil Jain', role: 'Chief Executive Officer (CEO)', organization: 'MECF' },
@@ -801,8 +804,8 @@ export const OPERATIONS_TEAM: TeamContact[] = [
     phone: '+91 99756 06686',
   },
   {
-    initial: 'P',
-    name: 'Mr. Ketan Patil',
+    initial: 'K',
+    name: 'Ketan Patil',
     role: 'Maintenance & Project In-charge',
     department: 'Facility Operations & Engineering Maintenance',
     email: 'project@mecf.in',
@@ -840,8 +843,8 @@ export const PROJECT_FUNDING_BREAKDOWN: FundingRow[] = [
 export const MECF_ACRONYM = [
   {
     letter: 'M',
-    title: 'Maximizing Potential',
-    desc: "Maximizing the potential for Electronic Ecosystem's growth in and around the region.",
+    title: 'Maximising Potential',
+    desc: 'Maximising the growth potential of the regional electronics ecosystem.',
   },
   {
     letter: 'E',
@@ -856,7 +859,7 @@ export const MECF_ACRONYM = [
   {
     letter: 'F',
     title: 'Facilitating Industry',
-    desc: 'Facilitating wider range of industry like MSME & start-ups to save cost and time in product development.',
+    desc: 'Helping MSMEs, startups and OEMs reduce product development cost and time.',
   },
 ];
 
@@ -1000,23 +1003,23 @@ export const ORIGIN_MILESTONES: OriginMilestone[] = [
   {
     year: 'October 2017',
     stage: 'Section 8 SPV',
-    title: 'Section 8 Organization Incorporation',
+    title: 'Section 8 Organisation Incorporation',
     details:
-      'MCCIA leads the incorporation of MCCIA Electronic Cluster Foundation as a dedicated not-for-profit Section 8 Organization.',
+      'MCCIA leads the incorporation of MCCIA Electronic Cluster Foundation as a dedicated non-profit Section 8 Organisation.',
   },
   {
     year: 'December 2017',
     stage: 'Sanction & Funding',
     title: 'Formal MeitY & State Approval',
     details:
-      'Ministry of Electronics & IT (MeitY), Government of India formally sanctions the CFC with ₹50 Cr grant-in-aid alongside Maharashtra Government support.',
+      'Ministry of Electronics & IT (MeitY), Government of India formally sanctions the CFC with ₹50.00 Cr grant-in-aid alongside Maharashtra Government support.',
   },
   {
     year: 'Operational Phase',
     stage: 'Active Testing Hub',
-    title: '₹71 Cr World-Class Testing CFC',
+    title: '₹71.00 Cr World-Class Testing CFC',
     details:
-      'Installation of the 10m Semi-Anechoic Chamber, 3.5T vibration shaker, climatic chambers, and partnership integration with TÜV Rheinland and Cyronics Instruments.',
+      'Installation of the 10 m Semi-Anechoic Chamber, 3.5-Ton vibration shaker and climatic chambers, with partner integration across TÜV Rheinland India, Cyronics Instruments and 3D Engineering Automation LLP.',
   },
 ];
 
@@ -1133,7 +1136,7 @@ export const BOARD_JOURNEY: BoardStage[] = [
   {
     id: 'emc-chamber',
     step: '03',
-    partner: 'TÜV Rheinland India Pvt. Ltd.',
+    partner: 'TÜV Rheinland (India) Pvt. Ltd.',
     floorTag: '10m Semi-Anechoic Chamber',
     title: 'Full-Compliance EMI / EMC Validation',
     invisibleReveal: 'Measures radiated & conducted emissions across 9 kHz – 40 GHz in zero-reflection space.',
@@ -1149,7 +1152,7 @@ export const BOARD_JOURNEY: BoardStage[] = [
   {
     id: 'environmental',
     step: '04',
-    partner: 'MECF Environmental & Mechanical Labs',
+    partner: 'MECF Environmental Labs',
     floorTag: 'Climatic, IP & Vibration Floors',
     title: 'Extreme Thermal, Ingress & 3.5T Shaker Stress',
     invisibleReveal: 'Exposes solder fatigue, seal leaks & mechanical resonance under real field loads.',

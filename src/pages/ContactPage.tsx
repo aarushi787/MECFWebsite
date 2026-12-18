@@ -1,12 +1,14 @@
 ﻿import { FormEvent, useEffect, useState } from 'react';
-import { ArrowRight, ArrowUpRight, CheckCircle2, AlertCircle, Phone, Mail, MapPin } from 'lucide-react';
+import { ArrowRight, CheckCircle2, AlertCircle, Phone, Mail, MapPin } from 'lucide-react';
 import { OPERATIONS_TEAM } from '../data/konkData';
 import { ResilientImage } from '../components/ResilientImage';
 import { useReveal, useStaggerReveal } from '../engine/reveal';
 
 const LAB_DESK_PHONE = '+91 99756 06686';
 const LAB_DESK_TEL = 'tel:+919975606686';
-const MAP_DIRECTIONS_URL = 'https://www.google.com/maps?q=MIDC+Bhosari+Telco+Road+Pune+411026';
+const MAP_QUERY = 'MCCIA Electronic Cluster Foundation, J/P-8, MIDC Bhosari, Pune 411026';
+const MAP_DIRECTIONS_URL = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}`;
+const MAP_EMBED_URL = `${MAP_DIRECTIONS_URL}&output=embed`;
 
 interface ContactPageProps {
   onNavigate?: (pageId: string) => void;
@@ -62,7 +64,7 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
       `Name: ${name}`,
       `Email: ${email}`,
       `Phone: ${phone || 'Not provided'}`,
-      `Organization: ${organization || 'Not provided'}`,
+      `Organisation: ${organization || 'Not provided'}`,
       `Target Laboratory / Chamber: ${chamberType}`,
       '',
       'Testing Standards, Sample Dimensions & Remarks:',
@@ -106,7 +108,7 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                   onClick={scrollToForm}
                   className="group inline-flex items-center gap-2 rounded-lg bg-[var(--mecf-cyan)] px-6 py-3 text-sm font-semibold text-white hover:brightness-110 transition-[filter] cursor-pointer"
                 >
-                  <span>Enquire Us</span>
+                  <span>Go to the enquiry form</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" />
                 </button>
                 <a
@@ -207,6 +209,7 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                     </label>
                     <input
                       id="contact-name"
+                      name="name"
                       type="text"
                       required
                       aria-invalid={nameInvalid}
@@ -226,6 +229,7 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                     </label>
                     <input
                       id="contact-email"
+                      name="email"
                       type="email"
                       required
                       aria-invalid={emailInvalid}
@@ -245,6 +249,7 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                     </label>
                     <input
                       id="contact-phone"
+                      name="phone"
                       type="tel"
                       placeholder="+91 XXXXX XXXXX"
                       value={phone}
@@ -255,10 +260,11 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
 
                   <div>
                     <label htmlFor="contact-org" className="block text-xs font-mono text-[var(--mecf-muted)] mb-1">
-                      Organization / company <span className="text-[var(--mecf-muted)]">(optional)</span>
+                      Organisation / company <span className="text-[var(--mecf-muted)]">(optional)</span>
                     </label>
                     <input
                       id="contact-org"
+                      name="organization"
                       type="text"
                       placeholder="Company or institution name"
                       value={organization}
@@ -273,6 +279,7 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                     </label>
                     <select
                       id="contact-chamber"
+                      name="chamber"
                       value={chamberType}
                       onChange={(e) => setChamberType(e.target.value)}
                       className="w-full border border-[var(--mecf-blueprint-border)] bg-white px-4 py-3 text-sm text-[var(--mecf-ink)] outline-none focus-visible:border-[var(--mecf-blueprint-active)] focus-visible:ring-2 focus-visible:ring-[var(--mecf-blueprint-active)]/20"
@@ -294,6 +301,7 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                     </label>
                     <textarea
                       id="contact-remarks"
+                      name="message"
                       rows={4}
                       placeholder="Share applicable standards, product details, sample dimensions, testing objectives or any special requirements."
                       value={message}
@@ -398,11 +406,17 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                     <p className="mt-2 text-xs text-[var(--mecf-muted)]">
                       Phone:{' '}
                       <a href="tel:+912029970416" className="font-mono text-[var(--mecf-ink)] hover:text-[var(--mecf-blueprint-active)]">
-                        +91-20-29970416
+                        +91 20 2997 0416
                       </a>
                     </p>
                     <p className="mt-1 text-xs text-[var(--mecf-muted)]">
-                      Email:{' '}
+                      Lab desk &amp; testing:{' '}
+                      <a href="mailto:gm@mecf.in" className="text-[var(--mecf-ink)] hover:text-[var(--mecf-blueprint-active)]">
+                        gm@mecf.in
+                      </a>
+                    </p>
+                    <p className="mt-1 text-xs text-[var(--mecf-muted)]">
+                      Leadership:{' '}
                       <a href="mailto:ceo@mecf.in" className="text-[var(--mecf-ink)] hover:text-[var(--mecf-blueprint-active)]">
                         ceo@mecf.in
                       </a>
@@ -417,7 +431,7 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                 <div className="mt-5 overflow-hidden border border-[var(--mecf-blueprint-border)]">
                   <iframe
                     title="MECF MIDC Bhosari, Pune Location Map"
-                    src="https://www.google.com/maps?q=MIDC+Bhosari+Telco+Road+Pune+411026&output=embed"
+                    src={MAP_EMBED_URL}
                     className="h-56 w-full border-0"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
@@ -430,7 +444,7 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                   className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--mecf-ink)] hover:text-[var(--mecf-blueprint-active)]"
                 >
                   <span>Get directions</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </a>
               </div>
             </div>
@@ -446,11 +460,7 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
             From enquiry to a confirmed slot
           </h2>
 
-          <div ref={processRef} className="mt-8 relative grid grid-cols-1 sm:grid-cols-3 gap-5">
-            <span
-              aria-hidden="true"
-              className="hidden sm:block absolute top-[34px] left-[16.67%] right-[16.67%] h-px bg-[var(--mecf-blueprint-border)]"
-            />
+          <div ref={processRef} className="mt-8 grid grid-cols-1 items-stretch gap-5 sm:grid-cols-3">
             <div data-reveal-item className="relative border border-[var(--mecf-blueprint-border)] bg-white p-6">
               <span className="font-mono text-xs font-bold text-[var(--mecf-blueprint-active)]">01</span>
               <h3 className="mt-2 font-display text-sm font-bold text-[var(--mecf-ink)]">Submit your enquiry</h3>

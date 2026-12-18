@@ -30,7 +30,7 @@ function matches(standard: ComplianceStandard, term: string): boolean {
 function Applicability({ code }: { code: string }) {
   const { families, industries } = applicabilityOf(code);
   if (families.length === 0 && industries.length === 0) {
-    return <span className="text-[var(--mecf-muted)]">No product family or industry linked in project data.</span>;
+    return <span className="text-[var(--mecf-muted)]">No product family or industry linked.</span>;
   }
   return (
     <>
@@ -98,7 +98,7 @@ function StandardRow({ standard, isOpen, onToggle, onEnquire }: RowProps) {
           {stageId ? (
             `Stage ${stageId} · ${LAB_STAGES[stageId].title}`
           ) : (
-            <span className="text-slate-400">Not mapped in project data</span>
+            <span className="text-slate-400">Scope confirmed on request</span>
           )}
         </span>
         <span className="line-clamp-2 hidden text-[13px] text-[var(--mecf-muted)] lg:block">
@@ -174,7 +174,7 @@ export function StandardsLibrary({ openCode, onOpenChange, onEnquire }: Standard
         <SectionHead
           label="Standards library"
           title="Explore the standards landscape."
-          lead={`${STANDARDS.length} standards across ${CATEGORIES.length} categories, listed from MECF’s project data. Search, filter and expand any entry.`}
+          lead={`${STANDARDS.length} standards across ${CATEGORIES.length} categories, listed by MECF. Search, filter and expand any entry.`}
         />
 
         <div className="mt-10 lg:mt-12">
@@ -278,7 +278,7 @@ export function StandardsLibrary({ openCode, onOpenChange, onEnquire }: Standard
                 No standards match &ldquo;{query || category}&rdquo;.
               </p>
               <p className="mx-auto mt-2.5 max-w-md text-[15px] text-[var(--mecf-muted)]">
-                The library lists {STANDARDS.length} standards from MECF&rsquo;s project data. A standard that is not
+                The library lists {STANDARDS.length} standards listed by MECF. A standard that is not
                 listed may still be testable; ask the team.
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-3">

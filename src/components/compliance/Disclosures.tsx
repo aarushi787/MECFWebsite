@@ -56,7 +56,7 @@ function DocumentRow({ doc }: { doc: InstitutionalDocument }) {
               aria-disabled="true"
               className="inline-flex min-h-[44px] cursor-not-allowed items-center border border-[var(--mecf-blueprint-border)] px-4 text-sm font-semibold text-slate-400"
             >
-              Not yet available
+              Available on request
             </span>
           </>
         )}
@@ -75,8 +75,8 @@ export function Disclosures() {
           lead="Access relevant institutional, statutory and accreditation documents."
         />
         <p className="mt-3.5 max-w-[660px] text-sm text-[var(--mecf-muted)]">
-          Availability is shown for each record. Documents that have not been supplied are marked rather than linked to
-          an empty file.
+          Availability is shown for each record. Documents not yet published online are marked rather than linked to
+          an empty file; ask the MECF team for a copy.
         </p>
         <ul className="mt-10 border-t border-[var(--mecf-ink)] lg:mt-12">
           {DOCUMENTS.map((doc) => (

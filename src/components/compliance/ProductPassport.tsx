@@ -131,7 +131,7 @@ function Passport({ family, code, onEnquire, onViewInLibrary }: PassportProps) {
           <Field label="Documentation">
             <DeliverableFact text={standard.deliverables} />
             <span className="mt-1.5 block text-[13px] text-[var(--mecf-muted)]">
-              Deliverable as listed in project data; confirm scope at enquiry.
+              Deliverable as listed; confirm scope at enquiry.
             </span>
           </Field>
           <Field label="Accreditation">
@@ -211,7 +211,7 @@ export function ProductPassport({ onEnquire, onViewInLibrary }: ProductPassportP
           lead="Explore the standards and testing considerations associated with your product category."
         />
         <p className="mt-3.5 max-w-[660px] text-sm text-[var(--mecf-muted)]">
-          Families are starting points. Not every product type has a verified standard mapping in project data.
+          Families are starting points. Not every product type has a standard mapped here.
         </p>
         <Stepper current={progress} />
 

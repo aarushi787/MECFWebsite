@@ -6,7 +6,7 @@ import { ASSETS } from './konkData';
 import type { StageNumber } from './servicesContent';
 
 /** Review markers (unverified link, photo still required). Set false once resolved. */
-export const SHOW_REVIEW_PLACEHOLDERS = true;
+export const SHOW_REVIEW_PLACEHOLDERS = false;
 
 export type PartnerId = 'mccia' | 'meity' | 'tuv' | 'cyronics' | 'd3';
 
@@ -86,7 +86,7 @@ export const PARTNERS: readonly ConsortiumPartner[] = [
     logoScale: 1.7,
     photo: ASSETS.designPrototype,
     photoPosition: '50% 20%',
-    photoCaption: 'Design Center, Ground floor',
+    photoCaption: 'Design Centre, Ground floor',
     photoNeedsReplacement: false,
     description:
       'Bridges physical testing with virtual simulation: electromagnetic fields, thermal dissipation and structural stress modelled before fabrication.',
@@ -167,7 +167,7 @@ export const JOURNEY_STAGES: readonly JourneyStage[] = [
       'Signal integrity verification',
     ],
     partnerIds: ['d3'],
-    where: 'Design Center · Ground floor',
+    where: 'Design Centre · Ground floor',
   },
   {
     n: '02',

@@ -50,7 +50,7 @@ function SectorPanel({ sector, onViewStandard }: { sector: SectorItem; onViewSta
           ))
         ) : (
           <span className="inline-block border border-dashed border-[var(--mecf-amber)] bg-[#FFF4E6] px-2 py-1 font-mono text-[11px] text-[#8A4F16]">
-            No standard mapping in project data
+            No standard mapping listed
           </span>
         )}
       </div>
@@ -89,7 +89,7 @@ export function IndustryMapping({ onViewStandard }: IndustryMappingProps) {
         <SectionHead
           label="Industry to standard"
           title="One testing ecosystem. Multiple industry requirements."
-          lead="Select an industry to see the standards, capabilities and facilities the project data connects to it. Industries without a verified standard are marked."
+          lead="Select an industry to see the standards, capabilities and facilities relevant to it. Industries without a mapped standard are marked."
         />
 
         {/* Desktop: list + detail panel */}

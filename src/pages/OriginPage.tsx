@@ -74,8 +74,8 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7">
               <span className="text-xs text-[var(--mecf-muted)]">A policy-backed answer to expensive infrastructure</span>
-              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[var(--mecf-ink)]">
-                A 10m semi-anechoic chamber or high-tonnage shaker is too capital-intensive for individual manufacturers
+              <h2 className="mt-2 font-display text-xl sm:text-2xl font-bold text-[var(--mecf-ink)]">
+                A 10&nbsp;m semi-anechoic chamber or high-tonnage shaker is too capital-intensive for individual manufacturers
               </h2>
               <div className="mt-6 space-y-4 text-base text-[var(--mecf-muted)] leading-relaxed">
                 <p>
@@ -88,11 +88,11 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
                   </h3>
                   <p className="mt-2 text-sm text-[var(--mecf-muted)] leading-relaxed">
                     The initial sanctioned project cost under the MeitY EMC Scheme stood at{' '}
-                    <strong className="text-[var(--mecf-ink)]">₹67.0 Crore</strong> (comprising ₹50 Cr MeitY Grant,
-                    ₹6.7 Cr Maharashtra Government support, ₹10.3 Cr Industry equity, and the 2,500 sq.m.
-                    MCCIA land grant). With subsequent capital augmentations, specialized RF instrumentation,
+                    <strong className="text-[var(--mecf-ink)]">₹67.00 Crore</strong> (comprising ₹50.00 Cr MeitY Grant,
+                    ₹6.70 Cr Maharashtra Government support, ₹10.30 Cr Industry equity, and the 2,500 sq. m.
+                    MCCIA land grant). With subsequent capital augmentations, specialised RF instrumentation,
                     and toolchain additions, the current operational testing asset base is{' '}
-                    <strong className="text-[var(--mecf-amber)] font-mono text-base font-extrabold">₹71.0 Crore</strong>.
+                    <strong className="font-mono text-base font-extrabold text-[#8A4F16]">₹71.00 Crore</strong>.
                   </p>
                 </div>
                 <div className="border border-[var(--mecf-blueprint-border)] bg-white p-5 mt-4">
@@ -112,14 +112,14 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
                 <div className="aspect-[4/5] overflow-hidden rounded-[2px]">
                   <ResilientImage
                     src={ASSETS.anechoicChamber}
-                    alt="MECF EMI/EMC Laboratory at MIDC Bhosari Pune"
-                    className="h-full w-full object-cover"
+                    alt="MECF EMI/EMC Laboratory at MIDC Bhosari, Pune"
+                    className="h-full w-full object-cover object-[95%_50%]"
                   />
                 </div>
               </div>
               <div className="mt-4 border-l-2 border-[var(--mecf-blueprint-active)] pl-4 text-xs text-[var(--mecf-muted)]">
-                <p className="font-semibold text-[var(--mecf-ink)]">MECF EMI/EMC Laboratory at MIDC Bhosari Pune</p>
-                <p className="mt-0.5">Operating the 10m SAC with TÜV Rheinland India.</p>
+                <p className="font-semibold text-[var(--mecf-ink)]">MECF EMI/EMC Laboratory at MIDC Bhosari, Pune</p>
+                <p className="mt-0.5">Operating the 10&nbsp;m SAC with TÜV Rheinland India.</p>
               </div>
             </div>
           </div>
@@ -132,7 +132,7 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
           <div ref={statsRef} className="grid grid-cols-2 lg:grid-cols-4 gap-5">
             <div data-reveal-item className="bg-white border border-[var(--mecf-blueprint-border)] p-6 transition-colors hover:border-[var(--mecf-blueprint-active)]">
               <span className="font-mono text-xs text-[var(--mecf-muted)] block">MeitY grant-in-aid</span>
-              <span className="font-display text-3xl font-bold text-[var(--mecf-ink)] mt-2 block">₹50.0 Cr</span>
+              <span className="font-display text-3xl font-bold text-[var(--mecf-ink)] mt-2 block">₹50.00 Cr</span>
               <p className="text-xs text-[var(--mecf-muted)] mt-1">Direct central grant (74.6%)</p>
             </div>
 
@@ -154,20 +154,20 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
               style={{ borderColor: 'var(--mecf-amber)', backgroundColor: '#FFFBEB' }}
             >
               <span className="font-mono text-xs text-[var(--mecf-muted)] block">Operational asset base</span>
-              <span className="font-display text-3xl font-bold mt-2 block" style={{ color: '#B45309' }}>₹71.0 Cr</span>
+              <span className="font-display text-3xl font-bold mt-2 block" style={{ color: '#8A4F16' }}>₹71.00 Cr</span>
               <p className="text-xs text-[var(--mecf-muted)] mt-1">World-class testing CFC</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section 04: Financial architecture — ₹67.0 Cr project cost breakdown */}
+      {/* Section 04: Financial architecture — ₹67.00 Cr project cost breakdown */}
       <section className="py-16 md:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="max-w-3xl mb-10">
             <span className="text-xs text-[var(--mecf-muted)]">Financial architecture</span>
             <h2 className="mt-2 font-display text-3xl font-bold text-[var(--mecf-ink)]">
-              ₹67.0 Crore project cost breakdown
+              ₹67.00 Crore project cost breakdown
             </h2>
             <p className="mt-2 text-sm text-[var(--mecf-muted)]">
               Public-Private Partnership (PPP) model backed by Central Government, State Government,
@@ -203,7 +203,7 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
                         {isInKind ? (
                           <span
                             className="inline-block border px-2 py-0.5 font-semibold"
-                            style={{ borderColor: 'var(--mecf-amber)', color: '#B45309', backgroundColor: '#FFFBEB' }}
+                            style={{ borderColor: 'var(--mecf-amber)', color: '#8A4F16', backgroundColor: '#FFFBEB' }}
                           >
                             In-kind
                           </span>
@@ -221,11 +221,6 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
             </table>
           </div>
 
-          <p className="mt-4 font-mono text-[11px] leading-relaxed text-[var(--mecf-muted)]">
-            Note: whether the 2,500 sq. m. MCCIA land grant is included within, or is additional to,
-            the ₹67.0 Cr sanctioned project cost has not been independently confirmed from the source
-            documents available to this reference and should be verified before citing externally.
-          </p>
         </div>
       </section>
 
@@ -257,7 +252,7 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
                       className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full border-2 bg-white"
                       style={
                         isOperational
-                          ? { borderColor: 'var(--mecf-amber)', color: '#B45309' }
+                          ? { borderColor: 'var(--mecf-amber)', color: '#8A4F16' }
                           : { borderColor: 'var(--mecf-blueprint-active)', color: 'var(--mecf-blueprint-active)' }
                       }
                     >

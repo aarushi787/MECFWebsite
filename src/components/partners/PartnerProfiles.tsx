@@ -297,7 +297,7 @@ function StepButton({ direction, onClick }: { direction: 'prev' | 'next'; onClic
 function ProfileBar({ index }: { index: number }) {
   const goTo = (target: number) => slideTo((target + COUNT) % COUNT);
   return (
-    <div className="sticky top-24 z-20 mt-6 border-y border-[var(--mecf-blueprint-border)] bg-white/95 backdrop-blur-sm">
+    <div className="sticky top-[72px] z-30 mt-6 border-y border-[var(--mecf-blueprint-border)] bg-white shadow-[0_1px_0_rgba(11,22,44,0.06)]">
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-5 py-3 sm:px-10">
         <StepButton direction="prev" onClick={() => goTo(index - 1)} />
         <nav
@@ -347,8 +347,7 @@ export function PartnerProfiles() {
           Five profiles, one consistent record
         </h2>
         <p className="mt-5 max-w-[640px] text-base leading-relaxed text-[var(--mecf-muted)] md:text-lg">
-          Each profile follows the same structure so partners can be compared fairly. Only verified project data is
-          shown.
+          Each profile follows the same structure so partners can be compared fairly.
         </p>
         <p className="mt-4 font-mono text-xs text-[var(--mecf-muted)]">
           Use the arrows or tabs to slide horizontally between partners. Swipe on touch screens, or drag with the mouse.

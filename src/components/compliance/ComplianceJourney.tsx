@@ -126,7 +126,7 @@ export function ComplianceJourney({ onViewStandard }: ComplianceJourneyProps) {
               ))}
             </ul>
 
-            <p className="mb-3 mt-6 font-mono text-xs text-[var(--mecf-amber)]">Verified partner connection</p>
+            <p className="mb-3 mt-6 font-mono text-xs text-[var(--mecf-amber)]">Operating partner</p>
             <span className="inline-flex items-center gap-2.5 border border-white/30 px-3 py-2">
               <span className="flex h-10 w-14 items-center justify-center bg-white">
                 <ResilientImage
@@ -154,7 +154,7 @@ export function ComplianceJourney({ onViewStandard }: ComplianceJourneyProps) {
                 ))
               ) : (
                 <span className="inline-block border border-dashed border-[var(--mecf-amber)] bg-[#FFF4E6] px-2 py-1 font-mono text-[11px] text-[#8A4F16]">
-                  No standard mapping in project data
+                  No standard mapping listed
                 </span>
               )}
             </div>

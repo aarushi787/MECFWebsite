@@ -65,7 +65,7 @@ export function ServicesGallery() {
             alt="Shock and Vibration Lab"
             caption="Shock and Vibration Lab, Lower Ground"
             heightClass="h-[200px] md:h-[300px] lg:h-[380px]"
-            position="object-[50%_62%]"
+            position="object-[center_30%]"
           />
         </div>
       </div>
@@ -88,13 +88,13 @@ export function StandardsReference({ onNavigate }: StandardsReferenceProps) {
           The standards below appear in MECF&rsquo;s compliance data. MECF provides testing and reports; it does not grant
           certification. Certification is issued by the relevant body.
         </p>
-        <ul className="mt-10 flex list-none flex-wrap gap-3 p-0 lg:mt-12">
+        <ul className="mt-10 grid list-none grid-cols-2 gap-3 p-0 md:grid-cols-3 lg:mt-12 lg:grid-cols-4">
           {STANDARD_CODES.map((code) => (
             <li key={code}>
               <button
                 type="button"
                 onClick={() => onNavigate('compliance')}
-                className="cursor-pointer rounded-[2px] border border-white/30 px-3.5 py-2.5 text-left font-mono text-[13px] text-white transition-colors hover:bg-white/10"
+                className="h-full w-full cursor-pointer rounded-[2px] border border-white/30 px-3.5 py-2.5 text-left font-mono text-[13px] text-white transition-colors hover:bg-white/10"
               >
                 {code}
               </button>
@@ -131,7 +131,7 @@ export function ServiceSelector({ onJump, onNavigate, onEnquire }: ServiceSelect
     { title: 'Check a design before building it', detail: 'Simulation and design tools.', go: () => onJump('stage-design') },
     { title: 'Debug emissions before the chamber', detail: 'Pre-compliance and RF instruments.', go: () => onJump('stage-measurement') },
     { title: 'Stress-test for heat, water or vibration', detail: 'Climatic, ingress and shaker testing.', go: () => onJump('stage-environmental') },
-    { title: 'Run formal emissions and immunity tests', detail: 'The 10 m semi-anechoic chamber.', go: () => onJump('stage-emc') },
+    { title: 'Run formal emissions and immunity tests', detail: 'The 10 m semi-anechoic chamber.', go: () => onJump('stage-emc') },
     { title: 'Find the right standard', detail: 'Browse the compliance standards.', go: () => onNavigate('compliance') },
     {
       title: 'Not sure yet',
@@ -153,11 +153,11 @@ export function ServiceSelector({ onJump, onNavigate, onEnquire }: ServiceSelect
               key={r.title}
               type="button"
               onClick={r.go}
-              className="cursor-pointer border border-t-4 border-[var(--mecf-blueprint-border)] border-t-[var(--mecf-emerald)] bg-white p-6 text-left transition-shadow hover:shadow-[0_8px_24px_rgba(11,22,44,0.12)]"
+              className="flex cursor-pointer flex-col items-start border border-t-4 border-[var(--mecf-blueprint-border)] border-t-[var(--mecf-emerald)] bg-white p-6 text-left transition-shadow hover:shadow-[0_8px_24px_rgba(11,22,44,0.12)]"
             >
               <span className="block font-display text-[19px] font-bold leading-tight text-[var(--mecf-ink)]">{r.title}</span>
               <span className="mb-3.5 mt-2 block text-sm leading-normal text-[var(--mecf-muted)]">{r.detail}</span>
-              <span className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--mecf-emerald-dark)]">
+              <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-[var(--mecf-emerald-dark)]">
                 Go to section <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </span>
             </button>

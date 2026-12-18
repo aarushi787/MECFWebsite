@@ -37,7 +37,7 @@ export function ComplianceHero({ onEnquire }: ComplianceHeroProps) {
           </h1>
           <p className="mt-6 max-w-[540px] text-base leading-relaxed text-white/80 sm:text-lg">
             Explore the standards, directives and testing requirements relevant to your product, supported by
-            MECF&rsquo;s available testing infrastructure and verified facility information.
+            MECF&rsquo;s available testing infrastructure and facility information.
           </p>
           <div className="mt-8 flex flex-wrap gap-3.5">
             <button

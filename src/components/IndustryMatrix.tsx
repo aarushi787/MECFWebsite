@@ -1,6 +1,6 @@
 ﻿import { useEffect, useRef } from 'react';
 import {
-  ArrowUpRight,
+  ArrowRight,
   Car,
   Cpu,
   FlaskConical,
@@ -67,7 +67,18 @@ export function IndustryMatrix({ onNavigate }: IndustryMatrixProps) {
           </h2>
           <p className="text-sm leading-relaxed text-[#667085] sm:text-base">
             A quick look at who MECF tests for. The full standard-to-lab mapping for each
-            industry lives on the Services page.
+            industry lives on the{' '}
+            <a
+              href="#services"
+              onClick={(e) => {
+                if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                onNavigate('services');
+              }}
+              className="font-semibold text-[#1E3A63] underline underline-offset-2 hover:text-[#2B4A78]"
+            >
+              Services page
+            </a>.
           </p>
         </div>
 
@@ -131,7 +142,7 @@ export function IndustryMatrix({ onNavigate }: IndustryMatrixProps) {
                 className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#1E3A63] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2B4A78] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A63] focus-visible:ring-offset-2"
               >
                 Explore Our Services
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4" />
               </button>
               <button
                 type="button"

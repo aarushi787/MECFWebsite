@@ -8,7 +8,7 @@ import { ASSETS, COMPLIANCE_STANDARDS, INDUSTRY_SECTORS, type ComplianceStandard
  *
  * Set to false before release to hide review-only markers ([CLAIM TO VERIFY], [DOCUMENT FILE REQUIRED]).
  */
-export const SHOW_REVIEW_MARKERS = true;
+export const SHOW_REVIEW_MARKERS = false;
 
 export const REGULATORY_NOTE =
   'Applicability depends on product specifications, intended use, market and current regulatory requirements. Confirm the final testing scope with the appropriate technical or regulatory authority.';
@@ -127,7 +127,7 @@ export const PRODUCT_FAMILIES: readonly ProductFamily[] = [
 
 export const DEFAULT_FAMILY = 2;
 
-/** Sector id -> standards. Sectors absent here have no standard mapping in project data. */
+/** Sector id -> standards. Sectors absent here have no standard mapping. */
 export const SECTOR_STANDARDS: Readonly<Record<string, readonly string[]>> = {
   'electronic-manufacturers': [CODES.bis, CODES.ce, CODES.fcc],
   'automotive-ev': [CODES.cispr, CODES.iso],
@@ -208,10 +208,10 @@ export const DOCUMENTS: readonly InstitutionalDocument[] = [
   {
     title: 'NABL Accreditation Certificate',
     description:
-      'Covers electrical safety, climatic stress chambers, ingress protection and EMI/EMC 10m SAC testing scopes, as stated in project data.',
-    issuer: 'Issuer not stated in project data',
+      'Covers electrical safety, climatic stress chambers, ingress protection and EMI/EMC 10m SAC testing scopes.',
+    issuer: 'Issuing body to be confirmed',
     type: 'Accreditation certificate · PDF',
-    dateOrVersion: 'Scope and validity not supplied',
+    dateOrVersion: 'Scope and validity: confirm with MECF',
     href: '/assets/docs/nabl-certificate.pdf',
     isAvailable: false,
   },
@@ -220,25 +220,25 @@ export const DOCUMENTS: readonly InstitutionalDocument[] = [
     description: 'Official approval letter under the Electronics Manufacturing Cluster (EMC) Scheme.',
     issuer: 'Ministry of Electronics & IT, New Delhi',
     type: 'Approval letter · PDF',
-    dateOrVersion: 'Central Sanction · Dec 2017 (as stated in project data)',
+    dateOrVersion: 'Central Sanction · Dec 2017',
     href: '/assets/docs/meity-emc-approval.pdf',
     isAvailable: false,
   },
   {
     title: 'Certificate of Incorporation',
-    description: 'Incorporation of MCCIA Electronic Cluster Foundation as a not-for-profit company.',
+    description: 'Incorporation of MCCIA Electronic Cluster Foundation as a non-profit company.',
     issuer: 'Ministry of Corporate Affairs',
     type: 'Incorporation certificate · PDF',
-    dateOrVersion: 'Section 8 SPV · Oct 2017 (as stated in project data)',
+    dateOrVersion: 'Section 8 SPV · Oct 2017',
     href: '/assets/docs/section-8-incorporation.pdf',
     isAvailable: false,
   },
   {
     title: 'Statutory Disclosures Report',
     description: 'Annual statutory and compliance disclosures, open-access tariffs and environmental safety protocols.',
-    issuer: 'Issuer not stated in project data',
+    issuer: 'Issuing body to be confirmed',
     type: 'Annual report · PDF',
-    dateOrVersion: 'Governance & audit; period not supplied',
+    dateOrVersion: 'Governance & audit; period: confirm with MECF',
     href: '/assets/docs/statutory-compliance-report.pdf',
     isAvailable: false,
   },

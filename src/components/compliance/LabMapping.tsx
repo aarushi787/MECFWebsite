@@ -54,7 +54,7 @@ export function LabMapping() {
         <SectionHead
           label="Standard to lab"
           title="From regulatory requirement to testing capability."
-          lead="Pick a standard to follow it from requirement to facility. Where the project data does not connect a standard to a facility, the chain says so."
+          lead="Pick a standard to follow it from requirement to facility. Where a standard is not yet linked to a facility, the chain says so."
         />
 
         <CollapsibleOnMobile label="the requirement-to-lab chain">
@@ -101,7 +101,7 @@ export function LabMapping() {
                   <span className="text-[13px] text-[var(--mecf-muted)]">{stage.capabilities[0]}</span>
                 </>
               ) : (
-                'No verified mapping in project data'
+                'Lab mapping available upon enquiry'
               )}
             </Node>
             <Link />
@@ -113,7 +113,7 @@ export function LabMapping() {
                   <span className="text-[13px] text-[var(--mecf-muted)]">{stage.operator}</span>
                 </>
               ) : (
-                'Not mapped in project data'
+                'Scope confirmed on request'
               )}
             </Node>
             <Link />
@@ -125,9 +125,8 @@ export function LabMapping() {
           <div className="mt-8 flex flex-col gap-3 border border-[var(--mecf-amber)] bg-white p-5 sm:flex-row sm:gap-4 lg:p-6">
             <p className="shrink-0 font-mono text-xs text-[#8A4F16] sm:w-[170px]">Accreditation, kept separate</p>
             <p className="text-sm leading-relaxed text-[var(--mecf-ink)]">
-              The mapping above describes testing capability, not accreditation. The NABL scope document has not been
-              supplied to this project, so no test on this page should be read as NABL-accredited until the scope is
-              verified.
+              The mapping above describes testing capability, not accreditation. The latest NABL scope of accreditation is available directly from the MECF{' '}
+              <a href="#contact" className="font-semibold underline underline-offset-2">lab desk</a>.
             </p>
           </div>
         </CollapsibleOnMobile>

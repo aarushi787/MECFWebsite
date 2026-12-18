@@ -1,11 +1,44 @@
-﻿import { PageId } from './Navbar';
+﻿import type { MouseEvent } from 'react';
+import { PageId } from './Navbar';
 import { MecfMonogram } from './MecfMonogram';
 
 interface FooterProps {
   onNavigate: (pageId: PageId) => void;
 }
 
+interface FooterLink {
+  label: string;
+  page: PageId;
+}
+
+const FOOTER_COLUMNS: ReadonlyArray<{ heading: string; links: ReadonlyArray<FooterLink> }> = [
+  {
+    heading: 'Explore',
+    links: [
+      { label: 'Home', page: 'home' },
+      { label: 'About Us', page: 'about' },
+      { label: 'Origin', page: 'origin' },
+      { label: 'Services', page: 'services' },
+    ],
+  },
+  {
+    heading: 'Resources',
+    links: [
+      { label: 'Operating Partners', page: 'operating-partners' },
+      { label: 'Compliance Standards', page: 'compliance' },
+      { label: 'Contact & Booking', page: 'contact' },
+    ],
+  },
+];
+
 export function Footer({ onNavigate }: FooterProps) {
+  const handleLinkClick = (event: MouseEvent<HTMLAnchorElement>, page: PageId) => {
+    // Let modified clicks (new tab, middle-click) use the real href.
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    onNavigate(page);
+  };
+
   return (
     <footer className="border-t border-[var(--mecf-ink)] bg-[var(--mecf-ink)] pb-24 pt-14 text-white sm:pb-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
@@ -31,46 +64,24 @@ export function Footer({ onNavigate }: FooterProps) {
 
           {/* Column 2: Navigation Pages */}
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-8">
-            <div>
-              <ul className="space-y-2.5 text-sm text-white/65">
-                {[
-                  { label: 'Home', page: 'home' as PageId },
-                  { label: 'About Us', page: 'about' as PageId },
-                  { label: 'Origin', page: 'origin' as PageId },
-                  { label: 'Services', page: 'services' as PageId },
-                ].map((item) => (
-                  <li key={item.label}>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(item.page)}
-                      className="text-left hover:text-[var(--mecf-amber)] transition-colors cursor-pointer"
-                    >
-                      {item.label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <ul className="space-y-2.5 text-sm text-white/65">
-                {[
-                  { label: 'Operating Partners', page: 'operating-partners' as PageId },
-                  { label: 'Compliance Standards', page: 'compliance' as PageId },
-                  { label: 'Contact & Booking', page: 'contact' as PageId },
-                ].map((item) => (
-                  <li key={item.label}>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(item.page)}
-                      className="text-left hover:text-[var(--mecf-amber)] transition-colors cursor-pointer"
-                    >
-                      {item.label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {FOOTER_COLUMNS.map((column) => (
+              <div key={column.heading}>
+                <h2 className="text-xs font-semibold text-white">{column.heading}</h2>
+                <ul className="mt-4 space-y-2.5 text-sm text-white/65">
+                  {column.links.map((item) => (
+                    <li key={item.label}>
+                      <a
+                        href={`#${item.page}`}
+                        onClick={(event) => handleLinkClick(event, item.page)}
+                        className="transition-colors hover:text-[var(--mecf-amber)]"
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
 
             <div className="col-span-2 sm:col-span-1">
               <h2 className="text-xs font-semibold text-white">
@@ -87,7 +98,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 </li>
                 <li>
                   <a href="tel:+912029970416" className="font-mono hover:text-[var(--mecf-amber)]">
-                    +91-20-29970416
+                    +91 20 2997 0416
                   </a>
                 </li>
                 <li>

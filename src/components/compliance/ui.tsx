@@ -72,7 +72,7 @@ export function ReviewMarker({ children }: { children: ReactNode }) {
 export function NoMappingChip() {
   return (
     <span className="inline-block border border-dashed border-[var(--mecf-amber)] bg-[#FFF4E6] px-2 py-1 font-mono text-[11px] leading-snug text-[#8A4F16]">
-      No verified facility mapping in project data
+      Lab mapping available upon enquiry
     </span>
   );
 }

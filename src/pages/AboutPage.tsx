@@ -40,7 +40,7 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             <div ref={heroTextRef} className="lg:col-span-5 space-y-6">
-              <span className="font-mono text-xs text-[var(--mecf-cyan)]">About MECF</span>
+              <span className="font-mono text-xs text-[var(--mecf-amber)]">About MECF</span>
               <h1
                 className="font-display font-bold tracking-tight text-white text-balance"
                 style={{ fontSize: 'clamp(2rem, 4.2vw, 3.25rem)', lineHeight: 1.08 }}
@@ -48,7 +48,7 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
                 Building India&rsquo;s electronics testing infrastructure.
               </h1>
               <p className="max-w-lg text-sm md:text-base text-white/70 leading-relaxed">
-                MECF was created by MCCIA as a Section 8 Organization to make high-end electronics
+                MECF was created by MCCIA as a Section 8 Organisation to make high-end electronics
                 testing accessible without each company building its own lab. The facility supports
                 startups, MSMEs, defence innovators and multinationals with pay-per-use access to
                 compliance-grade infrastructure.
@@ -99,12 +99,12 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
       {/* Section 02: Institutional facts strip */}
       <section id="about-facts" className="bg-[var(--mecf-blueprint-bg)] border-b border-[var(--mecf-blueprint-line)] py-10 scroll-mt-[90px]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div ref={factsRef} className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_auto] gap-6 md:gap-8 items-center">
+          <div ref={factsRef} className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-6 md:gap-8 items-center">
             <div data-reveal-item className="flex items-start gap-3">
               <Building2 className="h-5 w-5 shrink-0 text-[var(--mecf-blueprint-active)]" />
               <div>
                 <div className="font-mono text-xs font-bold text-[var(--mecf-blueprint-active)]">Legal status</div>
-                <div className="text-sm font-semibold text-[var(--mecf-ink)] mt-1">Section 8 Organization</div>
+                <div className="text-sm font-semibold text-[var(--mecf-ink)] mt-1">Section 8 Organisation</div>
                 <div className="text-xs text-[var(--mecf-muted)] mt-0.5">Surplus reinvested into lab upgrades</div>
               </div>
             </div>
@@ -117,18 +117,6 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
                 <div className="font-mono text-xs font-bold text-[var(--mecf-blueprint-active)]">Land grant</div>
                 <div className="text-sm font-semibold text-[var(--mecf-ink)] mt-1">2,500 sq. m. Industrial Plot</div>
                 <div className="text-xs text-[var(--mecf-muted)] mt-0.5">Plot J/P-8, MIDC Bhosari, Telco Road, Pune</div>
-              </div>
-            </div>
-
-            <div className="hidden md:block h-14 w-px bg-[var(--mecf-blueprint-border)]" aria-hidden="true" />
-
-            <div data-reveal-item className="border border-[var(--mecf-blueprint-border)] bg-white p-1.5 md:ml-auto">
-              <div className="relative h-16 w-28 overflow-hidden">
-                <ResilientImage
-                  src={ASSETS.signboard}
-                  alt="MECF facility signboard, MIDC Bhosari, Pune"
-                  className="h-full w-full object-cover"
-                />
               </div>
             </div>
           </div>
@@ -157,7 +145,7 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
                     <ResilientImage
                       src={ASSETS.teamMeet}
                       alt="Welcoming Industry Leaders"
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover object-[56%_50%]"
                     />
                   </div>
                 </div>
@@ -173,7 +161,7 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
                     <ResilientImage
                       src={ASSETS.teamDiscussion}
                       alt="Collaboration in Conversation"
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover object-[70%_50%]"
                     />
                   </div>
                 </div>
@@ -191,9 +179,9 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
       <section className="py-16 md:py-24 bg-[var(--mecf-blueprint-warm)] border-b border-[var(--mecf-blueprint-border)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="max-w-3xl mb-10">
-            <span className="font-mono text-xs text-[var(--mecf-blueprint-active)]">Strategic vision framework</span>
+            <span className="font-mono text-xs text-[var(--mecf-blueprint-active)]">MECF · MCCIA Electronic Cluster Foundation</span>
             <h2 className="mt-2 font-display text-2xl md:text-3xl font-bold text-[var(--mecf-ink)]">
-              What MECF stands for.
+              Our guiding principles.
             </h2>
           </div>
 
@@ -252,7 +240,7 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
                     <ResilientImage
                       src={member.image}
                       alt={member.name}
-                      className="h-full w-full object-cover object-top"
+                      className={`h-full w-full object-cover object-top ${member.hasWhiteMatte ? 'mix-blend-multiply' : ''}`}
                     />
                   ) : (
                     <div className="h-full w-full flex items-center justify-center bg-[var(--mecf-ink)]">
@@ -294,7 +282,7 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
                       <th className="py-3 px-4 w-14">No.</th>
                       <th className="py-3 px-4">Name</th>
                       <th className="py-3 px-4">Designation</th>
-                      <th className="py-3 px-4">Organization</th>
+                      <th className="py-3 px-4">Organisation</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--mecf-blueprint-border)]">

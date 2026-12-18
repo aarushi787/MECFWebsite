@@ -49,7 +49,7 @@ export function EngineeringJourney({ onNavigate }: EngineeringJourneyProps) {
         </h2>
         <p className="mt-5 max-w-[640px] text-base leading-relaxed text-[rgba(232,237,247,0.78)] md:text-lg">
           Four service stages take a product from design to validation. Select a stage to see its capabilities and the
-          partner the project data connects to it.
+          partner behind it.
         </p>
 
         <div className="relative mt-8 md:mt-12 lg:mt-14">

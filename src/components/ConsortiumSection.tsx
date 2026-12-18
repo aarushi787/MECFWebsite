@@ -115,7 +115,7 @@ export function ConsortiumSection() {
               ref={(el) => {
                 cardRefs.current[i] = el;
               }}
-              className="group relative flex flex-col items-center rounded-2xl border border-white/12 bg-white/[0.03] px-7 py-10 text-center transition-colors hover:border-[#477B60]/60 hover:bg-white/[0.06]"
+              className="group relative flex flex-col items-center rounded-2xl border border-white/12 bg-white/[0.03] px-5 py-7 text-center transition-colors hover:border-[#477B60]/60 hover:bg-white/[0.06]"
             >
               <div className="flex h-24 w-44 items-center justify-center rounded-lg bg-white/95 px-3 py-2 transition-opacity group-hover:opacity-90">
                 <ResilientImage
@@ -125,8 +125,8 @@ export function ConsortiumSection() {
                   fallbackTitle={partner.name}
                 />
               </div>
-              <div className="my-6 h-px w-full bg-white/10" aria-hidden="true" />
-              <h3 className="text-lg font-bold leading-snug text-[#F8FAFC]">{partner.name}</h3>
+              <div className="my-4 h-px w-full bg-white/10" aria-hidden="true" />
+              <h3 className="text-base font-bold leading-snug text-[#F8FAFC]">{partner.name}</h3>
             </div>
           ))}
         </div>

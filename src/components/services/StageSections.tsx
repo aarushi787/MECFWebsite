@@ -39,7 +39,7 @@ function StageHead({ stage, dark }: { stage: StageMeta; dark?: boolean }) {
       </span>
       <span
         className={`pb-1.5 font-mono text-xs tracking-wide ${
-          dark ? 'text-[var(--mecf-amber)]' : 'text-[var(--mecf-emerald-dark)]'
+          dark ? 'text-white' : 'text-[var(--mecf-emerald-dark)]'
         }`}
       >
         {stage.location}
@@ -187,13 +187,13 @@ function StageEnvironmental({ stage, onEnquire }: { stage: StageMeta; onEnquire:
               className="block h-[260px] w-full object-cover object-[40%_50%] md:h-[420px] lg:h-[620px]"
             />
             <div className="absolute bottom-0 left-0">
-              <Caption>Walk-in climatic chambers · MECF Pune</Caption>
+              <Caption>Walk-in climatic chambers · MECF Pune</Caption>
             </div>
           </div>
           <div className="mt-5 border-t-4 border-[var(--mecf-emerald)] bg-white p-7 lg:absolute lg:-bottom-[72px] lg:right-12 lg:mt-0 lg:w-[420px] lg:shadow-[0_16px_40px_rgba(11,22,44,0.16)]">
             <p className="font-display text-[22px] font-extrabold text-[var(--mecf-ink)]">Three verified capabilities</p>
             <p className="mt-2 text-sm leading-normal text-[var(--mecf-muted)]">
-              -70°C to +180°C thermal, 3.5 Ton force, IP68 ingress. Operated with {stage.operator}.
+              -70°C to +180°C thermal, 3.5-Ton force, IP68 ingress. Operated with {stage.operator}.
             </p>
           </div>
         </div>

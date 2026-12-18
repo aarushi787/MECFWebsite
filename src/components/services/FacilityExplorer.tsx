@@ -3,9 +3,10 @@ import { ASSETS } from '../../data/konkData';
 import { FLOORS } from '../../data/servicesContent';
 import { ResilientImage } from '../ResilientImage';
 
-// Markers sit on the entries of the real directory sign in mecf-entrance.jpg.
+// Markers sit on the wall beside the real directory sign in mecf-entrance.jpg, level with each floor entry,
+// so they never cover the sign text.
 // This is deliberately not a floor plan: rooms are exactly as the sign lists them.
-const MARKER_LEFT_PCT = 87.5;
+const MARKER_LEFT_PCT = 75;
 
 export function FacilityExplorer() {
   const [activeIndex, setActiveIndex] = useState(3);

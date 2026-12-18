@@ -69,7 +69,7 @@ function Door({ partner, isActive, onActivate }: DoorProps) {
     >
       <ResilientImage
         src={partner.photo}
-        alt=""
+        alt={partner.photoCaption}
         fallbackTitle={partner.name}
         loading="lazy"
         className={`absolute inset-0 h-full w-full object-cover motion-safe:transition-[filter,transform] motion-safe:duration-700 ${
@@ -90,7 +90,7 @@ function Door({ partner, isActive, onActivate }: DoorProps) {
       />
 
       <span className="absolute inset-x-0 top-0 flex items-start justify-between p-5">
-        <span className="font-mono text-[13px] text-[var(--mecf-amber)]">{partner.number}</span>
+        <span className="bg-[var(--mecf-ink)]/80 px-1.5 py-0.5 font-mono text-[13px] text-[var(--mecf-amber)]">{partner.number}</span>
         <ArrowRight
           aria-hidden="true"
           className={`h-4 w-4 text-white motion-safe:transition-opacity motion-safe:duration-300 ${isActive ? 'opacity-100' : 'opacity-0'}`}
@@ -153,7 +153,7 @@ function ArrowButton({ direction, onClick }: { direction: 'prev' | 'next'; onCli
       type="button"
       onClick={onClick}
       aria-label={direction === 'prev' ? 'Previous partner' : 'Next partner'}
-      className={`absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/40 bg-[var(--mecf-ink)]/85 text-white transition-colors hover:bg-[var(--mecf-ink)] ${direction === 'prev' ? '-left-5' : '-right-5'}`}
+      className={`absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/40 bg-[var(--mecf-ink)]/85 text-white transition-colors hover:bg-[var(--mecf-ink)] ${direction === 'prev' ? 'left-0' : 'right-0'}`}
     >
       <Icon aria-hidden="true" className="h-5 w-5" />
     </button>
@@ -165,7 +165,7 @@ function DoorsRow() {
   const step = (delta: number) => setActive((i) => (i + delta + PARTNERS.length) % PARTNERS.length);
 
   return (
-    <div className="relative hidden lg:block">
+    <div className="relative hidden lg:block lg:px-14">
       <div role="group" aria-label="Consortium partners" className="flex h-[640px] gap-1 bg-white/10 xl:h-[680px]">
         {PARTNERS.map((partner, i) => (
           <Door key={partner.id} partner={partner} isActive={i === active} onActivate={() => setActive(i)} />
@@ -284,7 +284,7 @@ export function IdentityDoors() {
   return (
     <section id="doors" aria-labelledby="doors-heading" className="bg-[var(--mecf-navy-2)]">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-10 md:py-[88px] lg:px-10 lg:py-28">
-        <p className="mb-4 font-mono text-xs tracking-wide text-[var(--mecf-amber)]">Five identity doors</p>
+        <p className="mb-4 font-mono text-xs tracking-wide text-[var(--mecf-amber)]">The consortium</p>
         <h2
           id="doors-heading"
           className="max-w-[900px] font-display text-3xl font-extrabold leading-[1.08] tracking-tighter text-white md:text-4xl lg:text-5xl"

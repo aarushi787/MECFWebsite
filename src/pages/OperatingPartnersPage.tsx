@@ -168,7 +168,7 @@ function InfrastructureShowcase({ onNavigate }: { onNavigate: (pageId: string) =
             <ShowcaseFigure
               src={ASSETS.designPrototype}
               alt="Design and Prototype Centre"
-              caption="Design Center"
+              caption="Design Centre"
               className="h-[150px] object-[50%_25%] md:h-[240px] lg:h-[262px] xl:h-[290px]"
             />
           </div>

@@ -37,7 +37,7 @@ export const STAGES: readonly StageMeta[] = [
     n: '02',
     sectionId: 'stage-measurement',
     title: 'Pre-Compliance & RF Testing',
-    operator: 'Cyronics Instruments Pvt Ltd',
+    operator: 'Cyronics Instruments Pvt. Ltd.',
     location: 'Test & Measurement Lab · Ground floor',
     lead: 'Find and fix the EMI peak on the bench first, so the paid chamber slot is spent on confirmation, not debugging.',
     enquiryLabel: 'Enquire about pre-compliance',
@@ -57,11 +57,11 @@ export const STAGES: readonly StageMeta[] = [
     n: '04',
     sectionId: 'stage-emc',
     title: 'EMI/EMC Testing & Validation',
-    operator: 'EMI / EMC Facility (TÜV Rheinland)',
-    location: 'EMI EMC Lab · Anechoic Chamber · Second floor',
-    lead: 'A 10-metre semi-anechoic chamber for radiated and conducted emissions and immunity, close to where the product was designed.',
+    operator: 'EMI/EMC Facility (TÜV Rheinland)',
+    location: 'EMI/EMC Lab · Anechoic Chamber · Second floor',
+    lead: 'A 10 m semi-anechoic chamber for radiated and conducted emissions and immunity, close to where the product was designed.',
     enquiryLabel: 'Enquire about EMI/EMC testing',
-    enquiryNote: 'Testing enquiry for: EMI / EMC 10m Anechoic Chamber',
+    enquiryNote: 'Testing enquiry for: EMI/EMC 10 m Anechoic Chamber',
   },
 ];
 
@@ -69,7 +69,7 @@ export const STAGE_GROUPS: Record<StageNumber, readonly CapabilityGroup[]> = {
   '01': [
     { label: 'Simulation', items: ['Ansys Electronic Enterprises suite', '3D electromagnetic simulation', 'Signal integrity verification'] },
     { label: 'Design tools', items: ['PCB design tools', 'FPGA design tools & EDA toolchains', 'Embedded development tools'] },
-    { label: 'Bench hardware', items: ['DMM, DSO, benchtop DMM', 'Programmable power supplies', 'Soldering stations & prototype verification'] },
+    { label: 'Bench hardware', items: ['DMM and DSO', 'Programmable power supplies', 'Soldering stations & prototype verification'] },
   ],
   '02': [
     { label: 'Pre-compliance', items: ['Pre-compliance EMI testing', 'Diagnostic probing', 'Customised R&D bench test solutions'] },
@@ -100,7 +100,7 @@ export const STAGE_THREE_SPECS: readonly ChamberSpec[] = STAGE_THREE_SPEC_IDS.fl
 /** Verified headline figures for stage 04 (10m chamber details in TESTING_VERTICALS). */
 export const STAGE_FOUR_SPECS: readonly { label: string; value: string }[] = [
   { label: 'Frequency range', value: '9 kHz – 40 GHz' },
-  { label: 'Turntable', value: '3 m, 3,000 kg load' },
+  { label: 'Turntable', value: '3 m, 3,000 kg load' },
   { label: 'Antenna mast', value: '1 m – 4 m' },
   { label: 'Chamber', value: 'Ferrite tiles & hybrid absorbers' },
 ];
@@ -120,5 +120,5 @@ export const FLOORS: readonly FloorEntry[] = [
   { name: 'Lower Ground', rooms: ['Reception', 'Parking', 'Shock and Vibration Lab'], topPct: 53.5 },
   { name: 'Ground', rooms: ['MECF Office', 'Test and Measurement Lab', 'Design Center'], topPct: 61 },
   { name: 'First', rooms: ['Test and Certification'], topPct: 69 },
-  { name: 'Second', rooms: ['EMI EMC Lab', 'Anechoic Chamber', 'Training Rooms'], topPct: 75.5 },
+  { name: 'Second', rooms: ['EMI EMC Lab', 'Anechoic Chamber', 'Training Rooms'], topPct: 77 },
 ];
