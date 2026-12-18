@@ -40,9 +40,9 @@ export function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="border-t border-[var(--mecf-ink)] bg-[var(--mecf-ink)] pb-24 pt-14 text-white sm:pb-14">
+    <footer className="border-t border-[var(--mecf-ink)] bg-[var(--mecf-ink)] pb-24 pt-9 text-white sm:pb-6">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           {/* Column 1: Brand & Charter */}
           <div className="md:col-span-4">
             <div className="flex items-center gap-3">
@@ -60,7 +60,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <p className="mt-2 text-xs text-white/65">
               Monday – Friday, 09:00 AM – 05:00 PM IST
             </p>
-            <div className="mt-4">
+            <div className="mt-3">
               <span className="inline-block rounded-md px-2.5 py-1 text-[11px] font-medium text-[var(--mecf-amber)] bg-white/5 border border-white/15">
                 Section 8 Non-Profit SPV · MeitY EMC Scheme
               </span>
@@ -72,7 +72,7 @@ export function Footer({ onNavigate }: FooterProps) {
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.heading}>
                 <h2 className="text-xs font-semibold text-white">{column.heading}</h2>
-                <ul className="mt-4 space-y-2.5 text-sm text-white/65">
+                <ul className="mt-3 space-y-1.5 text-sm text-white/65">
                   {column.links.map((item) => (
                     <li key={item.label}>
                       <a
@@ -92,7 +92,7 @@ export function Footer({ onNavigate }: FooterProps) {
               <h2 className="text-xs font-semibold text-white">
                 Talk to the lab desk
               </h2>
-              <ul className="mt-4 space-y-2 text-xs text-white/65">
+              <ul className="mt-3 space-y-1.5 text-xs text-white/65">
                 <li>
                   <a
                     href="tel:+919975606686"
@@ -129,7 +129,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <hr className="my-10 border-white/15" />
+        <hr className="my-6 border-white/15" />
 
         <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-white/55">
           <p className="text-white/55">Copyright &copy; 2026 MCCIA Electronic Cluster Foundation. All Rights Reserved.</p>
