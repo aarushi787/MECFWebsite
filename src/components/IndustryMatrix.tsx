@@ -46,26 +46,15 @@ export function IndustryMatrix({ onNavigate }: IndustryMatrixProps) {
     <section
       ref={sectionRef}
       aria-label="Ten industry segments and their compliance path"
-      className="relative w-full overflow-hidden border-b border-[#DCE3EC] bg-white py-20 md:py-24"
+      className="relative w-full overflow-hidden bg-white py-20 lg:py-28"
     >
-      <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.035]" aria-hidden="true">
-        <defs>
-          <pattern id="industry-grid" width="44" height="44" patternUnits="userSpaceOnUse">
-            <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#0F1E36" strokeWidth="0.6" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#industry-grid)" />
-      </svg>
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-8">
-        <div data-reveal className="max-w-2xl space-y-3">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#477B60]">
-            Industries We Serve
-          </p>
-          <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F1E36] sm:text-4xl">
-            Ten Industry Segments, One Facility
+      <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
+        <div data-reveal className="max-w-2xl space-y-4">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#52525B]">Industries we serve</p>
+          <h2 className="text-3xl font-semibold tracking-[-0.025em] text-[#0B162C] sm:text-4xl">
+            Ten industry segments, one facility
           </h2>
-          <p className="text-sm leading-relaxed text-[#667085] sm:text-base">
+          <p className="text-base leading-relaxed text-[#52525B]">
             A quick look at who MECF tests for. The full standard-to-lab mapping for each
             industry lives on the{' '}
             <a
@@ -75,35 +64,35 @@ export function IndustryMatrix({ onNavigate }: IndustryMatrixProps) {
                 e.preventDefault();
                 onNavigate('services');
               }}
-              className="font-semibold text-[#1E3A63] underline underline-offset-2 hover:text-[#2B4A78]"
+              className="font-semibold text-[#8A4F16] underline underline-offset-4 hover:text-[#0B162C]"
             >
               Services page
             </a>.
           </p>
         </div>
 
-        {/* Industry overview — a short, non-interactive marquee: icon, title and
-            category only. Detailed standards and lab-capability breakdowns live on
-            the Services page, not duplicated here. */}
+        {/* Industry overview: a short marquee with soft edge fades, paused on hover or focus. */}
         <div
           data-reveal
-          className="marquee-group relative mt-10 -mx-4 overflow-hidden px-4 sm:mx-0 sm:px-0 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+          className="marquee-group relative mt-12 overflow-hidden"
+          style={{
+            maskImage: 'linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)',
+            WebkitMaskImage: 'linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)',
+          }}
         >
-          <div className="marquee-track flex w-max gap-4 py-2">
+          <div className="marquee-track flex w-max gap-4 py-2 motion-reduce:w-auto motion-reduce:flex-wrap">
             {[...INDUSTRY_SECTORS, ...INDUSTRY_SECTORS].map((sector, i) => {
               const Icon = SECTOR_ICONS[sector.id] ?? Cpu;
               return (
                 <div
                   key={`${sector.id}-${i}`}
                   aria-hidden={i >= INDUSTRY_SECTORS.length}
-                  className="group flex w-[260px] shrink-0 items-center gap-3 rounded-xl border border-[#DCE3EC] bg-white p-4 transition-colors hover:border-[#D88A45]/40 hover:bg-[#F7F9FC]"
+                  className={`group flex w-[260px] shrink-0 items-center gap-3 rounded-lg border border-[#E5E5E0] bg-white p-4 transition-colors hover:border-[#D88A45] ${i >= INDUSTRY_SECTORS.length ? 'motion-reduce:hidden' : ''}`}
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F7F9FC] text-[#667085] transition-colors group-hover:text-[#1E3A63]">
-                    <Icon className="h-4.5 w-4.5" />
-                  </span>
+                  <Icon className="h-5 w-5 shrink-0 text-[#52525B]" aria-hidden="true" />
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold leading-snug text-[#0F1E36]">{sector.title}</p>
-                    <p className="mt-0.5 truncate font-mono text-[10px] uppercase tracking-wider text-[#667085]">
+                    <p className="text-sm font-semibold leading-snug text-[#0B162C]">{sector.title}</p>
+                    <p className="mt-0.5 truncate font-mono text-[11px] uppercase tracking-[0.14em] text-[#52525B]">
                       {sector.category}
                     </p>
                   </div>
@@ -116,40 +105,37 @@ export function IndustryMatrix({ onNavigate }: IndustryMatrixProps) {
         {/* Bottom CTA */}
         <div
           data-reveal
-          className="mt-8 grid grid-cols-1 overflow-hidden rounded-2xl border border-[#DCE3EC] lg:grid-cols-2"
+          className="mt-16 grid grid-cols-1 items-stretch gap-8 border-t border-[#E5E5E0] pt-12 lg:grid-cols-2 lg:gap-14"
         >
-          <div className="relative hidden lg:block">
+          <div className="hidden lg:block">
             <ResilientImage
               src={ASSETS.facilityExterior}
               alt="MECF Common Facility Centre, MIDC Bhosari, Pune"
-              className="h-full w-full object-cover"
+              className="h-full max-h-80 w-full rounded-lg object-cover"
               fallbackTitle="MECF Common Facility Centre"
             />
-            <div className="absolute inset-0 bg-[#0B162C]/45" aria-hidden="true" />
           </div>
-          <div className="flex flex-col justify-center gap-4 bg-[#F7F9FC] p-8 sm:p-10">
-            <h3 className="font-display text-2xl font-bold text-[#0F1E36]">
-              Partner with MECF for Your Compliance Needs
+          <div className="flex flex-col justify-center gap-4">
+            <h3 className="text-2xl font-semibold tracking-[-0.025em] text-[#0B162C]">
+              Partner with MECF for your compliance needs
             </h3>
-            <p className="text-sm leading-relaxed text-[#667085]">
-              Connect with our team to discuss your testing requirements and laboratory
-              capabilities.
+            <p className="text-base leading-relaxed text-[#52525B]">
+              Connect with our team to discuss your testing requirements and laboratory capabilities.
             </p>
-            <div className="flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('services')}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[var(--mecf-amber)] px-5 py-3 text-sm font-semibold text-[var(--mecf-ink)] transition-colors hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A63] focus-visible:ring-offset-2"
-              >
-                Explore Our Services
-                <ArrowRight className="h-4 w-4" />
-              </button>
+            <div className="mt-2 flex flex-wrap items-center gap-x-7 gap-y-3">
               <button
                 type="button"
                 onClick={() => onNavigate('contact')}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#DCE3EC] bg-white px-5 py-3 text-sm font-semibold text-[#0F1E36] transition-colors hover:border-[#1E3A63] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A63] focus-visible:ring-offset-2"
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md bg-[#D88A45] px-6 py-3 text-sm font-semibold text-[#0B162C] transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B162C]"
               >
-                Get in Touch
+                Get in touch <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('services')}
+                className="cursor-pointer text-sm font-semibold text-[#0B162C] underline decoration-[#E5E5E0] underline-offset-[6px] hover:decoration-[#D88A45]"
+              >
+                Explore our services
               </button>
             </div>
           </div>

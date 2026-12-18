@@ -766,7 +766,7 @@ export const EXECUTIVE_BOARD: BoardMember[] = [
   },
   {
     name: 'Nikhil Jain',
-    role: 'CEO',
+    role: 'Chief Executive Officer (CEO)',
     organization: 'MECF',
     image: '/assets/images/team/nikhil-jain.jpg',
   },

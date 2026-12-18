@@ -1,4 +1,5 @@
-﻿import { Building2, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, Mail, Phone } from 'lucide-react';
+import { motion } from 'framer-motion';
 import {
   ASSETS,
   EXECUTIVE_BOARD,
@@ -7,229 +8,157 @@ import {
   MECF_ACRONYM,
 } from '../data/konkData';
 import { ResilientImage } from '../components/ResilientImage';
-import { useReveal, useStaggerReveal } from '../engine/reveal';
+import { PageHero } from '../components/PageHero';
+import { DURATION, EASE, VIEWPORT } from '../motion/tokens';
 
 interface AboutPageProps {
   onNavigate: (pageId: string) => void;
   onEnquireWithNote: (note: string) => void;
 }
 
+const REVEAL = {
+  initial: { opacity: 0, y: 12 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: VIEWPORT,
+  transition: { duration: DURATION.base, ease: EASE },
+} as const;
+
+const SECTION = 'py-20 lg:py-28';
+const CONTAINER = 'mx-auto max-w-7xl px-5 sm:px-10';
+const EYEBROW = 'font-mono text-xs uppercase tracking-[0.14em] text-[#52525B]';
+const H2 = 'mt-3 font-sans text-3xl font-semibold tracking-[-0.025em] text-[#0B162C] text-balance md:text-4xl';
+const BTN_PRIMARY =
+  'inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#D88A45] px-6 py-3 text-sm font-semibold text-[#0B162C] transition-[filter] hover:brightness-110';
+const BTN_QUIET =
+  'inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#E5E5E0] bg-white px-6 py-3 text-sm font-semibold text-[#0B162C] transition-colors hover:bg-[#FAFAF9]';
+
 function monogram(name: string) {
   return name.replace(/^(Shri|Ms\.|Mr\.)\s+/, '').charAt(0);
 }
 
 export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
-  const heroTextRef = useReveal<HTMLDivElement>({ y: 18 });
-  const heroImageRef = useReveal<HTMLDivElement>({ y: 14, delay: 0.1 });
-  const factsRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 16, stagger: 0.06 });
-  const engagementRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 20, stagger: 0.08 });
-  const pillarsRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 20, stagger: 0.07 });
-  const boardRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 18, stagger: 0.03 });
-  const execRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 18, stagger: 0.06 });
-  const teamRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 20, stagger: 0.08 });
-  const ctaRef = useReveal<HTMLDivElement>({ y: 20 });
-
   const scrollToFacts = () => {
     document.getElementById('about-facts')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
-    <div className="pb-16">
-      {/* Section 01: Institutional hero — deep navy, split editorial layout */}
-      <section className="lab-canvas relative overflow-hidden py-16 md:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-            <div ref={heroTextRef} className="lg:col-span-5 space-y-6">
-              <span className="font-mono text-xs text-[var(--lab-amber-text)]">About MECF</span>
-              <h1
-                className="font-display font-bold tracking-tight text-[var(--lab-ink)] text-balance"
-                style={{ fontSize: 'clamp(2rem, 4.2vw, 3.25rem)', lineHeight: 1.08 }}
-              >
-                Building India&rsquo;s electronics testing infrastructure.
-              </h1>
-              <p className="max-w-lg text-sm md:text-base text-[var(--lab-body)] leading-relaxed">
-                MECF was created by MCCIA as a Section 8 Organisation to make high-end electronics
-                testing accessible without each company building its own lab. The facility supports
-                startups, MSMEs, defence innovators and multinationals with pay-per-use access to
-                compliance-grade infrastructure.
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('origin')}
-                  className="rounded-lg border border-[var(--mecf-amber)] bg-[var(--mecf-amber)] px-6 py-3.5 text-sm font-semibold text-[var(--mecf-ink)] hover:brightness-110 transition-[filter] cursor-pointer"
-                >
-                  Explore Our Story
-                </button>
-                <button
-                  type="button"
-                  onClick={scrollToFacts}
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-6 py-3.5 text-sm font-semibold text-[var(--lab-ink)] hover:bg-[var(--lab-muted-surface)] transition-colors cursor-pointer"
-                >
-                  Know More
-                </button>
-              </div>
-            </div>
+    <div>
+      <PageHero
+        eyebrow="About MECF"
+        title="Building India’s electronics testing infrastructure."
+        subtext="Created by MCCIA as a Section 8 Organisation, MECF gives startups, MSMEs, defence innovators and multinationals pay-per-use access to compliance-grade testing."
+        actions={
+          <>
+            <button type="button" onClick={() => onNavigate('origin')} className={BTN_PRIMARY}>
+              <span>Explore our story</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button type="button" onClick={scrollToFacts} className={BTN_QUIET}>
+              Know more
+            </button>
+          </>
+        }
+        image={{
+          src: ASSETS.facilityExterior,
+          alt: 'MECF Common Facility Centre at MIDC Bhosari, Pune',
+          caption: 'MECF Common Facility Centre, Plot J/P-8, MIDC Bhosari, Telco Road, Pune',
+        }}
+      />
 
-            <div ref={heroImageRef} className="lg:col-span-7">
-              <div className="relative">
-                <div className="relative aspect-[16/10] w-full overflow-hidden">
-                  <ResilientImage
-                    src={ASSETS.facilityExterior}
-                    alt="MECF Common Facility Centre at MIDC Bhosari, Pune"
-                    className="h-full w-full rounded-lg object-cover"
-                    fetchPriority="high"
-                  />
-                </div>
-                <p className="mt-2 font-mono text-[11px] text-[var(--lab-ink)]/50 italic">
-                  MECF Common Facility Centre &mdash; Plot J/P-8, MIDC Bhosari, Telco Road, Pune
-                </p>
-              </div>
+      {/* Institutional facts */}
+      <section id="about-facts" className={`scroll-mt-[90px] border-b border-[#E5E5E0] bg-[#FAFAF9] ${SECTION}`}>
+        <div className={CONTAINER}>
+          <motion.dl {...REVEAL} className="grid grid-cols-1 gap-10 md:grid-cols-2 md:divide-x md:divide-[#E5E5E0]">
+            <div className="md:pr-10">
+              <dt className={EYEBROW}>Legal status</dt>
+              <dd className="mt-3 text-xl font-semibold text-[#0B162C]">Section 8 Organisation</dd>
+              <dd className="mt-1 text-sm text-[#52525B]">Surplus reinvested into lab upgrades.</dd>
             </div>
-          </div>
+            <div className="md:pl-10">
+              <dt className={EYEBROW}>Land grant</dt>
+              <dd className="mt-3 text-xl font-semibold text-[#0B162C]">2,500&nbsp;sq.&nbsp;m. industrial plot</dd>
+              <dd className="mt-1 text-sm text-[#52525B]">Plot J/P-8, MIDC Bhosari, Telco Road, Pune.</dd>
+            </div>
+          </motion.dl>
         </div>
       </section>
 
-      {/* Section 02: Institutional facts strip */}
-      <section id="about-facts" className="bg-[var(--mecf-blueprint-bg)] border-b border-[var(--mecf-blueprint-line)] py-10 scroll-mt-[90px]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div ref={factsRef} className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-6 md:gap-8 items-center">
-            <div data-reveal-item className="flex items-start gap-3">
-              <Building2 className="h-5 w-5 shrink-0 text-[var(--mecf-blueprint-active)]" />
-              <div>
-                <div className="font-mono text-xs font-bold text-[var(--mecf-blueprint-active)]">Legal status</div>
-                <div className="text-sm font-semibold text-[var(--mecf-ink)] mt-1">Section 8 Organisation</div>
-                <div className="text-xs text-[var(--mecf-muted)] mt-0.5">Surplus reinvested into lab upgrades</div>
-              </div>
-            </div>
-
-            <div className="hidden md:block h-14 w-px bg-[var(--mecf-blueprint-border)]" aria-hidden="true" />
-
-            <div data-reveal-item className="flex items-start gap-3">
-              <MapPin className="h-5 w-5 shrink-0 text-[var(--mecf-blueprint-active)]" />
-              <div>
-                <div className="font-mono text-xs font-bold text-[var(--mecf-blueprint-active)]">Land grant</div>
-                <div className="text-sm font-semibold text-[var(--mecf-ink)] mt-1">2,500 sq. m. Industrial Plot</div>
-                <div className="text-xs text-[var(--mecf-muted)] mt-0.5">Plot J/P-8, MIDC Bhosari, Telco Road, Pune</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 03: Industry & stakeholder engagement */}
-      <section className="py-16 md:py-24 bg-white border-b border-[var(--mecf-blueprint-border)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-4">
-              <span className="font-mono text-xs text-[var(--mecf-blueprint-active)]">Industry &amp; stakeholder engagement</span>
-              <h2 className="mt-2 font-display text-2xl md:text-3xl font-bold text-[var(--mecf-ink)]">
-                Connecting industry, institutions &amp; innovation.
-              </h2>
-              <p className="mt-3 text-sm text-[var(--mecf-muted)] leading-relaxed">
+      {/* Stakeholder engagement */}
+      <section className={`border-b border-[#E5E5E0] bg-white ${SECTION}`}>
+        <div className={CONTAINER}>
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <motion.div {...REVEAL} className="lg:col-span-4">
+              <p className={EYEBROW}>Industry &amp; stakeholder engagement</p>
+              <h2 className={H2}>Connecting industry, institutions &amp; innovation.</h2>
+              <p className="mt-4 text-base leading-relaxed text-[#52525B]">
                 Industry leaders, chamber members and technology partners regularly visit the facility
                 to review capabilities and plan testing programmes with the MECF team.
               </p>
-            </div>
+            </motion.div>
 
-            <div ref={engagementRef} className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div data-reveal-item>
-                <div className="border border-[var(--mecf-blueprint-border)] bg-white p-2">
-                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2px]">
-                    <ResilientImage
-                      src={ASSETS.teamMeet}
-                      alt="Welcoming Industry Leaders"
-                      className="h-full w-full object-cover object-[56%_50%]"
-                    />
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:col-span-8">
+              {[
+                {
+                  src: ASSETS.teamMeet,
+                  title: 'Welcoming Industry Leaders',
+                  text: 'Senior executives and engineering heads visiting the Bhosari testing floor.',
+                },
+                {
+                  src: ASSETS.teamDiscussion,
+                  title: 'Collaboration in Conversation',
+                  text: 'Planning custom multi-chamber testing sequences with MECF & partner engineers.',
+                },
+              ].map((item) => (
+                <motion.figure key={item.title} {...REVEAL} className="m-0">
+                  <div className="aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#E5E5E0] bg-[#FAFAF9]">
+                    <ResilientImage src={item.src} alt={item.title} className="h-full w-full object-cover object-center" />
                   </div>
-                </div>
-                <h3 className="mt-3 font-display text-base font-bold text-[var(--mecf-ink)]">Welcoming Industry Leaders</h3>
-                <p className="mt-1 text-xs text-[var(--mecf-muted)]">
-                  Senior executives and engineering heads visiting the Bhosari testing floor.
-                </p>
-              </div>
-
-              <div data-reveal-item>
-                <div className="border border-[var(--mecf-blueprint-border)] bg-white p-2">
-                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2px]">
-                    <ResilientImage
-                      src={ASSETS.teamDiscussion}
-                      alt="Collaboration in Conversation"
-                      className="h-full w-full object-cover object-[70%_50%]"
-                    />
-                  </div>
-                </div>
-                <h3 className="mt-3 font-display text-base font-bold text-[var(--mecf-ink)]">Collaboration in Conversation</h3>
-                <p className="mt-1 text-xs text-[var(--mecf-muted)]">
-                  Planning custom multi-chamber testing sequences with MECF &amp; partner engineers.
-                </p>
-              </div>
+                  <figcaption className="mt-4">
+                    <h3 className="text-base font-semibold text-[#0B162C]">{item.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-[#52525B]">{item.text}</p>
+                  </figcaption>
+                </motion.figure>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section 04: M-E-C-F vision framework */}
-      <section className="py-16 md:py-24 bg-[var(--mecf-blueprint-warm)] border-b border-[var(--mecf-blueprint-border)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="max-w-3xl mb-10">
-            <span className="font-mono text-xs text-[var(--mecf-blueprint-active)]">MECF · MCCIA Electronic Cluster Foundation</span>
-            <h2 className="mt-2 font-display text-2xl md:text-3xl font-bold text-[var(--mecf-ink)]">
-              Our guiding principles.
-            </h2>
-          </div>
-
-          <div
-            ref={pillarsRef}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--mecf-blueprint-border)] border border-[var(--mecf-blueprint-border)]"
-          >
+      {/* Guiding principles */}
+      <section className={`border-b border-[#E5E5E0] bg-[#FAFAF9] ${SECTION}`}>
+        <div className={CONTAINER}>
+          <motion.div {...REVEAL} className="max-w-3xl">
+            <p className={EYEBROW}>MECF · MCCIA Electronic Cluster Foundation</p>
+            <h2 className={H2}>Our guiding principles.</h2>
+          </motion.div>
+          <ol className="mt-12 grid grid-cols-1 gap-x-10 gap-y-0 sm:grid-cols-2 lg:grid-cols-4">
             {MECF_ACRONYM.map((item, idx) => (
-              <div
-                key={item.letter}
-                data-reveal-item
-                className="bg-white p-7 transition-shadow hover:shadow-[0_2px_16px_rgba(11,22,44,0.08)]"
-              >
+              <motion.li key={item.letter} {...REVEAL} className="border-t border-[#E5E5E0] py-6">
                 <div className="flex items-baseline justify-between">
-                  <span className="font-display text-5xl font-black text-[var(--mecf-cyan)]">
-                    {item.letter}
-                  </span>
-                  <span className="font-mono text-[11px] text-[var(--mecf-muted)]">0{idx + 1}</span>
+                  <span className="text-5xl font-semibold tracking-[-0.025em] text-[#0B162C]">{item.letter}</span>
+                  <span className="font-mono text-xs text-[#71717A]">0{idx + 1}</span>
                 </div>
-                <h3 className="mt-3 font-display text-lg font-bold text-[var(--mecf-ink)]">{item.title}</h3>
-                <p className="mt-2 text-xs text-[var(--mecf-muted)] leading-relaxed">{item.desc}</p>
-              </div>
+                <h3 className="mt-4 text-lg font-semibold text-[#0B162C]">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#52525B]">{item.desc}</p>
+              </motion.li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* Section 05: Executive Board — all 12 directors */}
-      <section className="py-16 md:py-24 bg-white border-b border-[var(--mecf-blueprint-border)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="max-w-3xl mb-10">
-            <span className="font-mono text-xs text-[var(--mecf-blueprint-active)]">Board of directors</span>
-            <h2 className="mt-2 font-display text-2xl md:text-3xl font-bold text-[var(--mecf-ink)]">
-              Executive Board.
-            </h2>
-            <p className="mt-2 text-sm text-[var(--mecf-muted)]">Leadership and institutional representation.</p>
-          </div>
+      {/* Executive Board */}
+      <section className={`border-b border-[#E5E5E0] bg-white ${SECTION}`}>
+        <div className={CONTAINER}>
+          <motion.div {...REVEAL} className="max-w-3xl">
+            <p className={EYEBROW}>Board of directors</p>
+            <h2 className={H2}>Executive Board.</h2>
+            <p className="mt-3 text-base text-[#52525B]">Leadership and institutional representation.</p>
+          </motion.div>
 
-          <div
-            ref={boardRef}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6 gap-px bg-[var(--mecf-blueprint-border)] border border-[var(--mecf-blueprint-border)]"
-          >
-            {EXECUTIVE_BOARD.map((member, idx) => (
-              <div
-                key={member.name}
-                data-reveal-item
-                className="bg-white p-3.5 flex flex-col transition-colors hover:bg-[var(--mecf-blueprint-bg)]"
-              >
-                <div className="flex items-start justify-between gap-1">
-                  <span className="font-mono text-base font-bold text-[var(--mecf-blueprint-border)]">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                </div>
-                <div className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--mecf-blueprint-warm)] -mt-1">
+          <ul className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+            {EXECUTIVE_BOARD.map((member) => (
+              <motion.li key={member.name} {...REVEAL}>
+                <div className="aspect-square w-full overflow-hidden rounded-lg border border-[#E5E5E0] bg-[#FAFAF9]">
                   {member.image ? (
                     <ResilientImage
                       src={member.image}
@@ -237,156 +166,126 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
                       className={`h-full w-full object-cover object-top ${member.hasWhiteMatte ? 'mix-blend-multiply' : ''}`}
                     />
                   ) : (
-                    <div className="h-full w-full flex items-center justify-center bg-[var(--mecf-ink)]">
-                      <span className="font-display text-2xl font-bold text-white">{monogram(member.name)}</span>
+                    <div className="flex h-full w-full items-center justify-center bg-[#F4F4F1]">
+                      <span className="text-3xl font-semibold text-[#52525B]">{monogram(member.name)}</span>
                     </div>
                   )}
                 </div>
-                <h3 className="mt-2.5 font-display text-sm font-bold text-[var(--mecf-ink)] leading-snug">{member.name}</h3>
-                <p className="mt-1 font-mono text-[10px] font-bold text-[var(--mecf-cyan)] leading-snug">
-                  {member.role}
-                </p>
-                <p className="mt-1.5 pt-1.5 border-t border-[var(--mecf-blueprint-border)] text-[11px] text-[var(--mecf-muted)]">
-                  {member.organization}
-                </p>
-              </div>
+                <h3 className="mt-3 text-sm font-semibold leading-snug text-[#0B162C]">{member.name}</h3>
+                <p className="mt-1 text-xs font-medium text-[#8A4F16]">{member.role}</p>
+                <p className="mt-1 text-xs leading-snug text-[#52525B]">{member.organization}</p>
+              </motion.li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* Section 06: Operational leadership — Executive Committee + Ops & Technical Team, side by side */}
-      <section className="py-16 md:py-24 bg-[var(--mecf-blueprint-warm)] border-b border-[var(--mecf-blueprint-border)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="max-w-3xl mb-10">
-            <span className="font-mono text-xs text-[var(--mecf-blueprint-active)]">Operational leadership</span>
-            <h2 className="mt-2 font-display text-2xl md:text-3xl font-bold text-[var(--mecf-ink)]">
-              Executive Committee &amp; facility team.
-            </h2>
-          </div>
+      {/* Operational leadership */}
+      <section className={`border-b border-[#E5E5E0] bg-[#FAFAF9] ${SECTION}`}>
+        <div className={CONTAINER}>
+          <motion.div {...REVEAL} className="max-w-3xl">
+            <p className={EYEBROW}>Operational leadership</p>
+            <h2 className={H2}>Executive Committee &amp; facility team.</h2>
+          </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            {/* Left: Executive Committee table */}
-            <div className="lg:col-span-5">
-              <h3 className="font-display text-sm font-bold text-[var(--mecf-ink)] mb-3">Executive Committee</h3>
-              <div className="overflow-x-auto border border-[var(--mecf-blueprint-border)] bg-white">
-                <table className="w-full text-left border-collapse text-sm">
-                  <thead>
-                    <tr className="border-b border-[var(--mecf-blueprint-border)] bg-[var(--mecf-blueprint-bg)] text-[11px] font-mono text-[var(--mecf-muted)]">
-                      <th className="py-3 px-4 w-14">No.</th>
-                      <th className="py-3 px-4">Name</th>
-                      <th className="py-3 px-4">Designation</th>
-                      <th className="py-3 px-4">Organisation</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[var(--mecf-blueprint-border)]">
-                    {EXECUTIVE_COMMITTEE.map((row) => (
-                      <tr key={row.sr} className="hover:bg-[var(--mecf-blueprint-hover)] transition-colors">
-                        <td className="py-3.5 px-4 font-mono text-xs font-bold text-[var(--mecf-cyan)]">
-                          {String(row.sr).padStart(2, '0')}
-                        </td>
-                        <td className="py-3.5 px-4 font-display text-sm font-bold text-[var(--mecf-ink)]">{row.name}</td>
-                        <td className="py-3.5 px-4 text-xs font-mono text-[var(--mecf-muted)]">{row.role}</td>
-                        <td className="py-3.5 px-4 text-xs text-[var(--mecf-ink)]">{row.organization}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
+          <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <motion.div {...REVEAL} className="lg:col-span-5">
+              <h3 className="text-sm font-semibold text-[#0B162C]">Executive Committee</h3>
+              <ul className="mt-4 divide-y divide-[#E5E5E0] border-y border-[#E5E5E0]">
+                {EXECUTIVE_COMMITTEE.map((row) => (
+                  <li key={row.sr} className="grid grid-cols-[2rem_1fr] gap-x-3 py-4">
+                    <span className="font-mono text-xs text-[#71717A] tabular-nums">{String(row.sr).padStart(2, '0')}</span>
+                    <div>
+                      <p className="text-sm font-semibold text-[#0B162C]">{row.name}</p>
+                      <p className="mt-0.5 text-xs text-[#8A4F16]">{row.role}</p>
+                      <p className="mt-0.5 text-xs text-[#52525B]">{row.organization}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
 
-            {/* Right: Operations & Technical Team */}
-            <div className="lg:col-span-7">
-              <h3 className="font-display text-sm font-bold text-[var(--mecf-ink)] mb-3">Our Operations &amp; Technical Team</h3>
-              <div ref={execRef} className="flex flex-col gap-3">
+            <motion.div {...REVEAL} className="lg:col-span-7">
+              <h3 className="text-sm font-semibold text-[#0B162C]">Our Operations &amp; Technical Team</h3>
+              <ul className="mt-4 divide-y divide-[#E5E5E0] border-y border-[#E5E5E0]">
                 {OPERATIONS_TEAM.map((contact) => (
-                  <div
-                    key={contact.name}
-                    data-reveal-item
-                    className="flex flex-wrap items-center gap-4 border border-[var(--mecf-blueprint-border)] bg-white px-5 py-4 transition-colors hover:border-[var(--mecf-cyan)]"
-                  >
-                    <div className="relative h-11 w-11 shrink-0 overflow-hidden">
+                  <li key={contact.name} className="flex flex-wrap items-center gap-4 py-4">
+                    <div className="h-12 w-12 shrink-0 overflow-hidden rounded-md border border-[#E5E5E0] bg-white">
                       {contact.image ? (
-                        <ResilientImage src={contact.image} alt={contact.name} className="h-full w-full object-cover" />
+                        <ResilientImage src={contact.image} alt={contact.name} className="h-full w-full object-cover object-top" />
                       ) : (
-                        <div className="h-full w-full flex items-center justify-center bg-[var(--mecf-ink)]">
-                          <span className="font-display text-base font-bold text-white">{contact.initial}</span>
+                        <div className="flex h-full w-full items-center justify-center bg-[#F4F4F1]">
+                          <span className="text-base font-semibold text-[#52525B]">{contact.initial}</span>
                         </div>
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h4 className="font-display text-sm font-bold text-[var(--mecf-ink)]">{contact.name}</h4>
-                      <span className="block font-mono text-[11px] text-[var(--mecf-cyan)] font-semibold">
-                        {contact.role}
-                      </span>
-                      <p className="mt-0.5 text-[11px] text-[var(--mecf-muted)] leading-relaxed">{contact.department}</p>
+                      <h4 className="text-sm font-semibold text-[#0B162C]">{contact.name}</h4>
+                      <p className="text-xs font-medium text-[#8A4F16]">{contact.role}</p>
+                      <p className="mt-0.5 text-xs leading-relaxed text-[#52525B]">{contact.department}</p>
                     </div>
-                    <div className="flex shrink-0 items-center gap-3">
+                    <div className="flex shrink-0 items-center gap-2">
                       <a
                         href={`mailto:${contact.email}`}
                         aria-label={`Email ${contact.name}`}
-                        className="flex h-8 w-8 items-center justify-center border border-[var(--mecf-blueprint-border)] text-[var(--mecf-blueprint-active)] hover:border-[var(--mecf-cyan)] hover:text-[var(--mecf-cyan)] transition-colors"
+                        className="flex h-9 w-9 items-center justify-center rounded-md border border-[#E5E5E0] bg-white text-[#52525B] transition-colors hover:text-[#0B162C]"
                       >
-                        <Mail className="h-3.5 w-3.5" />
+                        <Mail className="h-4 w-4" aria-hidden="true" />
                       </a>
                       <a
                         href={`tel:${contact.phone.replace(/[^0-9+]/g, '')}`}
                         aria-label={`Call ${contact.name}`}
-                        className="flex h-8 w-8 items-center justify-center border border-[var(--mecf-blueprint-border)] text-[var(--mecf-blueprint-active)] hover:border-[var(--mecf-cyan)] hover:text-[var(--mecf-cyan)] transition-colors"
+                        className="flex h-9 w-9 items-center justify-center rounded-md border border-[#E5E5E0] bg-white text-[#52525B] transition-colors hover:text-[#0B162C]"
                       >
-                        <Phone className="h-3.5 w-3.5" />
+                        <Phone className="h-4 w-4" aria-hidden="true" />
                       </a>
                     </div>
-                  </div>
+                  </li>
                 ))}
-              </div>
-            </div>
+              </ul>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Section 07: Closing facility visit CTA */}
-      <section className="relative overflow-hidden border-t border-[var(--lab-border)] bg-[var(--lab-muted-surface)] py-16 md:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div ref={ctaRef} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      {/* Closing CTA */}
+      <section className={`bg-white ${SECTION}`}>
+        <div className={CONTAINER}>
+          <motion.div {...REVEAL} className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-7">
-              <span className="font-mono text-xs text-[var(--lab-body)]">Book a facility visit</span>
-              <h2 className="mt-2 font-display text-2xl md:text-3xl font-bold text-[var(--lab-ink)]">
-                Ready to test at MECF Pune?
-              </h2>
-              <p className="mt-2 max-w-xl text-sm text-[var(--lab-body)] leading-relaxed">
+              <p className={EYEBROW}>Book a facility visit</p>
+              <h2 className={H2}>Ready to test at MECF Pune?</h2>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#52525B]">
                 Connect with our team to explore our engineering infrastructure, testing facilities
                 and technical support.
               </p>
-              <div className="mt-6 flex flex-wrap gap-4">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={() => onEnquireWithNote('About MECF — general facility enquiry')}
-                  className="rounded-lg border border-[var(--mecf-amber)] bg-[var(--mecf-amber)] px-6 py-3.5 text-sm font-semibold text-[var(--mecf-ink)] hover:brightness-110 transition-[filter] cursor-pointer"
+                  className={BTN_PRIMARY}
                 >
-                  Enquire Us
+                  <span>Enquire Us</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('services')}
-                  className="rounded-lg border border-[#CBD5E1] bg-white px-6 py-3.5 text-sm font-semibold text-[var(--lab-ink)] hover:bg-[var(--lab-muted-surface)] transition-colors cursor-pointer"
-                >
-                  View Testing Verticals
+                <button type="button" onClick={() => onNavigate('services')} className={BTN_QUIET}>
+                  View testing verticals
                 </button>
               </div>
             </div>
-
-            <div className="lg:col-span-5">
-              <div className="lab-card relative aspect-[16/10] w-full overflow-hidden rounded-xl p-2">
+            <figure className="m-0 lg:col-span-5">
+              <div className="aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#E5E5E0] bg-[#FAFAF9]">
                 <ResilientImage
                   src={ASSETS.anechoicChamber}
-                  alt="Inside the MECF 10m Semi-Anechoic EMI/EMC Chamber"
-                  className="h-full w-full rounded-lg object-cover"
+                  alt="Inside the MECF 10 m Semi-Anechoic EMI/EMC Chamber"
+                  className="h-full w-full object-cover"
                 />
-                
               </div>
-            </div>
-          </div>
+              <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[#71717A]">
+                10&nbsp;m Semi-Anechoic EMI/EMC Chamber
+              </figcaption>
+            </figure>
+          </motion.div>
         </div>
       </section>
     </div>

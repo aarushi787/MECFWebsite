@@ -1,19 +1,16 @@
-// Content for the Operating Partners page (Five Identity Doors). Names, roles and
-// descriptions come from konkData.ts (PARTNER_PROFILES, OPERATED_AND_SUPPORTED_BY) and
-// the floor directory sign at the MECF entrance. Nothing here asserts an accreditation,
-// certification, client or capability that is not already in the project data.
+// Content for the Operating Partners page. Names, roles and descriptions come from
+// konkData.ts (PARTNER_PROFILES, OPERATED_AND_SUPPORTED_BY) and the floor directory sign
+// at the MECF entrance. Nothing here asserts an accreditation, certification, client or
+// capability that is not already in the source data.
 import { ASSETS } from './konkData';
 import type { StageNumber } from './servicesContent';
-
-/** Review markers (unverified link, photo still required). Set false once resolved. */
-export const SHOW_REVIEW_PLACEHOLDERS = false;
 
 export type PartnerId = 'mccia' | 'meity' | 'tuv' | 'cyronics' | 'd3';
 
 export interface ConsortiumPartner {
   readonly id: PartnerId;
   readonly number: '01' | '02' | '03' | '04' | '05';
-  /** Short name used on doors, tabs and the diagram. */
+  /** Short name used in the directory, tabs and the diagram. */
   readonly name: string;
   /** Full legal or formal name used on the profile. */
   readonly fullName: string;
@@ -24,8 +21,6 @@ export interface ConsortiumPartner {
   readonly photo: string;
   readonly photoPosition: string;
   readonly photoCaption: string;
-  /** True when the current photo looks rendered and a real one is still needed. */
-  readonly photoNeedsReplacement: boolean;
   readonly description: string;
   readonly contributions: readonly string[];
   readonly stages: readonly StageNumber[];
@@ -43,7 +38,6 @@ export const PARTNERS: readonly ConsortiumPartner[] = [
     photo: ASSETS.climaticChambers,
     photoPosition: '40% 50%',
     photoCaption: 'Walk-in climatic chambers, MECF Pune',
-    photoNeedsReplacement: false,
     description:
       'Global testing, inspection and certification organisation. Operates MECF’s 10m Semi-Anechoic Chamber and the Electrical Safety & Environmental Testing Laboratories.',
     contributions: [
@@ -65,7 +59,6 @@ export const PARTNERS: readonly ConsortiumPartner[] = [
     photo: ASSETS.rfInstrumentation,
     photoPosition: '60% 50%',
     photoCaption: 'Test & measurement bench, MECF Pune',
-    photoNeedsReplacement: true,
     description:
       'Powers MECF’s pre-compliance and diagnostic bench, giving hardware teams access to measurement instruments and rental fixtures.',
     contributions: [
@@ -87,7 +80,6 @@ export const PARTNERS: readonly ConsortiumPartner[] = [
     photo: ASSETS.designPrototype,
     photoPosition: '50% 20%',
     photoCaption: 'Design Centre, Ground floor',
-    photoNeedsReplacement: false,
     description:
       'Bridges physical testing with virtual simulation: electromagnetic fields, thermal dissipation and structural stress modelled before fabrication.',
     contributions: [
@@ -109,7 +101,6 @@ export const PARTNERS: readonly ConsortiumPartner[] = [
     photo: ASSETS.facilityEntrance,
     photoPosition: '30% 30%',
     photoCaption: 'MECF entrance signage',
-    photoNeedsReplacement: false,
     description:
       'MCCIA incorporated MECF as a Section 8 organisation. It is the promoter and provides strategic governance of the SPV.',
     contributions: [
@@ -130,7 +121,6 @@ export const PARTNERS: readonly ConsortiumPartner[] = [
     photo: ASSETS.facilityExterior,
     photoPosition: '12% 35%',
     photoCaption: 'MECF building, MIDC Bhosari, Pune',
-    photoNeedsReplacement: false,
     description:
       'MECF is a designated Common Facility Centre supported under the Electronics Manufacturing Cluster (EMC) Scheme by the Ministry of Electronics & IT, along with the Directorate of Industries, Government of Maharashtra.',
     contributions: [

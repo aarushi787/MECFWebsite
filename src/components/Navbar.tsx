@@ -1,5 +1,5 @@
-﻿import { useEffect, useRef, useState } from 'react';
-import { Menu, Phone, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowRight, Menu, X } from 'lucide-react';
 import { prefersReducedMotion, isTouch } from '../engine/env';
 import { MecfMonogram } from './MecfMonogram';
 
@@ -93,8 +93,8 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
     <header
       className={`inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
         stuck
-          ? 'sticky border-b border-[var(--lab-border)] bg-white/95 backdrop-blur shadow-xs'
-          : 'sticky border-b border-[var(--lab-border)] bg-white/95 backdrop-blur'
+          ? 'sticky border-b border-[#E5E5E0] bg-white/98 backdrop-blur-md'
+          : 'sticky border-b border-[#E5E5E0] bg-white/98 backdrop-blur-md'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between py-2.5">
@@ -117,7 +117,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             >
               MECF
             </span>
-            <span className="text-[10px] font-mono text-[var(--mecf-emerald)]">
+            <span className="text-[10px] font-mono text-[#52525B]">
               Pune
             </span>
           </span>
@@ -154,10 +154,10 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             type="button"
             onClick={() => handleLinkClick('contact')}
             style={{ transition: 'transform 0.15s ease-out, background-color 0.3s ease' }}
-            className="hidden sm:inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[var(--mecf-amber)] px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer text-[var(--mecf-ink)] shadow-xs will-change-transform hover:brightness-110"
+            className="hidden sm:inline-flex min-h-[38px] items-center gap-2 rounded-md bg-[#D88A45] px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer text-[#0B162C] will-change-transform hover:brightness-110"
           >
-            <Phone className="h-3.5 w-3.5" />
             <span>Enquire Us</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
 
           <button
@@ -165,7 +165,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className={`inline-flex h-10 w-10 items-center justify-center border transition-colors lg:hidden cursor-pointer rounded-lg ${
+            className={`inline-flex h-10 w-10 items-center justify-center border transition-colors lg:hidden cursor-pointer rounded-md ${
               'border-[var(--lab-border)] bg-white text-[var(--lab-ink)] hover:border-[#CBD5E1]'
             }`}
           >
@@ -176,7 +176,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[var(--mecf-border)] bg-[var(--mecf-chamber)] px-4 sm:px-6 lg:px-10 py-6 lg:hidden max-h-[85vh] overflow-y-auto">
+        <div className="border-t border-[#E5E5E0] bg-white px-4 sm:px-6 lg:px-10 py-6 lg:hidden max-h-[85vh] overflow-y-auto">
           <div className="flex items-center gap-3 pb-4 mb-3 border-b border-[var(--mecf-border)]">
             <MecfMonogram variant="ink" className="h-10 w-auto" />
             <div>
@@ -212,10 +212,10 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             <button
               type="button"
               onClick={() => handleLinkClick('contact')}
-              className="mt-4 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-[var(--mecf-amber)] px-4 py-3 text-sm font-semibold text-[var(--mecf-ink)]"
+              className="mt-4 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md bg-[#D88A45] px-4 py-3 text-sm font-semibold text-[#0B162C]"
             >
-              <Phone className="h-4 w-4" />
               <span>Enquire Us</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </nav>
         </div>

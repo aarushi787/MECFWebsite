@@ -1,123 +1,51 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { OPERATED_AND_SUPPORTED_BY } from '../data/konkData';
 import { ResilientImage } from './ResilientImage';
-import { MecfMonogram } from './MecfMonogram';
 import { revealOnScroll } from '../engine/reveal';
 
-const NODE_COUNT = OPERATED_AND_SUPPORTED_BY.length;
-
-/**
- * "Five partners, one unified facility." Replaces a flat logo grid with a single visual claim:
- * every operating partner and institutional backer branches from one MECF trunk line.
- */
+/** "Five partners, one unified facility": operating partners and institutional backers in one hairline row. */
 export function ConsortiumSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const [nodeX, setNodeX] = useState<number[] | null>(null);
-  const [treeWidth, setTreeWidth] = useState(0);
 
   useEffect(() => {
     if (!sectionRef.current) return;
-    return revealOnScroll(sectionRef.current, '[data-reveal]', { y: 22, stagger: 0.1 });
-  }, []);
-
-  // Measures each card's actual rendered center so the branch lines above always land
-  // exactly on the card below, instead of assuming an evenly-spaced width that drifts
-  // from the real grid's gaps once the container isn't a perfect multiple of columns.
-  useLayoutEffect(() => {
-    const grid = gridRef.current;
-    if (!grid) return;
-
-    const measure = () => {
-      const containerRect = grid.getBoundingClientRect();
-      const centers = cardRefs.current.map((card) => {
-        if (!card) return 0;
-        const rect = card.getBoundingClientRect();
-        return rect.left - containerRect.left + rect.width / 2;
-      });
-      setNodeX(centers);
-      setTreeWidth(containerRect.width);
-    };
-
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(grid);
-    cardRefs.current.forEach((card) => card && observer.observe(card));
-    return () => observer.disconnect();
+    return revealOnScroll(sectionRef.current, '[data-reveal]', { y: 20, stagger: 0.08 });
   }, []);
 
   return (
     <section
       ref={sectionRef}
       aria-label="The MECF Consortium — five partners, one unified facility"
-      className="lab-canvas relative overflow-hidden py-20 md:py-28"
+      className="border-t border-[#E5E5E0] bg-white py-20 lg:py-28"
     >
-      <div className="relative mx-auto max-w-[96rem] px-4 sm:px-8">
-        <div data-reveal className="mx-auto max-w-2xl text-center">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--lab-amber-text)]">
-            The MECF Consortium
-          </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--lab-ink)] sm:text-4xl">
-            Five partners, one unified facility.
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[var(--lab-body)] sm:text-base">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <div data-reveal className="max-w-2xl">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#52525B]">The MECF Consortium</p>
+          <h2 className="mt-4 text-3xl font-semibold tracking-[-0.025em] text-[#0B162C] sm:text-4xl">Five partners, one unified facility.</h2>
+          <p className="mt-4 text-base leading-relaxed text-[#52525B]">
             Technical operating partners and institutional promoters, each a specialist in their
             own vertical, run under one roof at MIDC Bhosari.
           </p>
         </div>
 
-        <div data-reveal className="mx-auto mt-14 flex justify-center">
-          <div className="flex h-28 w-28 md:h-32 md:w-32 items-center justify-center lab-card rounded-full">
-            <MecfMonogram variant="ink" className="h-16 md:h-[4.5rem] w-auto" />
-          </div>
-        </div>
-
-        {/* Desktop: trunk -> spine -> branch tree connecting the monogram to five nodes */}
-        {nodeX && treeWidth > 0 && (
-          <svg
-            viewBox={`0 0 ${treeWidth} 110`}
-            preserveAspectRatio="none"
-            className="mx-auto mt-2 hidden h-[72px] w-full lg:block"
-            aria-hidden="true"
-          >
-            <path d={`M ${treeWidth / 2} 0 L ${treeWidth / 2} 34`} fill="none" stroke="#CBD5E1" strokeWidth="1.6" />
-            <path d={`M ${nodeX[0]} 34 L ${nodeX[NODE_COUNT - 1]} 34`} fill="none" stroke="#CBD5E1" strokeWidth="1.6" />
-            {nodeX.map((x, i) => (
-              <path key={i} d={`M ${x} 34 L ${x} 90`} fill="none" stroke="#CBD5E1" strokeWidth="1.6" />
-            ))}
-            {nodeX.map((x, i) => (
-              <circle key={`dot-${i}`} cx={x} cy="90" r="4" fill="#FFFFFF" stroke="#D88A45" strokeWidth="1.6" />
-            ))}
-          </svg>
-        )}
-
-        <div
-          ref={gridRef}
-          data-reveal
-          className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-0 lg:grid-cols-5"
-        >
+        <ul data-reveal className="mt-12 grid grid-cols-2 border-t border-[#E5E5E0] lg:grid-cols-5">
           {OPERATED_AND_SUPPORTED_BY.map((partner, i) => (
-            <div
+            <li
               key={partner.id}
-              ref={(el) => {
-                cardRefs.current[i] = el;
-              }}
-              className="group relative flex flex-col items-center lab-card rounded-xl px-5 py-7 text-center transition-colors hover:border-[#CBD5E1] hover:bg-[var(--lab-muted-surface)]"
+              className={`flex flex-col items-start gap-5 border-b border-[#E5E5E0] px-5 py-8 lg:border-b-0 ${i % 2 === 1 ? 'border-l' : ''} ${i > 0 ? 'lg:border-l' : ''} ${i === 0 ? 'lg:pl-0' : ''}`}
             >
-              <div className="flex h-24 w-44 items-center justify-center rounded-lg bg-white px-3 py-2">
+              <div className="flex h-20 w-full items-center">
                 <ResilientImage
                   src={partner.logo}
                   alt={partner.name}
-                  className="h-20 w-auto max-w-[10.5rem] object-contain"
+                  className="max-h-16 w-auto max-w-full object-contain"
                   fallbackTitle={partner.name}
                 />
               </div>
-              <div className="my-4 h-px w-full bg-[var(--lab-border)]" aria-hidden="true" />
-              <h3 className="text-base font-bold leading-snug text-[var(--lab-ink)]">{partner.name}</h3>
-            </div>
+              <h3 className="text-sm font-semibold leading-snug text-[#0B162C]">{partner.name}</h3>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

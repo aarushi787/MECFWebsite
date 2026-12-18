@@ -23,7 +23,7 @@ export function HomePage({ onNavigate, onEnquireWithNote }: HomePageProps) {
 
   return (
     <div>
-      {/* Section 01 — Cinematic hero: PCB -> laboratory -> MECF facility */}
+      {/* Section 01: split editorial hero */}
       <CinematicHero onNavigate={onNavigate} />
 
       {/* Section 02 — Infrastructure overview: four floors, design -> SMT -> EMI/EMC */}
@@ -45,41 +45,24 @@ export function HomePage({ onNavigate, onEnquireWithNote }: HomePageProps) {
 
       {/* Section 06 — About MECF & Standards preview: institutional background, then a
           compact catalogue preview linking to the full Standards page. */}
-      <section ref={aboutRef} aria-label="About MECF — how MECF came to be" className="bg-[#F8FAFC] py-20 md:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+      <section ref={aboutRef} aria-label="About MECF — how MECF came to be" className="border-t border-[#E5E5E0] bg-[#FAFAF9] py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div data-reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#477B60]">
-                About MECF
-              </p>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#0B162C] md:text-4xl">
-                A shared vision. A unified engineering ecosystem.
-              </h2>
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#52525B]">About MECF</p>
+              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.025em] text-[#0B162C] md:text-4xl">A shared vision. A unified engineering ecosystem.</h2>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('about')}
-              className="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#0B162C] cursor-pointer"
-            >
-              <span className="border-b border-transparent pb-0.5 transition-colors group-hover:border-[#0B162C]">
-                Learn more
-              </span>
-              <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
-                &rarr;
-              </span>
+            <button type="button" onClick={() => onNavigate('about')} className="group inline-flex shrink-0 cursor-pointer items-center gap-2 text-sm font-semibold text-[#8A4F16] underline decoration-[#E5E5E0] underline-offset-[6px] transition-colors hover:text-[#0B162C] hover:decoration-[#D88A45]">
+              Learn more <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">&rarr;</span>
             </button>
           </div>
 
-          <ol className="mt-10 grid grid-cols-1 gap-8 border-t border-[#CBD5E1] pt-8 md:grid-cols-5 md:gap-6">
+          <ol className="mt-12 grid grid-cols-1 border-t border-[#E5E5E0] md:grid-cols-5">
             {GOVERNANCE_TIMELINE.map((step, idx) => (
-              <li
-                key={step.yr}
-                data-reveal
-                className="md:border-l md:border-[#CBD5E1] md:pl-6 first:md:border-l-0 first:md:pl-0"
-              >
-                <span className="font-mono text-xs text-[#477B60]">0{idx + 1}</span>
-                <p className="mt-2 font-display text-lg font-bold text-[#0B162C]">{step.yr}</p>
-                <p className="mt-2 text-sm leading-relaxed text-[#475569]">{step.note}</p>
+              <li key={step.yr} data-reveal className="border-b border-[#E5E5E0] py-6 md:border-b-0 md:border-l md:px-6 md:first:border-l-0 md:first:pl-0">
+                <span className="font-mono text-xs text-[#8A4F16]">0{idx + 1}</span>
+                <p className="mt-2 text-lg font-semibold tracking-[-0.025em] text-[#0B162C]">{step.yr}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#52525B]">{step.note}</p>
               </li>
             ))}
           </ol>
@@ -88,30 +71,22 @@ export function HomePage({ onNavigate, onEnquireWithNote }: HomePageProps) {
 
       <ComplianceTeaserSection onNavigate={onNavigate} />
 
-      {/* Section 07 — Final CTA on the muted lab surface, just above the navy footer */}
-      <section aria-label="Let's build what's next" className="relative border-t border-[var(--lab-border)] bg-[var(--lab-muted-surface)] py-20 md:py-28">
-        <div className="relative mx-auto flex max-w-5xl flex-col items-center px-4 text-center sm:px-8">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--lab-amber-text)]">
-            Section&nbsp;8 Non-Profit SPV
-          </span>
-          <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[var(--lab-ink)] md:text-5xl">
-            Let&rsquo;s build what&rsquo;s next.
-          </h2>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--lab-body)]">
+      {/* Section 07: final CTA, just above the footer */}
+      <section aria-label="Let's build what's next" className="border-t border-[#E5E5E0] bg-[#FAFAF9] py-20 lg:py-28">
+        <div className="mx-auto flex max-w-3xl flex-col items-center px-6 text-center">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#52525B]">Section&nbsp;8 non-profit SPV</p>
+          <h2 className="mt-4 text-3xl font-semibold tracking-[-0.025em] text-[#0B162C] md:text-5xl">Let&rsquo;s build what&rsquo;s next.</h2>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#52525B]">
             Connect with MECF to explore engineering capabilities, testing infrastructure, and
             collaboration opportunities at MIDC Bhosari, Pune.
           </p>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-            <button
-              type="button"
-              onClick={() => onNavigate('contact')}
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-[var(--lab-amber)] px-7 py-3.5 text-sm font-semibold text-[var(--lab-ink)] transition-[filter] hover:brightness-110 cursor-pointer"
-            >
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
+            <button type="button" onClick={() => onNavigate('contact')} className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md bg-[#D88A45] px-6 py-3 text-sm font-semibold text-[#0B162C] transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B162C]">
               Get in touch <span aria-hidden="true">&rarr;</span>
             </button>
             <a
               href="tel:+919975606686"
-              className="inline-flex min-h-[48px] items-center rounded-lg border border-[#CBD5E1] bg-white px-6 py-3.5 text-sm font-semibold text-[var(--lab-ink)] transition-colors hover:bg-white/60"
+              className="text-sm font-semibold text-[#0B162C] underline decoration-[#E5E5E0] underline-offset-[6px] hover:decoration-[#D88A45]"
             >
               Call +91 99756 06686
             </a>

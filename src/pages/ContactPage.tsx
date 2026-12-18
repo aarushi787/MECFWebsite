@@ -1,8 +1,30 @@
-﻿import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, ChevronDown, AlertCircle, Phone, Mail, MapPin } from 'lucide-react';
 import { OPERATIONS_TEAM } from '../data/konkData';
-import { ResilientImage } from '../components/ResilientImage';
-import { useReveal, useStaggerReveal } from '../engine/reveal';
+import { motion } from 'framer-motion';
+import { PageHero } from '../components/PageHero';
+import { DURATION, EASE, VIEWPORT } from '../motion/tokens';
+
+const REVEAL = {
+  initial: { opacity: 0, y: 12 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: VIEWPORT,
+  transition: { duration: DURATION.base, ease: EASE },
+} as const;
+
+const SECTION = 'py-20 lg:py-28';
+const CONTAINER = 'mx-auto max-w-7xl px-5 sm:px-10';
+const EYEBROW = 'font-mono text-xs uppercase tracking-[0.14em] text-[#52525B]';
+const H2 = 'mt-3 font-sans text-3xl font-semibold tracking-[-0.025em] text-[#0B162C] text-balance md:text-4xl';
+const LABEL = 'mb-1.5 block text-sm font-medium text-[#0B162C]';
+const FIELD =
+  'w-full rounded-md border bg-white px-4 py-3 text-sm text-[#0B162C] outline-none transition-colors placeholder:text-[#71717A] focus-visible:border-[#0B162C] focus-visible:ring-2 focus-visible:ring-[#D88A45]/40';
+const FIELD_OK = 'border-[#E5E5E0]';
+const FIELD_BAD = 'border-red-500';
+const BTN_PRIMARY =
+  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-md bg-[#D88A45] px-6 py-3 text-sm font-semibold text-[#0B162C] transition-[filter] hover:brightness-110';
+const BTN_QUIET =
+  'inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#E5E5E0] bg-white px-6 py-3 text-sm font-semibold text-[#0B162C] transition-colors hover:bg-[#FAFAF9]';
 
 const LAB_DESK_PHONE = '+91 99756 06686';
 const LAB_DESK_TEL = 'tel:+919975606686';
@@ -16,13 +38,6 @@ interface ContactPageProps {
 }
 
 export function ContactPage({ preselectedNote }: ContactPageProps) {
-  const heroTextRef = useReveal<HTMLDivElement>({ y: 18 });
-  const heroImageRef = useReveal<HTMLDivElement>({ y: 14, delay: 0.1 });
-  const formColRef = useReveal<HTMLDivElement>({ y: 20 });
-  const sideColRef = useReveal<HTMLDivElement>({ y: 20, delay: 0.1 });
-  const teamListRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 14, stagger: 0.06 });
-  const processRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 18, stagger: 0.08 });
-  const finalCtaRef = useReveal<HTMLDivElement>({ y: 18 });
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -76,111 +91,66 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
   };
 
   return (
-    <div className="pb-16">
-      {/* Compact editorial hero — warm ivory bg, deep navy type, split layout */}
-      <section className="relative overflow-hidden bg-[var(--mecf-blueprint-bg)] border-b border-[var(--mecf-blueprint-line)] py-14 md:py-16">
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 640 200"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.06]"
-          preserveAspectRatio="xMidYMid slice"
-        >
-          {Array.from({ length: 10 }).map((_, col) => (
-            <line key={col} x1={col * 64} y1="0" x2={col * 64} y2="200" stroke="var(--mecf-ink)" strokeWidth="1" />
-          ))}
-        </svg>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div ref={heroTextRef} className="lg:col-span-7">
-              <h1
-                className="mt-3 font-display font-bold tracking-tight text-[var(--mecf-ink)] text-balance max-w-2xl"
-                style={{ fontSize: 'clamp(2rem, 4.2vw, 3.25rem)', lineHeight: 1.05 }}
-              >
-                Discuss your test requirements with us.
-              </h1>
-              <p className="mt-4 max-w-xl text-base md:text-lg text-[var(--mecf-muted)] leading-relaxed">
-                Book a chamber slot on a pay-per-use basis, open to every industry, MSME, startup and
-                institution. Submit a technical or slot enquiry below, or reach the team directly.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={scrollToForm}
-                  className="group inline-flex items-center gap-2 rounded-lg bg-[var(--mecf-amber)] px-6 py-3 text-sm font-semibold text-[var(--mecf-ink)] hover:brightness-110 transition-[filter] cursor-pointer"
-                >
-                  <span>Go to the enquiry form</span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-                <a
-                  href={LAB_DESK_TEL}
-                  className="inline-flex items-center gap-2 rounded-lg border border-[var(--mecf-blueprint-active)] bg-white px-6 py-3 text-sm font-semibold text-[var(--mecf-ink)] hover:bg-[var(--mecf-blueprint-hover)] transition-colors"
-                >
-                  <Phone className="h-4 w-4" />
-                  <span>Contact the Lab Desk</span>
-                </a>
-              </div>
-            </div>
-            <div ref={heroImageRef} className="lg:col-span-5">
-              <div className="corner-cut border border-[var(--mecf-blueprint-border)] overflow-hidden">
-                <ResilientImage
-                  src="/assets/images/facility/espec-environmental-chambers-row.jpg"
-                  alt="MECF testing laboratory at MIDC Bhosari, Pune"
-                  className="h-[220px] md:h-[260px] w-full object-cover"
-                  fallbackTitle="MECF Testing Laboratory"
-                  loading="eager"
-                  fetchPriority="high"
-                />
-              </div>
-              <p className="mt-2 font-mono text-[11px] text-[var(--mecf-muted)]">
-                MECF Common Facility Centre — MIDC Bhosari, Pune
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+    <div>
+      <PageHero
+        eyebrow="Contact MECF"
+        title="Discuss your test requirements with us."
+        subtext="Book a chamber slot pay-per-use, open to every industry, MSME, startup and institution. Send an enquiry below or reach the team directly."
+        actions={
+          <>
+            <button type="button" onClick={scrollToForm} className={BTN_PRIMARY}>
+              <span>Go to the enquiry form</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <a href={LAB_DESK_TEL} className={BTN_QUIET}>
+              Contact the lab desk
+            </a>
+          </>
+        }
+        image={{
+          src: '/assets/images/facility/espec-environmental-chambers-row.jpg',
+          alt: 'MECF testing laboratory at MIDC Bhosari, Pune',
+          caption: 'MECF Common Facility Centre, MIDC Bhosari, Pune',
+        }}
+      />
 
-      {/* Structured booking workspace: form + direct channels */}
-      <section id="enquiry-form" className="py-16 md:py-24 bg-white scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            {/* Form column */}
-            <div ref={formColRef} className="lg:col-span-7">
-              <span className="font-mono text-xs text-[var(--mecf-blueprint-active)]">Technical enquiry</span>
-              <h2 className="mt-2 font-display text-2xl md:text-3xl font-bold text-[var(--mecf-ink)]">
-                Chamber slot &amp; testing enquiry
-              </h2>
-              <p className="mt-2 text-sm text-[var(--mecf-muted)]">
-                Our Pune test coordination team responds within 24 business hours with chamber
+      {/* Booking workspace: form and direct channels */}
+      <section id="enquiry-form" className={`scroll-mt-20 border-b border-[#E5E5E0] bg-[#FAFAF9] ${SECTION}`}>
+        <div className={CONTAINER}>
+          <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
+            <motion.div {...REVEAL} className="min-w-0 lg:col-span-7">
+              <p className={EYEBROW}>Technical enquiry</p>
+              <h2 className={H2}>Chamber slot &amp; testing enquiry</h2>
+              <p className="mt-3 text-base text-[#52525B]">
+                Our Pune test coordination team responds within 24&nbsp;business hours with chamber
                 availability and a pay-per-use rate quote.
               </p>
 
               {submitted ? (
-                <div className="mt-8 border border-[var(--mecf-blueprint-active)] bg-white p-8">
-                  <div className="flex items-center gap-3 text-[var(--mecf-blueprint-active)]">
-                    <CheckCircle2 className="h-6 w-6" />
-                    <h3 className="font-display text-xl font-bold text-[var(--mecf-ink)]">
-                      Your email app should now be open
-                    </h3>
+                <div className="mt-8 rounded-lg border border-[#E5E5E0] bg-white p-8">
+                  <div className="flex items-center gap-3">
+                    <CheckCircle2 className="h-6 w-6 shrink-0 text-[#2F6F52]" aria-hidden="true" />
+                    <h3 className="text-xl font-semibold text-[#0B162C]">Your email app should now be open</h3>
                   </div>
-                  <p className="mt-3 text-sm text-[var(--mecf-muted)] leading-relaxed">
-                    Thank you, <strong className="text-[var(--mecf-ink)]">{name}</strong>. We&rsquo;ve pre-filled an
+                  <p className="mt-3 text-sm leading-relaxed text-[#52525B]">
+                    Thank you, <strong className="text-[#0B162C]">{name}</strong>. We&rsquo;ve pre-filled an
                     email to our team with your request for{' '}
-                    <strong className="text-[var(--mecf-ink)]">{chamberType}</strong> &mdash; please hit send from
+                    <strong className="text-[#0B162C]">{chamberType}</strong> &mdash; please hit send from
                     your mail app to complete it. Our Pune laboratory engineering team will then reply to{' '}
-                    <span className="font-mono text-[var(--mecf-blueprint-active)]">{email}</span> or call{' '}
-                    <span className="font-mono text-[var(--mecf-blueprint-active)]">{phone || 'your phone'}</span>{' '}
+                    <span className="font-mono text-[#0B162C]">{email}</span> or call{' '}
+                    <span className="font-mono text-[#0B162C]">{phone || 'your phone'}</span>{' '}
                     with chamber availability and official quotation.
                   </p>
-                  <p className="mt-3 text-xs text-[var(--mecf-muted)]">
+                  <p className="mt-3 text-sm text-[#52525B]">
                     For urgent bookings, call Vardhaman Jain directly at{' '}
-                    <a href={LAB_DESK_TEL} className="font-mono text-[var(--mecf-blueprint-active)] font-bold">
+                    <a href={LAB_DESK_TEL} className="font-mono font-semibold text-[#8A4F16] underline-offset-2 hover:underline">
                       {LAB_DESK_PHONE}
                     </a>
                     .
                   </p>
-                  <p className="mt-3 text-xs text-[var(--mecf-muted)]">
+                  <p className="mt-3 text-sm text-[#52525B]">
                     If your mail application didn&rsquo;t open, email us directly at{' '}
-                    <a href="mailto:gm@mecf.in" className="font-mono text-[var(--mecf-blueprint-active)] font-bold">
+                    <a href="mailto:gm@mecf.in" className="font-mono font-semibold text-[#8A4F16] underline-offset-2 hover:underline">
                       gm@mecf.in
                     </a>
                     .
@@ -196,16 +166,16 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                       setOrganization('');
                       setMessage('');
                     }}
-                    className="mt-6 rounded-lg border border-[var(--mecf-blueprint-active)] bg-white px-5 py-2.5 text-xs font-semibold text-[var(--mecf-ink)] hover:bg-[var(--mecf-blueprint-hover)] transition-colors cursor-pointer"
+                    className={`${BTN_QUIET} mt-6`}
                   >
                     Submit another request
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} noValidate className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <form onSubmit={handleSubmit} noValidate className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="contact-name" className="block text-xs font-mono text-[var(--mecf-muted)] mb-1">
-                      Full name <span className="text-[var(--mecf-amber)]">*</span>
+                    <label htmlFor="contact-name" className={LABEL}>
+                      Full name <span className="text-[#8A4F16]">*</span>
                     </label>
                     <input
                       id="contact-name"
@@ -219,13 +189,13 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                         setName(e.target.value);
                         if (nameInvalid) setNameInvalid(false);
                       }}
-                      className={`w-full border px-4 py-3 text-sm text-[var(--mecf-ink)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--mecf-blueprint-active)]/20 ${nameInvalid ? 'border-red-400 focus-visible:border-red-500' : 'border-[var(--mecf-blueprint-border)] focus-visible:border-[var(--mecf-blueprint-active)]'}`}
+                      className={`${FIELD} ${nameInvalid ? FIELD_BAD : FIELD_OK}`}
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="contact-email" className="block text-xs font-mono text-[var(--mecf-muted)] mb-1">
-                      Official email <span className="text-[var(--mecf-amber)]">*</span>
+                    <label htmlFor="contact-email" className={LABEL}>
+                      Official email <span className="text-[#8A4F16]">*</span>
                     </label>
                     <input
                       id="contact-email"
@@ -239,13 +209,13 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                         setEmail(e.target.value);
                         if (emailInvalid) setEmailInvalid(false);
                       }}
-                      className={`w-full border px-4 py-3 text-sm text-[var(--mecf-ink)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--mecf-blueprint-active)]/20 ${emailInvalid ? 'border-red-400 focus-visible:border-red-500' : 'border-[var(--mecf-blueprint-border)] focus-visible:border-[var(--mecf-blueprint-active)]'}`}
+                      className={`${FIELD} ${emailInvalid ? FIELD_BAD : FIELD_OK}`}
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="contact-phone" className="block text-xs font-mono text-[var(--mecf-muted)] mb-1">
-                      Phone / mobile <span className="text-[var(--mecf-muted)]">(optional)</span>
+                    <label htmlFor="contact-phone" className={LABEL}>
+                      Phone / mobile <span className="font-normal text-[#52525B]">(optional)</span>
                     </label>
                     <input
                       id="contact-phone"
@@ -254,13 +224,13 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                       placeholder="+91 XXXXX XXXXX"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full border border-[var(--mecf-blueprint-border)] px-4 py-3 text-sm font-mono text-[var(--mecf-ink)] outline-none focus-visible:border-[var(--mecf-blueprint-active)] focus-visible:ring-2 focus-visible:ring-[var(--mecf-blueprint-active)]/20"
+                      className={`${FIELD} ${FIELD_OK}`}
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="contact-org" className="block text-xs font-mono text-[var(--mecf-muted)] mb-1">
-                      Organisation / company <span className="text-[var(--mecf-muted)]">(optional)</span>
+                    <label htmlFor="contact-org" className={LABEL}>
+                      Organisation / company <span className="font-normal text-[#52525B]">(optional)</span>
                     </label>
                     <input
                       id="contact-org"
@@ -269,38 +239,41 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                       placeholder="Company or institution name"
                       value={organization}
                       onChange={(e) => setOrganization(e.target.value)}
-                      className="w-full border border-[var(--mecf-blueprint-border)] px-4 py-3 text-sm text-[var(--mecf-ink)] outline-none focus-visible:border-[var(--mecf-blueprint-active)] focus-visible:ring-2 focus-visible:ring-[var(--mecf-blueprint-active)]/20"
+                      className={`${FIELD} ${FIELD_OK}`}
                     />
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label htmlFor="contact-chamber" className="block text-xs font-mono text-[var(--mecf-muted)] mb-1">
+                    <label htmlFor="contact-chamber" className={LABEL}>
                       Target laboratory / chamber
                     </label>
                     <div className="relative">
-                    <select
-                      id="contact-chamber"
-                      name="chamber"
-                      value={chamberType}
-                      onChange={(e) => setChamberType(e.target.value)}
-                      className="w-full appearance-none border border-[var(--mecf-blueprint-border)] bg-white py-3 pl-4 pr-11 text-sm text-[var(--mecf-ink)] outline-none focus-visible:border-[var(--mecf-blueprint-active)] focus-visible:ring-2 focus-visible:ring-[var(--mecf-blueprint-active)]/20"
-                    >
-                      <option value="10m Semi-Anechoic Chamber (EMC/EMI)">10m Semi-Anechoic Chamber (9 kHz to 40 GHz)</option>
-                      <option value="Climatic Environmental Chambers (-70°C to +180°C)">Climatic Environmental Chambers (-70°C to +180°C, 10%–98% RH)</option>
-                      <option value="3.5-Ton Force Vibration Shaker (5 Hz – 3000 Hz)">3.5-Ton Force Vibration Shaker (5 Hz – 3000 Hz) &amp; Mechanical Shock</option>
-                      <option value="Ingress Protection IPX1–IPX8 & IP5X/IP6X">Ingress Protection IPX1–IPX8 &amp; IP5X/IP6X Dust Chamber</option>
-                      <option value="Product Safety Lab (IEC 60950, 61010, 62368, 60335)">Product Safety Lab (IEC 60950, 61010, 62368, 60335)</option>
-                      <option value="Test & Measurement Rental (Cyronics)">Test &amp; Measurement Rental &amp; Pre-Compliance Probing (Cyronics)</option>
-                      <option value="Ansys 3D EM Simulation & EDA (Design Centre)">Ansys 3D EM Simulation &amp; EDA Toolchains (Design Centre)</option>
-                    </select>
-                    <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--mecf-ink)]" />
+                      <select
+                        id="contact-chamber"
+                        name="chamber"
+                        value={chamberType}
+                        onChange={(e) => setChamberType(e.target.value)}
+                        className={`${FIELD} ${FIELD_OK} cursor-pointer appearance-none truncate py-3 pl-4 pr-12`}
+                      >
+                        <option value="10m Semi-Anechoic Chamber (EMC/EMI)">10 m Semi-Anechoic Chamber (9 kHz to 40 GHz)</option>
+                        <option value="Climatic Environmental Chambers (-70°C to +180°C)">Climatic Environmental Chambers (-70°C to +180°C, 10%–98% RH)</option>
+                        <option value="3.5-Ton Force Vibration Shaker (5 Hz – 3000 Hz)">3.5-Ton Force Vibration Shaker (5 Hz – 3000 Hz) &amp; Mechanical Shock</option>
+                        <option value="Ingress Protection IPX1–IPX8 & IP5X/IP6X">Ingress Protection IPX1–IPX8 &amp; IP5X/IP6X Dust Chamber</option>
+                        <option value="Product Safety Lab (IEC 60950, 61010, 62368, 60335)">Product Safety Lab (IEC 60950, 61010, 62368, 60335)</option>
+                        <option value="Test & Measurement Rental (Cyronics)">Test &amp; Measurement Rental &amp; Pre-Compliance Probing (Cyronics)</option>
+                        <option value="Ansys 3D EM Simulation & EDA (Design Centre)">Ansys 3D EM Simulation &amp; EDA Toolchains (Design Centre)</option>
+                      </select>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#52525B]"
+                      />
                     </div>
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label htmlFor="contact-remarks" className="block text-xs font-mono text-[var(--mecf-muted)] mb-1">
+                    <label htmlFor="contact-remarks" className={LABEL}>
                       Testing standards, sample dimensions &amp; remarks{' '}
-                      <span className="text-[var(--mecf-muted)]">(optional)</span>
+                      <span className="font-normal text-[#52525B]">(optional)</span>
                     </label>
                     <textarea
                       id="contact-remarks"
@@ -309,7 +282,7 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                       placeholder="Share applicable standards, product details, sample dimensions, testing objectives or any special requirements."
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="w-full border border-[var(--mecf-blueprint-border)] p-4 text-sm text-[var(--mecf-ink)] outline-none focus-visible:border-[var(--mecf-blueprint-active)] focus-visible:ring-2 focus-visible:ring-[var(--mecf-blueprint-active)]/20"
+                      className={`${FIELD} ${FIELD_OK}`}
                     />
                   </div>
 
@@ -317,9 +290,9 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                     <div
                       role="alert"
                       aria-live="assertive"
-                      className="sm:col-span-2 flex items-center gap-2 border border-[var(--mecf-blueprint-active)] bg-[var(--mecf-blueprint-hover)] px-4 py-3 text-sm text-[var(--mecf-ink)]"
+                      className="flex items-center gap-2 rounded-md border border-red-500 bg-white px-4 py-3 text-sm text-[#0B162C] sm:col-span-2"
                     >
-                      <AlertCircle className="h-4 w-4 shrink-0" />
+                      <AlertCircle className="h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
                       <span>{errorMsg}</span>
                     </div>
                   )}
@@ -328,16 +301,16 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="group w-full rounded-lg border border-[var(--mecf-amber)] bg-[var(--mecf-amber)] py-3.5 text-sm font-semibold text-[var(--mecf-ink)] hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed transition-[filter] cursor-pointer flex items-center justify-center gap-2"
+                      className={`${BTN_PRIMARY} w-full py-3.5 disabled:cursor-not-allowed disabled:opacity-60`}
                     >
                       <span>Submit testing request</span>
-                      <ArrowRight className="h-4 w-4" />
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </button>
-                    <p className="mt-3 text-xs text-[var(--mecf-muted)] leading-relaxed">
+                    <p className="mt-3 text-sm leading-relaxed text-[#52525B]">
                       Submitting this form opens a pre-filled email in your own mail application. Your
                       enquiry is sent only when you send that email. If it doesn&rsquo;t open, email us
                       directly at{' '}
-                      <a href="mailto:gm@mecf.in" className="font-mono text-[var(--mecf-blueprint-active)] font-semibold">
+                      <a href="mailto:gm@mecf.in" className="font-mono font-semibold text-[#8A4F16] underline-offset-2 hover:underline">
                         gm@mecf.in
                       </a>
                       .
@@ -345,97 +318,81 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                   </div>
                 </form>
               )}
-            </div>
+            </motion.div>
 
-            {/* Direct operations & technical team contacts */}
-            <div ref={sideColRef} className="lg:col-span-5 space-y-6">
-              <div className="border border-[var(--mecf-blueprint-border)] p-7 bg-white">
-                <h3 className="font-display text-lg font-bold text-[var(--mecf-ink)] mb-2">
-                  Our Operations &amp; Technical Team
-                </h3>
-                <p className="text-xs text-[var(--mecf-muted)] mb-6">
-                  Direct contacts for lab chamber scheduling, test quotes, facility maintenance, and accounts.
-                </p>
+            {/* Direct contacts and location */}
+            <motion.div {...REVEAL} className="min-w-0 lg:col-span-5">
+              <h3 className="text-lg font-semibold text-[#0B162C]">Our Operations &amp; Technical Team</h3>
+              <p className="mt-1 text-sm text-[#52525B]">
+                Direct contacts for lab chamber scheduling, test quotes, facility maintenance, and accounts.
+              </p>
 
-                <div ref={teamListRef} className="space-y-6">
-                  {OPERATIONS_TEAM.map((contact) => (
-                    <div
-                      key={contact.name}
-                      data-reveal-item
-                      className="border-b border-[var(--mecf-blueprint-border)] pb-5 last:border-0 last:pb-0"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <h4 className="font-display text-base font-bold text-[var(--mecf-ink)]">{contact.name}</h4>
-                        <span className="font-mono text-[10px] text-[var(--mecf-ink)] bg-[var(--mecf-blueprint-warm)] px-2 py-0.5">
-                          {contact.role}
-                        </span>
-                      </div>
-                      <p className="text-xs text-[var(--mecf-muted)] mt-0.5">{contact.department}</p>
-
-                      <div className="mt-2.5 flex flex-wrap gap-4 text-xs font-mono">
-                        <a
-                          href={`mailto:${contact.email}`}
-                          className="text-[var(--mecf-ink)] hover:text-[var(--mecf-blueprint-active)] hover:underline flex items-center gap-1.5"
-                        >
-                          <Mail className="h-3.5 w-3.5 text-[var(--mecf-muted)]" />
-                          <span>{contact.email}</span>
-                        </a>
-                        <a
-                          href={`tel:${contact.phone.replace(/[^0-9+]/g, '')}`}
-                          className="text-[var(--mecf-ink)] hover:text-[var(--mecf-blueprint-active)] hover:underline flex items-center gap-1.5 font-bold"
-                        >
-                          <Phone className="h-3.5 w-3.5 text-[var(--mecf-muted)]" />
-                          <span>{contact.phone}</span>
-                        </a>
-                      </div>
+              <ul className="mt-5 divide-y divide-[#E5E5E0] border-y border-[#E5E5E0]">
+                {OPERATIONS_TEAM.map((contact) => (
+                  <li key={contact.name} className="py-5">
+                    <h4 className="text-base font-semibold text-[#0B162C]">{contact.name}</h4>
+                    <p className="mt-0.5 text-xs font-medium text-[#8A4F16]">{contact.role}</p>
+                    <p className="mt-0.5 text-xs text-[#52525B]">{contact.department}</p>
+                    <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs">
+                      <a
+                        href={`mailto:${contact.email}`}
+                        className="flex items-center gap-1.5 font-mono text-[#0B162C] hover:underline"
+                      >
+                        <Mail className="h-3.5 w-3.5 text-[#52525B]" aria-hidden="true" />
+                        <span>{contact.email}</span>
+                      </a>
+                      <a
+                        href={`tel:${contact.phone.replace(/[^0-9+]/g, '')}`}
+                        className="flex items-center gap-1.5 font-mono text-[#0B162C] hover:underline"
+                      >
+                        <Phone className="h-3.5 w-3.5 text-[#52525B]" aria-hidden="true" />
+                        <span>{contact.phone}</span>
+                      </a>
                     </div>
-                  ))}
-                </div>
-              </div>
+                  </li>
+                ))}
+              </ul>
 
-              {/* Physical facility location card */}
-              <div className="border border-[var(--mecf-blueprint-border)] bg-white p-7">
+              <div className="mt-10">
                 <div className="flex items-start gap-3">
-                  <MapPin className="h-5 w-5 text-[var(--mecf-blueprint-active)] shrink-0 mt-0.5" />
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#52525B]" aria-hidden="true" />
                   <div>
-                    <h4 className="font-display text-base font-bold text-[var(--mecf-ink)]">
-                      MECF Common Facility Centre
-                    </h4>
-                    <p className="mt-1 text-xs text-[var(--mecf-muted)] leading-relaxed">
+                    <h4 className="text-base font-semibold text-[#0B162C]">MECF Common Facility Centre</h4>
+                    <p className="mt-1 text-sm leading-relaxed text-[#52525B]">
                       MECF, J/P-8, MIDC Bhosari, Telco Road,
                       <br />
                       Ganesh Nagar, Pune 411026, Maharashtra, India
                     </p>
-                    <p className="mt-2 text-xs text-[var(--mecf-muted)]">
+                    <p className="mt-2 text-sm text-[#52525B]">
                       Phone:{' '}
-                      <a href="tel:+912029970416" className="font-mono text-[var(--mecf-ink)] hover:text-[var(--mecf-blueprint-active)]">
+                      <a href="tel:+912029970416" className="font-mono text-[#0B162C] hover:underline">
                         +91 20 2997 0416
                       </a>
                     </p>
-                    <p className="mt-1 text-xs text-[var(--mecf-muted)]">
+                    <p className="mt-1 text-sm text-[#52525B]">
                       Lab desk &amp; testing:{' '}
-                      <a href="mailto:gm@mecf.in" className="text-[var(--mecf-ink)] hover:text-[var(--mecf-blueprint-active)]">
+                      <a href="mailto:gm@mecf.in" className="text-[#0B162C] hover:underline">
                         gm@mecf.in
                       </a>
                     </p>
-                    <p className="mt-1 text-xs text-[var(--mecf-muted)]">
+                    <p className="mt-1 text-sm text-[#52525B]">
                       Leadership:{' '}
-                      <a href="mailto:ceo@mecf.in" className="text-[var(--mecf-ink)] hover:text-[var(--mecf-blueprint-active)]">
+                      <a href="mailto:ceo@mecf.in" className="text-[#0B162C] hover:underline">
                         ceo@mecf.in
                       </a>
                     </p>
-                    <p className="mt-1 text-[11px] font-mono text-[var(--mecf-muted)]">
-                      Monday &ndash; Friday: 09:00 AM &ndash; 05:00 PM IST
+                    <p className="mt-1 font-mono text-xs text-[#52525B]">
+                      Monday &ndash; Friday: 09:00&nbsp;AM &ndash; 05:00&nbsp;PM IST
                     </p>
                   </div>
                 </div>
 
-                {/* Embedded map centred on MIDC Bhosari, Pune */}
-                <div className="mt-5 overflow-hidden border border-[var(--mecf-blueprint-border)]">
+                {/* Embedded map, pin centred on MIDC Bhosari */}
+                <div className="mt-5 aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#E5E5E0] bg-white">
                   <iframe
                     title="MECF MIDC Bhosari, Pune Location Map"
                     src={MAP_EMBED_URL}
-                    className="h-56 w-full border-0"
+                    className="block h-full w-full border-0"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                   />
@@ -444,90 +401,77 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                   href={MAP_DIRECTIONS_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--mecf-ink)] hover:text-[var(--mecf-blueprint-active)]"
+                  className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#8A4F16] underline-offset-2 hover:underline"
                 >
                   <span>Get directions</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
                 </a>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Booking guidance: what happens after you submit */}
-      <section className="py-16 md:py-20 bg-[var(--mecf-blueprint-warm)] border-t border-[var(--mecf-blueprint-border)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <span className="text-xs text-[var(--mecf-muted)]">What happens after you submit</span>
-          <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[var(--mecf-ink)]">
-            From enquiry to a confirmed slot
-          </h2>
+      {/* What happens after you submit */}
+      <section className={`border-b border-[#E5E5E0] bg-white ${SECTION}`}>
+        <div className={CONTAINER}>
+          <motion.div {...REVEAL}>
+            <p className={EYEBROW}>What happens after you submit</p>
+            <h2 className={H2}>From enquiry to a confirmed slot</h2>
+          </motion.div>
 
-          <div ref={processRef} className="mt-8 grid grid-cols-1 items-stretch gap-5 sm:grid-cols-3">
-            <div data-reveal-item className="relative border border-[var(--mecf-blueprint-border)] bg-white p-6">
-              <span className="font-mono text-xs font-bold text-[var(--mecf-blueprint-active)]">01</span>
-              <h3 className="mt-2 font-display text-sm font-bold text-[var(--mecf-ink)]">Submit your enquiry</h3>
-              <p className="mt-2 text-xs text-[var(--mecf-muted)] leading-relaxed">
-                Submitting the form opens a pre-filled email to our team from your own mail app — send
-                it to complete your request.
-              </p>
-            </div>
-            <div data-reveal-item className="relative border border-[var(--mecf-blueprint-border)] bg-white p-6">
-              <span className="font-mono text-xs font-bold text-[var(--mecf-blueprint-active)]">02</span>
-              <h3 className="mt-2 font-display text-sm font-bold text-[var(--mecf-ink)]">We check availability</h3>
-              <p className="mt-2 text-xs text-[var(--mecf-muted)] leading-relaxed">
-                Our Pune coordination team reviews your request and confirms chamber or lab availability
-                within 24 business hours.
-              </p>
-            </div>
-            <div data-reveal-item className="relative border border-[var(--mecf-blueprint-border)] bg-white p-6">
-              <span className="font-mono text-xs font-bold text-[var(--mecf-blueprint-active)]">03</span>
-              <h3 className="mt-2 font-display text-sm font-bold text-[var(--mecf-ink)]">You receive a quotation</h3>
-              <p className="mt-2 text-xs text-[var(--mecf-muted)] leading-relaxed">
-                A pay-per-use rate quote follows by email or phone; your slot is confirmed once you
-                accept it — submitting an enquiry does not itself book a slot.
-              </p>
-            </div>
-          </div>
+          <ol className="mt-12 grid grid-cols-1 gap-x-10 sm:grid-cols-3">
+            {[
+              {
+                title: 'Submit your enquiry',
+                text: 'Submitting the form opens a pre-filled email to our team from your own mail app — send it to complete your request.',
+              },
+              {
+                title: 'We check availability',
+                text: 'Our Pune coordination team reviews your request and confirms chamber or lab availability within 24 business hours.',
+              },
+              {
+                title: 'You receive a quotation',
+                text: 'A pay-per-use rate quote follows by email or phone; your slot is confirmed once you accept it — submitting an enquiry does not itself book a slot.',
+              },
+            ].map((step, idx) => (
+              <motion.li key={step.title} {...REVEAL} className="border-t border-[#E5E5E0] py-6">
+                <span className="font-mono text-xs text-[#71717A] tabular-nums">0{idx + 1}</span>
+                <h3 className="mt-2 text-base font-semibold text-[#0B162C]">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#52525B]">{step.text}</p>
+              </motion.li>
+            ))}
+          </ol>
 
-          <div className="mt-6 border border-[var(--mecf-amber)]/40 bg-[var(--mecf-amber)]/10 px-5 py-4">
-            <p className="text-sm text-[var(--mecf-ink)] leading-relaxed">
-              <strong>An enquiry is not a confirmed booking.</strong> Slot confirmation follows
-              availability review and quotation acceptance.
-            </p>
-          </div>
+          <p className="mt-6 border-t border-[#E5E5E0] pt-6 text-sm leading-relaxed text-[#0B162C]">
+            <strong>An enquiry is not a confirmed booking.</strong> Slot confirmation follows
+            availability review and quotation acceptance.
+          </p>
         </div>
       </section>
 
-      {/* Final compact CTA before footer */}
-      <section className="relative overflow-hidden border-t border-[var(--lab-border)] bg-[var(--lab-muted-surface)] py-14 md:py-16">
-        <div ref={finalCtaRef} className="relative max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-          <div>
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-[var(--lab-ink)]">
-              Have a testing requirement?
-            </h2>
-            <p className="mt-2 max-w-xl text-sm text-[var(--lab-body)] leading-relaxed">
-              Talk to the MECF team about your product, applicable testing standards and facility
-              requirements.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={scrollToForm}
-              className="group inline-flex items-center gap-2 rounded-lg bg-[var(--mecf-amber)] px-6 py-3 text-sm font-semibold text-[var(--mecf-ink)] hover:brightness-110 transition-[filter] cursor-pointer"
-            >
-              <span>Enquire Us</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-            <a
-              href={LAB_DESK_TEL}
-              className="inline-flex items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-6 py-3 text-sm font-semibold text-[var(--lab-ink)] hover:bg-[var(--lab-muted-surface)] transition-colors"
-            >
-              <Phone className="h-4 w-4" />
-              <span>Call the Lab Desk</span>
-            </a>
-          </div>
+      {/* Closing CTA */}
+      <section className={`bg-[#FAFAF9] ${SECTION}`}>
+        <div className={CONTAINER}>
+          <motion.div {...REVEAL} className="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="font-sans text-3xl font-semibold tracking-[-0.025em] text-[#0B162C] md:text-4xl">
+                Have a testing requirement?
+              </h2>
+              <p className="mt-3 max-w-xl text-base leading-relaxed text-[#52525B]">
+                Talk to the MECF team about your product, applicable testing standards and facility
+                requirements.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap items-center gap-3">
+              <button type="button" onClick={scrollToForm} className={BTN_PRIMARY}>
+                <span>Enquire Us</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <a href={LAB_DESK_TEL} className={BTN_QUIET}>
+                Call the lab desk
+              </a>
+            </div>
+          </motion.div>
         </div>
       </section>
     </div>

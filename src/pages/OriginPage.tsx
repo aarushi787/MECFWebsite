@@ -1,17 +1,45 @@
-﻿import { BadgeCheck, Banknote, Building2, Landmark } from 'lucide-react';
+import { ArrowRight, BadgeCheck, Banknote, Building2, Landmark } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { ORIGIN_MILESTONES, PROJECT_FUNDING_BREAKDOWN, ASSETS } from '../data/konkData';
-import { motion, useScroll } from 'framer-motion';
 import { ResilientImage } from '../components/ResilientImage';
+import { PageHero } from '../components/PageHero';
 import { CountUp } from '../motion/CountUp';
-import { HoverZoom } from '../motion/HoverZoom';
-import { useReveal, useStaggerReveal } from '../engine/reveal';
+import { DURATION, EASE, VIEWPORT } from '../motion/tokens';
 
 interface OriginPageProps {
   onNavigate: (pageId: string) => void;
 }
 
-// One icon per milestone `stage`, purely illustrative — no claim beyond what
-// the milestone's own verified title/details already state.
+const REVEAL = {
+  initial: { opacity: 0, y: 12 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: VIEWPORT,
+  transition: { duration: DURATION.base, ease: EASE },
+} as const;
+
+/** The timeline connectors draw from the first milestone onward, once, when scrolled into view. */
+const DRAW_X = {
+  initial: { scaleX: 0 },
+  whileInView: { scaleX: 1 },
+  viewport: VIEWPORT,
+  transition: { duration: DURATION.slow, ease: EASE },
+} as const;
+
+const DRAW_Y = {
+  initial: { scaleY: 0 },
+  whileInView: { scaleY: 1 },
+  viewport: VIEWPORT,
+  transition: { duration: DURATION.base, ease: EASE },
+} as const;
+
+const SECTION = 'py-20 lg:py-28';
+const CONTAINER = 'mx-auto max-w-7xl px-5 sm:px-10';
+const EYEBROW = 'font-mono text-xs uppercase tracking-[0.14em] text-[#52525B]';
+const H2 = 'mt-3 font-sans text-3xl font-semibold tracking-[-0.025em] text-[#0B162C] text-balance md:text-4xl';
+const BTN_PRIMARY =
+  'inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-md bg-[#D88A45] px-6 py-3 text-sm font-semibold text-[#0B162C] transition-[filter] hover:brightness-110';
+
+// One icon per milestone `stage`, purely illustrative: no claim beyond the milestone's own title and details.
 const MILESTONE_ICONS: Record<string, typeof Landmark> = {
   'Cluster Identification': Landmark,
   'Section 8 SPV': Building2,
@@ -19,311 +47,219 @@ const MILESTONE_ICONS: Record<string, typeof Landmark> = {
   'Active Testing Hub': BadgeCheck,
 };
 
+const FUNDING_KPIS = [
+  { label: 'MeitY grant-in-aid', value: 50, note: 'Direct central grant (74.6%)' },
+  { label: 'Maharashtra state government', value: 6.7, note: 'State electronics policy (10.0%)' },
+  { label: 'Industry & MCCIA', value: 10.3, note: '15.4% contribution' },
+  { label: 'Operational asset base', value: 71, note: 'World-class testing CFC' },
+] as const;
+
 export function OriginPage({ onNavigate }: OriginPageProps) {
-  const heroTextRef = useReveal<HTMLDivElement>({ y: 18 });
-  const heroImageRef = useReveal<HTMLDivElement>({ y: 14, delay: 0.1 });
-  const policyImageRef = useReveal<HTMLDivElement>({ y: 16 });
-  const statsRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 16, duration: 0.4, stagger: 0.06, start: 'top 98%' });
-  const tableRef = useReveal<HTMLDivElement>({ y: 16, duration: 0.4, start: 'top 98%' });
-  const milestonesRef = useReveal<HTMLDivElement>({ y: 16 });
-  const { scrollYProgress } = useScroll({ target: milestonesRef, offset: ['start 80%', 'end 60%'] });
-  const ctaRef = useReveal<HTMLDivElement>({ y: 20 });
-
   return (
-    <div className="pb-16">
-      {/* Section 01: Origin hero — compact split editorial layout */}
-      <section className="bg-[var(--mecf-blueprint-bg)] border-b border-[var(--mecf-blueprint-line)] py-14 md:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-            <div ref={heroTextRef} className="lg:col-span-7">
-              <p className="font-mono text-xs tracking-wide text-[#8A4F16]">Origin of MECF</p>
-              <h1
-                className="mt-3 font-display font-bold tracking-tight text-[var(--mecf-ink)] text-balance"
-                style={{ fontSize: 'clamp(2rem, 4.2vw, 3.25rem)', lineHeight: 1.08 }}
-              >
-                How MCCIA &amp; Government of India built Pune&rsquo;s premier electronics CFC
-              </h1>
-              <p className="mt-5 max-w-xl text-base md:text-lg text-[var(--mecf-muted)] leading-relaxed">
-                Eliminating testing hurdles for domestic manufacturers through shared, world-class
-                infrastructure funded under the MeitY Electronics Manufacturing Cluster framework.
-              </p>
-            </div>
+    <div>
+      <PageHero
+        eyebrow="Origin of MECF"
+        title="How MCCIA & Government of India built Pune’s premier electronics CFC."
+        subtext="Shared, world-class testing infrastructure for domestic manufacturers, funded under the MeitY Electronics Manufacturing Cluster framework."
+        image={{
+          src: ASSETS.facilityEntrance,
+          alt: 'MECF Common Facility Centre entrance, MIDC Bhosari, Pune',
+          caption: 'MECF Common Facility Centre, Plot J/P-8, MIDC Bhosari, Telco Road, Pune',
+        }}
+      />
 
-            <div ref={heroImageRef} className="lg:col-span-5">
-              <div className="relative">
-                <div className="relative aspect-[4/3] w-full overflow-hidden">
-                  <ResilientImage
-                    src={ASSETS.facilityEntrance}
-                    alt="MECF Common Facility Centre entrance, MIDC Bhosari, Pune"
-                    className="h-full w-full object-cover"
-                    fetchPriority="high"
-                  />
-                  {/* Subtle geometric transition between the text column and the photograph */}
-                  <div
-                    className="pointer-events-none absolute inset-y-0 left-0 hidden w-20 bg-gradient-to-r from-[var(--mecf-blueprint-bg)] to-transparent lg:block"
-                    aria-hidden="true"
-                  />
-                </div>
-                <p className="mt-2 font-mono text-[11px] text-[var(--mecf-muted)] italic">
-                  MECF Common Facility Centre &mdash; Plot J/P-8, MIDC Bhosari, Telco Road, Pune
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 02: Policy-backed infrastructure */}
-      <section className="py-16 md:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-7">
-              <span className="text-xs text-[var(--mecf-muted)]">A policy-backed answer to expensive infrastructure</span>
-              <h2 className="mt-2 font-display text-xl sm:text-2xl font-bold text-[var(--mecf-ink)]">
+      {/* Policy-backed infrastructure */}
+      <section className={`bg-white ${SECTION}`}>
+        <div className={CONTAINER}>
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+            <motion.div {...REVEAL} className="lg:col-span-7">
+              <p className={EYEBROW}>A policy-backed answer to expensive infrastructure</p>
+              <h2 className={H2}>
                 A 10&nbsp;m semi-anechoic chamber or high-tonnage shaker is too capital-intensive for individual manufacturers
               </h2>
-              <div className="mt-6 space-y-4 text-base text-[var(--mecf-muted)] leading-relaxed">
-                <p>
-                  MCCIA used the MeitY Electronics Manufacturing Cluster framework to create shared
-                  infrastructure that industry can access when it needs it.
+              <p className="mt-6 text-base leading-relaxed text-[#52525B]">
+                MCCIA used the MeitY Electronics Manufacturing Cluster framework to create shared
+                infrastructure that industry can access when it needs it.
+              </p>
+              <div className="mt-8 border-t border-[#E5E5E0] pt-6">
+                <h3 className="text-lg font-semibold text-[#0B162C]">Reconciliation of facility investment figures</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
+                  The initial sanctioned project cost under the MeitY EMC Scheme stood at{' '}
+                  <strong className="text-[#0B162C]">₹67.00&nbsp;Crore</strong> (comprising ₹50.00&nbsp;Cr MeitY Grant,
+                  ₹6.70&nbsp;Cr Maharashtra Government support, ₹10.30&nbsp;Cr Industry equity, and the 2,500&nbsp;sq.&nbsp;m.
+                  MCCIA land grant). With subsequent capital augmentations, specialised RF instrumentation,
+                  and toolchain additions, the current operational testing asset base is{' '}
+                  <strong className="text-[#8A4F16]">₹71.00&nbsp;Crore</strong>.
                 </p>
-                <div className="border border-[var(--mecf-blueprint-active)] bg-white p-6 mt-6">
-                  <h3 className="font-display text-lg font-bold text-[var(--mecf-ink)]">
-                    Reconciliation of facility investment figures
-                  </h3>
-                  <p className="mt-2 text-sm text-[var(--mecf-muted)] leading-relaxed">
-                    The initial sanctioned project cost under the MeitY EMC Scheme stood at{' '}
-                    <strong className="text-[var(--mecf-ink)]">₹67.00 Crore</strong> (comprising ₹50.00 Cr MeitY Grant,
-                    ₹6.70 Cr Maharashtra Government support, ₹10.30 Cr Industry equity, and the 2,500 sq. m.
-                    MCCIA land grant). With subsequent capital augmentations, specialised RF instrumentation,
-                    and toolchain additions, the current operational testing asset base is{' '}
-                    <strong className="font-mono text-base font-extrabold text-[#8A4F16]">₹71.00 Crore</strong>.
-                  </p>
-                </div>
-                <div className="border border-[var(--mecf-blueprint-border)] bg-white p-5 mt-4">
-                  <h4 className="font-display text-sm font-bold text-[var(--mecf-ink)]">
-                    Section 8 non-profit framework
-                  </h4>
-                  <p className="mt-1 text-xs text-[var(--mecf-muted)] leading-relaxed">
-                    MECF operates strictly on a cost-recovery, non-profit mandate where all operating surpluses
-                    are directly reinvested to add newer international standards, RF amplifiers, and environmental chambers.
-                  </p>
-                </div>
               </div>
-            </div>
+              <div className="mt-6 border-t border-[#E5E5E0] pt-6">
+                <h3 className="text-lg font-semibold text-[#0B162C]">Section&nbsp;8 non-profit framework</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
+                  MECF operates strictly on a cost-recovery, non-profit mandate where all operating surpluses
+                  are directly reinvested to add newer international standards, RF amplifiers, and environmental chambers.
+                </p>
+              </div>
+            </motion.div>
 
-            <div ref={policyImageRef} className="lg:col-span-5">
-              <div className="border border-[var(--mecf-blueprint-border)] bg-white p-2">
-                <HoverZoom className="aspect-[4/5] rounded-[2px]">
-                  <ResilientImage
-                    src={ASSETS.anechoicChamber}
-                    alt="MECF EMI/EMC Laboratory at MIDC Bhosari, Pune"
-                    className="h-full w-full object-cover object-[95%_50%]"
-                  />
-                </HoverZoom>
+            <motion.figure {...REVEAL} className="m-0 lg:col-span-5">
+              <div className="aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#E5E5E0] bg-[#FAFAF9]">
+                <ResilientImage
+                  src={ASSETS.anechoicChamber}
+                  alt="MECF EMI/EMC Laboratory at MIDC Bhosari, Pune"
+                  className="h-full w-full object-cover object-[95%_50%]"
+                />
               </div>
-              <div className="mt-4 border-l-2 border-[var(--mecf-blueprint-active)] pl-4 text-xs text-[var(--mecf-muted)]">
-                <p className="font-semibold text-[var(--mecf-ink)]">MECF EMI/EMC Laboratory at MIDC Bhosari, Pune</p>
-                <p className="mt-0.5">Operating the 10&nbsp;m SAC with TÜV Rheinland India.</p>
-              </div>
-            </div>
+              <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[#71717A]">
+                EMI/EMC Laboratory, MIDC Bhosari. 10&nbsp;m SAC operated with TÜV Rheinland India.
+              </figcaption>
+            </motion.figure>
           </div>
         </div>
       </section>
 
-      {/* Section 03: Funding overview — four-part financial summary */}
-      <section className="py-16 md:py-20 bg-[var(--mecf-blueprint-warm)] border-y border-[var(--mecf-blueprint-border)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div ref={statsRef} className="grid grid-cols-2 lg:grid-cols-4 gap-5">
-            <div data-reveal-item className="bg-white border border-[var(--mecf-blueprint-border)] p-6 transition-colors hover:border-[var(--mecf-blueprint-active)]">
-              <span className="font-mono text-xs text-[var(--mecf-muted)] block">MeitY grant-in-aid</span>
-              <span className="font-display text-3xl font-bold text-[var(--mecf-ink)] mt-2 block"><CountUp prefix="₹" value={50} decimals={2} suffix=" Cr" /></span>
-              <p className="text-xs text-[var(--mecf-muted)] mt-1">Direct central grant (74.6%)</p>
-            </div>
-
-            <div data-reveal-item className="bg-white border border-[var(--mecf-blueprint-border)] p-6 transition-colors hover:border-[var(--mecf-blueprint-active)]">
-              <span className="font-mono text-xs text-[var(--mecf-muted)] block">Maharashtra state government</span>
-              <span className="font-display text-3xl font-bold text-[var(--mecf-ink)] mt-2 block"><CountUp prefix="₹" value={6.7} decimals={2} suffix=" Cr" /></span>
-              <p className="text-xs text-[var(--mecf-muted)] mt-1">State electronics policy (10.0%)</p>
-            </div>
-
-            <div data-reveal-item className="bg-white border border-[var(--mecf-blueprint-border)] p-6 transition-colors hover:border-[var(--mecf-blueprint-active)]">
-              <span className="font-mono text-xs text-[var(--mecf-muted)] block">Industry &amp; MCCIA</span>
-              <span className="font-display text-3xl font-bold text-[var(--mecf-ink)] mt-2 block"><CountUp prefix="₹" value={10.3} decimals={2} suffix=" Cr" /></span>
-              <p className="text-xs text-[var(--mecf-muted)] mt-1">15.4% contribution</p>
-            </div>
-
-            <div
-              data-reveal-item
-              className="border p-6"
-              style={{ borderColor: 'var(--mecf-amber)', backgroundColor: '#FFFBEB' }}
-            >
-              <span className="font-mono text-xs text-[var(--mecf-muted)] block">Operational asset base</span>
-              <span className="font-display text-3xl font-bold mt-2 block" style={{ color: '#8A4F16' }}><CountUp prefix="₹" value={71} decimals={2} suffix=" Cr" /></span>
-              <p className="text-xs text-[var(--mecf-muted)] mt-1">World-class testing CFC</p>
-            </div>
-          </div>
+      {/* Funding KPIs */}
+      <section className={`border-y border-[#E5E5E0] bg-[#FAFAF9] ${SECTION}`}>
+        <div className={CONTAINER}>
+          <dl className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4 lg:gap-x-0 lg:divide-x lg:divide-[#E5E5E0]">
+            {FUNDING_KPIS.map((kpi, idx) => (
+              <div key={kpi.label} className={idx === 0 ? 'lg:pr-8' : 'lg:px-8'}>
+                <dt className={EYEBROW}>{kpi.label}</dt>
+                <dd className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-[#0B162C] tabular-nums md:text-4xl">
+                  <CountUp prefix="₹" value={kpi.value} decimals={2} suffix=" Cr" />
+                </dd>
+                <dd className="mt-2 text-sm text-[#52525B]">{kpi.note}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* Section 04: Financial architecture — ₹67.00 Cr project cost breakdown */}
-      <section className="py-16 md:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="max-w-3xl mb-10">
-            <span className="text-xs text-[var(--mecf-muted)]">Financial architecture</span>
-            <h2 className="mt-2 font-display text-3xl font-bold text-[var(--mecf-ink)]">
-              ₹67.00 Crore project cost breakdown
-            </h2>
-            <p className="mt-2 text-sm text-[var(--mecf-muted)]">
+      {/* Financial architecture */}
+      <section className={`bg-white ${SECTION}`}>
+        <div className={CONTAINER}>
+          <motion.div {...REVEAL} className="max-w-3xl">
+            <p className={EYEBROW}>Financial architecture</p>
+            <h2 className={H2}>₹67.00&nbsp;Crore project cost breakdown</h2>
+            <p className="mt-4 text-base leading-relaxed text-[#52525B]">
               Public-Private Partnership (PPP) model backed by Central Government, State Government,
               MCCIA, and user-industry contributions.
             </p>
-          </div>
+          </motion.div>
 
-          <div ref={tableRef} className="overflow-x-auto border border-[var(--mecf-blueprint-border)] bg-white">
-            <table className="w-full text-left border-collapse text-sm min-w-[720px]">
+          <motion.div {...REVEAL} className="mt-12 overflow-x-auto">
+            <table className="w-full min-w-[720px] border-collapse text-left text-sm">
               <thead>
-                <tr className="bg-[var(--lab-muted-surface)] font-mono text-[11px] text-[var(--lab-body)]">
-                  <th className="py-4 px-6 font-medium">Funding / resource source</th>
-                  <th className="py-4 px-6 font-medium">Contribution amount</th>
-                  <th className="py-4 px-6 font-medium">Share (%)</th>
-                  <th className="py-4 px-6 font-medium">Purpose / allocation details</th>
+                <tr className="border-b border-[#E5E5E0] font-mono text-xs uppercase tracking-[0.14em] text-[#52525B]">
+                  <th className="px-4 py-3 pl-0 font-medium">Funding / resource source</th>
+                  <th className="px-4 py-3 font-medium">Contribution amount</th>
+                  <th className="px-4 py-3 font-medium">Share (%)</th>
+                  <th className="px-4 py-3 font-medium">Purpose / allocation details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--mecf-blueprint-line)]">
-                {PROJECT_FUNDING_BREAKDOWN.map((row, idx) => {
-                  const isInKind = row.share === 'In-Kind';
-                  return (
-                    <tr
-                      key={row.source}
-                      className={`transition-colors hover:bg-[var(--mecf-blueprint-hover)] ${idx % 2 === 1 ? 'bg-[var(--mecf-blueprint-bg)]' : 'bg-white'}`}
-                    >
-                      <td className="py-4 px-6 font-display font-bold text-[var(--mecf-ink)]">
-                        {row.source}
-                      </td>
-                      <td className="py-4 px-6 font-mono font-bold text-[var(--mecf-blueprint-active)]">
-                        {row.amount}
-                      </td>
-                      <td className="py-4 px-6 font-mono text-xs">
-                        {isInKind ? (
-                          <span
-                            className="inline-block border px-2 py-0.5 font-semibold"
-                            style={{ borderColor: 'var(--mecf-amber)', color: '#8A4F16', backgroundColor: '#FFFBEB' }}
-                          >
-                            In-kind
-                          </span>
-                        ) : (
-                          <span className="text-[var(--mecf-ink)]">{row.share}</span>
-                        )}
-                      </td>
-                      <td className="py-4 px-6 text-sm text-[var(--mecf-muted)]">
-                        {row.allocation}
-                      </td>
-                    </tr>
-                  );
-                })}
+              <tbody className="divide-y divide-[#E5E5E0]">
+                {PROJECT_FUNDING_BREAKDOWN.map((row) => (
+                  <tr key={row.source}>
+                    <td className="px-4 py-4 pl-0 font-semibold text-[#0B162C]">{row.source}</td>
+                    <td className="px-4 py-4 font-mono font-semibold text-[#0B162C] tabular-nums">{row.amount}</td>
+                    <td className="px-4 py-4 font-mono text-xs tabular-nums">
+                      {row.share === 'In-Kind' ? (
+                        <span className="font-semibold text-[#8A4F16]">In-kind</span>
+                      ) : (
+                        <span className="text-[#0B162C]">{row.share}</span>
+                      )}
+                    </td>
+                    <td className="px-4 py-4 text-[#52525B]">{row.allocation}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
-          </div>
-
+          </motion.div>
         </div>
       </section>
 
-      {/* Section 05: Historical milestones — horizontal timeline, vertical on mobile */}
-      <section className="py-16 md:py-20 bg-[var(--mecf-blueprint-warm)] border-y border-[var(--mecf-blueprint-border)] overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="text-xs text-[var(--mecf-muted)]">Historical milestones</span>
-            <h2 className="mt-2 font-display text-3xl font-bold text-[var(--mecf-ink)]">
-              Journey from cluster inception to operational excellence
-            </h2>
-          </div>
+      {/* Historical milestones */}
+      <section className={`overflow-hidden border-y border-[#E5E5E0] bg-[#FAFAF9] ${SECTION}`}>
+        <div className={CONTAINER}>
+          <motion.div {...REVEAL} className="mx-auto mb-14 max-w-3xl text-center">
+            <p className={EYEBROW}>Historical milestones</p>
+            <h2 className={H2}>Journey from cluster inception to operational excellence</h2>
+          </motion.div>
 
-          <div ref={milestonesRef} className="relative">
-            {/* Horizontal connecting line, desktop only */}
-            <div className="absolute left-0 right-0 top-[23px] hidden h-px bg-[var(--mecf-blueprint-border)] lg:block" aria-hidden="true">
-              <div className="journey-line-fill h-full bg-[var(--mecf-blueprint-active)]" />
-            </div>
-            {/* Vertical connecting line, mobile/tablet only */}
-            <div className="absolute left-[22px] top-0 bottom-0 w-px bg-[var(--mecf-blueprint-border)] lg:hidden" aria-hidden="true">
-              <motion.div
-                className="h-full w-full origin-top bg-[var(--mecf-blueprint-active)]"
-                style={{ scaleY: scrollYProgress }}
-              />
+          <div className="relative">
+            {/* Horizontal connector (desktop): starts at circle 01 centre, ends at circle 04 centre */}
+            <div className="absolute left-[23px] right-[calc(25%-41px)] top-[23px] hidden h-px lg:block" aria-hidden="true">
+              <div className="absolute inset-0 bg-[#E5E5E0]" />
+              <motion.div {...DRAW_X} className="absolute inset-0 origin-left bg-[#0B162C]" />
             </div>
 
-            <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-4 lg:gap-6">
-              {ORIGIN_MILESTONES.map((m) => {
+            <ol className="relative m-0 grid list-none grid-cols-1 gap-10 p-0 lg:grid-cols-4 lg:gap-6">
+              {ORIGIN_MILESTONES.map((m, idx) => {
                 const Icon = MILESTONE_ICONS[m.stage] ?? Landmark;
                 const isOperational = m.stage === 'Active Testing Hub';
+                const isLast = idx === ORIGIN_MILESTONES.length - 1;
                 return (
-                  <div key={m.year} className="relative flex gap-4 lg:flex-col lg:gap-0">
+                  <li key={m.year} className="relative flex gap-4 lg:flex-col lg:gap-0">
+                    {/* Vertical connector (mobile/tablet) */}
+                    {!isLast && (
+                      <motion.span
+                        {...DRAW_Y}
+                        aria-hidden="true"
+                        className="absolute -bottom-10 left-[22px] top-[46px] w-px origin-top bg-[#0B162C] lg:hidden"
+                      />
+                    )}
                     <span
-                      className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full border-2 bg-white"
-                      style={
-                        isOperational
-                          ? { borderColor: 'var(--mecf-amber)', color: '#8A4F16' }
-                          : { borderColor: 'var(--mecf-blueprint-active)', color: 'var(--mecf-blueprint-active)' }
-                      }
+                      className={`relative z-10 flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full border-2 bg-white ${
+                        isOperational ? 'border-[#D88A45] text-[#8A4F16]' : 'border-[#0B162C] text-[#0B162C]'
+                      }`}
                     >
-                      <Icon className="h-5 w-5" />
+                      <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
-                    <div
-                      className={`lg:mt-5 flex-1 ${isOperational ? 'border p-4 lg:border-[var(--mecf-amber)]' : ''}`}
-                      style={isOperational ? { backgroundColor: '#FFFBEB', borderColor: 'var(--mecf-amber)' } : undefined}
-                    >
-                      <span
-                        className="font-mono text-xs font-bold"
-                        style={{ color: isOperational ? '#B45309' : 'var(--mecf-blueprint-active)' }}
-                      >
+                    <div className="flex-1 lg:mt-5">
+                      <span className={`font-mono text-xs font-semibold ${isOperational ? 'text-[#8A4F16]' : 'text-[#52525B]'}`}>
                         {m.year}
                       </span>
-                      <h3 className="mt-1 font-display text-base font-bold text-[var(--mecf-ink)]">{m.title}</h3>
-                      <p className="mt-2 text-xs text-[var(--mecf-muted)] leading-relaxed">{m.details}</p>
+                      <h3 className="mt-1 text-base font-semibold text-[#0B162C]">{m.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[#52525B]">{m.details}</p>
                     </div>
-                  </div>
+                  </li>
                 );
               })}
-            </div>
+            </ol>
           </div>
         </div>
       </section>
 
-      {/* Section 06: Closing CTA — dark navy panel */}
-      <section className="relative overflow-hidden border-t border-[var(--lab-border)] bg-[var(--lab-muted-surface)] py-16 md:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div ref={ctaRef} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      {/* Closing CTA */}
+      <section className={`bg-white ${SECTION}`}>
+        <div className={CONTAINER}>
+          <motion.div {...REVEAL} className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-7">
-              <span className="font-mono text-xs text-[var(--lab-body)]">Experience world-class testing</span>
-              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[var(--lab-ink)]">
-                Book a slot or request a tailored rate quotation
-              </h2>
-              <p className="mt-2 max-w-xl text-sm text-[var(--lab-body)] leading-relaxed">
+              <p className={EYEBROW}>Experience world-class testing</p>
+              <h2 className={H2}>Book a slot or request a tailored rate quotation</h2>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#52525B]">
                 Our Pune facility team can configure multi-chamber test sequences to match your
                 compliance timeline.
               </p>
-              <div className="mt-6">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('contact')}
-                  className="whitespace-nowrap rounded-lg border border-[var(--mecf-amber)] bg-[var(--mecf-amber)] px-6 py-3.5 text-sm font-semibold text-[var(--mecf-ink)] hover:brightness-110 transition-[filter] cursor-pointer"
-                >
-                  Enquire us
+              <div className="mt-8">
+                <button type="button" onClick={() => onNavigate('contact')} className={BTN_PRIMARY}>
+                  <span>Enquire Us</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
-
-            <div className="lg:col-span-5">
-              <div className="lab-card relative aspect-[16/10] w-full overflow-hidden rounded-xl p-2">
+            <figure className="m-0 lg:col-span-5">
+              <div className="aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#E5E5E0] bg-[#FAFAF9]">
                 <ResilientImage
                   src={ASSETS.vibrationShaker}
                   alt="The 3.5-Ton shaker in MECF’s Shock and Vibration Lab"
-                  className="h-full w-full rounded-lg object-cover"
+                  className="h-full w-full object-cover"
                 />
-                
               </div>
-            </div>
-          </div>
+              <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[#71717A]">
+                3.5-Ton shaker, Shock and Vibration Lab
+              </figcaption>
+            </figure>
+          </motion.div>
         </div>
       </section>
     </div>

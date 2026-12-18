@@ -1,5 +1,4 @@
-import { useEffect, useRef } from 'react';
-import { ShieldCheck } from 'lucide-react';
+﻿import { useEffect, useRef } from 'react';
 import { COMPLIANCE_STANDARDS } from '../data/konkData';
 import { revealOnScroll } from '../engine/reveal';
 
@@ -9,60 +8,35 @@ interface ComplianceTeaserSectionProps {
 
 const PREVIEW_COUNT = 5;
 
-/**
- * Editorial preview of the Compliance Standards page: a structured list of the actual
- * standards MECF tests against, not a generic icon-card grid.
- */
+/** Preview of the Compliance Standards page: the actual standards MECF tests against, as hairline rows. */
 export function ComplianceTeaserSection({ onNavigate }: ComplianceTeaserSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const standards = COMPLIANCE_STANDARDS.slice(0, PREVIEW_COUNT);
 
   useEffect(() => {
     if (!sectionRef.current) return;
-    return revealOnScroll(sectionRef.current, '[data-reveal]', { y: 20, stagger: 0.06 });
+    return revealOnScroll(sectionRef.current, '[data-reveal]', { y: 16, stagger: 0.05 });
   }, []);
 
   return (
-    <section ref={sectionRef} aria-label="Built around recognised standards" className="bg-white py-20 md:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div data-reveal className="flex flex-col gap-4 border-b border-[#CBD5E1] pb-8 sm:flex-row sm:items-end sm:justify-between">
+    <section ref={sectionRef} aria-label="Built around recognised standards" className="border-t border-[#E5E5E0] bg-white py-20 lg:py-28">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <div data-reveal className="flex flex-col gap-4 pb-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#477B60]">
-              Compliance &amp; Standards
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#0B162C] sm:text-4xl">
-              Built around recognised standards.
-            </h2>
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#52525B]">Compliance &amp; standards</p>
+            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.025em] text-[#0B162C] sm:text-4xl">Built around recognised standards.</h2>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('compliance')}
-            className="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#0B162C] cursor-pointer"
-          >
-            <span className="border-b border-transparent pb-0.5 transition-colors group-hover:border-[#0B162C]">
-              Explore compliance
-            </span>
-            <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
-              &rarr;
-            </span>
+          <button type="button" onClick={() => onNavigate('compliance')} className="group inline-flex shrink-0 cursor-pointer items-center gap-2 text-sm font-semibold text-[#8A4F16] underline decoration-[#E5E5E0] underline-offset-[6px] transition-colors hover:text-[#0B162C] hover:decoration-[#D88A45]">
+            Explore compliance <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">&rarr;</span>
           </button>
         </div>
 
-        <div className="divide-y divide-[#CBD5E1]">
+        <div className="divide-y divide-[#E5E5E0] border-y border-[#E5E5E0]">
           {standards.map((std) => (
-            <div
-              key={std.code}
-              data-reveal
-              className="group grid grid-cols-1 gap-3 py-6 sm:grid-cols-12 sm:items-center sm:gap-6"
-            >
-              <div className="flex items-center gap-3 sm:col-span-4">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-[#477B60]" />
-                <span className="font-mono text-sm font-semibold text-[#0B162C]">{std.code}</span>
-              </div>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-[#8A4F16] sm:col-span-3">
-                {std.category}
-              </span>
-              <span className="text-sm text-[#475569] sm:col-span-5">{std.scope}</span>
+            <div key={std.code} data-reveal className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+              <span className="font-mono text-sm font-semibold text-[#0B162C] sm:col-span-4">{std.code}</span>
+              <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#52525B] sm:col-span-3">{std.category}</span>
+              <span className="text-sm leading-relaxed text-[#52525B] sm:col-span-5">{std.scope}</span>
             </div>
           ))}
         </div>

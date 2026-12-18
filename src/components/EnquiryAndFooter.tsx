@@ -1,5 +1,5 @@
-﻿import type { MouseEvent } from 'react';
-import { PageId } from './Navbar';
+import type { MouseEvent } from 'react';
+import { NAV_PAGES, PageId } from './Navbar';
 import { MecfMonogram } from './MecfMonogram';
 
 interface FooterProps {
@@ -11,24 +11,18 @@ interface FooterLink {
   page: PageId;
 }
 
+const FOOTER_LABELS: Record<string, string> = { compliance: 'Standards', 'operating-partners': 'Partners' };
+
+// Same order as the header: Home, then NAV_PAGES, then Contact.
+const FOOTER_LINKS: ReadonlyArray<FooterLink> = [
+  { label: 'Home', page: 'home' },
+  ...NAV_PAGES.map(({ id, label }) => ({ label: FOOTER_LABELS[id] ?? label, page: id })),
+  { label: 'Contact', page: 'contact' },
+];
+
 const FOOTER_COLUMNS: ReadonlyArray<{ heading: string; links: ReadonlyArray<FooterLink> }> = [
-  {
-    heading: 'Explore',
-    links: [
-      { label: 'Home', page: 'home' },
-      { label: 'Services', page: 'services' },
-      { label: 'Compliance Standards', page: 'compliance' },
-      { label: 'About Us', page: 'about' },
-      { label: 'Origin', page: 'origin' },
-    ],
-  },
-  {
-    heading: 'Resources',
-    links: [
-      { label: 'Operating Partners', page: 'operating-partners' },
-      { label: 'Contact & Booking', page: 'contact' },
-    ],
-  },
+  { heading: 'Explore', links: FOOTER_LINKS.slice(0, 4) },
+  { heading: 'Company', links: FOOTER_LINKS.slice(4) },
 ];
 
 export function Footer({ onNavigate }: FooterProps) {
@@ -60,11 +54,9 @@ export function Footer({ onNavigate }: FooterProps) {
             <p className="mt-2 text-xs text-white/65">
               Monday – Friday, 09:00 AM – 05:00 PM IST
             </p>
-            <div className="mt-3">
-              <span className="inline-block rounded-md px-2.5 py-1 text-[11px] font-medium text-[var(--mecf-amber)] bg-white/5 border border-white/15">
-                Section 8 Non-Profit SPV · MeitY EMC Scheme
-              </span>
-            </div>
+            <p className="mt-3 text-[11px] font-medium text-white/65">
+              Section&nbsp;8 Non-Profit SPV · MeitY EMC Scheme
+            </p>
           </div>
 
           {/* Column 2: Navigation Pages */}
