@@ -156,7 +156,7 @@ export const JOURNEY: readonly JourneyStage[] = [
     description:
       'Simulation and design tools resolve electromagnetic, thermal and signal-integrity risk before copper is etched.',
     capabilities: [
-      'Ansys Electronic Enterprises suite',
+      'Ansys Electronics Enterprise suite',
       'PCB, FPGA & EDA design tools',
       'Signal integrity verification',
     ],

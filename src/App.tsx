@@ -3,13 +3,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect, useRef, Suspense, lazy } from 'react';
+import { useState, useEffect, Suspense, lazy } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Navbar, PageId } from './components/Navbar';
 import { Footer } from './components/EnquiryAndFooter';
 import { ScrollWaveformIndicator } from './components/ScrollWaveformIndicator';
 import { PageErrorBoundary } from './components/PageErrorBoundary';
 import { HomePage } from './pages/HomePage';
-import { playLeave, playEnter } from './engine/transition';
+import { FADE } from './motion/tokens';
 import { resetScroll, refreshScroll } from './engine/scroll';
 
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
@@ -40,7 +41,6 @@ const PAGE_TITLES: Record<PageId, string> = {
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageId>('home');
   const [enquiryNote, setEnquiryNote] = useState('');
-  const isTransitioning = useRef(false);
 
   useEffect(() => {
     document.title = PAGE_TITLES[currentPage];
@@ -53,7 +53,8 @@ export default function App() {
         setCurrentPage('emc-emi-environment');
         return;
       }
-      const hash = window.location.hash.replace('#', '') as PageId;
+      // A hash may carry a query, e.g. #compliance?lab=design. Only the page part routes.
+      const hash = window.location.hash.replace('#', '').split('?')[0] as PageId;
       const validPages: PageId[] = [
         'home',
         'about',
@@ -85,19 +86,22 @@ export default function App() {
       'contact',
       'emc-emi-environment',
     ];
-    if (!validPages.includes(pageId as PageId) || pageId === currentPage || isTransitioning.current) {
+    const [basePage] = pageId.split('?');
+    if (!validPages.includes(basePage as PageId)) {
       return;
     }
-    isTransitioning.current = true;
-    void (async () => {
-      await playLeave();
-      setCurrentPage(pageId as PageId);
-      window.location.hash = pageId;
-      resetScroll();
-      requestAnimationFrame(refreshScroll);
-      await playEnter();
-      isTransitioning.current = false;
-    })();
+    if (basePage === currentPage) {
+      if (window.location.hash !== `#${pageId}`) window.location.hash = pageId;
+      return;
+    }
+    setCurrentPage(basePage as PageId);
+    window.location.hash = pageId;
+  };
+
+  // The outgoing page has finished fading: start the incoming one at the top.
+  const handleExitComplete = () => {
+    resetScroll();
+    requestAnimationFrame(refreshScroll);
   };
 
   const handleEnquireWithNote = (note: string) => {
@@ -110,39 +114,46 @@ export default function App() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <div id="curtain" aria-hidden="true" className="curtain">
-        <div className="curtain__panel" />
-      </div>
-
       <Navbar currentPage={currentPage} onNavigate={navigateTo} />
 
       <main id="main" tabIndex={-1} className="flex-grow">
-        <PageErrorBoundary resetKey={currentPage}>
-        <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
-          {currentPage === 'home' && (
-            <HomePage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
-          )}
-          {currentPage === 'about' && (
-            <AboutPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
-          )}
-          {currentPage === 'origin' && <OriginPage onNavigate={navigateTo} />}
-          {currentPage === 'services' && (
-            <ServicesPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
-          )}
-          {currentPage === 'operating-partners' && (
-            <OperatingPartnersPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
-          )}
-          {currentPage === 'compliance' && (
-            <CompliancePage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
-          )}
-          {currentPage === 'contact' && (
-            <ContactPage onNavigate={navigateTo} preselectedNote={enquiryNote} />
-          )}
-          {currentPage === 'emc-emi-environment' && (
-            <EmcEmiDatasheetPage onEnquire={handleEnquireWithNote} />
-          )}
-        </Suspense>
-        </PageErrorBoundary>
+        <AnimatePresence mode="wait" onExitComplete={handleExitComplete}>
+          <motion.div
+            key={currentPage}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={FADE}
+          >
+            <PageErrorBoundary resetKey={currentPage}>
+            <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
+              {currentPage === 'home' && (
+                <HomePage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
+              )}
+              {currentPage === 'about' && (
+                <AboutPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
+              )}
+              {currentPage === 'origin' && <OriginPage onNavigate={navigateTo} />}
+              {currentPage === 'services' && (
+                <ServicesPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
+              )}
+              {currentPage === 'operating-partners' && (
+                <OperatingPartnersPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
+              )}
+              {currentPage === 'compliance' && (
+                <CompliancePage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
+              )}
+              {currentPage === 'contact' && (
+                <ContactPage onNavigate={navigateTo} preselectedNote={enquiryNote} />
+              )}
+              {currentPage === 'emc-emi-environment' && (
+                <EmcEmiDatasheetPage onEnquire={handleEnquireWithNote} />
+              )}
+            </Suspense>
+            </PageErrorBoundary>
+
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       <Footer onNavigate={navigateTo} />
@@ -160,7 +171,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => navigateTo('contact')}
-          className="min-h-[44px] ml-2 rounded-md bg-[var(--mecf-ink)] text-sm font-semibold text-white"
+          className="min-h-[44px] ml-2 rounded-md bg-[var(--mecf-amber)] text-sm font-semibold text-[var(--mecf-ink)]"
         >
           Quick quote
         </button>

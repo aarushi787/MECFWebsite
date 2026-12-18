@@ -36,18 +36,18 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
   return (
     <div className="pb-16">
       {/* Section 01: Institutional hero — deep navy, split editorial layout */}
-      <section className="relative overflow-hidden bg-[var(--mecf-ink)] py-16 md:py-20">
+      <section className="lab-canvas relative overflow-hidden py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             <div ref={heroTextRef} className="lg:col-span-5 space-y-6">
-              <span className="font-mono text-xs text-[var(--mecf-amber)]">About MECF</span>
+              <span className="font-mono text-xs text-[var(--lab-amber-text)]">About MECF</span>
               <h1
-                className="font-display font-bold tracking-tight text-white text-balance"
+                className="font-display font-bold tracking-tight text-[var(--lab-ink)] text-balance"
                 style={{ fontSize: 'clamp(2rem, 4.2vw, 3.25rem)', lineHeight: 1.08 }}
               >
                 Building India&rsquo;s electronics testing infrastructure.
               </h1>
-              <p className="max-w-lg text-sm md:text-base text-white/70 leading-relaxed">
+              <p className="max-w-lg text-sm md:text-base text-[var(--lab-body)] leading-relaxed">
                 MECF was created by MCCIA as a Section 8 Organisation to make high-end electronics
                 testing accessible without each company building its own lab. The facility supports
                 startups, MSMEs, defence innovators and multinationals with pay-per-use access to
@@ -57,14 +57,14 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('origin')}
-                  className="rounded-lg border border-[var(--mecf-cyan)] bg-[var(--mecf-cyan)] px-6 py-3.5 text-sm font-semibold text-white hover:brightness-110 transition-[filter] cursor-pointer"
+                  className="rounded-lg border border-[var(--mecf-amber)] bg-[var(--mecf-amber)] px-6 py-3.5 text-sm font-semibold text-[var(--mecf-ink)] hover:brightness-110 transition-[filter] cursor-pointer"
                 >
                   Explore Our Story
                 </button>
                 <button
                   type="button"
                   onClick={scrollToFacts}
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-6 py-3.5 text-sm font-semibold text-white hover:border-white/50 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-6 py-3.5 text-sm font-semibold text-[var(--lab-ink)] hover:bg-[var(--lab-muted-surface)] transition-colors cursor-pointer"
                 >
                   Know More
                 </button>
@@ -77,17 +77,11 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
                   <ResilientImage
                     src={ASSETS.facilityExterior}
                     alt="MECF Common Facility Centre at MIDC Bhosari, Pune"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full rounded-lg object-cover"
                     fetchPriority="high"
                   />
-                  {/* Subtle angled transition from the navy hero text column into the photograph */}
-                  <div
-                    className="pointer-events-none absolute inset-y-0 left-0 hidden w-28 bg-gradient-to-r from-[var(--mecf-ink)] to-transparent lg:block"
-                    aria-hidden="true"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" aria-hidden="true" />
                 </div>
-                <p className="mt-2 font-mono text-[11px] text-white/50 italic">
+                <p className="mt-2 font-mono text-[11px] text-[var(--lab-ink)]/50 italic">
                   MECF Common Facility Centre &mdash; Plot J/P-8, MIDC Bhosari, Telco Road, Pune
                 </p>
               </div>
@@ -352,15 +346,15 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
       </section>
 
       {/* Section 07: Closing facility visit CTA */}
-      <section className="relative overflow-hidden py-16 md:py-20 bg-[var(--mecf-ink)]">
+      <section className="relative overflow-hidden border-t border-[var(--lab-border)] bg-[var(--lab-muted-surface)] py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div ref={ctaRef} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
-              <span className="font-mono text-xs text-white/60">Book a facility visit</span>
-              <h2 className="mt-2 font-display text-2xl md:text-3xl font-bold text-white">
+              <span className="font-mono text-xs text-[var(--lab-body)]">Book a facility visit</span>
+              <h2 className="mt-2 font-display text-2xl md:text-3xl font-bold text-[var(--lab-ink)]">
                 Ready to test at MECF Pune?
               </h2>
-              <p className="mt-2 max-w-xl text-sm text-white/70 leading-relaxed">
+              <p className="mt-2 max-w-xl text-sm text-[var(--lab-body)] leading-relaxed">
                 Connect with our team to explore our engineering infrastructure, testing facilities
                 and technical support.
               </p>
@@ -368,14 +362,14 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
                 <button
                   type="button"
                   onClick={() => onEnquireWithNote('About MECF — general facility enquiry')}
-                  className="rounded-lg border border-[var(--mecf-cyan)] bg-[var(--mecf-cyan)] px-6 py-3.5 text-sm font-semibold text-white hover:brightness-110 transition-[filter] cursor-pointer"
+                  className="rounded-lg border border-[var(--mecf-amber)] bg-[var(--mecf-amber)] px-6 py-3.5 text-sm font-semibold text-[var(--mecf-ink)] hover:brightness-110 transition-[filter] cursor-pointer"
                 >
                   Enquire Us
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('services')}
-                  className="rounded-lg border border-white/30 bg-transparent px-6 py-3.5 text-sm font-semibold text-white hover:border-white transition-colors cursor-pointer"
+                  className="rounded-lg border border-[#CBD5E1] bg-white px-6 py-3.5 text-sm font-semibold text-[var(--lab-ink)] hover:bg-[var(--lab-muted-surface)] transition-colors cursor-pointer"
                 >
                   View Testing Verticals
                 </button>
@@ -383,13 +377,13 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative aspect-[16/10] w-full overflow-hidden opacity-90">
+              <div className="lab-card relative aspect-[16/10] w-full overflow-hidden rounded-xl p-2">
                 <ResilientImage
                   src={ASSETS.anechoicChamber}
                   alt="Inside the MECF 10m Semi-Anechoic EMI/EMC Chamber"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full rounded-lg object-cover"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[var(--mecf-ink)] via-transparent to-transparent" aria-hidden="true" />
+                
               </div>
             </div>
           </div>

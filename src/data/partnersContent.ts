@@ -94,7 +94,7 @@ export const PARTNERS: readonly ConsortiumPartner[] = [
       '3D electromagnetic field & RF simulation',
       'PCB signal & power integrity modelling',
       'Multiphysics thermal analysis & CFD',
-      'Ansys Electronic Enterprises suite',
+      'Ansys Electronics Enterprise suite',
     ],
     stages: ['01'],
   },
@@ -127,9 +127,9 @@ export const PARTNERS: readonly ConsortiumPartner[] = [
     role: 'Government Sponsor & National Cluster Scheme Authority',
     logo: ASSETS.institutionalMeity,
     logoScale: 1,
-    photo: ASSETS.facilityEntrance,
-    photoPosition: '92% 55%',
-    photoCaption: 'MECF entrance signage',
+    photo: ASSETS.facilityExterior,
+    photoPosition: '12% 35%',
+    photoCaption: 'MECF building, MIDC Bhosari, Pune',
     photoNeedsReplacement: false,
     description:
       'MECF is a designated Common Facility Centre supported under the Electronics Manufacturing Cluster (EMC) Scheme by the Ministry of Electronics & IT, along with the Directorate of Industries, Government of Maharashtra.',
@@ -162,7 +162,7 @@ export const JOURNEY_STAGES: readonly JourneyStage[] = [
     description:
       'Simulation and design tools resolve electromagnetic, thermal and signal-integrity risk before copper is etched.',
     capabilities: [
-      'Ansys Electronic Enterprises suite',
+      'Ansys Electronics Enterprise suite',
       'PCB, FPGA & EDA design tools',
       'Signal integrity verification',
     ],

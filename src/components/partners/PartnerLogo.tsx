@@ -14,7 +14,7 @@ interface PartnerLogoProps {
 export function PartnerLogo({ partner, className = 'h-16 w-24' }: PartnerLogoProps) {
   return (
     <span
-      className={`flex flex-none items-center justify-center overflow-hidden border border-[var(--mecf-blueprint-border)] bg-white ${className}`}
+      className={`flex flex-none items-center justify-center overflow-hidden rounded-md border border-[var(--lab-border)] bg-white ${className}`}
     >
       <span
         className="flex h-full w-full items-center justify-center"

@@ -29,8 +29,8 @@ export function InstitutionalIntroSection({ onNavigate }: InstitutionalIntroSect
         <div data-reveal className="order-2 lg:order-1">
           <figure className="overflow-hidden rounded-2xl">
             <ResilientImage
-              src={ASSETS.emiEmcLab}
-              alt="EMI/EMC testing laboratory floor at the MECF Common Facility Centre, Pune"
+              src={ASSETS.facilityExterior}
+              alt="The MECF Common Facility Centre building at MIDC Bhosari, Pune"
               className="aspect-[4/3] w-full object-cover"
               fallbackTitle="MECF EMI/EMC Laboratory"
             />

@@ -1,6 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { BOARD_JOURNEY } from '../data/konkData';
 import { prefersReducedMotion } from '../engine/env';
+import { DURATION, EASE, LAYOUT } from '../motion/tokens';
+
+const TRACE_PATHS = [
+  'M 95 85 L 145 85 L 160 100',
+  'M 95 105 L 138 105 L 152 115',
+  'M 208 105 L 255 105 L 270 90',
+  'M 208 125 L 250 125 L 265 145',
+  'M 180 142 L 180 172 L 225 172',
+] as const;
+const TRACE_STAGGER_S = 0.06;
+/** Fraction of the viewport height where the active stage is read. */
+const READING_LINE = 0.5;
 
 interface JourneyOfBoardSectionProps {
   onBookStage?: (stageTitle: string) => void;
@@ -12,27 +25,43 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
   const currentStage = BOARD_JOURNEY[activeIndex] ?? BOARD_JOURNEY[0];
   const animate = !prefersReducedMotion();
 
+  // One source of truth for the readout, the scrubber and the active card border: the card whose
+  // centre is nearest the reading line, re-evaluated on every frame the page scrolls.
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const idx = Number(entry.target.getAttribute('data-stage-index'));
-            if (!Number.isNaN(idx)) setActiveIndex(idx);
-          }
+    let frame = 0;
+    const pick = () => {
+      frame = 0;
+      const readingLine = window.innerHeight * READING_LINE;
+      let best = 0;
+      let bestDistance = Infinity;
+      cardRefs.current.forEach((el, idx) => {
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const distance = Math.abs(rect.top + rect.height / 2 - readingLine);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          best = idx;
         }
-      },
-      { rootMargin: '-38% 0px -45% 0px', threshold: 0.1 },
-    );
-
-    cardRefs.current.forEach((el) => el && observer.observe(el));
-    return () => observer.disconnect();
+      });
+      setActiveIndex(best);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(pick);
+    };
+    pick();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
     <section
-      aria-label="Journey of a Board — five stages under one roof"
-      className="relative w-full bg-[var(--mecf-chamber)] py-20 text-[var(--mecf-chamber-text)] md:py-24"
+      aria-label="Journey of a Board — four services and a certified pass under one roof"
+      className="lab-canvas relative w-full py-20 text-[var(--mecf-chamber-text)] md:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <div className="max-w-3xl">
@@ -42,14 +71,14 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
           <p className="mt-4 text-sm leading-relaxed text-[var(--mecf-chamber-muted)] sm:text-base">
             Scroll through how a single PCB moves across MECF&rsquo;s operating partners &mdash;
             revealing and resolving invisible electromagnetic, thermal, and mechanical risks at
-            every floor.
+            every floor: four services, then the certified pass.
           </p>
         </div>
 
         <div className="mt-14 grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
           {/* Sticky PCB visualizer — pure CSS sticky, so mobile just falls back to normal flow */}
           <div className="lg:col-span-5 lg:sticky lg:top-24">
-            <div className="overflow-hidden rounded-2xl border border-[var(--mecf-chamber-line)] bg-[var(--mecf-chamber-raised)] p-6 shadow-2xl">
+            <div className="overflow-hidden rounded-2xl border border-[var(--mecf-chamber-line)] bg-white p-6 shadow-[var(--lab-shadow)]">
               <div className="flex items-center justify-between border-b border-[var(--mecf-chamber-line)] pb-4">
                 <div className="flex items-center gap-2">
                   <span
@@ -57,7 +86,7 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                     style={{ backgroundColor: currentStage.accentColor }}
                   />
                   <span className="font-mono text-xs font-semibold text-[var(--mecf-chamber-text)]">
-                    Stage {currentStage.step} / 05
+                    Step {currentStage.step} / 05
                   </span>
                 </div>
                 <span
@@ -82,7 +111,7 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                   <rect width="360" height="230" fill="url(#pcbGrid)" rx="8" />
 
                   {/* Stage 04: vibration axis arrows */}
-                  <g className="transition-opacity duration-500" opacity={activeIndex === 3 ? 1 : 0.12}>
+                  <g className="transition-opacity duration-500" opacity={activeIndex === 3 ? 1 : 0}>
                     <path d="M 24 65 L 24 165 M 18 73 L 24 65 L 30 73 M 18 157 L 24 165 L 30 157" stroke="#F08A6C" strokeWidth="1.8" fill="none" />
                     <path d="M 336 65 L 336 165 M 330 73 L 336 65 L 342 73 M 330 157 L 336 165 L 342 157" stroke="#F08A6C" strokeWidth="1.8" fill="none" />
                   </g>
@@ -100,14 +129,18 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                     fill="none"
                     className="transition-colors duration-500"
                   >
-                    <path className={animate ? 'trace-draw' : undefined} d="M 95 85 L 145 85 L 160 100" />
-                    <path className={animate ? 'trace-draw' : undefined} style={{ animationDelay: '60ms' }} d="M 95 105 L 138 105 L 152 115" />
-                    <path className={animate ? 'trace-draw' : undefined} style={{ animationDelay: '120ms' }} d="M 208 105 L 255 105 L 270 90" />
-                    <path className={animate ? 'trace-draw' : undefined} style={{ animationDelay: '180ms' }} d="M 208 125 L 250 125 L 265 145" />
-                    <path className={animate ? 'trace-draw' : undefined} style={{ animationDelay: '240ms' }} d="M 180 142 L 180 172 L 225 172" />
+                    {TRACE_PATHS.map((d, i) => (
+                      <motion.path
+                        key={d}
+                        d={d}
+                        initial={animate ? { pathLength: 0 } : false}
+                        animate={{ pathLength: 1 }}
+                        transition={{ duration: DURATION.slow, ease: EASE, delay: i * TRACE_STAGGER_S }}
+                      />
+                    ))}
                   </g>
 
-                  <rect x="152" y="88" width="56" height="56" rx="6" fill="var(--mecf-chamber)" stroke={currentStage.accentColor} strokeWidth="1.6" />
+                  <rect x="146" y="88" width="68" height="56" rx="6" fill="var(--mecf-chamber)" stroke={currentStage.accentColor} strokeWidth="1.6" />
                   <text x="180" y="119" textAnchor="middle" fontSize="9" fontWeight="600" fill="var(--mecf-chamber-text)" fontFamily="var(--font-mono)">
                     DUT CORE
                   </text>
@@ -144,7 +177,7 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                   )}
 
                   {activeIndex === 4 && (
-                    <g transform="translate(248, 140)">
+                    <g transform="translate(246, 157) scale(0.75)">
                       <circle cx="24" cy="24" r="22" fill="color-mix(in srgb, var(--mecf-cyan) 20%, var(--mecf-chamber))" stroke="var(--mecf-cyan)" strokeWidth="2" />
                       <path d="M 15 24 L 21 30 L 34 17" fill="none" stroke="var(--mecf-cyan)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                     </g>
@@ -167,14 +200,6 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                 <div className="relative pt-3">
                   <div className="relative h-11">
                     <div className="absolute left-0 right-0 top-[10px] h-px -translate-y-1/2 bg-[var(--mecf-chamber-line)]" />
-                    <div
-                      className="absolute top-[10px] h-2.5 w-2.5 -translate-y-1/2 -translate-x-1/2 rounded-full transition-[left] duration-300 ease-out"
-                      style={{
-                        left: `${(activeIndex / (BOARD_JOURNEY.length - 1)) * 100}%`,
-                        backgroundColor: currentStage.accentColor,
-                        boxShadow: `0 0 0 4px color-mix(in srgb, ${currentStage.accentColor} 20%, transparent)`,
-                      }}
-                    />
                     {BOARD_JOURNEY.map((stage, idx) => {
                       const leftPct = (idx / (BOARD_JOURNEY.length - 1)) * 100;
                       return (
@@ -186,6 +211,19 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                           className="absolute top-0 flex h-full -translate-x-1/2 cursor-pointer flex-col items-center gap-3 pt-[6px]"
                           style={{ left: `${leftPct}%` }}
                         >
+                          {idx === activeIndex && (
+                            <span className="pointer-events-none absolute inset-x-0 top-[10px] flex -translate-y-1/2 justify-center">
+                              <motion.span
+                                layoutId="journey-dot"
+                                transition={LAYOUT}
+                                className="h-2.5 w-2.5 rounded-full"
+                                style={{
+                                  backgroundColor: currentStage.accentColor,
+                                  boxShadow: `0 0 0 4px color-mix(in srgb, ${currentStage.accentColor} 20%, transparent)`,
+                                }}
+                              />
+                            </span>
+                          )}
                           <span className={`h-2 w-px ${idx <= activeIndex ? 'bg-[var(--mecf-cyan)]' : 'bg-[var(--mecf-chamber-line)]'}`} />
                           <span className={`font-mono text-[9px] ${idx === activeIndex ? 'text-[var(--mecf-chamber-text)]' : 'text-[var(--mecf-chamber-muted)]'}`}>
                             {stage.step}
@@ -251,7 +289,7 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                       onClick={() => onBookStage(stage.title)}
                       className="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--mecf-cyan)] underline-offset-4 hover:text-white hover:underline cursor-pointer"
                     >
-                      Schedule {stage.floorTag} Slot <span aria-hidden="true">&rarr;</span>
+                      Schedule {stage.floorTag} Slot <span aria-hidden="true" className="arrow-shift inline-block">&rarr;</span>
                     </button>
                   )}
                 </div>

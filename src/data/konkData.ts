@@ -495,12 +495,12 @@ export const TESTING_VERTICALS: TestingVertical[] = [
     title: 'Design Centre Vertical',
     partner: 'Partner: 3D Engineering Automation LLP',
     blurb:
-      'Advanced Ansys Electronic Enterprises suite simulation, 3D EM analysis, PCB & FPGA design tools, EDA tools, embedded development tools, and benchtop hardware instruments.',
+      'Advanced Ansys Electronics Enterprise suite simulation, 3D EM analysis, PCB & FPGA design tools, EDA tools, embedded development tools, and benchtop hardware instruments.',
     image: ASSETS.facilityExterior,
     imageAlt: 'MECF Common Facility Centre housing the Design & Simulation Centre',
-    platforms: ['Ansys Electronic Enterprises', '3D EM Simulation', 'PCB / FPGA / EDA Tools', 'Hardware Bench Instruments'],
+    platforms: ['Ansys Electronics Enterprise', '3D EM Simulation', 'PCB / FPGA / EDA Tools', 'Hardware Bench Instruments'],
     details: [
-      'Ansys Electronic Enterprises Suite & 3D Electromagnetic Simulation',
+      'Ansys Electronics Enterprise Suite & 3D Electromagnetic Simulation',
       'PCB Design Tools, FPGA Design Tools & EDA Toolchains',
       'Embedded Development Tools & Signal Integrity Verification',
       'Hardware Tools & Equipment: DMM, DSO, Benchtop DMM, Programmable Power Supplies',
@@ -1109,7 +1109,7 @@ export const BOARD_JOURNEY: BoardStage[] = [
     title: '3D Electromagnetic & Thermal Simulation',
     invisibleReveal: 'Reveals current-loop bottlenecks & thermal hotspots before copper is etched.',
     description:
-      'Before cutting a single prototype board, validate high-speed trace impedance, return-path discontinuities, and enclosure shielding effectiveness using the Ansys Electronic Enterprises suite and 3D EM modeling.',
+      'Before cutting a single prototype board, validate high-speed trace impedance, return-path discontinuities, and enclosure shielding effectiveness using the Ansys Electronics Enterprise suite and 3D EM modeling.',
     metrics: [
       { label: 'Toolchain', value: 'Ansys · PCB / FPGA / EDA' },
       { label: 'Outcome', value: 'Fewer board respins' },

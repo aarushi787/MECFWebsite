@@ -51,37 +51,25 @@ export function ConsortiumSection() {
     <section
       ref={sectionRef}
       aria-label="The MECF Consortium — five partners, one unified facility"
-      className="relative overflow-hidden bg-[#0B162C] py-20 md:py-28"
+      className="lab-canvas relative overflow-hidden py-20 md:py-28"
     >
-      <svg
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.08]"
-        aria-hidden="true"
-      >
-        <defs>
-          <pattern id="consortium-grid" width="48" height="48" patternUnits="userSpaceOnUse">
-            <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#F5F3EA" strokeWidth="0.6" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#consortium-grid)" />
-      </svg>
-
       <div className="relative mx-auto max-w-[96rem] px-4 sm:px-8">
         <div data-reveal className="mx-auto max-w-2xl text-center">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#477B60]">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--lab-amber-text)]">
             The MECF Consortium
           </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--lab-ink)] sm:text-4xl">
             Five partners, one unified facility.
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-[var(--lab-body)] sm:text-base">
             Technical operating partners and institutional promoters, each a specialist in their
             own vertical, run under one roof at MIDC Bhosari.
           </p>
         </div>
 
         <div data-reveal className="mx-auto mt-14 flex justify-center">
-          <div className="flex h-28 w-28 md:h-32 md:w-32 items-center justify-center rounded-full border border-white/15 bg-white/5">
-            <MecfMonogram variant="light" className="h-16 md:h-[4.5rem] w-auto" />
+          <div className="flex h-28 w-28 md:h-32 md:w-32 items-center justify-center lab-card rounded-full">
+            <MecfMonogram variant="ink" className="h-16 md:h-[4.5rem] w-auto" />
           </div>
         </div>
 
@@ -93,13 +81,13 @@ export function ConsortiumSection() {
             className="mx-auto mt-2 hidden h-[72px] w-full lg:block"
             aria-hidden="true"
           >
-            <path d={`M ${treeWidth / 2} 0 L ${treeWidth / 2} 34`} fill="none" stroke="#477B60" strokeWidth="1.6" />
-            <path d={`M ${nodeX[0]} 34 L ${nodeX[NODE_COUNT - 1]} 34`} fill="none" stroke="#477B60" strokeWidth="1.6" />
+            <path d={`M ${treeWidth / 2} 0 L ${treeWidth / 2} 34`} fill="none" stroke="#CBD5E1" strokeWidth="1.6" />
+            <path d={`M ${nodeX[0]} 34 L ${nodeX[NODE_COUNT - 1]} 34`} fill="none" stroke="#CBD5E1" strokeWidth="1.6" />
             {nodeX.map((x, i) => (
-              <path key={i} d={`M ${x} 34 L ${x} 90`} fill="none" stroke="#477B60" strokeWidth="1.6" />
+              <path key={i} d={`M ${x} 34 L ${x} 90`} fill="none" stroke="#CBD5E1" strokeWidth="1.6" />
             ))}
             {nodeX.map((x, i) => (
-              <circle key={`dot-${i}`} cx={x} cy="90" r="4" fill="#0B162C" stroke="#D88A45" strokeWidth="1.6" />
+              <circle key={`dot-${i}`} cx={x} cy="90" r="4" fill="#FFFFFF" stroke="#D88A45" strokeWidth="1.6" />
             ))}
           </svg>
         )}
@@ -115,9 +103,9 @@ export function ConsortiumSection() {
               ref={(el) => {
                 cardRefs.current[i] = el;
               }}
-              className="group relative flex flex-col items-center rounded-2xl border border-white/12 bg-white/[0.03] px-5 py-7 text-center transition-colors hover:border-[#477B60]/60 hover:bg-white/[0.06]"
+              className="group relative flex flex-col items-center lab-card rounded-xl px-5 py-7 text-center transition-colors hover:border-[#CBD5E1] hover:bg-[var(--lab-muted-surface)]"
             >
-              <div className="flex h-24 w-44 items-center justify-center rounded-lg bg-white/95 px-3 py-2 transition-opacity group-hover:opacity-90">
+              <div className="flex h-24 w-44 items-center justify-center rounded-lg bg-white px-3 py-2">
                 <ResilientImage
                   src={partner.logo}
                   alt={partner.name}
@@ -125,8 +113,8 @@ export function ConsortiumSection() {
                   fallbackTitle={partner.name}
                 />
               </div>
-              <div className="my-4 h-px w-full bg-white/10" aria-hidden="true" />
-              <h3 className="text-base font-bold leading-snug text-[#F8FAFC]">{partner.name}</h3>
+              <div className="my-4 h-px w-full bg-[var(--lab-border)]" aria-hidden="true" />
+              <h3 className="text-base font-bold leading-snug text-[var(--lab-ink)]">{partner.name}</h3>
             </div>
           ))}
         </div>

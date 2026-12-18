@@ -1,8 +1,13 @@
 import './index.css';
 
-import {createRoot} from 'react-dom/client';
+import { createRoot } from 'react-dom/client';
+import { MotionConfig } from 'framer-motion';
 import App from './App.tsx';
 import { initScroll } from './engine/scroll';
 
 initScroll();
-createRoot(document.getElementById('root')!).render(<App />);
+createRoot(document.getElementById('root')!).render(
+  <MotionConfig reducedMotion="user">
+    <App />
+  </MotionConfig>
+);

@@ -1,5 +1,5 @@
 ﻿import { FormEvent, useEffect, useState } from 'react';
-import { ArrowRight, CheckCircle2, AlertCircle, Phone, Mail, MapPin } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ChevronDown, AlertCircle, Phone, Mail, MapPin } from 'lucide-react';
 import { OPERATIONS_TEAM } from '../data/konkData';
 import { ResilientImage } from '../components/ResilientImage';
 import { useReveal, useStaggerReveal } from '../engine/reveal';
@@ -106,10 +106,10 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                 <button
                   type="button"
                   onClick={scrollToForm}
-                  className="group inline-flex items-center gap-2 rounded-lg bg-[var(--mecf-cyan)] px-6 py-3 text-sm font-semibold text-white hover:brightness-110 transition-[filter] cursor-pointer"
+                  className="group inline-flex items-center gap-2 rounded-lg bg-[var(--mecf-amber)] px-6 py-3 text-sm font-semibold text-[var(--mecf-ink)] hover:brightness-110 transition-[filter] cursor-pointer"
                 >
                   <span>Go to the enquiry form</span>
-                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" />
+                  <ArrowRight className="h-4 w-4" />
                 </button>
                 <a
                   href={LAB_DESK_TEL}
@@ -277,12 +277,13 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                     <label htmlFor="contact-chamber" className="block text-xs font-mono text-[var(--mecf-muted)] mb-1">
                       Target laboratory / chamber
                     </label>
+                    <div className="relative">
                     <select
                       id="contact-chamber"
                       name="chamber"
                       value={chamberType}
                       onChange={(e) => setChamberType(e.target.value)}
-                      className="w-full border border-[var(--mecf-blueprint-border)] bg-white px-4 py-3 text-sm text-[var(--mecf-ink)] outline-none focus-visible:border-[var(--mecf-blueprint-active)] focus-visible:ring-2 focus-visible:ring-[var(--mecf-blueprint-active)]/20"
+                      className="w-full appearance-none border border-[var(--mecf-blueprint-border)] bg-white py-3 pl-4 pr-11 text-sm text-[var(--mecf-ink)] outline-none focus-visible:border-[var(--mecf-blueprint-active)] focus-visible:ring-2 focus-visible:ring-[var(--mecf-blueprint-active)]/20"
                     >
                       <option value="10m Semi-Anechoic Chamber (EMC/EMI)">10m Semi-Anechoic Chamber (9 kHz to 40 GHz)</option>
                       <option value="Climatic Environmental Chambers (-70°C to +180°C)">Climatic Environmental Chambers (-70°C to +180°C, 10%–98% RH)</option>
@@ -292,6 +293,8 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                       <option value="Test & Measurement Rental (Cyronics)">Test &amp; Measurement Rental &amp; Pre-Compliance Probing (Cyronics)</option>
                       <option value="Ansys 3D EM Simulation & EDA (Design Centre)">Ansys 3D EM Simulation &amp; EDA Toolchains (Design Centre)</option>
                     </select>
+                    <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--mecf-ink)]" />
+                    </div>
                   </div>
 
                   <div className="sm:col-span-2">
@@ -325,10 +328,10 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="group w-full rounded-lg border border-[var(--mecf-cyan)] bg-[var(--mecf-cyan)] py-3.5 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed transition-[filter] cursor-pointer flex items-center justify-center gap-2"
+                      className="group w-full rounded-lg border border-[var(--mecf-amber)] bg-[var(--mecf-amber)] py-3.5 text-sm font-semibold text-[var(--mecf-ink)] hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed transition-[filter] cursor-pointer flex items-center justify-center gap-2"
                     >
                       <span>Submit testing request</span>
-                      <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" />
+                      <ArrowRight className="h-4 w-4" />
                     </button>
                     <p className="mt-3 text-xs text-[var(--mecf-muted)] leading-relaxed">
                       Submitting this form opens a pre-filled email in your own mail application. Your
@@ -363,7 +366,7 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
                     >
                       <div className="flex items-center justify-between gap-2">
                         <h4 className="font-display text-base font-bold text-[var(--mecf-ink)]">{contact.name}</h4>
-                        <span className="font-mono text-[10px] text-[var(--mecf-muted)] bg-[var(--mecf-blueprint-warm)] px-2 py-0.5">
+                        <span className="font-mono text-[10px] text-[var(--mecf-ink)] bg-[var(--mecf-blueprint-warm)] px-2 py-0.5">
                           {contact.role}
                         </span>
                       </div>
@@ -497,23 +500,13 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
       </section>
 
       {/* Final compact CTA before footer */}
-      <section className="relative overflow-hidden py-14 md:py-16 bg-[var(--mecf-ink)]">
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 640 160"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.08]"
-          preserveAspectRatio="xMidYMid slice"
-        >
-          {Array.from({ length: 10 }).map((_, col) => (
-            <line key={col} x1={col * 64} y1="0" x2={col * 64} y2="160" stroke="#ffffff" strokeWidth="1" />
-          ))}
-        </svg>
+      <section className="relative overflow-hidden border-t border-[var(--lab-border)] bg-[var(--lab-muted-surface)] py-14 md:py-16">
         <div ref={finalCtaRef} className="relative max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <div>
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-white">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-[var(--lab-ink)]">
               Have a testing requirement?
             </h2>
-            <p className="mt-2 max-w-xl text-sm text-white/70 leading-relaxed">
+            <p className="mt-2 max-w-xl text-sm text-[var(--lab-body)] leading-relaxed">
               Talk to the MECF team about your product, applicable testing standards and facility
               requirements.
             </p>
@@ -522,14 +515,14 @@ export function ContactPage({ preselectedNote }: ContactPageProps) {
             <button
               type="button"
               onClick={scrollToForm}
-              className="group inline-flex items-center gap-2 rounded-lg bg-[var(--mecf-cyan)] px-6 py-3 text-sm font-semibold text-white hover:brightness-110 transition-[filter] cursor-pointer"
+              className="group inline-flex items-center gap-2 rounded-lg bg-[var(--mecf-amber)] px-6 py-3 text-sm font-semibold text-[var(--mecf-ink)] hover:brightness-110 transition-[filter] cursor-pointer"
             >
               <span>Enquire Us</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" />
+              <ArrowRight className="h-4 w-4" />
             </button>
             <a
               href={LAB_DESK_TEL}
-              className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-6 py-3 text-sm font-semibold text-[var(--lab-ink)] hover:bg-[var(--lab-muted-surface)] transition-colors"
             >
               <Phone className="h-4 w-4" />
               <span>Call the Lab Desk</span>
