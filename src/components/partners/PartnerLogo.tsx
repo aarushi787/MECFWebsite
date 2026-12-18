@@ -17,7 +17,7 @@ export function PartnerLogo({ partner, className = 'h-16 w-24', isStartAligned =
   return (
     <span className={`flex flex-none items-center overflow-hidden ${isStartAligned ? 'justify-start' : 'justify-center'} ${className}`}>
       <span
-        className={`flex h-full w-full items-center ${isStartAligned ? 'justify-start' : 'justify-center'}`}
+        className={`flex h-full w-full items-center mix-blend-multiply ${isStartAligned ? 'justify-start' : 'justify-center'}`}
         style={{ transform: `scale(${partner.logoScale})`, transformOrigin: isStartAligned ? 'left center' : 'center' }}
       >
         <ResilientImage
