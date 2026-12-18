@@ -22,9 +22,10 @@ export function initScroll() {
   gsap.ticker.lagSmoothing(0);
 }
 
-export const scrollToTarget = (target: string | HTMLElement | number) => {
+/** `offset` (px, negative = stop above the target) only applies to Lenis; native scrolling uses CSS scroll-margin. */
+export const scrollToTarget = (target: string | HTMLElement | number, offset = 0) => {
   if (lenis) {
-    lenis.scrollTo(target, { duration: 1.2, easing: (t) => 1 - Math.pow(1 - t, 4) });
+    lenis.scrollTo(target, { offset, duration: 1.2, easing: (t) => 1 - Math.pow(1 - t, 4) });
     return;
   }
   if (typeof target === 'number') {
@@ -36,6 +37,31 @@ export const scrollToTarget = (target: string | HTMLElement | number) => {
 };
 
 export const resetScroll = () => scrollToTarget(0);
+
+const JUMP_POLL_MS = 100;
+const JUMP_MAX_TRIES = 40;
+/** Lenis clamps to the page height it last measured, so let the new page lay out first. */
+const JUMP_SETTLE_MS = 450;
+
+/** After a route change, waits for the element to mount, then scrolls to it, clear of the sticky header. */
+export function jumpWhenReady(id: string): void {
+  let tries = 0;
+  const timer = window.setInterval(() => {
+    tries += 1;
+    const found = document.getElementById(id) !== null;
+    if (!found && tries < JUMP_MAX_TRIES) return;
+    window.clearInterval(timer);
+    if (!found) return;
+    window.setTimeout(() => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const clearance =
+        parseFloat(getComputedStyle(el).scrollMarginTop) +
+        parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+      scrollToTarget(el, -(Number.isFinite(clearance) ? clearance : 0));
+    }, JUMP_SETTLE_MS);
+  }, JUMP_POLL_MS);
+}
 export const refreshScroll = () => ScrollTrigger.refresh();
 
 export { ScrollTrigger };

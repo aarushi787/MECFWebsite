@@ -61,7 +61,6 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
   const quoteBtnRef = useMagneticHover<HTMLButtonElement>();
 
   // Only the home hero is a dark, full-bleed photograph — everywhere else the navbar stays solid.
-  const transparent = currentPage === 'home' && !stuck && !mobileOpen;
 
   useEffect(() => {
     const onScroll = () => setStuck(window.scrollY > 20);
@@ -93,11 +92,9 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
   return (
     <header
       className={`inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
-        transparent
-          ? 'absolute border-b border-transparent bg-transparent'
-          : stuck
-            ? 'sticky border-b border-[var(--mecf-border)]/80 bg-[var(--mecf-chamber)]/95 backdrop-blur-md shadow-xs'
-            : 'sticky border-b border-[var(--mecf-border)]/50 bg-[var(--mecf-chamber)]/90 backdrop-blur-md'
+        stuck
+          ? 'sticky border-b border-[var(--lab-border)] bg-white/95 backdrop-blur shadow-xs'
+          : 'sticky border-b border-[var(--lab-border)] bg-white/95 backdrop-blur'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between py-2.5">
@@ -111,18 +108,16 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           className="flex items-center gap-3 shrink-0 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mecf-emerald)]"
         >
           <MecfMonogram
-            variant={transparent ? 'light' : 'ink'}
+            variant="ink"
             className="h-10 sm:h-12 w-auto transition-transform hover:scale-[1.02]"
           />
           <span className="hidden sm:flex flex-col leading-none">
             <span
-              className={`font-display font-bold text-sm tracking-wide transition-colors ${
-                transparent ? 'text-white' : 'text-[var(--mecf-ink)]'
-              }`}
+              className="font-display font-bold text-sm tracking-wide text-[var(--mecf-ink)]"
             >
               MECF
             </span>
-            <span className={`text-[10px] font-mono transition-colors ${transparent ? 'text-white/70' : 'text-[var(--mecf-emerald)]'}`}>
+            <span className="text-[10px] font-mono text-[var(--mecf-emerald)]">
               Pune
             </span>
           </span>
@@ -141,13 +136,9 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                   handleLinkClick(item.id);
                 }}
                 className={`text-xs xl:text-sm font-semibold tracking-wide transition-colors relative py-1 whitespace-nowrap focus-visible:outline-none ${
-                  transparent
-                    ? isActive
-                      ? 'text-white after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--mecf-amber)]'
-                      : 'text-white/75 hover:text-white'
-                    : isActive
-                      ? 'text-[var(--mecf-emerald)] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--mecf-emerald)]'
-                      : 'text-[var(--mecf-chamber-muted)] hover:text-[var(--mecf-emerald)]'
+                  isActive
+                    ? 'text-[var(--lab-ink)] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--lab-amber)]'
+                    : 'text-[var(--lab-body)] hover:text-[var(--lab-ink)]'
                 }`}
               >
                 {item.label}
@@ -175,9 +166,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             className={`inline-flex h-10 w-10 items-center justify-center border transition-colors lg:hidden cursor-pointer rounded-lg ${
-              transparent
-                ? 'border-white/25 bg-white/5 text-white hover:border-white/60'
-                : 'border-[var(--mecf-border)] bg-[var(--mecf-chamber)] text-[var(--mecf-ink)] hover:border-[var(--mecf-emerald)]'
+              'border-[var(--lab-border)] bg-white text-[var(--lab-ink)] hover:border-[#CBD5E1]'
             }`}
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

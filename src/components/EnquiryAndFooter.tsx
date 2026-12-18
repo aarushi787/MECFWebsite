@@ -16,16 +16,16 @@ const FOOTER_COLUMNS: ReadonlyArray<{ heading: string; links: ReadonlyArray<Foot
     heading: 'Explore',
     links: [
       { label: 'Home', page: 'home' },
+      { label: 'Services', page: 'services' },
+      { label: 'Compliance Standards', page: 'compliance' },
       { label: 'About Us', page: 'about' },
       { label: 'Origin', page: 'origin' },
-      { label: 'Services', page: 'services' },
     ],
   },
   {
     heading: 'Resources',
     links: [
       { label: 'Operating Partners', page: 'operating-partners' },
-      { label: 'Compliance Standards', page: 'compliance' },
       { label: 'Contact & Booking', page: 'contact' },
     ],
   },
@@ -45,7 +45,12 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Column 1: Brand & Charter */}
           <div className="md:col-span-4">
-            <MecfMonogram variant="light" className="h-10 w-auto" />
+            <div className="flex items-center gap-3">
+              <MecfMonogram variant="light" className="h-10 w-auto" />
+              <span className="font-display text-lg font-extrabold leading-none tracking-tight text-white">
+                MECF <span className="font-mono text-xs font-medium text-white/60">Pune</span>
+              </span>
+            </div>
             <p className="mt-3 text-sm font-semibold text-white">
               MCCIA Electronic Cluster Foundation
             </p>

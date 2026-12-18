@@ -67,7 +67,7 @@ export const STAGES: readonly StageMeta[] = [
 
 export const STAGE_GROUPS: Record<StageNumber, readonly CapabilityGroup[]> = {
   '01': [
-    { label: 'Simulation', items: ['Ansys Electronic Enterprises suite', '3D electromagnetic simulation', 'Signal integrity verification'] },
+    { label: 'Simulation', items: ['Ansys Electronics Enterprise suite', '3D electromagnetic simulation', 'Signal integrity verification'] },
     { label: 'Design tools', items: ['PCB design tools', 'FPGA design tools & EDA toolchains', 'Embedded development tools'] },
     { label: 'Bench hardware', items: ['DMM and DSO', 'Programmable power supplies', 'Soldering stations & prototype verification'] },
   ],

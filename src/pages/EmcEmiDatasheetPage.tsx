@@ -274,7 +274,7 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps) {
             <button
               type="button"
               onClick={() => onEnquire('EMC / EMI Laboratory')}
-              className="inline-flex items-center gap-2 rounded-lg border border-[var(--mecf-blueprint-active)] bg-[var(--mecf-blueprint-active)] px-6 py-3.5 text-sm font-semibold text-white hover:brightness-110 transition-[filter] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-lg border border-[var(--mecf-amber)] bg-[var(--mecf-amber)] px-6 py-3.5 text-sm font-semibold text-[var(--mecf-ink)] hover:brightness-110 transition-[filter] cursor-pointer"
             >
               <span>Enquire about EMC testing</span>
             </button>

@@ -139,7 +139,7 @@ export function IndustryMatrix({ onNavigate }: IndustryMatrixProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('services')}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#1E3A63] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2B4A78] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A63] focus-visible:ring-offset-2"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[var(--mecf-amber)] px-5 py-3 text-sm font-semibold text-[var(--mecf-ink)] transition-colors hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A63] focus-visible:ring-offset-2"
               >
                 Explore Our Services
                 <ArrowRight className="h-4 w-4" />

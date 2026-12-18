@@ -7,7 +7,7 @@ export const EASE = [0.22, 1, 0.36, 1] as const;
 
 export const DURATION = {
   /** Route cross-fade and small state changes. */
-  fast: 0.2,
+  fast: 0.15,
   base: 0.45,
   /** Trace drawing and count-ups. */
   slow: 0.9,

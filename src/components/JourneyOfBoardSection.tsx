@@ -12,6 +12,8 @@ const TRACE_PATHS = [
   'M 180 142 L 180 172 L 225 172',
 ] as const;
 const TRACE_STAGGER_S = 0.06;
+/** Fraction of the viewport height where the active stage is read. */
+const READING_LINE = 0.5;
 
 interface JourneyOfBoardSectionProps {
   onBookStage?: (stageTitle: string) => void;
@@ -23,27 +25,43 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
   const currentStage = BOARD_JOURNEY[activeIndex] ?? BOARD_JOURNEY[0];
   const animate = !prefersReducedMotion();
 
+  // One source of truth for the readout, the scrubber and the active card border: the card whose
+  // centre is nearest the reading line, re-evaluated on every frame the page scrolls.
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const idx = Number(entry.target.getAttribute('data-stage-index'));
-            if (!Number.isNaN(idx)) setActiveIndex(idx);
-          }
+    let frame = 0;
+    const pick = () => {
+      frame = 0;
+      const readingLine = window.innerHeight * READING_LINE;
+      let best = 0;
+      let bestDistance = Infinity;
+      cardRefs.current.forEach((el, idx) => {
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const distance = Math.abs(rect.top + rect.height / 2 - readingLine);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          best = idx;
         }
-      },
-      { rootMargin: '-38% 0px -45% 0px', threshold: 0.1 },
-    );
-
-    cardRefs.current.forEach((el) => el && observer.observe(el));
-    return () => observer.disconnect();
+      });
+      setActiveIndex(best);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(pick);
+    };
+    pick();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
     <section
-      aria-label="Journey of a Board — five stages under one roof"
-      className="relative w-full bg-[var(--mecf-chamber)] py-20 text-[var(--mecf-chamber-text)] md:py-24"
+      aria-label="Journey of a Board — four services and a certified pass under one roof"
+      className="lab-canvas relative w-full py-20 text-[var(--mecf-chamber-text)] md:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <div className="max-w-3xl">
@@ -53,14 +71,14 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
           <p className="mt-4 text-sm leading-relaxed text-[var(--mecf-chamber-muted)] sm:text-base">
             Scroll through how a single PCB moves across MECF&rsquo;s operating partners &mdash;
             revealing and resolving invisible electromagnetic, thermal, and mechanical risks at
-            every floor.
+            every floor: four services, then the certified pass.
           </p>
         </div>
 
         <div className="mt-14 grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
           {/* Sticky PCB visualizer — pure CSS sticky, so mobile just falls back to normal flow */}
           <div className="lg:col-span-5 lg:sticky lg:top-24">
-            <div className="overflow-hidden rounded-2xl border border-[var(--mecf-chamber-line)] bg-[var(--mecf-chamber-raised)] p-6 shadow-2xl">
+            <div className="overflow-hidden rounded-2xl border border-[var(--mecf-chamber-line)] bg-white p-6 shadow-[var(--lab-shadow)]">
               <div className="flex items-center justify-between border-b border-[var(--mecf-chamber-line)] pb-4">
                 <div className="flex items-center gap-2">
                   <span
@@ -68,7 +86,7 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                     style={{ backgroundColor: currentStage.accentColor }}
                   />
                   <span className="font-mono text-xs font-semibold text-[var(--mecf-chamber-text)]">
-                    Stage {currentStage.step} / 05
+                    Step {currentStage.step} / 05
                   </span>
                 </div>
                 <span
@@ -93,7 +111,7 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                   <rect width="360" height="230" fill="url(#pcbGrid)" rx="8" />
 
                   {/* Stage 04: vibration axis arrows */}
-                  <g className="transition-opacity duration-500" opacity={activeIndex === 3 ? 1 : 0.12}>
+                  <g className="transition-opacity duration-500" opacity={activeIndex === 3 ? 1 : 0}>
                     <path d="M 24 65 L 24 165 M 18 73 L 24 65 L 30 73 M 18 157 L 24 165 L 30 157" stroke="#F08A6C" strokeWidth="1.8" fill="none" />
                     <path d="M 336 65 L 336 165 M 330 73 L 336 65 L 342 73 M 330 157 L 336 165 L 342 157" stroke="#F08A6C" strokeWidth="1.8" fill="none" />
                   </g>
@@ -122,7 +140,7 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                     ))}
                   </g>
 
-                  <rect x="152" y="88" width="56" height="56" rx="6" fill="var(--mecf-chamber)" stroke={currentStage.accentColor} strokeWidth="1.6" />
+                  <rect x="146" y="88" width="68" height="56" rx="6" fill="var(--mecf-chamber)" stroke={currentStage.accentColor} strokeWidth="1.6" />
                   <text x="180" y="119" textAnchor="middle" fontSize="9" fontWeight="600" fill="var(--mecf-chamber-text)" fontFamily="var(--font-mono)">
                     DUT CORE
                   </text>
@@ -159,7 +177,7 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                   )}
 
                   {activeIndex === 4 && (
-                    <g transform="translate(248, 140)">
+                    <g transform="translate(246, 157) scale(0.75)">
                       <circle cx="24" cy="24" r="22" fill="color-mix(in srgb, var(--mecf-cyan) 20%, var(--mecf-chamber))" stroke="var(--mecf-cyan)" strokeWidth="2" />
                       <path d="M 15 24 L 21 30 L 34 17" fill="none" stroke="var(--mecf-cyan)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                     </g>

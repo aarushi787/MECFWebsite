@@ -23,8 +23,8 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
   const heroTextRef = useReveal<HTMLDivElement>({ y: 18 });
   const heroImageRef = useReveal<HTMLDivElement>({ y: 14, delay: 0.1 });
   const policyImageRef = useReveal<HTMLDivElement>({ y: 16 });
-  const statsRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 20, stagger: 0.08 });
-  const tableRef = useReveal<HTMLDivElement>({ y: 20 });
+  const statsRef = useStaggerReveal<HTMLDivElement>('[data-reveal-item]', { y: 16, duration: 0.4, stagger: 0.06, start: 'top 98%' });
+  const tableRef = useReveal<HTMLDivElement>({ y: 16, duration: 0.4, start: 'top 98%' });
   const milestonesRef = useReveal<HTMLDivElement>({ y: 16 });
   const { scrollYProgress } = useScroll({ target: milestonesRef, offset: ['start 80%', 'end 60%'] });
   const ctaRef = useReveal<HTMLDivElement>({ y: 20 });
@@ -36,6 +36,7 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             <div ref={heroTextRef} className="lg:col-span-7">
+              <p className="font-mono text-xs tracking-wide text-[#8A4F16]">Origin of MECF</p>
               <h1
                 className="mt-3 font-display font-bold tracking-tight text-[var(--mecf-ink)] text-balance"
                 style={{ fontSize: 'clamp(2rem, 4.2vw, 3.25rem)', lineHeight: 1.08 }}
@@ -182,7 +183,7 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
           <div ref={tableRef} className="overflow-x-auto border border-[var(--mecf-blueprint-border)] bg-white">
             <table className="w-full text-left border-collapse text-sm min-w-[720px]">
               <thead>
-                <tr className="bg-[var(--mecf-ink)] font-mono text-[11px] text-white/60">
+                <tr className="bg-[var(--lab-muted-surface)] font-mono text-[11px] text-[var(--lab-body)]">
                   <th className="py-4 px-6 font-medium">Funding / resource source</th>
                   <th className="py-4 px-6 font-medium">Contribution amount</th>
                   <th className="py-4 px-6 font-medium">Share (%)</th>
@@ -289,15 +290,15 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
       </section>
 
       {/* Section 06: Closing CTA — dark navy panel */}
-      <section className="relative overflow-hidden py-16 md:py-20 bg-[var(--mecf-ink)]">
+      <section className="relative overflow-hidden border-t border-[var(--lab-border)] bg-[var(--lab-muted-surface)] py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div ref={ctaRef} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
-              <span className="font-mono text-xs text-white/60">Experience world-class testing</span>
-              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-white">
+              <span className="font-mono text-xs text-[var(--lab-body)]">Experience world-class testing</span>
+              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[var(--lab-ink)]">
                 Book a slot or request a tailored rate quotation
               </h2>
-              <p className="mt-2 max-w-xl text-sm text-white/70 leading-relaxed">
+              <p className="mt-2 max-w-xl text-sm text-[var(--lab-body)] leading-relaxed">
                 Our Pune facility team can configure multi-chamber test sequences to match your
                 compliance timeline.
               </p>
@@ -305,7 +306,7 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('contact')}
-                  className="whitespace-nowrap rounded-lg border border-[var(--mecf-cyan)] bg-[var(--mecf-cyan)] px-6 py-3.5 text-sm font-semibold text-white hover:brightness-110 transition-[filter] cursor-pointer"
+                  className="whitespace-nowrap rounded-lg border border-[var(--mecf-amber)] bg-[var(--mecf-amber)] px-6 py-3.5 text-sm font-semibold text-[var(--mecf-ink)] hover:brightness-110 transition-[filter] cursor-pointer"
                 >
                   Enquire us
                 </button>
@@ -313,13 +314,13 @@ export function OriginPage({ onNavigate }: OriginPageProps) {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative aspect-[16/10] w-full overflow-hidden opacity-90">
+              <div className="lab-card relative aspect-[16/10] w-full overflow-hidden rounded-xl p-2">
                 <ResilientImage
-                  src={ASSETS.emiEmcLab}
-                  alt="MECF EMI/EMC laboratory bench"
-                  className="h-full w-full object-cover"
+                  src={ASSETS.vibrationShaker}
+                  alt="The 3.5-Ton shaker in MECF’s Shock and Vibration Lab"
+                  className="h-full w-full rounded-lg object-cover"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[var(--mecf-ink)] via-transparent to-transparent" aria-hidden="true" />
+                
               </div>
             </div>
           </div>

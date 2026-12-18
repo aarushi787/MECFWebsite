@@ -1,6 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { animate, useInView, useReducedMotion } from 'framer-motion';
-import { DURATION, EASE, VIEWPORT } from './tokens';
+import { EASE, VIEWPORT } from './tokens';
+
+/** Start counting a little before the number is on screen, and finish in 400 ms. */
+const COUNT_DURATION_S = 0.4;
+const COUNT_IN_VIEW = { ...VIEWPORT, margin: '0px 0px 12% 0px' } as const;
 
 interface CountUpProps {
   value: number;
@@ -17,7 +21,7 @@ interface CountUpProps {
  */
 export function CountUp({ value, decimals = 0, prefix = '', suffix = '', className = '' }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, VIEWPORT);
+  const isInView = useInView(ref, COUNT_IN_VIEW);
   const prefersReduced = useReducedMotion();
 
   const format = (n: number): string =>
@@ -32,7 +36,7 @@ export function CountUp({ value, decimals = 0, prefix = '', suffix = '', classNa
       return;
     }
     const controls = animate(0, value, {
-      duration: DURATION.slow,
+      duration: COUNT_DURATION_S,
       ease: EASE,
       onUpdate: (n) => {
         el.textContent = format(n);

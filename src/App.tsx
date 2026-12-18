@@ -53,7 +53,8 @@ export default function App() {
         setCurrentPage('emc-emi-environment');
         return;
       }
-      const hash = window.location.hash.replace('#', '') as PageId;
+      // A hash may carry a query, e.g. #compliance?lab=design. Only the page part routes.
+      const hash = window.location.hash.replace('#', '').split('?')[0] as PageId;
       const validPages: PageId[] = [
         'home',
         'about',
@@ -85,10 +86,15 @@ export default function App() {
       'contact',
       'emc-emi-environment',
     ];
-    if (!validPages.includes(pageId as PageId) || pageId === currentPage) {
+    const [basePage] = pageId.split('?');
+    if (!validPages.includes(basePage as PageId)) {
       return;
     }
-    setCurrentPage(pageId as PageId);
+    if (basePage === currentPage) {
+      if (window.location.hash !== `#${pageId}`) window.location.hash = pageId;
+      return;
+    }
+    setCurrentPage(basePage as PageId);
     window.location.hash = pageId;
   };
 
@@ -165,7 +171,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => navigateTo('contact')}
-          className="min-h-[44px] ml-2 rounded-md bg-[var(--mecf-ink)] text-sm font-semibold text-white"
+          className="min-h-[44px] ml-2 rounded-md bg-[var(--mecf-amber)] text-sm font-semibold text-[var(--mecf-ink)]"
         >
           Quick quote
         </button>

@@ -76,10 +76,17 @@ function Door({ partner, isActive, onActivate }: DoorProps) {
           isActive ? 'scale-100' : 'scale-110 brightness-75 grayscale'
         }`}
       />
+      {/* Two stacked scrims. The gradient fades only after the copy has gone, so white text is never left over bright photo. */}
       <span
         aria-hidden="true"
         className={`absolute inset-0 motion-safe:transition-colors motion-safe:duration-700 ${
-          isActive ? 'bg-[linear-gradient(180deg,rgba(11,22,44,0.35),rgba(11,22,44,0.92))]' : 'bg-[rgba(11,22,44,0.55)]'
+          isActive ? 'bg-[rgba(11,22,44,0.35)]' : 'bg-[rgba(11,22,44,0.55)] motion-safe:delay-[400ms]'
+        }`}
+      />
+      <span
+        aria-hidden="true"
+        className={`absolute inset-0 bg-[linear-gradient(180deg,transparent,rgba(11,22,44,0.92))] motion-safe:transition-opacity motion-safe:duration-500 ${
+          isActive ? 'opacity-100' : 'opacity-0 motion-safe:delay-[400ms]'
         }`}
       />
       <span
@@ -105,7 +112,7 @@ function Door({ partner, isActive, onActivate }: DoorProps) {
       {/* Vertical nameplate, shown only while the door is closed */}
       <span
         aria-hidden="true"
-        className={`absolute left-1/2 top-20 -translate-x-1/2 font-display text-lg font-extrabold tracking-tight text-white [writing-mode:vertical-rl] rotate-180 motion-safe:transition-opacity motion-safe:duration-300 ${
+        className={`absolute bottom-[104px] left-1/2 -translate-x-1/2 font-display text-lg font-extrabold tracking-tight text-white [writing-mode:vertical-rl] rotate-180 motion-safe:transition-opacity motion-safe:duration-300 ${
           isActive ? 'opacity-0' : 'opacity-100'
         }`}
       >
@@ -282,16 +289,16 @@ function DoorsAccordion() {
 
 export function IdentityDoors() {
   return (
-    <section id="doors" aria-labelledby="doors-heading" className="bg-[var(--mecf-navy-2)]">
+    <section id="doors" aria-labelledby="doors-heading" className="lab-canvas">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-10 md:py-[88px] lg:px-10 lg:py-28">
-        <p className="mb-4 font-mono text-xs tracking-wide text-[var(--mecf-amber)]">The consortium</p>
+        <p className="mb-4 font-mono text-xs tracking-wide text-[var(--lab-amber-text)]">The consortium</p>
         <h2
           id="doors-heading"
-          className="max-w-[900px] font-display text-3xl font-extrabold leading-[1.08] tracking-tighter text-white md:text-4xl lg:text-5xl"
+          className="max-w-[900px] font-display text-3xl font-extrabold leading-[1.08] tracking-tighter text-[var(--lab-ink)] md:text-4xl lg:text-5xl"
         >
           Five organisations. One consortium.
         </h2>
-        <p className="mt-5 max-w-[640px] text-base leading-relaxed text-[rgba(232,237,247,0.78)] md:text-lg">
+        <p className="mt-5 max-w-[640px] text-base leading-relaxed text-[var(--lab-body)] md:text-lg">
           <span className="hidden lg:inline">
             Hover or focus a door to open it; its neighbours close. Use the arrows to step through, then select it for
             the full profile.

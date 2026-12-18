@@ -39,8 +39,8 @@
      The EMC spectrum simulator's own plotting surface is the one exception,
      intentionally dark (see --mecf-obsidian below) per MECF-MASTERPLAN.md #5. */
   --mecf-chamber: #FFFFFF;
-  --mecf-chamber-raised: #F7F9FC;
-  --mecf-chamber-line: #DCE3EC;
+  --mecf-chamber-raised: #F8FAFC;
+  --mecf-chamber-line: #E2E8F0;
   --mecf-chamber-text: #0F1E36;
   --mecf-chamber-muted: #475569;
   --mecf-cyan: #477B60;
@@ -66,7 +66,38 @@
   --mecf-blueprint-hover: #F1F5F9;
   --mecf-blueprint-active: #0B162C;
   --mecf-blueprint-ink: #0F172A;
-  --mecf-blueprint-warm: #F5F3EA;
+  --mecf-blueprint-warm: #F1F5F9;
+
+  /* Light Precision Lab: the unified theme. Canvas, cards and text on every route use these. */
+  --lab-canvas: #F8FAFC;
+  --lab-card: #FFFFFF;
+  --lab-border: #E2E8F0;
+  --lab-muted-surface: #F1F5F9;
+  --lab-ink: #0B162C;
+  --lab-body: #475569;
+  --lab-amber: #D88A45;
+  --lab-amber-text: #8A4F16;
+  --lab-success: #2F6F52;
+  --lab-success-tint: #ECFDF3;
+  --lab-grid: rgba(11, 22, 44, 0.04);
+  --lab-shadow: 0 1px 3px rgba(11, 22, 44, 0.06);
+}
+
+/* Canvas with the subtle blueprint grid. */
+.lab-canvas {
+  background-color: var(--lab-canvas);
+  background-image:
+    linear-gradient(var(--lab-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--lab-grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: -1px -1px;
+}
+
+/* White card: 1px #E2E8F0 border and the soft lab shadow. */
+.lab-card {
+  background-color: var(--lab-card);
+  border: 1px solid var(--lab-border);
+  box-shadow: var(--lab-shadow);
 }
 
 .corner-cut {
@@ -210,6 +241,17 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #B2693F;
+}
+
+.scroll-dark {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+.scroll-dark::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-dark::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.28);
 }
 
 .no-scrollbar::-webkit-scrollbar {

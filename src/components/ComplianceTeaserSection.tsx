@@ -59,7 +59,7 @@ export function ComplianceTeaserSection({ onNavigate }: ComplianceTeaserSectionP
                 <ShieldCheck className="h-4 w-4 shrink-0 text-[#477B60]" />
                 <span className="font-mono text-sm font-semibold text-[#0B162C]">{std.code}</span>
               </div>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-[#D88A45] sm:col-span-3">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-[#8A4F16] sm:col-span-3">
                 {std.category}
               </span>
               <span className="text-sm text-[#475569] sm:col-span-5">{std.scope}</span>

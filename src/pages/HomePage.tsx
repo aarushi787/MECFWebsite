@@ -5,7 +5,6 @@ import { ConsortiumSection } from '../components/ConsortiumSection';
 import { ComplianceTeaserSection } from '../components/ComplianceTeaserSection';
 import { IndustryMatrix } from '../components/IndustryMatrix';
 import { JourneyOfBoardSection } from '../components/JourneyOfBoardSection';
-import { ResilientImage } from '../components/ResilientImage';
 import { ASSETS, GOVERNANCE_TIMELINE } from '../data/konkData';
 import { revealOnScroll } from '../engine/reveal';
 
@@ -89,34 +88,16 @@ export function HomePage({ onNavigate, onEnquireWithNote }: HomePageProps) {
 
       <ComplianceTeaserSection onNavigate={onNavigate} />
 
-      {/* Section 07 — Final CTA: architectural, dark, built from real facility imagery */}
-      <section aria-label="Let's build what's next" className="relative isolate overflow-hidden bg-[#0B162C] py-20 md:py-28">
-        <div className="absolute inset-0">
-          <ResilientImage
-            src={ASSETS.facilityExterior}
-            alt="MECF Common Facility Centre, MIDC Bhosari, Pune"
-            className="h-full w-full object-cover object-center opacity-30"
-            fallbackTitle="MECF Common Facility Centre"
-          />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B162C] via-[#0B162C]/85 to-[#0B162C]/60" aria-hidden="true" />
-        <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.1]" aria-hidden="true">
-          <defs>
-            <pattern id="final-cta-grid" width="42" height="42" patternUnits="userSpaceOnUse">
-              <path d="M 42 0 L 0 0 0 42" fill="none" stroke="#F5F3EA" strokeWidth="0.6" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#final-cta-grid)" />
-        </svg>
-
+      {/* Section 07 — Final CTA on the muted lab surface, just above the navy footer */}
+      <section aria-label="Let's build what's next" className="relative border-t border-[var(--lab-border)] bg-[var(--lab-muted-surface)] py-20 md:py-28">
         <div className="relative mx-auto flex max-w-5xl flex-col items-center px-4 text-center sm:px-8">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#D88A45]">
-            Section 8 Non-Profit SPV
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--lab-amber-text)]">
+            Section&nbsp;8 Non-Profit SPV
           </span>
-          <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] md:text-5xl">
+          <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[var(--lab-ink)] md:text-5xl">
             Let&rsquo;s build what&rsquo;s next.
           </h2>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#CBD5E1]">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--lab-body)]">
             Connect with MECF to explore engineering capabilities, testing infrastructure, and
             collaboration opportunities at MIDC Bhosari, Pune.
           </p>
@@ -124,13 +105,13 @@ export function HomePage({ onNavigate, onEnquireWithNote }: HomePageProps) {
             <button
               type="button"
               onClick={() => onNavigate('contact')}
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-[#D88A45] px-7 py-3.5 text-sm font-semibold text-[#0B162C] transition-colors hover:bg-[#E8A266] cursor-pointer"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-[var(--lab-amber)] px-7 py-3.5 text-sm font-semibold text-[var(--lab-ink)] transition-[filter] hover:brightness-110 cursor-pointer"
             >
               Get in touch <span aria-hidden="true">&rarr;</span>
             </button>
             <a
               href="tel:+919975606686"
-              className="inline-flex min-h-[48px] items-center rounded-lg border border-white/25 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5"
+              className="inline-flex min-h-[48px] items-center rounded-lg border border-[#CBD5E1] bg-white px-6 py-3.5 text-sm font-semibold text-[var(--lab-ink)] transition-colors hover:bg-white/60"
             >
               Call +91 99756 06686
             </a>
