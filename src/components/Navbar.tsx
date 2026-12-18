@@ -37,7 +37,6 @@ export type PageId =
   | 'about'
   | 'origin'
   | 'services'
-  | 'test-planner'
   | 'operating-partners'
   | 'compliance'
   | 'contact'
@@ -45,7 +44,6 @@ export type PageId =
 
 export const NAV_PAGES: { id: PageId; label: string }[] = [
   { id: 'services', label: 'Services' },
-  { id: 'test-planner', label: 'Test planner' },
   { id: 'compliance', label: 'Standards' },
   { id: 'about', label: 'About' },
   { id: 'origin', label: 'Origin' },
@@ -71,6 +69,21 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // Lock background scroll while the mobile drawer is open, and let Escape close it.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileOpen]);
 
   const handleLinkClick = (id: PageId) => {
     setMobileOpen(false);
@@ -143,31 +156,14 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           })}
         </nav>
 
-        {/* Lab Desk Readout, Action Button & Mobile Menu Toggle */}
+        {/* Action Button & Mobile Menu Toggle */}
         <div className="flex items-center gap-3 shrink-0 ml-4">
-          <a
-            href="tel:+919975606686"
-            className={`hidden xl:inline-flex items-center gap-2 border-r pr-3 font-mono text-[11px] transition-colors ${
-              transparent
-                ? 'border-white/20 text-white/70 hover:text-white'
-                : 'border-[var(--mecf-border)] text-[var(--mecf-muted)] hover:text-[var(--mecf-ink)]'
-            }`}
-          >
-            <span className={`font-medium transition-colors ${transparent ? 'text-white' : 'text-[var(--mecf-ink)]'}`}>
-              +91 99756 06686
-            </span>
-          </a>
-
           <button
             ref={quoteBtnRef}
             type="button"
             onClick={() => handleLinkClick('contact')}
             style={{ transition: 'transform 0.15s ease-out, background-color 0.3s ease' }}
-            className={`hidden sm:inline-flex min-h-[38px] items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer shadow-xs will-change-transform ${
-              transparent
-                ? 'bg-[var(--mecf-amber)] text-[var(--mecf-ink)] hover:brightness-110'
-                : 'bg-[var(--mecf-emerald)] text-[var(--mecf-chamber)] hover:bg-[var(--mecf-ink)]'
-            }`}
+            className="hidden sm:inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[var(--mecf-amber)] px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer text-[var(--mecf-ink)] shadow-xs will-change-transform hover:brightness-110"
           >
             <Phone className="h-3.5 w-3.5" />
             <span>Enquire Us</span>
@@ -227,7 +223,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             <button
               type="button"
               onClick={() => handleLinkClick('contact')}
-              className="mt-4 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-[var(--mecf-emerald)] px-4 py-3 text-sm font-semibold text-[var(--mecf-chamber)]"
+              className="mt-4 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-[var(--mecf-amber)] px-4 py-3 text-sm font-semibold text-[var(--mecf-ink)]"
             >
               <Phone className="h-4 w-4" />
               <span>Enquire Us</span>

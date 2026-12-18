@@ -7,6 +7,7 @@ import { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { Navbar, PageId } from './components/Navbar';
 import { Footer } from './components/EnquiryAndFooter';
 import { ScrollWaveformIndicator } from './components/ScrollWaveformIndicator';
+import { PageErrorBoundary } from './components/PageErrorBoundary';
 import { HomePage } from './pages/HomePage';
 import { playLeave, playEnter } from './engine/transition';
 import { resetScroll, refreshScroll } from './engine/scroll';
@@ -14,9 +15,6 @@ import { resetScroll, refreshScroll } from './engine/scroll';
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const OriginPage = lazy(() => import('./pages/OriginPage').then((m) => ({ default: m.OriginPage })));
 const ServicesPage = lazy(() => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })));
-const TestPlannerPage = lazy(() =>
-  import('./pages/TestPlannerPage').then((m) => ({ default: m.TestPlannerPage }))
-);
 const OperatingPartnersPage = lazy(() =>
   import('./pages/OperatingPartnersPage').then((m) => ({ default: m.OperatingPartnersPage }))
 );
@@ -26,10 +24,27 @@ const EmcEmiDatasheetPage = lazy(() =>
   import('./pages/EmcEmiDatasheetPage').then((m) => ({ default: m.EmcEmiDatasheetPage }))
 );
 
+const SITE_TITLE = 'MECF | MCCIA Electronic Cluster Foundation';
+
+const PAGE_TITLES: Record<PageId, string> = {
+  home: `${SITE_TITLE} — Pune, MIDC Bhosari`,
+  about: `About MECF | ${SITE_TITLE}`,
+  origin: `Origin | ${SITE_TITLE}`,
+  services: `Services | ${SITE_TITLE}`,
+  'operating-partners': `Operating Partners | ${SITE_TITLE}`,
+  compliance: `Compliance & Standards | ${SITE_TITLE}`,
+  contact: `Contact & Booking | ${SITE_TITLE}`,
+  'emc-emi-environment': `EMC/EMI & Environmental Testing | ${SITE_TITLE}`,
+};
+
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageId>('home');
   const [enquiryNote, setEnquiryNote] = useState('');
   const isTransitioning = useRef(false);
+
+  useEffect(() => {
+    document.title = PAGE_TITLES[currentPage];
+  }, [currentPage]);
 
   // Synchronize initial page with URL hash and listen for browser back/forward navigation
   useEffect(() => {
@@ -44,7 +59,6 @@ export default function App() {
         'about',
         'origin',
         'services',
-        'test-planner',
         'operating-partners',
         'compliance',
         'contact',
@@ -66,7 +80,6 @@ export default function App() {
       'about',
       'origin',
       'services',
-      'test-planner',
       'operating-partners',
       'compliance',
       'contact',
@@ -104,6 +117,7 @@ export default function App() {
       <Navbar currentPage={currentPage} onNavigate={navigateTo} />
 
       <main id="main" tabIndex={-1} className="flex-grow">
+        <PageErrorBoundary resetKey={currentPage}>
         <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
           {currentPage === 'home' && (
             <HomePage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
@@ -114,9 +128,6 @@ export default function App() {
           {currentPage === 'origin' && <OriginPage onNavigate={navigateTo} />}
           {currentPage === 'services' && (
             <ServicesPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
-          )}
-          {currentPage === 'test-planner' && (
-            <TestPlannerPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
           )}
           {currentPage === 'operating-partners' && (
             <OperatingPartnersPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
@@ -131,6 +142,7 @@ export default function App() {
             <EmcEmiDatasheetPage onEnquire={handleEnquireWithNote} />
           )}
         </Suspense>
+        </PageErrorBoundary>
       </main>
 
       <Footer onNavigate={navigateTo} />

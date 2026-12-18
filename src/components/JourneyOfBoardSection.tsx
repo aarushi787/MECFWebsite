@@ -36,10 +36,7 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <div className="max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-widest text-[var(--mecf-cyan)]">
-            Journey of a Board &mdash; Five Stages Under One Roof
-          </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--mecf-chamber-text)] sm:text-4xl">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--mecf-chamber-text)] sm:text-4xl">
             From raw schematic to NABL-certified hardware without leaving Pune.
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[var(--mecf-chamber-muted)] sm:text-base">
@@ -168,10 +165,10 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
 
                 {/* Vernier-scale stage scrubber: hairline ruler with a gliding active marker */}
                 <div className="relative pt-3">
-                  <div className="relative h-8">
-                    <div className="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 bg-[var(--mecf-chamber-line)]" />
+                  <div className="relative h-11">
+                    <div className="absolute left-0 right-0 top-[10px] h-px -translate-y-1/2 bg-[var(--mecf-chamber-line)]" />
                     <div
-                      className="absolute top-1/2 h-2.5 w-2.5 -translate-y-1/2 -translate-x-1/2 rounded-full transition-[left] duration-300 ease-out"
+                      className="absolute top-[10px] h-2.5 w-2.5 -translate-y-1/2 -translate-x-1/2 rounded-full transition-[left] duration-300 ease-out"
                       style={{
                         left: `${(activeIndex / (BOARD_JOURNEY.length - 1)) * 100}%`,
                         backgroundColor: currentStage.accentColor,
@@ -186,7 +183,7 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                           type="button"
                           aria-label={`Jump to stage ${stage.step}: ${stage.title}`}
                           onClick={() => cardRefs.current[idx]?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
-                          className="absolute top-0 flex h-full -translate-x-1/2 cursor-pointer flex-col items-center justify-between py-1"
+                          className="absolute top-0 flex h-full -translate-x-1/2 cursor-pointer flex-col items-center gap-3 pt-[6px]"
                           style={{ left: `${leftPct}%` }}
                         >
                           <span className={`h-2 w-px ${idx <= activeIndex ? 'bg-[var(--mecf-cyan)]' : 'bg-[var(--mecf-chamber-line)]'}`} />
@@ -214,15 +211,16 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                   data-stage-index={index}
                   className={`rounded-2xl border p-6 transition-all duration-300 sm:p-8 ${
                     isActive
-                      ? 'border-[var(--mecf-cyan)]/50 bg-[var(--mecf-chamber-raised)] shadow-xl'
+                      ? 'bg-[var(--mecf-chamber-raised)] shadow-xl'
                       : 'border-[var(--mecf-chamber-line)] bg-[var(--mecf-chamber-raised)]/40 opacity-80'
                   }`}
+                  style={isActive ? { borderColor: `color-mix(in srgb, ${stage.accentColor} 50%, transparent)` } : undefined}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-xs font-bold tracking-widest text-[var(--mecf-cyan)]">
                       Step {stage.step} &middot; {stage.floorTag}
                     </span>
-                    <span className="rounded-md border border-[var(--mecf-chamber-line)] bg-[var(--mecf-chamber)] px-2.5 py-1 font-mono text-[11px] text-[var(--mecf-chamber-muted)]">
+                    <span className="whitespace-nowrap rounded-md border border-[var(--mecf-chamber-line)] bg-[var(--mecf-chamber)] px-2.5 py-1 font-mono text-[11px] text-[var(--mecf-chamber-muted)]">
                       {stage.partner}
                     </span>
                   </div>
@@ -251,9 +249,9 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                     <button
                       type="button"
                       onClick={() => onBookStage(stage.title)}
-                      className="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--mecf-cyan)] hover:text-white cursor-pointer"
+                      className="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--mecf-cyan)] underline-offset-4 hover:text-white hover:underline cursor-pointer"
                     >
-                      Schedule {stage.floorTag} Slot
+                      Schedule {stage.floorTag} Slot <span aria-hidden="true">&rarr;</span>
                     </button>
                   )}
                 </div>

@@ -159,7 +159,7 @@ export function CinematicHero({ onNavigate }: CinematicHeroProps) {
             className="mt-6 max-w-[520px] text-base leading-relaxed text-[#CBD5E1] md:text-lg"
           >
             A unified ecosystem for electronics design, EMI/EMC testing, environmental validation
-            and certification — a 10 m semi-anechoic chamber, climatic and vibration labs, and
+            and certification — a 10&nbsp;m semi-anechoic chamber, climatic and vibration labs, and
             NABL-accredited reports accepted for BIS CRS, CE and FCC, at MIDC Bhosari, Pune.
           </p>
 
@@ -173,7 +173,7 @@ export function CinematicHero({ onNavigate }: CinematicHeroProps) {
             </button>
             <button
               type="button"
-              onClick={() => scrollToTarget('#services')}
+              onClick={() => onNavigate('services')}
               className="inline-flex min-h-[48px] items-center rounded-lg border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5 cursor-pointer"
             >
               Explore our capabilities

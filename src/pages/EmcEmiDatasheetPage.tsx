@@ -68,9 +68,6 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps) {
       {/* Light architectural header / datasheet title */}
       <section className="bg-[var(--mecf-blueprint-bg)] border-b border-[var(--mecf-blueprint-line)] py-14 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <p className="font-mono text-xs text-[var(--mecf-blueprint-active)]">
-            MECF-CFC / DS-04 &middot; EMC / EMI laboratory
-          </p>
           <h1
             className="mt-3 font-display font-bold tracking-tight text-[var(--mecf-ink)] text-balance max-w-3xl"
             style={{ fontSize: 'clamp(2.25rem, 4.8vw, 3.75rem)', lineHeight: 1.05 }}
@@ -276,7 +273,7 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps) {
           <div className="mt-12">
             <button
               type="button"
-              onClick={() => onEnquire('EMC / EMI Laboratory (MECF-CFC / DS-04)')}
+              onClick={() => onEnquire('EMC / EMI Laboratory')}
               className="inline-flex items-center gap-2 rounded-lg border border-[var(--mecf-blueprint-active)] bg-[var(--mecf-blueprint-active)] px-6 py-3.5 text-sm font-semibold text-white hover:brightness-110 transition-[filter] cursor-pointer"
             >
               <span>Enquire about EMC testing</span>

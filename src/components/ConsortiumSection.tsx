@@ -65,7 +65,7 @@ export function ConsortiumSection() {
         <rect width="100%" height="100%" fill="url(#consortium-grid)" />
       </svg>
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-8">
+      <div className="relative mx-auto max-w-[96rem] px-4 sm:px-8">
         <div data-reveal className="mx-auto max-w-2xl text-center">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#477B60]">
             The MECF Consortium
@@ -80,8 +80,8 @@ export function ConsortiumSection() {
         </div>
 
         <div data-reveal className="mx-auto mt-14 flex justify-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/15 bg-white/5">
-            <MecfMonogram variant="light" className="h-9 w-auto" />
+          <div className="flex h-28 w-28 md:h-32 md:w-32 items-center justify-center rounded-full border border-white/15 bg-white/5">
+            <MecfMonogram variant="light" className="h-16 md:h-[4.5rem] w-auto" />
           </div>
         </div>
 
@@ -107,7 +107,7 @@ export function ConsortiumSection() {
         <div
           ref={gridRef}
           data-reveal
-          className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-0 lg:grid-cols-5"
+          className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-0 lg:grid-cols-5"
         >
           {OPERATED_AND_SUPPORTED_BY.map((partner, i) => (
             <div
@@ -115,19 +115,18 @@ export function ConsortiumSection() {
               ref={(el) => {
                 cardRefs.current[i] = el;
               }}
-              className="group relative flex flex-col items-center rounded-2xl border border-white/12 bg-white/[0.03] px-6 py-8 text-center transition-colors hover:border-[#477B60]/60 hover:bg-white/[0.06]"
+              className="group relative flex flex-col items-center rounded-2xl border border-white/12 bg-white/[0.03] px-5 py-7 text-center transition-colors hover:border-[#477B60]/60 hover:bg-white/[0.06]"
             >
-              <div className="flex h-20 w-36 items-center justify-center rounded-lg bg-white/95 px-4 py-3 transition-opacity group-hover:opacity-90">
+              <div className="flex h-24 w-44 items-center justify-center rounded-lg bg-white/95 px-3 py-2 transition-opacity group-hover:opacity-90">
                 <ResilientImage
                   src={partner.logo}
                   alt={partner.name}
-                  className="h-12 w-auto max-w-[7.5rem] object-contain"
+                  className="h-20 w-auto max-w-[10.5rem] object-contain"
                   fallbackTitle={partner.name}
                 />
               </div>
-              <div className="my-5 h-px w-full bg-white/10" aria-hidden="true" />
+              <div className="my-4 h-px w-full bg-white/10" aria-hidden="true" />
               <h3 className="text-base font-bold leading-snug text-[#F8FAFC]">{partner.name}</h3>
-              <p className="mt-2 text-sm font-medium text-[#8BA3C7]">{partner.tagline}</p>
             </div>
           ))}
         </div>
