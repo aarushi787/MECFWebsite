@@ -50,7 +50,7 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
               <p className="max-w-lg text-sm md:text-base text-white/70 leading-relaxed">
                 MECF was created by MCCIA as a Section 8 Organization to make high-end electronics
                 testing accessible without each company building its own lab. The facility supports
-                startups, MSMEs, defense innovators and multinationals with pay-per-use access to
+                startups, MSMEs, defence innovators and multinationals with pay-per-use access to
                 compliance-grade infrastructure.
               </p>
               <div className="flex flex-wrap gap-4">

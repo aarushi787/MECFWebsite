@@ -159,7 +159,7 @@ export function CinematicHero({ onNavigate }: CinematicHeroProps) {
             className="mt-6 max-w-[520px] text-base leading-relaxed text-[#CBD5E1] md:text-lg"
           >
             A unified ecosystem for electronics design, EMI/EMC testing, environmental validation
-            and certification — a 10 m semi-anechoic chamber, climatic and vibration labs, and
+            and certification — a 10&nbsp;m semi-anechoic chamber, climatic and vibration labs, and
             NABL-accredited reports accepted for BIS CRS, CE and FCC, at MIDC Bhosari, Pune.
           </p>
 

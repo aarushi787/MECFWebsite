@@ -118,7 +118,7 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-white/55">
           <p className="text-white/55">Copyright &copy; 2026 MCCIA Electronic Cluster Foundation. All Rights Reserved.</p>
           <ul className="flex flex-wrap items-center gap-y-1">
-            {['Section 8 SPV', 'MeitY EMC & GoM', 'NABL ISO/IEC 17025 Accredited'].map((item, idx) => (
+            {['Section 8 SPV', 'MeitY EMC Scheme & Govt. of Maharashtra', 'NABL ISO/IEC 17025 Accredited'].map((item, idx) => (
               <li key={item} className={idx > 0 ? 'ml-2 border-l border-white/20 pl-2' : ''}>
                 {item}
               </li>

@@ -190,7 +190,7 @@ export const TUNNEL_PLANES: TunnelPlane[] = [
   {
     id: 'p7',
     image: ASSETS.vibrationShaker,
-    caption: 'Automotive, EV, Defense and Aerospace mechanical stress validation',
+    caption: 'Automotive, EV, Defence and Aerospace mechanical stress validation',
     xVw: -34,
     yVh: 13,
     zStart: -8200,
@@ -356,7 +356,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
     index: '05 / 10',
     title: 'Military & Aerospace',
     standards: 'MIL-STD-810G · 461 · JSS 55555',
-    category: 'Defense Ruggedization',
+    category: 'Defence Ruggedization',
     image: ASSETS.vibrationShaker,
     summary:
       'High-reliability ruggedization per MIL-STD-810G, MIL-STD-461, and JSS 55555 environmental and EMI standards.',
@@ -612,7 +612,7 @@ export const GOVERNANCE_TIMELINE = [
   },
   {
     yr: 'MeitY',
-    note: "Approved Common Facility Centre (CFC) under the Electronics Manufacturing Cluster (EMC) scheme, Ministry of Electronics & IT & GoM.",
+    note: "Approved Common Facility Centre (CFC) under the Electronics Manufacturing Cluster (EMC) scheme, Ministry of Electronics & IT (MeitY) and the Government of Maharashtra.",
   },
   {
     yr: 'Partners',
@@ -657,7 +657,7 @@ export const CHAMBER_SPECS: ChamberSpec[] = [
     standards: 'MIL-STD-810G / JSS 55555',
     turnaround: 'Multi-Axis Fixtures',
     partner: 'Shock & Vibration Lab',
-    description: 'Electrodynamic vibration and mechanical shock verification for EV packs, defense, and industrial enclosures.',
+    description: 'Electrodynamic vibration and mechanical shock verification for EV packs, defence, and industrial enclosures.',
   },
   {
     id: 'ip68',
@@ -946,7 +946,7 @@ export const PARTNER_PROFILES: DetailedPartner[] = [
     role: 'Founding Promoter, Industry Custodian & Section 8 SPV',
     badge: 'Founding Chamber · 1934',
     description:
-      'One of India’s most influential industrial chambers, MCCIA established MECF as an independent Section 8 Special Purpose Vehicle (SPV) to furnish Pune and Western India’s burgeoning automotive, defense, and electronics manufacturing ecosystem with world-standard testing infrastructure.',
+      'One of India’s most influential industrial chambers, MCCIA established MECF as an independent Section 8 Special Purpose Vehicle (SPV) to furnish Pune and Western India’s burgeoning automotive, defence, and electronics manufacturing ecosystem with world-standard testing infrastructure.',
     scope: [
       'Promoter & Strategic Governance of MECF SPV',
       'Land Grant & Founding Capital Contribution',
@@ -1302,7 +1302,7 @@ export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
   },
   {
     code: 'MIL-STD-810G / 810H',
-    category: 'Defense & Aerospace',
+    category: 'Defence & Aerospace',
     scope: 'Environmental Engineering & Lab Tests',
     description: 'Challenging environmental tests including vibration (random/sine), mechanical shock, extreme operating temperatures, humidity, low pressure, and rapid decompression.',
     turnaround: '5–15 Business Days',
@@ -1310,9 +1310,9 @@ export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
   },
   {
     code: 'MIL-STD-461G / JSS 55555',
-    category: 'Defense & Aerospace',
+    category: 'Defence & Aerospace',
     scope: 'Subsystem & Equipment EMI/EMC',
-    description: 'Control of electromagnetic interference characteristics of subsystems and equipment for defense, aerospace, tactical radios, radar, and naval installations.',
+    description: 'Control of electromagnetic interference characteristics of subsystems and equipment for defence, aerospace, tactical radios, radar, and naval installations.',
     turnaround: '5–10 Business Days',
     deliverables: 'Full-Spectrum Radiated & Conducted EMI Evidence',
   },

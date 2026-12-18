@@ -13,16 +13,7 @@ export function FacilityExplorer() {
   return (
     <section id="facility" className="scroll-mt-24 bg-white">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-10 md:py-[88px] lg:px-10 lg:py-28">
-        <p className="mb-4 font-mono text-xs tracking-wide text-[var(--mecf-emerald-dark)]">Facility</p>
-        <h2 className="max-w-[980px] font-display text-[31px] font-extrabold leading-[1.08] tracking-tight text-[var(--mecf-ink)] md:text-[38px] lg:text-[52px]">
-          Four floors, one campus
-        </h2>
-        <p className="mt-5 max-w-[640px] text-base leading-relaxed text-[var(--mecf-muted)] md:text-[17px] lg:text-lg">
-          The directory at the entrance lists what is on each floor. Select a marker to highlight that floor. Markers sit on
-          the directory entries of the real sign; this is not a floor plan.
-        </p>
-
-        <div className="mt-9 grid items-start gap-7 md:mt-11 lg:mt-14 lg:grid-cols-[7fr_5fr] lg:gap-14">
+        <div className="grid items-start gap-7 lg:grid-cols-[7fr_5fr] lg:gap-14">
           <div className="relative">
             <ResilientImage
               src={ASSETS.facilityEntrance}

@@ -51,7 +51,7 @@ export function InstitutionalIntroSection({ onNavigate }: InstitutionalIntroSect
             MECF is a MeitY-approved Common Facility Centre, incorporated as a Section 8 non-profit
             by the Mahratta Chamber of Commerce, Industries and Agriculture. Four floors at MIDC
             Bhosari bring design simulation, SMT prototyping, environmental and vibration testing,
-            and a 10 m semi-anechoic EMI/EMC chamber under one roof — open to every industry,
+            and a 10&nbsp;m semi-anechoic EMI/EMC chamber under one roof — open to every industry,
             MSME, startup and institution on a pay-per-use basis, with no membership required.
           </p>
           <button
