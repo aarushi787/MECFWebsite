@@ -38,6 +38,15 @@ export const scrollToTarget = (target: string | HTMLElement | number, offset = 0
 
 export const resetScroll = () => scrollToTarget(0);
 
+/** Route changes start at the top at once: no glide, so the incoming page never appears mid-scroll. */
+export const resetScrollInstant = () => {
+  if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+  window.scrollTo({ top: 0, behavior: 'instant' });
+};
+
+/** Fired on window with the target id once a jump target exists, so collapsed rows can open first. */
+export const JUMP_EVENT = 'mecf:jump';
+
 const JUMP_POLL_MS = 100;
 const JUMP_MAX_TRIES = 40;
 /** Lenis clamps to the page height it last measured, so let the new page lay out first. */
@@ -52,6 +61,7 @@ export function jumpWhenReady(id: string): void {
     if (!found && tries < JUMP_MAX_TRIES) return;
     window.clearInterval(timer);
     if (!found) return;
+    window.dispatchEvent(new CustomEvent(JUMP_EVENT, { detail: id }));
     window.setTimeout(() => {
       const el = document.getElementById(id);
       if (!el) return;
