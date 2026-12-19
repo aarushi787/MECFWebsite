@@ -1,10 +1,10 @@
 import { ArrowRight } from 'lucide-react';
 import { ASSETS } from '../data/konkData';
-import { LabDossiers } from '../components/services/LabDossiers';
-import { PageHero } from '../components/PageHero';
-
-// The EmcSpectrumSimulator component is intentionally not rendered on the public
-// Services page. Its implementation remains in src/components/EmcSpectrumSimulator.tsx.
+import { LAB_DOSSIERS, nb } from '../data/labDossiers';
+import { PageIndexHeader } from '../components/dossier/PageIndexHeader';
+import { HairlineDossierRow } from '../components/dossier/HairlineDossierRow';
+import { SpecPairList } from '../components/dossier/SpecPairList';
+import { SpecimenFitCheck } from '../components/SpecimenFitCheck';
 
 interface ServicesPageProps {
   onNavigate: (pageId: string) => void;
@@ -18,87 +18,168 @@ function jumpToSection(sectionId: string): void {
   el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
 }
 
-function ServicesHero({ onEnquire }: { onEnquire: (note: string) => void }) {
-  return (
-    <PageHero
-      eyebrow="Engineering infrastructure"
-      title="From first design to final validation."
-      subtext="Design, diagnostics, environmental stress and EMI/EMC chamber testing on one campus in MIDC Bhosari, Pune, open to industry, MSMEs, startups and institutions."
-      actions={
-        <>
-          <button
-            type="button"
-            onClick={() => jumpToSection('services-labs')}
-            className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2.5 rounded-md bg-[#D88A45] px-6 text-[15px] font-semibold text-[#0B162C] transition-[filter] hover:brightness-105"
-          >
-            Explore the labs <ArrowRight aria-hidden="true" className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => onEnquire('General testing requirement enquiry')}
-            className="cursor-pointer text-sm font-medium text-[#8A4F16] underline-offset-4 hover:underline"
-          >
-            Discuss your requirements
-          </button>
-        </>
-      }
-      image={{
-        src: ASSETS.vibrationShaker,
-        alt: 'The 3.5-Ton electrodynamic shaker and environmental chamber in MECF\u2019s Shock and Vibration Lab',
-        caption: 'Shock and Vibration Lab \u00B7 Lower Ground \u00B7 MECF Pune',
-        positionClass: 'object-[60%_50%]',
-      }}
-    />
-  );
-}
-
-function FinalCta({ onNavigate, onEnquire }: { onNavigate: (id: string) => void; onEnquire: (note: string) => void }) {
-  return (
-    <section id="contact" className="border-t border-[#E5E5E0] bg-white">
-      <div className="mx-auto grid max-w-7xl items-end gap-12 px-5 py-20 sm:px-10 lg:grid-cols-[7fr_5fr] lg:gap-20 lg:py-28">
-        <div>
-          <h2 className="font-sans text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-[#0B162C] md:text-4xl lg:text-5xl">
-            Have an engineering challenge? Let&rsquo;s discuss your testing requirements.
-          </h2>
-          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <button
-              type="button"
-              onClick={() => onEnquire('General testing requirement enquiry')}
-              className="inline-flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-md bg-[#D88A45] px-6 text-[15px] font-semibold text-[#0B162C] transition-[filter] hover:brightness-105"
-            >
-              Discuss your requirements <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('compliance')}
-              className="cursor-pointer text-sm font-medium text-[#8A4F16] underline-offset-4 hover:underline"
-            >
-              Browse standards
-            </button>
-          </div>
-        </div>
-        <div>
-          <a href="tel:+919975606686" className="block border-t border-[#E5E5E0] py-4 hover:opacity-85">
-            <span className="block font-mono text-xs uppercase tracking-[0.14em] text-[#52525B]">Lab desk</span>
-            <span className="mt-1.5 block text-xl font-semibold tracking-[-0.025em] text-[#0B162C]">+91 99756 06686</span>
-          </a>
-          <a href="mailto:gm@mecf.in" className="block border-t border-[#E5E5E0] py-4 hover:opacity-85">
-            <span className="block font-mono text-xs uppercase tracking-[0.14em] text-[#52525B]">General manager</span>
-            <span className="mt-1.5 block break-words text-xl font-semibold tracking-[-0.025em] text-[#0B162C]">gm@mecf.in</span>
-          </a>
-          <p className="border-t border-[#E5E5E0] pt-4 text-[13px] text-[#52525B]">Monday &ndash; Friday, 09:00&nbsp;AM &ndash; 05:00&nbsp;PM IST</p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProps) {
   return (
-    <div>
-      <ServicesHero onEnquire={onEnquireWithNote} />
-      <LabDossiers onNavigate={onNavigate} onEnquire={onEnquireWithNote} />
-      <FinalCta onNavigate={onNavigate} onEnquire={onEnquireWithNote} />
+    <div className="bg-[var(--canvas)]">
+      <PageIndexHeader
+        eyebrow="Engineering infrastructure"
+        status="ISO/IEC 17025"
+        title="From first design to final validation."
+        subtext="Design, diagnostics, environmental stress and EMI/EMC chamber testing on one campus in MIDC Bhosari, Pune, open to industry, MSMEs, startups and institutions."
+        actions={
+          <>
+            <button type="button" onClick={() => jumpToSection('services-labs')} className="btn-primary">
+              Explore the labs
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onEnquireWithNote('General testing requirement enquiry')}
+              className="cursor-pointer text-sm font-medium text-[var(--accent-copper-ink)] underline decoration-[var(--border-hairline)] underline-offset-[6px] transition-colors hover:decoration-[var(--accent-copper)]"
+            >
+              Discuss your requirements
+            </button>
+          </>
+        }
+        image={{
+          src: ASSETS.vibrationShaker,
+          alt: 'The 3.5-Ton electrodynamic shaker and environmental chamber in MECF’s Shock and Vibration Lab',
+          caption: 'Shock and Vibration Lab · Lower Ground · MECF Pune',
+          positionClass: 'object-[60%_50%]',
+        }}
+      />
+
+      <section
+        id="services-labs"
+        aria-label="MECF testing laboratories"
+        className="bg-[var(--canvas-inset)] py-20 lg:py-24"
+      >
+        <div className="mx-auto max-w-7xl px-6 md:px-12">
+          <div className="flex flex-col gap-3 border-b border-[var(--border-hairline)] pb-6 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-copper-ink)]">
+                Four laboratories
+              </p>
+              <h2 className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] md:text-3xl">
+                Select a floor to inspect equipment and standards.
+              </h2>
+            </div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+              MIDC Bhosari, Pune
+            </p>
+          </div>
+
+          <div className="border-t border-[var(--border-hairline)]">
+            {LAB_DOSSIERS.map((dossier) => {
+              const metaPairs = [
+                { label: 'Floor', value: `${dossier.floor} (${dossier.floorCode})` },
+                { label: 'Operating partner', value: dossier.operator },
+              ];
+
+              return (
+                <HairlineDossierRow
+                  key={dossier.slug}
+                  id={dossier.sectionId}
+                  index={dossier.n}
+                  title={dossier.lab}
+                  meta={`${dossier.floorCode} · ${dossier.floor}`}
+                >
+                  <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-14">
+                    <figure className="m-0 lg:w-[42%]">
+                      <div className="overflow-hidden border border-[var(--border-hairline)] bg-[var(--canvas)]">
+                        <img
+                          src={dossier.photo}
+                          alt={dossier.photoAlt}
+                          loading="lazy"
+                          decoding="async"
+                          className={`aspect-[16/10] w-full object-cover ${dossier.photoPosition}`}
+                        />
+                      </div>
+                      <figcaption className="mt-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+                        {dossier.lab} · {dossier.floor} · MECF Pune
+                      </figcaption>
+                    </figure>
+
+                    <div className="flex-1">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <h3 className="text-xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">
+                          {dossier.title}
+                        </h3>
+                        {dossier.standards.length > 0 && (
+                          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                            {dossier.standards.length} standards mapped
+                          </span>
+                        )}
+                      </div>
+
+                      <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)] md:text-[15px]">
+                        {nb(dossier.summary)}
+                      </p>
+
+                      <SpecPairList items={metaPairs} className="mt-6" />
+
+                      <div className="mt-8">
+                        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent-copper-ink)]">
+                          Key equipment &amp; specifications
+                        </p>
+                        <ul className="m-0 mt-3 list-none border-t border-[var(--border-hairline)] p-0">
+                          {dossier.equipment.map((item) => (
+                            <li
+                              key={item}
+                              className="border-b border-[var(--border-hairline)] py-2.5 text-sm text-[var(--ink-primary)]"
+                            >
+                              {nb(item)}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {dossier.standards.length > 0 && (
+                        <div className="mt-8">
+                          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent-copper-ink)]">
+                            Standards covered
+                          </p>
+                          <ul className="m-0 mt-3 flex list-none flex-wrap gap-2 p-0">
+                            {dossier.standards.map((std) => (
+                              <li
+                                key={std}
+                                className="border border-[var(--border-hairline)] bg-[var(--canvas)] px-3 py-1.5 font-mono text-xs text-[var(--ink-primary)]"
+                              >
+                                {nb(std)}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                        <button type="button" onClick={() => onEnquireWithNote(dossier.enquiryNote)} className="btn-primary">
+                          Book a test slot
+                          <span aria-hidden="true">→</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onNavigate(`compliance?lab=${dossier.slug}`)}
+                          className="cursor-pointer text-sm font-medium text-[var(--accent-copper-ink)] underline decoration-[var(--border-hairline)] underline-offset-[6px] hover:decoration-[var(--accent-copper)]"
+                        >
+                          View standards
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </HairlineDossierRow>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <SpecimenFitCheck
+        onBookSlot={(_queryString, summaryNote) => {
+          onEnquireWithNote(summaryNote);
+        }}
+      />
+
     </div>
   );
 }
