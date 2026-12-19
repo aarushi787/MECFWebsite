@@ -4,11 +4,11 @@ import { BOARD_JOURNEY } from '../data/konkData';
 import { prefersReducedMotion } from '../engine/env';
 import { DURATION, EASE, LAYOUT } from '../motion/tokens';
 
-const AMBER = '#D88A45';
-const SAGE = '#2F6F52';
-const INK = '#0B162C';
-const MUTED = '#52525B';
-const TRACE_IDLE = '#A1A1AA';
+const AMBER = 'var(--accent-copper)';
+const SAGE = 'var(--status-pass)';
+const INK = 'var(--ink-primary)';
+const MUTED = 'var(--ink-muted)';
+const TRACE_IDLE = 'var(--ink-faint)';
 
 const TRACE_PATHS = [
   'M 95 85 L 145 85 L 160 100',
@@ -68,32 +68,31 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
   return (
     <section
       aria-label="Journey of a Board — four services and a certified pass under one roof"
-      className="relative w-full bg-[#FAFAF9] py-20 text-[#0B162C] lg:py-28"
+      className="relative w-full bg-[var(--canvas-inset)] py-20 text-[var(--ink-primary)] lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="mx-auto max-w-7xl px-6 md:px-12">
         <div className="max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#52525B]">Journey of a board</p>
-          <h2 className="mt-4 text-3xl font-semibold tracking-[-0.025em] text-[#0B162C] sm:text-4xl">
-            From raw schematic to NABL-certified hardware without leaving Pune.
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">Journey of a board</p>
+          <h2 className="mt-4 text-3xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">
+            One board, four floors, one certified pass.
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#52525B]">
+          <p className="mt-4 text-base leading-relaxed text-[var(--ink-muted)]">
             Scroll through how a single PCB moves across MECF&rsquo;s operating partners &mdash;
             revealing and resolving invisible electromagnetic, thermal, and mechanical risks at
             every floor: four services, then the certified pass.
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+        <div className="mt-14 flex flex-col gap-12 lg:flex-row lg:items-start">
           {/* Sticky PCB visualiser: pure CSS sticky, so mobile falls back to normal flow */}
-          <div className="lg:sticky lg:top-24 lg:col-span-5">
-            <div className="rounded-lg border border-[#E5E5E0] bg-white p-6">
-              <div className="flex items-center justify-between border-b border-[#E5E5E0] pb-4">
-                <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#0B162C]">
+          <div className="lg:sticky lg:top-24 lg:w-5/12 lg:shrink-0">
+            <div className="rounded-lg border border-[var(--border-hairline)] bg-white p-6">
+              <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-4">
+                <span className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-primary)]">
                   Stage {currentStage.step} / 05
                 </span>
                 <span
-                  className="font-mono text-xs uppercase tracking-[0.14em]"
-                  style={{ color: isFinal ? SAGE : MUTED }}
+                  className={`font-mono text-xs uppercase tracking-[0.14em] ${isFinal ? 'text-[var(--status-pass)]' : 'text-[var(--ink-muted)]'}`}
                 >
                   {currentStage.badgeText}
                 </span>
@@ -107,10 +106,10 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                     <path d="M 336 65 L 336 165 M 330 73 L 336 65 L 342 73 M 330 157 L 336 165 L 342 157" stroke={AMBER} strokeWidth="1.5" fill="none" />
                   </g>
 
-                  <rect x="52" y="38" width="256" height="154" rx="8" fill="#FAFAF9" stroke={isFinal ? SAGE : '#D4D4CF'} strokeWidth="1.5" className="transition-colors duration-500" />
+                  <rect x="52" y="38" width="256" height="154" rx="8" fill="var(--canvas-inset)" stroke={isFinal ? SAGE : 'var(--line-strong)'} strokeWidth="1.5" className="transition-colors duration-500" />
 
                   {[[64, 50], [296, 50], [64, 180], [296, 180]].map(([cx, cy], i) => (
-                    <circle key={i} cx={cx} cy={cy} r="4" fill="#FFFFFF" stroke="#A1A1AA" strokeWidth="1.2" />
+                    <circle key={i} cx={cx} cy={cy} r="4" fill="var(--canvas)" stroke="var(--line-strong)" strokeWidth="1.2" />
                   ))}
 
                   <g key={`traces-${activeIndex}`} stroke={isFinal ? SAGE : activeIndex === 0 ? AMBER : TRACE_IDLE} strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -125,17 +124,17 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                     ))}
                   </g>
 
-                  <rect x="146" y="88" width="68" height="56" rx="6" fill="#FFFFFF" stroke={isFinal ? SAGE : INK} strokeWidth="1.5" className="transition-colors duration-500" />
+                  <rect x="146" y="88" width="68" height="56" rx="6" fill="var(--canvas)" stroke={isFinal ? SAGE : INK} strokeWidth="1.5" className="transition-colors duration-500" />
                   <text x="180" y="106" textAnchor="middle" fontSize="9" fontWeight="600" fill={INK} fontFamily="var(--font-mono)">
                     DUT CORE
                   </text>
 
-                  <rect x="74" y="74" width="34" height="44" rx="4" fill="#FFFFFF" stroke="#A1A1AA" strokeWidth="1.2" />
+                  <rect x="74" y="74" width="34" height="44" rx="4" fill="var(--canvas)" stroke="var(--line-strong)" strokeWidth="1.2" />
                   <text x="91" y="99" textAnchor="middle" fontSize="8" fill={MUTED} fontFamily="var(--font-mono)">
                     SMPS
                   </text>
 
-                  <rect x="256" y="78" width="36" height="74" rx="4" fill="#FFFFFF" stroke="#A1A1AA" strokeWidth="1.2" />
+                  <rect x="256" y="78" width="36" height="74" rx="4" fill="var(--canvas)" stroke="var(--line-strong)" strokeWidth="1.2" />
                   <text x="274" y="118" textAnchor="middle" fontSize="8" fill={MUTED} fontFamily="var(--font-mono)">
                     I/O
                   </text>
@@ -145,7 +144,7 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                       <circle cx="180" cy="116" r="44" strokeWidth="1" strokeDasharray="4 3" />
                       <circle className={animate ? 'field-pulse' : undefined} cx="180" cy="116" r="44" strokeWidth="1" />
                       <circle cx="91" cy="96" r="28" strokeWidth="1" strokeDasharray="3 3" />
-                      <circle className={animate ? 'field-pulse' : undefined} cx="91" cy="96" r="28" strokeWidth="1" style={{ animationDelay: '0.6s' }} />
+                      <circle className={animate ? 'field-pulse field-pulse-delayed' : undefined} cx="91" cy="96" r="28" strokeWidth="1" />
                     </g>
                   )}
 
@@ -163,7 +162,7 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
 
                   {isFinal && (
                     <g>
-                      <circle cx="180" cy="127" r="12" fill="#ECFDF3" stroke={SAGE} strokeWidth="1.5" />
+                      <circle cx="180" cy="127" r="12" fill="var(--status-pass-tint)" stroke={SAGE} strokeWidth="1.5" />
                       <motion.path
                         d="M 174 127 L 178.5 131.5 L 187 122.5"
                         fill="none"
@@ -181,16 +180,16 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
               </div>
 
               <div className="space-y-4">
-                <p className="text-xs font-medium text-[#52525B]">{currentStage.partner}</p>
-                <div className="border-t border-[#E5E5E0] pt-4">
-                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#52525B]">What becomes visible</p>
-                  <p className="mt-2 text-sm leading-relaxed text-[#0B162C]">{currentStage.invisibleReveal}</p>
+                <p className="text-xs font-medium text-[var(--ink-muted)]">{currentStage.partner}</p>
+                <div className="border-t border-[var(--border-hairline)] pt-4">
+                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">What becomes visible</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--ink-primary)]">{currentStage.invisibleReveal}</p>
                 </div>
 
                 {/* Hairline stage scrubber with a gliding active marker */}
                 <div className="relative pt-2">
                   <div className="relative h-11">
-                    <div className="absolute left-0 right-0 top-[10px] h-px -translate-y-1/2 bg-[#E5E5E0]" />
+                    <div className="absolute left-0 right-0 top-[10px] h-px -translate-y-1/2 bg-[var(--border-hairline)]" />
                     {BOARD_JOURNEY.map((stage, idx) => {
                       const leftPct = (idx / (BOARD_JOURNEY.length - 1)) * 100;
                       return (
@@ -207,13 +206,12 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                               <motion.span
                                 layoutId="journey-dot"
                                 transition={LAYOUT}
-                                className="h-2.5 w-2.5 rounded-full"
-                                style={{ backgroundColor: isFinal ? SAGE : AMBER }}
+                                className={`h-2.5 w-2.5 rounded-full ${isFinal ? 'bg-[var(--status-pass)]' : 'bg-[var(--accent-copper)]'}`}
                               />
                             </span>
                           )}
-                          <span className={`h-2 w-px ${idx <= activeIndex ? 'bg-[#0B162C]' : 'bg-[#E5E5E0]'}`} />
-                          <span className={`font-mono text-[10px] ${idx === activeIndex ? 'text-[#0B162C]' : 'text-[#52525B]'}`}>
+                          <span className={`h-2 w-px ${idx <= activeIndex ? 'bg-[var(--ink-primary)]' : 'bg-[var(--border-hairline)]'}`} />
+                          <span className={`font-mono text-[10px] ${idx === activeIndex ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-muted)]'}`}>
                             {stage.step}
                           </span>
                         </button>
@@ -225,7 +223,7 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
             </div>
           </div>
 
-          <div className="space-y-6 lg:col-span-7">
+          <div className="space-y-6 lg:min-w-0 lg:flex-1">
             {BOARD_JOURNEY.map((stage, index) => {
               const isActive = index === activeIndex;
               return (
@@ -237,22 +235,22 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                   data-stage-index={index}
                   aria-current={isActive ? 'step' : undefined}
                   className={`border-l py-2 pl-6 transition-[border-color,opacity] duration-300 sm:pl-8 ${
-                    isActive ? 'border-l-[#D88A45]' : 'border-l-[#E5E5E0] opacity-60'
+                    isActive ? 'border-l-[var(--accent-copper)]' : 'border-l-[var(--border-hairline)] opacity-60'
                   }`}
                 >
-                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#52525B]">
+                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">
                     Stage {stage.step} &middot; {stage.floorTag}
                   </p>
-                  <h3 className="mt-3 text-xl font-semibold tracking-[-0.025em] text-[#0B162C] sm:text-2xl">
+                  <h3 className="mt-3 text-xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-2xl">
                     {stage.title}
                   </h3>
-                  <p className="mt-3 text-base leading-relaxed text-[#52525B]">{stage.description}</p>
+                  <p className="mt-3 text-base leading-relaxed text-[var(--ink-muted)]">{stage.description}</p>
 
-                  <dl className="mt-5 grid grid-cols-1 border-t border-[#E5E5E0] sm:grid-cols-2">
+                  <dl className="m-0 mt-5 flex flex-col border-t border-[var(--border-hairline)] sm:flex-row">
                     {stage.metrics.map((m, mi) => (
-                      <div key={m.label} className={`py-3 ${mi > 0 ? 'sm:border-l sm:border-[#E5E5E0] sm:pl-5' : ''}`}>
-                        <dt className="font-mono text-xs uppercase tracking-[0.14em] text-[#52525B]">{m.label}</dt>
-                        <dd className="mt-1 font-mono text-sm font-medium text-[#0B162C]">{m.value}</dd>
+                      <div key={m.label} className={`py-3 sm:flex-1 ${mi > 0 ? 'sm:border-l sm:border-[var(--border-hairline)] sm:pl-5' : ''}`}>
+                        <dt className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">{m.label}</dt>
+                        <dd className="mt-1 font-mono text-sm font-medium text-[var(--ink-primary)]">{m.value}</dd>
                       </div>
                     ))}
                   </dl>
@@ -261,9 +259,9 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                     <button
                       type="button"
                       onClick={() => onBookStage(stage.title)}
-                      className="mt-3 inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-[#8A4F16] underline-offset-4 hover:text-[#0B162C] hover:underline"
+                      className="mt-1 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 text-sm font-semibold text-[var(--accent-copper-ink)] underline-offset-4 hover:text-[var(--ink-primary)] hover:underline"
                     >
-                      Enquire about this stage
+                      Book a test slot for this stage
                     </button>
                   )}
                 </div>

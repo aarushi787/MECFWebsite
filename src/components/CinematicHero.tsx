@@ -1,9 +1,11 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { LAB_DOSSIERS } from '../data/labDossiers';
-import { jumpWhenReady } from '../engine/scroll';
 import { EASE } from '../motion/tokens';
 import { ResilientImage } from './ResilientImage';
+import { GoalStrip } from './GoalStrip';
+import { TunnelStage } from './hero/TunnelStage';
 
 interface CinematicHeroProps {
   onNavigate: (pageId: string) => void;
@@ -11,34 +13,39 @@ interface CinematicHeroProps {
 
 const LINE_RISE_S = 0.55;
 const LINE_STAGGER_S = 0.09;
-const HEADLINE_LINES = ['Where hardware', 'earns certification.'] as const;
+const HEADLINE_LINES = ['From raw schematic to', 'NABL-certified hardware', 'without leaving Pune.'] as const;
 
 const CHAMBER = LAB_DOSSIERS.find((d) => d.slug === 'emi-emc') ?? LAB_DOSSIERS[LAB_DOSSIERS.length - 1];
 
-const EYEBROW_CLASS = 'font-mono text-xs uppercase tracking-[0.14em] text-[#52525B]';
+const EYEBROW_CLASS = 'font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]';
+const EYEBROW_COPPER = 'font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-copper-ink)]';
 
 /**
- * Calm Swiss-editorial split hero: claim on the left, one unobstructed photograph of the
- * 10 m chamber on the right, and a hairline four-lab index beneath.
+ * Calm Swiss-editorial split hero: claim on the left, a CSS-3D tunnel through the four labs
+ * on desktop (with real 10 m chamber photo fallback on mobile), and a hairline four-lab index beneath.
  */
 export function CinematicHero({ onNavigate }: CinematicHeroProps) {
-  const goToLab = (sectionId: string) => {
-    onNavigate('services');
-    jumpWhenReady(sectionId);
-  };
+  const sectionRef = useRef<HTMLElement>(null);
+  const isReduced = useReducedMotion() ?? false;
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
 
   return (
     <section
+      ref={sectionRef}
       id="top"
-      aria-label="MECF — Where hardware earns certification"
+      aria-label="MECF — From raw schematic to NABL-certified hardware without leaving Pune"
       className="flex min-h-[calc(100vh-72px)] flex-col bg-white"
     >
-      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 lg:px-10">
-        <div className="grid flex-1 items-center gap-10 py-12 lg:grid-cols-[minmax(0,48fr)_minmax(0,52fr)] lg:gap-14 lg:py-16">
-          <div>
-            <p className={EYEBROW_CLASS}>MIDC Bhosari, Pune &middot; MeitY CFC</p>
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 pt-8 md:px-12 lg:pt-10">
+        <div className="flex flex-1 flex-col justify-center gap-10 py-8 lg:flex-row lg:items-center lg:gap-12 lg:py-10">
+          <div className="lg:w-[48%]">
+            <p className={EYEBROW_COPPER}>MCCIA Electronic Cluster Foundation</p>
 
-            <h1 className="mt-6 text-[2.5rem] font-extrabold leading-[1.05] tracking-[-0.025em] text-[#0B162C] sm:text-5xl lg:text-[3.5rem]">
+            <h1 className="mt-6 text-4xl font-extrabold leading-[1.06] tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl lg:text-[2.75rem] xl:text-[3.1rem]">
               {HEADLINE_LINES.map((line, i) => (
                 <span key={line} className="block overflow-hidden pb-[0.08em]">
                   <motion.span
@@ -53,64 +60,49 @@ export function CinematicHero({ onNavigate }: CinematicHeroProps) {
               ))}
             </h1>
 
-            <p className="mt-6 max-w-md text-base leading-relaxed text-[#52525B]">
+            <p className="mt-6 max-w-md text-base leading-relaxed text-[var(--ink-muted)]">
               Design, diagnose, stress and certify under one roof in Pune. A 10&nbsp;m semi-anechoic
               chamber and ISO/IEC&nbsp;17025 test labs, open to every industry on a pay-per-use basis.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <button
-                type="button"
-                onClick={() => onNavigate('contact')}
-                className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md bg-[#D88A45] px-6 py-3 text-sm font-semibold text-[#0B162C] transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B162C]"
-              >
+              <button type="button" onClick={() => onNavigate('contact')} className="btn-primary">
                 Book a test slot <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('compliance')}
-                className="cursor-pointer text-sm font-semibold text-[#0B162C] underline decoration-[#E5E5E0] underline-offset-[6px] transition-colors hover:decoration-[#D88A45] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B162C]"
+                className="inline-flex min-h-[44px] cursor-pointer items-center text-sm font-semibold text-[var(--ink-primary)] underline decoration-[var(--border-hairline)] underline-offset-[6px] transition-colors hover:decoration-[var(--accent-copper)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ink-primary)]"
               >
-                View standards
+                Find a standard &rarr;
               </button>
             </div>
           </div>
 
-          <figure>
-            <ResilientImage
-              src={CHAMBER.photo}
-              alt={CHAMBER.photoAlt}
-              loading="eager"
-              fetchPriority="high"
-              fallbackTitle="10 m semi-anechoic chamber"
-              className={`aspect-[4/3] w-full rounded-lg object-cover lg:aspect-[5/4] ${CHAMBER.photoPosition}`}
-            />
+          {/* Desktop: 3D tunnel through the four labs, drawn directly on the white canvas */}
+          <div className="hidden lg:flex lg:w-[52%]">
+            <TunnelStage scroll={scrollYProgress} isReduced={isReduced} />
+          </div>
+
+          {/* Mobile / Tablet fallback: Depth-layered real 10 m chamber photo */}
+          <figure className="relative lg:hidden">
+            <div className="overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
+              <ResilientImage
+                src={CHAMBER.photo}
+                alt={CHAMBER.photoAlt}
+                loading="eager"
+                fetchPriority="high"
+                fallbackTitle="10 m semi-anechoic chamber"
+                className={`aspect-[4/3] w-full object-cover ${CHAMBER.photoPosition}`}
+              />
+            </div>
             <figcaption className={`${EYEBROW_CLASS} mt-3 normal-case tracking-[0.04em]`}>
               10&nbsp;m semi-anechoic chamber &middot; EMI/EMC Lab, second floor
             </figcaption>
           </figure>
         </div>
 
-        <nav aria-label="MECF laboratories" className="border-t border-[#E5E5E0]">
-          <ol className="grid grid-cols-2 lg:grid-cols-4">
-            {LAB_DOSSIERS.map((lab, i) => (
-              <li
-                key={lab.slug}
-                className={`border-[#E5E5E0] ${i % 2 === 1 ? 'border-l' : ''} ${i > 0 ? 'lg:border-l' : ''} ${i >= 2 ? 'border-t lg:border-t-0' : ''}`}
-              >
-                <button
-                  type="button"
-                  onClick={() => goToLab(lab.sectionId)}
-                  className="group flex h-full w-full cursor-pointer flex-col gap-1.5 px-4 py-5 text-left transition-colors hover:bg-[#FAFAF9] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#0B162C] lg:px-6"
-                >
-                  <span className="font-mono text-xs text-[#8A4F16]">{lab.n}</span>
-                  <span className="text-sm font-semibold text-[#0B162C]">{lab.lab}</span>
-                  <span className={`${EYEBROW_CLASS} text-[11px]`}>{lab.floor}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <GoalStrip onNavigate={onNavigate} />
       </div>
     </section>
   );
