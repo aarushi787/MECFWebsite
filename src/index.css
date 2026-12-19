@@ -1,8 +1,3 @@
-﻿/* Hallmark · shape: Continuity — a copper trace spine scrubbed down the page · genre: modern-minimal · theme: custom · redesign: full · job: book · idea: "The page is a circuit board being brought up: each section is a stage it passes through on the way to a certification PASS, traced by one continuous copper spine that lights up as you scroll."
- * vibe: "exact, instrumented, copper on fibreglass, unhurried"
- * paper: oklch(97.2% 0.012 100) · accent: oklch(66% 0.15 55) · display: Array · body: Archivo (kept) · hero: Stage, recomposed around the real chamber photo · nav: unchanged this pass · footer: unchanged this pass · imagery: the facility's own photography, credited where new · signature: Continuity — the scroll-scrubbed copper trace spine
- * axes: light/condensed-heavy/chromatic-copper · posture: Committed · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E3 S5 R4 V5 · weakest: E, a bare circuit diagram reads as decoration on its own — grounded it against the real chamber photography instead of replacing it */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
@@ -15,150 +10,38 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
+/* One design system: single canvas, deep ink, muted body text, hairline border and one accent.
+ * Every colour in the app resolves to a token below. */
 :root {
-  /* Light architectural system — exact values shared by Home, Services and
-     Operating Partners (and future pages); see .hallmark/preflight notes. */
-  --mecf-ink: #0B162C;
-  --mecf-navy-2: #172943;
-  --mecf-muted: #475569;
-  /* Site-wide audit: this was navy (#1E3A63) despite the "emerald" name, which made the
-     global header's active-link and primary CTA color the only navy accent on a site whose
-     every other page uses forest green (--mecf-cyan, #477B60) as the primary action color.
-     Retargeted to match --mecf-cyan so the header is visually consistent with the rest of
-     the site; the variable is kept (not renamed) since it is Navbar.tsx's only consumer. */
-  --mecf-emerald: #477B60;
-  --mecf-emerald-dark: #35604A;
-  --mecf-amber: #D88A45;
-  --mecf-stone: #F7F9FC;
-  --mecf-surface: #F7F9FC;
-  --mecf-border: #DCE3EC;
+  /* Semantic design tokens: Swiss Precision Navy + Copper. Every component resolves colour through these. */
+  --canvas: #ffffff; /* page, header, hero, sticky visual frames */
+  --canvas-inset: #fafaf9; /* alternating bands and quiet inset panels */
+  --ink-primary: #0b162c; /* headings, nav, strong outlines, button text on copper */
+  --ink-muted: #52525b; /* body copy, captions, inactive labels */
+  --border-hairline: #e5e5e0; /* every 1px divider and subtle border */
+  --accent-copper: #d88a45; /* primary CTA fill (with ink text), active underline, traces, spine */
+  --accent-copper-ink: #8a4f16; /* small mono numbers, eyebrows, links on white */
+  --status-pass: #2f6f52; /* strictly NABL PASS, ISO/IEC 17025 and verified indicators */
 
-  /* Cleanroom / Braun precision — signature moments (hero, PCB journey) now live
-     on the same white canvas as the rest of the site instead of a dark chamber
-     backdrop; names kept as-is since every component already references them.
-     The EMC spectrum simulator's own plotting surface is the one exception,
-     intentionally dark (see --mecf-obsidian below) per MECF-MASTERPLAN.md #5. */
-  --mecf-chamber: #FFFFFF;
-  --mecf-chamber-raised: #FAFAF9;
-  --mecf-chamber-line: #E5E5E0;
-  --mecf-chamber-text: #0F1E36;
-  --mecf-chamber-muted: #52525B;
-  --mecf-cyan: #477B60;
-  --mecf-amber-bright: #E0A94A;
-  --mecf-cold: #3B6FA6;
+  /* Supporting neutrals */
+  --ink-raised: #121b30;
+  --ink-faint: #71717a;
+  --line-strong: #a1a1aa;
+  --status-pass-tint: #ecfdf3;
 
-  /* Operating Partners — "Precision Industrial & Deep-Tech" spotlight surface:
-     a return to the project's own earlier dark-chamber duotone (see DESIGN.md
-     "Removed"), scoped to the consortium spotlight and bento trace lines only,
-     never the page canvas. */
-  --mecf-obsidian: #0B1120;
-  --mecf-obsidian-raised: #121B30;
-  --mecf-obsidian-line: rgba(232, 237, 247, 0.12);
-  --mecf-obsidian-text: #E8EDF7;
-  --mecf-obsidian-muted: rgba(232, 237, 247, 0.62);
-  --mecf-obsidian-trace: #6EE7B7;
-
-  /* Operating Partners — "Editorial Precision & Architectural Blueprint":
-     the light consortium-intro section bridging into the obsidian spotlight. */
-  --mecf-blueprint-bg: #FAFAF9;
-  --mecf-blueprint-line: #E5E5E0;
-  --mecf-blueprint-border: #E5E5E0;
-  --mecf-blueprint-hover: #FAFAF9;
-  --mecf-blueprint-active: #0B162C;
-  --mecf-blueprint-ink: #0F172A;
-  --mecf-blueprint-warm: #FAFAF9;
-
-  /* Light Precision Lab: the unified theme. Canvas, cards and text on every route use these. */
-  --lab-canvas: #FFFFFF;
-  --lab-card: #FFFFFF;
-  --lab-border: #E5E5E0;
-  --lab-muted-surface: #FAFAF9;
-  --lab-ink: #0B162C;
-  --lab-body: #52525B;
-  --lab-amber: #D88A45;
-  --lab-amber-text: #8A4F16;
-  --lab-success: #2F6F52;
-  --lab-success-tint: #ECFDF3;
-  --lab-grid: rgba(11, 22, 44, 0.04);
-  --lab-shadow: none;
+  /* Simulator-only (dark surface) */
 }
 
-/* Plain white canvas; no grid. */
-.lab-canvas {
-  background-color: var(--lab-canvas);
-}
-
-/* White card: 1px #E2E8F0 border and the soft lab shadow. */
-.lab-card {
-  background-color: var(--lab-card);
-  border: 1px solid var(--lab-border);
-  box-shadow: var(--lab-shadow);
-}
-
-.corner-cut {
-  clip-path: polygon(0 4px, 4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%);
-}
-
-/* Signature detail (unslop pass): a single frequency-sweep hairline, the one
- * recurring device standing in for the "blueprint-grid" backdrop that used to
- * repeat on every section of every page. Used once per page, not tiled. */
-.freq-sweep {
-  background: linear-gradient(
-    to right,
-    transparent 0%,
-    var(--mecf-amber) 15%,
-    var(--mecf-amber) 20%,
-    transparent 22%,
-    transparent 38%,
-    var(--mecf-amber) 40%,
-    var(--mecf-amber) 46%,
-    transparent 48%,
-    transparent 70%,
-    var(--mecf-amber) 73%,
-    var(--mecf-amber) 76%,
-    transparent 78%,
-    transparent 100%
-  );
-  opacity: 0.55;
-}
-
-/* Home hero: a slow, near-imperceptible Ken Burns drift on the chamber photo so
- * the hero reads as a live facility rather than a static photograph pasted
- * behind text. Disabled entirely under prefers-reduced-motion. */
-@keyframes mecf-hero-ken-burns {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.04);
-  }
-}
-
-.hero-ken-burns {
-  animation: mecf-hero-ken-burns 20s ease-in-out infinite alternate;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-ken-burns {
-    animation: none;
-  }
-}
-
-/* Interactive-card hover language. Reserved for cards that are genuinely
- * clickable (a choice that advances a flow or navigates), to distinguish
- * them from purely informational cards, which keep the plain border-colour
- * hover used sitewide. A lift + soft shadow reads as "pick me", not "look
- * at me". */
+/* Interactive-card hover language: reserved for cards that are genuinely clickable. */
 .card-interactive {
   transition:
     border-color 150ms ease-out,
-    transform 150ms ease-out,
-    box-shadow 150ms ease-out;
+    transform 150ms ease-out;
 }
 
 .card-interactive:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 24px -14px rgba(11, 22, 44, 0.22);
+  border-color: var(--accent-copper);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -167,17 +50,10 @@
   }
 }
 
-/* Hallmark · redesign: full · scope: Operating Partners, Home pages · waive 26a
- * (:focus-visible already covers every element site-wide via the global rule
- * below) · waive 26b (no disabled control on these pages).
- * Unslop pass: uppercase-tracked mono labels removed sitewide (previously
- * waived under 64); mono is now reserved for genuinely technical content
- * (specs, frequencies, serials, table data) per DESIGN.md "Type". */
-
 @layer base {
   html {
-    background-color: #FFFFFF;
-    color: #0F1E36;
+    background-color: var(--canvas);
+    color: var(--ink-primary);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
   }
@@ -187,39 +63,6 @@
   }
 }
 
-/* Signature notched chamfered frame */
-.notched-frame {
-  --notch: 14px;
-  clip-path: polygon(
-    0 0,
-    calc(100% - var(--notch)) 0,
-    100% var(--notch),
-    100% 100%,
-    var(--notch) 100%,
-    0 calc(100% - var(--notch))
-  );
-  padding: 1px;
-  background: rgba(17, 18, 21, 0.16);
-  transition: background-color 0.3s ease;
-}
-
-.notched-frame:hover,
-.notched-frame:focus-within {
-  background: #B2693F;
-}
-
-.notched-inner {
-  clip-path: polygon(
-    0 0,
-    calc(100% - 13.4px) 0,
-    100% 13.4px,
-    100% 100%,
-    13.4px 100%,
-    0 calc(100% - 13.4px)
-  );
-  background: #FFFFFF;
-}
-
 /* Custom subtle architectural scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
@@ -227,26 +70,15 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #FFFFFF;
+  background: var(--canvas);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D4D1C8;
+  background: var(--border-hairline);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #B2693F;
-}
-
-.scroll-dark {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
-}
-.scroll-dark::-webkit-scrollbar-track {
-  background: transparent;
-}
-.scroll-dark::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.28);
+  background: var(--line-strong);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -294,6 +126,10 @@
   animation: mecf-field-pulse 2.2s ease-out infinite;
 }
 
+.field-pulse-delayed {
+  animation-delay: 0.6s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -307,8 +143,8 @@
   top: 1rem;
   z-index: 200;
   padding: 0.6em 1em;
-  background: var(--mecf-ink);
-  color: #ffffff;
+  background: var(--ink-primary);
+  color: var(--canvas);
   font-size: 0.875rem;
   font-weight: 600;
   border-radius: 8px;
@@ -321,7 +157,7 @@
 }
 
 :focus-visible {
-  outline: 2px solid var(--mecf-emerald);
+  outline: 2px solid var(--accent-copper-ink);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -340,7 +176,7 @@
 .curtain__panel {
   position: absolute;
   inset: 0;
-  background: var(--mecf-ink);
+  background: var(--ink-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -349,13 +185,13 @@
   }
 }
 
-/* Operating Partners — obsidian spotlight status glow & bento trace flow */
+/* Status glow & trace-draw animations */
 @keyframes mecf-status-glow {
   0%, 100% {
-    box-shadow: 0 0 0 3px color-mix(in oklch, var(--mecf-cyan) 28%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent-copper) 28%, transparent);
   }
   50% {
-    box-shadow: 0 0 0 6px color-mix(in oklch, var(--mecf-cyan) 12%, transparent);
+    box-shadow: 0 0 0 6px color-mix(in oklch, var(--accent-copper) 12%, transparent);
   }
 }
 
@@ -380,38 +216,11 @@
 @media (prefers-reduced-motion: reduce) {
   .status-glow {
     animation: none;
-    box-shadow: 0 0 0 3px color-mix(in oklch, var(--mecf-cyan) 28%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent-copper) 28%, transparent);
   }
 
   .bento-trace-draw {
     stroke-dashoffset: 0;
-    animation: none;
-  }
-}
-
-/* Industry segment marquee: a continuous, pauseable horizontal drift. The
- * track holds the sector list twice back to back, so translating exactly
- * -50% loops seamlessly regardless of card count or width. */
-@keyframes mecf-marquee-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee-track {
-  animation: mecf-marquee-scroll 48s linear infinite;
-}
-
-.marquee-group:hover .marquee-track,
-.marquee-track:focus-within {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
     animation: none;
   }
 }
@@ -449,5 +258,39 @@
   :is(a, button):hover svg.lucide-arrow-right,
   :is(a, button):hover .arrow-shift {
     transform: translateX(4px);
+  }
+}
+
+/* Scroll progress bar: JS drives transform once mounted; start collapsed. */
+.scroll-progress-bar {
+  transform: scaleX(0);
+}
+
+/* The one primary action: copper fill with ink text (AA). Used by every "Book a test slot" button. */
+@layer components {
+  .btn-primary {
+    display: inline-flex;
+    min-height: 44px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 6px;
+    background-color: var(--accent-copper);
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    white-space: nowrap;
+    transition: filter 150ms ease-out;
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.08);
+  }
+
+  .btn-primary:focus-visible {
+    outline: 2px solid var(--ink-primary);
+    outline-offset: 2px;
   }
 }
