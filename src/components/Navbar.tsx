@@ -1,7 +1,8 @@
-﻿import { useEffect, useRef, useState } from 'react';
-import { Menu, Phone, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowRight, Menu, X } from 'lucide-react';
 import { prefersReducedMotion, isTouch } from '../engine/env';
 import { MecfMonogram } from './MecfMonogram';
+import { PAGE_PATH, type PageId } from '../router';
 
 /** Nudges a button toward the pointer within its own box; GPU transform only, pointer-only. */
 function useMagneticHover<T extends HTMLElement>() {
@@ -32,22 +33,14 @@ function useMagneticHover<T extends HTMLElement>() {
   return ref;
 }
 
-export type PageId =
-  | 'home'
-  | 'about'
-  | 'origin'
-  | 'services'
-  | 'operating-partners'
-  | 'compliance'
-  | 'contact'
-  | 'emc-emi-environment';
+export type { PageId };
 
 export const NAV_PAGES: { id: PageId; label: string }[] = [
   { id: 'services', label: 'Services' },
   { id: 'compliance', label: 'Standards' },
-  { id: 'about', label: 'About' },
-  { id: 'origin', label: 'Origin' },
   { id: 'operating-partners', label: 'Partners' },
+  { id: 'about', label: 'About' },
+  { id: 'contact', label: 'Contact' },
 ];
 
 interface NavbarProps {
@@ -90,22 +83,16 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
   };
 
   return (
-    <header
-      className={`inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
-        stuck
-          ? 'sticky border-b border-[var(--lab-border)] bg-white/95 backdrop-blur shadow-xs'
-          : 'sticky border-b border-[var(--lab-border)] bg-white/95 backdrop-blur'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between py-2.5">
+    <header className="sticky inset-x-0 top-0 z-50 border-b border-[var(--border-hairline)] bg-[var(--canvas)]">
+      <div className="max-w-7xl mx-auto flex items-center justify-between py-2.5 px-6 md:px-12">
         {/* Brand Logo Only - Clean & Uncluttered */}
         <a
-          href="#home"
+          href={PAGE_PATH.home}
           onClick={(e) => {
             e.preventDefault();
             handleLinkClick('home');
           }}
-          className="flex items-center gap-3 shrink-0 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mecf-emerald)]"
+          className="flex items-center gap-3 shrink-0 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-copper-ink)]"
         >
           <MecfMonogram
             variant="ink"
@@ -113,11 +100,11 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           />
           <span className="hidden sm:flex flex-col leading-none">
             <span
-              className="font-display font-bold text-sm tracking-wide text-[var(--mecf-ink)]"
+              className="font-display font-bold text-sm tracking-wide text-[var(--ink-primary)]"
             >
               MECF
             </span>
-            <span className="text-[10px] font-mono text-[var(--mecf-emerald)]">
+            <span className="text-[10px] font-mono text-[var(--ink-muted)]">
               Pune
             </span>
           </span>
@@ -130,15 +117,15 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             return (
               <a
                 key={item.id}
-                href={`#${item.id}`}
+                href={PAGE_PATH[item.id]}
                 onClick={(e) => {
                   e.preventDefault();
                   handleLinkClick(item.id);
                 }}
                 className={`text-xs xl:text-sm font-semibold tracking-wide transition-colors relative py-1 whitespace-nowrap focus-visible:outline-none ${
                   isActive
-                    ? 'text-[var(--lab-ink)] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--lab-amber)]'
-                    : 'text-[var(--lab-body)] hover:text-[var(--lab-ink)]'
+                    ? 'text-[var(--ink-primary)] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[var(--accent-copper)]'
+                    : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 {item.label}
@@ -153,11 +140,10 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             ref={quoteBtnRef}
             type="button"
             onClick={() => handleLinkClick('contact')}
-            style={{ transition: 'transform 0.15s ease-out, background-color 0.3s ease' }}
-            className="hidden sm:inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[var(--mecf-amber)] px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer text-[var(--mecf-ink)] shadow-xs will-change-transform hover:brightness-110"
+            className="btn-primary hidden min-h-[38px] px-4 py-2 text-xs will-change-transform sm:inline-flex"
           >
-            <Phone className="h-3.5 w-3.5" />
-            <span>Enquire Us</span>
+            <span>Book a test slot</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
 
           <button
@@ -165,8 +151,8 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className={`inline-flex h-10 w-10 items-center justify-center border transition-colors lg:hidden cursor-pointer rounded-lg ${
-              'border-[var(--lab-border)] bg-white text-[var(--lab-ink)] hover:border-[#CBD5E1]'
+            className={`inline-flex h-10 w-10 items-center justify-center border transition-colors lg:hidden cursor-pointer rounded-md ${
+              'border-[var(--border-hairline)] bg-white text-[var(--ink-primary)] hover:border-[var(--line-strong)]'
             }`}
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -176,14 +162,14 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[var(--mecf-border)] bg-[var(--mecf-chamber)] px-4 sm:px-6 lg:px-10 py-6 lg:hidden max-h-[85vh] overflow-y-auto">
-          <div className="flex items-center gap-3 pb-4 mb-3 border-b border-[var(--mecf-border)]">
+        <div className="border-t border-[var(--border-hairline)] bg-white px-4 sm:px-6 lg:px-10 py-6 lg:hidden max-h-[85vh] overflow-y-auto">
+          <div className="flex items-center gap-3 pb-4 mb-3 border-b border-[var(--border-hairline)]">
             <MecfMonogram variant="ink" className="h-10 w-auto" />
             <div>
-              <p className="font-display font-bold text-sm tracking-wide text-[var(--mecf-ink)]">
+              <p className="font-display font-bold text-sm tracking-wide text-[var(--ink-primary)]">
                 MECF PUNE
               </p>
-              <p className="text-[11px] font-mono text-[var(--mecf-emerald)]">
+              <p className="text-[11px] font-mono text-[var(--accent-copper-ink)]">
                 MeitY-Approved Testing CFC
               </p>
             </div>
@@ -195,16 +181,16 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
               return (
                 <a
                   key={item.id}
-                  href={`#${item.id}`}
+                  href={PAGE_PATH[item.id]}
                   onClick={(e) => {
                     e.preventDefault();
                     handleLinkClick(item.id);
                   }}
-                  className={`flex min-h-[46px] items-center gap-4 border-b border-[var(--mecf-border)]/60 text-base font-medium ${
-                    isActive ? 'text-[var(--mecf-emerald)] font-bold' : 'text-[var(--mecf-ink)] hover:text-[var(--mecf-emerald)]'
+                  className={`flex min-h-[46px] items-center gap-4 border-b border-[var(--border-hairline)]/60 text-base font-medium ${
+                    isActive ? 'font-bold text-[var(--ink-primary)]' : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
-                  <span className="font-mono text-xs text-[var(--mecf-emerald)]">0{idx + 1}</span>
+                  <span className="font-mono text-xs text-[var(--accent-copper-ink)]">0{idx + 1}</span>
                   <span>{item.label}</span>
                 </a>
               );
@@ -212,10 +198,10 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             <button
               type="button"
               onClick={() => handleLinkClick('contact')}
-              className="mt-4 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-[var(--mecf-amber)] px-4 py-3 text-sm font-semibold text-[var(--mecf-ink)]"
+              className="btn-primary mt-4 w-full"
             >
-              <Phone className="h-4 w-4" />
-              <span>Enquire Us</span>
+              <span>Book a test slot</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </nav>
         </div>

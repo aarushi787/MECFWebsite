@@ -50,6 +50,24 @@ const PROCESS_STEPS = [
   'Test report',
 ];
 
+const CAPABILITY_GROUPS = [
+  { title: 'Emissions', Icon: Activity, items: ['Radiated Emission', 'Conducted Emission', 'Harmonics', 'Flicker'] },
+  {
+    title: 'Immunity',
+    Icon: Shield,
+    items: [
+      'Radiated Immunity',
+      'Conducted Immunity',
+      'Electrostatic Discharge (ESD)',
+      'Surge Immunity',
+      'Voltage Dips',
+      'Voltage Interruptions',
+      'Magnetic Field Immunity',
+    ],
+  },
+  { title: 'Other services', Icon: Wrench, items: ['Shielding Effectiveness Testing', 'Calibration'] },
+] as const;
+
 export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps) {
   const [familyFilter, setFamilyFilter] = useState<'ALL' | 'CISPR' | 'IEC' | 'EN'>('ALL');
   const [query, setQuery] = useState('');
@@ -64,17 +82,16 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps) {
   });
 
   return (
-    <div className="pb-16 bg-white text-[var(--mecf-ink)]">
+    <div className="pb-16 bg-white text-[var(--ink-primary)]">
       {/* Light architectural header / datasheet title */}
-      <section className="bg-[var(--mecf-blueprint-bg)] border-b border-[var(--mecf-blueprint-line)] py-14 md:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+      <section className="bg-[var(--canvas-inset)] border-b border-[var(--border-hairline)] py-14 md:py-20">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
           <h1
-            className="mt-3 font-display font-bold tracking-tight text-[var(--mecf-ink)] text-balance max-w-3xl"
-            style={{ fontSize: 'clamp(2.25rem, 4.8vw, 3.75rem)', lineHeight: 1.05 }}
+            className="mt-3 font-display text-[length:var(--text-display-s)] font-bold leading-[1.05] tracking-tight text-[var(--ink-primary)] text-balance max-w-3xl"
           >
             EMC / EMI laboratory
           </h1>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-[var(--mecf-muted)]">
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-[var(--ink-muted)]">
             MECF&rsquo;s EMC/EMI laboratory evaluates how products emit electromagnetic energy and how
             well they withstand it, so they can be verified against recognised industry standards
             before reaching the market. The lab measures conducted and radiated emissions and runs
@@ -88,9 +105,9 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps) {
               (badge) => (
                 <span
                   key={badge}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[var(--mecf-blueprint-border)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--mecf-ink)]"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)]"
                 >
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[var(--mecf-blueprint-active)]" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[var(--ink-primary)]" />
                   {badge}
                 </span>
               )
@@ -100,70 +117,47 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps) {
       </section>
 
       {/* What you can do here */}
-      <section className="py-16 border-b border-[var(--mecf-blueprint-border)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <h2 className="font-display text-2xl font-bold text-[var(--mecf-ink)]">
+      <section className="py-16 border-b border-[var(--border-hairline)]">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <h2 className="font-display text-2xl font-bold text-[var(--ink-primary)]">
             What you can do here
           </h2>
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="border border-[var(--mecf-blueprint-border)] bg-[var(--mecf-blueprint-bg)] p-6">
-              <div className="flex items-center gap-2.5 text-[var(--mecf-ink)]">
-                <Activity className="h-5 w-5 text-[var(--mecf-blueprint-active)]" />
-                <h3 className="font-display text-lg font-bold">Emissions</h3>
+          <div className="mt-8 flex flex-col border-b border-[var(--border-hairline)]">
+            {CAPABILITY_GROUPS.map(({ title, Icon, items }) => (
+              <div
+                key={title}
+                className="flex flex-col gap-4 border-t border-[var(--border-hairline)] py-8 md:flex-row md:gap-12"
+              >
+                <div className="flex items-center gap-2.5 text-[var(--ink-primary)] md:w-1/3 md:self-start">
+                  <Icon className="h-5 w-5 text-[var(--ink-primary)]" />
+                  <h3 className="font-display text-lg font-bold">{title}</h3>
+                </div>
+                <ul className="m-0 flex list-none flex-col gap-2 p-0 text-sm text-[var(--ink-muted)] md:flex-1">
+                  {items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
               </div>
-              <ul className="mt-4 space-y-2 text-sm text-[var(--mecf-muted)]">
-                <li>Radiated Emission</li>
-                <li>Conducted Emission</li>
-                <li>Harmonics</li>
-                <li>Flicker</li>
-              </ul>
-            </div>
-
-            <div className="border border-[var(--mecf-blueprint-border)] bg-[var(--mecf-blueprint-bg)] p-6">
-              <div className="flex items-center gap-2.5 text-[var(--mecf-ink)]">
-                <Shield className="h-5 w-5 text-[var(--mecf-blueprint-active)]" />
-                <h3 className="font-display text-lg font-bold">Immunity</h3>
-              </div>
-              <ul className="mt-4 space-y-2 text-sm text-[var(--mecf-muted)]">
-                <li>Radiated Immunity</li>
-                <li>Conducted Immunity</li>
-                <li>Electrostatic Discharge (ESD)</li>
-                <li>Surge Immunity</li>
-                <li>Voltage Dips</li>
-                <li>Voltage Interruptions</li>
-                <li>Magnetic Field Immunity</li>
-              </ul>
-            </div>
-
-            <div className="border border-[var(--mecf-blueprint-border)] bg-[var(--mecf-blueprint-bg)] p-6">
-              <div className="flex items-center gap-2.5 text-[var(--mecf-ink)]">
-                <Wrench className="h-5 w-5 text-[var(--mecf-blueprint-active)]" />
-                <h3 className="font-display text-lg font-bold">Other services</h3>
-              </div>
-              <ul className="mt-4 space-y-2 text-sm text-[var(--mecf-muted)]">
-                <li>Shielding Effectiveness Testing</li>
-                <li>Calibration</li>
-              </ul>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Spec table (datasheet style) */}
-      <section className="py-16 border-b border-[var(--mecf-blueprint-border)] bg-[var(--mecf-blueprint-warm)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <h2 className="font-display text-2xl font-bold text-[var(--mecf-ink)]">
+      <section className="py-16 border-b border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <h2 className="font-display text-2xl font-bold text-[var(--ink-primary)]">
             Facility specifications
           </h2>
-          <div className="mt-6 overflow-x-auto border border-[var(--mecf-blueprint-border)] bg-white">
+          <div className="mt-6 overflow-x-auto border border-[var(--border-hairline)] bg-white">
             <table className="w-full text-left border-collapse font-mono text-xs sm:text-sm">
-              <tbody className="divide-y divide-[var(--mecf-blueprint-line)]">
+              <tbody className="divide-y divide-[var(--border-hairline)]">
                 {SPEC_ROWS.map((row) => (
                   <tr key={row.label}>
-                    <th className="w-1/3 bg-[var(--mecf-blueprint-bg)] px-4 py-3.5 font-semibold text-[var(--mecf-muted)]">
+                    <th className="w-1/3 bg-[var(--canvas-inset)] px-4 py-3.5 font-semibold text-[var(--ink-muted)]">
                       {row.label}
                     </th>
-                    <td className="px-4 py-3.5 text-[var(--mecf-ink)]">{row.value}</td>
+                    <td className="px-4 py-3.5 text-[var(--ink-primary)]">{row.value}</td>
                   </tr>
                 ))}
               </tbody>
@@ -173,27 +167,27 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps) {
       </section>
 
       {/* Standards supported */}
-      <section className="py-16 border-b border-[var(--mecf-blueprint-border)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+      <section className="py-16 border-b border-[var(--border-hairline)]">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <h2 className="font-display text-2xl font-bold text-[var(--mecf-ink)]">
+              <h2 className="font-display text-2xl font-bold text-[var(--ink-primary)]">
                 Standards supported
               </h2>
-              <p className="mt-1 text-sm text-[var(--mecf-muted)]">
+              <p className="mt-1 text-sm text-[var(--ink-muted)]">
                 Filter by family or search by standard code. Hover any chip for a plain-English summary.
               </p>
             </div>
 
             <div className="relative w-full md:w-72">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--mecf-muted)]" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-muted)]" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search standards (e.g. CISPR 32)"
                 aria-label="Search standards"
-                className="w-full border border-[var(--mecf-blueprint-border)] bg-[var(--mecf-blueprint-bg)] py-2 pl-9 pr-3 text-xs text-[var(--mecf-ink)] outline-none focus-visible:border-[var(--mecf-blueprint-active)]"
+                className="w-full border border-[var(--border-hairline)] bg-[var(--canvas-inset)] py-2 pl-9 pr-3 text-xs text-[var(--ink-primary)] outline-none focus-visible:border-[var(--ink-primary)]"
               />
             </div>
           </div>
@@ -208,8 +202,8 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps) {
                 aria-pressed={familyFilter === fam}
                 className={`rounded-lg border px-3 py-1.5 font-mono text-xs transition-colors cursor-pointer ${
                   familyFilter === fam
-                    ? 'border-[var(--mecf-blueprint-active)] bg-[var(--mecf-blueprint-active)] text-white font-semibold'
-                    : 'border-[var(--mecf-blueprint-border)] bg-white text-[var(--mecf-muted)] hover:border-[var(--mecf-blueprint-active)]'
+                    ? 'border-[var(--ink-primary)] bg-[var(--ink-primary)] text-white font-semibold'
+                    : 'border-[var(--border-hairline)] bg-white text-[var(--ink-muted)] hover:border-[var(--ink-primary)]'
                 }`}
               >
                 {fam === 'ALL' ? 'All families' : fam}
@@ -225,21 +219,21 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps) {
                 type="button"
                 onMouseEnter={() => setHoveredStandard(std)}
                 onFocus={() => setHoveredStandard(std)}
-                className="rounded-md border border-[var(--mecf-blueprint-border)] bg-[var(--mecf-blueprint-bg)] px-3 py-1.5 font-mono text-xs text-[var(--mecf-ink)] transition-colors hover:border-[var(--mecf-blueprint-active)] hover:bg-white cursor-default"
+                className="rounded-md border border-[var(--border-hairline)] bg-[var(--canvas-inset)] px-3 py-1.5 font-mono text-xs text-[var(--ink-primary)] transition-colors hover:border-[var(--ink-primary)] hover:bg-white cursor-default"
               >
                 {std.code}
               </button>
             ))}
             {filteredStandards.length === 0 && (
-              <p className="text-sm text-[var(--mecf-muted)]">No matching standards found.</p>
+              <p className="text-sm text-[var(--ink-muted)]">No matching standards found.</p>
             )}
           </div>
 
           {/* Hover detail bar */}
-          <div className="mt-5 min-h-[40px] rounded-md border border-[var(--mecf-blueprint-border)] bg-[var(--mecf-blueprint-bg)] px-4 py-2.5 text-xs text-[var(--mecf-muted)] flex items-center">
+          <div className="mt-5 min-h-[40px] rounded-md border border-[var(--border-hairline)] bg-[var(--canvas-inset)] px-4 py-2.5 text-xs text-[var(--ink-muted)] flex items-center">
             {hoveredStandard ? (
               <span>
-                <strong className="font-mono text-[var(--mecf-ink)] mr-2">{hoveredStandard.code}:</strong>
+                <strong className="font-mono text-[var(--ink-primary)] mr-2">{hoveredStandard.code}:</strong>
                 {hoveredStandard.description}
               </span>
             ) : (
@@ -250,21 +244,21 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps) {
       </section>
 
       {/* Process-flow figure + CTA */}
-      <section className="py-16 bg-[var(--mecf-blueprint-warm)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <h2 className="font-display text-2xl font-bold text-[var(--mecf-ink)]">Testing process</h2>
+      <section className="py-16 bg-[var(--canvas-inset)]">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <h2 className="font-display text-2xl font-bold text-[var(--ink-primary)]">Testing process</h2>
 
           <ol className="mt-6 flex flex-wrap items-center gap-3">
             {PROCESS_STEPS.map((step, idx) => (
               <li key={step} className="flex items-center gap-3">
-                <div className="flex items-center gap-2.5 border border-[var(--mecf-blueprint-border)] bg-white px-4 py-3">
-                  <span className="font-mono text-xs font-semibold text-[var(--mecf-blueprint-active)]">
+                <div className="flex items-center gap-2.5 border border-[var(--border-hairline)] bg-white px-4 py-3">
+                  <span className="font-mono text-xs font-semibold text-[var(--ink-primary)]">
                     0{idx + 1}
                   </span>
-                  <span className="text-sm font-medium text-[var(--mecf-ink)]">{step}</span>
+                  <span className="text-sm font-medium text-[var(--ink-primary)]">{step}</span>
                 </div>
                 {idx < PROCESS_STEPS.length - 1 && (
-                  <ArrowRight className="h-4 w-4 text-[var(--mecf-muted)] shrink-0" />
+                  <ArrowRight className="h-4 w-4 text-[var(--ink-muted)] shrink-0" />
                 )}
               </li>
             ))}
@@ -274,9 +268,10 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps) {
             <button
               type="button"
               onClick={() => onEnquire('EMC / EMI Laboratory')}
-              className="inline-flex items-center gap-2 rounded-lg border border-[var(--mecf-amber)] bg-[var(--mecf-amber)] px-6 py-3.5 text-sm font-semibold text-[var(--mecf-ink)] hover:brightness-110 transition-[filter] cursor-pointer"
+              className="btn-primary"
             >
-              <span>Enquire about EMC testing</span>
+              <span>Book a test slot</span>
+              <span aria-hidden="true">→</span>
             </button>
           </div>
         </div>

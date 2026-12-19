@@ -766,7 +766,7 @@ export const EXECUTIVE_BOARD: BoardMember[] = [
   },
   {
     name: 'Nikhil Jain',
-    role: 'CEO',
+    role: 'Chief Executive Officer (CEO)',
     organization: 'MECF',
     image: '/assets/images/team/nikhil-jain.jpg',
   },
@@ -1114,7 +1114,7 @@ export const BOARD_JOURNEY: BoardStage[] = [
       { label: 'Toolchain', value: 'Ansys · PCB / FPGA / EDA' },
       { label: 'Outcome', value: 'Fewer board respins' },
     ],
-    accentColor: 'var(--mecf-cyan)',
+    accentColor: 'var(--accent-copper)',
     badgeText: 'EM Field Mapping',
   },
   {
@@ -1130,7 +1130,7 @@ export const BOARD_JOURNEY: BoardStage[] = [
       { label: 'Capabilities', value: 'Pre-Compliance EMI · RF' },
       { label: 'Focus', value: 'Find problems early' },
     ],
-    accentColor: 'var(--mecf-amber-bright)',
+    accentColor: 'var(--accent-copper)',
     badgeText: 'Probe Diagnostics',
   },
   {
@@ -1146,7 +1146,7 @@ export const BOARD_JOURNEY: BoardStage[] = [
       { label: 'Frequency span', value: '9 kHz – 40 GHz' },
       { label: 'Chamber class', value: '10m Semi-Anechoic' },
     ],
-    accentColor: 'var(--mecf-cyan)',
+    accentColor: 'var(--accent-copper)',
     badgeText: '10m Chamber Active',
   },
   {
@@ -1178,7 +1178,7 @@ export const BOARD_JOURNEY: BoardStage[] = [
       { label: 'Accreditation', value: 'NABL ISO/IEC 17025' },
       { label: 'Marks supported', value: 'BIS · CE · FCC · MIL-STD' },
     ],
-    accentColor: 'var(--mecf-cyan)',
+    accentColor: 'var(--accent-copper)',
     badgeText: 'Certified Pass',
   },
 ];

@@ -10,7 +10,7 @@
  * green PCB traces on the right.
  */
 export function MecfMonogram({ className, variant = 'ink' }: MecfMonogramProps) {
-  const navy = variant === 'light' ? '#FFFFFF' : '#1E3A63';
+  const navy = variant === 'light' ? 'var(--canvas)' : 'var(--ink-primary)';
   const saffron = '#E67E22';
   const green = '#009B4D';
 

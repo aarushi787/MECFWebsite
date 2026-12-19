@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react';
 import { animate, useInView, useReducedMotion } from 'framer-motion';
 import { EASE, VIEWPORT } from './tokens';
 
-/** Start counting a little before the number is on screen, and finish in 400 ms. */
-const COUNT_DURATION_S = 0.4;
+/** Start counting a little before the number is on screen, and finish in 500 ms. */
+const COUNT_DURATION_S = 0.5;
 const COUNT_IN_VIEW = { ...VIEWPORT, margin: '0px 0px 12% 0px' } as const;
 
 interface CountUpProps {

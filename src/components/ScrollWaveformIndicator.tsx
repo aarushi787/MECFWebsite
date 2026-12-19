@@ -38,7 +38,7 @@ export function ScrollWaveformIndicator() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px]">
-      <div ref={barRef} className="h-full origin-left bg-[#1E3A63]" style={{ transform: 'scaleX(0)' }} />
+      <div ref={barRef} className="scroll-progress-bar h-full origin-left bg-[var(--ink-primary)]" />
     </div>
   );
 }

@@ -1,0 +1,237 @@
+import { useState, type FormEvent } from 'react';
+import { AlertCircle, CheckCircle2 } from 'lucide-react';
+import { LAB_DOSSIERS } from '../../data/labDossiers';
+
+/**
+ * Where enquiries are POSTed as JSON. Set VITE_ENQUIRY_ENDPOINT_URL at build time.
+ * Left unset, the form says so plainly and offers the direct email address instead of pretending to send.
+ */
+const ENQUIRY_ENDPOINT_URL: string = import.meta.env.VITE_ENQUIRY_ENDPOINT_URL ?? '';
+
+const NOT_SURE = 'not-sure';
+const LAB_DESK_EMAIL = 'gm@mecf.in';
+const LAB_DESK_PHONE = '+91 99756 06686';
+const MAX_MESSAGE = 2000;
+const MAX_FIELD = 200;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const STEPS = ['Lab', 'Product', 'Contact'] as const;
+
+const LABEL = 'mb-1.5 block text-sm font-medium text-[var(--ink-primary)]';
+const FIELD =
+  'w-full rounded-md border bg-[var(--canvas)] px-4 py-3 text-sm text-[var(--ink-primary)] outline-none transition-colors placeholder:text-[var(--ink-faint)] focus-visible:border-[var(--ink-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent-copper)]/40';
+const QUIET_BUTTON =
+  'inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--canvas)] px-5 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--canvas-inset)]';
+
+export interface EnquiryPrefill {
+  /** Lab slug from LAB_DOSSIERS, or empty. */
+  readonly lab: string;
+  /** Free-text starting point for the product step. */
+  readonly note: string;
+}
+
+type SendState = 'idle' | 'sending' | 'sent' | 'failed';
+
+interface EnquiryFormProps {
+  prefill: EnquiryPrefill;
+}
+
+function labTitle(slug: string): string {
+  return LAB_DOSSIERS.find((d) => d.slug === slug)?.lab ?? 'Not sure yet';
+}
+
+export function EnquiryForm({ prefill }: EnquiryFormProps) {
+  const initialLab = LAB_DOSSIERS.some((d) => d.slug === prefill.lab) ? prefill.lab : NOT_SURE;
+  const [step, setStep] = useState(0);
+  const [lab, setLab] = useState(initialLab);
+  const [message, setMessage] = useState(prefill.note);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [organisation, setOrganisation] = useState('');
+  const [trap, setTrap] = useState('');
+  const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
+  const [send, setSend] = useState<SendState>('idle');
+  const [failure, setFailure] = useState('');
+
+  const mailtoHref = `mailto:${LAB_DESK_EMAIL}?subject=${encodeURIComponent(`Test slot enquiry: ${labTitle(lab)}`)}&body=${encodeURIComponent(
+    [`Name: ${name}`, `Organisation: ${organisation}`, `Phone: ${phone}`, `Lab: ${labTitle(lab)}`, '', message].join('\n'),
+  )}`;
+
+  const validateContact = (): boolean => {
+    const next: { name?: string; email?: string } = {};
+    if (!name.trim()) next.name = 'Enter your full name.';
+    if (!EMAIL_PATTERN.test(email.trim())) next.email = 'Enter a valid official email address.';
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  };
+
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (!validateContact()) return;
+    if (trap) {
+      setSend('sent');
+      return;
+    }
+    if (!ENQUIRY_ENDPOINT_URL) {
+      setFailure(`Online enquiries are not switched on for this site yet. Email ${LAB_DESK_EMAIL} or call ${LAB_DESK_PHONE}.`);
+      setSend('failed');
+      return;
+    }
+    setSend('sending');
+    try {
+      const response = await fetch(ENQUIRY_ENDPOINT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          organisation: organisation.trim(),
+          lab: labTitle(lab),
+          message: message.trim(),
+        }),
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      setSend('sent');
+    } catch {
+      setFailure(`We could not send your enquiry. Please try again, or email ${LAB_DESK_EMAIL} or call ${LAB_DESK_PHONE}.`);
+      setSend('failed');
+    }
+  };
+
+  if (send === 'sent') {
+    return (
+      <div role="status" className="border-y border-[var(--border-hairline)] py-8">
+        <div className="flex items-center gap-3">
+          <CheckCircle2 className="h-6 w-6 flex-none text-[var(--ink-primary)]" aria-hidden="true" />
+          <h3 className="text-xl font-semibold text-[var(--ink-primary)]">Enquiry received</h3>
+        </div>
+        <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-[var(--ink-muted)]">
+          Thank you, {name}. The Pune team will reply to <span className="font-mono text-[var(--ink-primary)]">{email}</span>.
+          An enquiry is not a confirmed booking: your slot is confirmed after availability review and quotation acceptance.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={submit} noValidate>
+      <ol className="m-0 flex list-none gap-6 border-b border-[var(--border-hairline)] p-0" aria-label="Enquiry steps">
+        {STEPS.map((label, i) => (
+          <li key={label} aria-current={i === step ? 'step' : undefined} className="relative pb-3">
+            <span className={`font-mono text-xs ${i === step ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-muted)]'}`}>
+              0{i + 1} · {label}
+            </span>
+            {i === step && <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-[var(--accent-copper)]" />}
+          </li>
+        ))}
+      </ol>
+
+      {step === 0 && (
+        <fieldset className="m-0 mt-8 border-0 p-0">
+          <legend className="text-xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">Which lab do you need?</legend>
+          <div className="mt-5 border-t border-[var(--border-hairline)]">
+            {[...LAB_DOSSIERS.map((d) => ({ value: d.slug as string, title: d.lab, meta: d.floor })), { value: NOT_SURE, title: 'Not sure yet', meta: 'We will advise' }].map((option) => (
+              <label key={option.value} className="flex min-h-[56px] cursor-pointer items-center gap-4 border-b border-[var(--border-hairline)] py-3 hover:bg-[var(--canvas-inset)] md:px-2">
+                <input
+                  type="radio"
+                  name="lab"
+                  value={option.value}
+                  checked={lab === option.value}
+                  onChange={() => setLab(option.value)}
+                  className="h-4 w-4 accent-[var(--accent-copper-ink)]"
+                />
+                <span className="flex-1 text-base font-medium text-[var(--ink-primary)]">{option.title}</span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">{option.meta}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+
+      {step === 1 && (
+        <div className="mt-8">
+          <label htmlFor="enquiry-message" className="text-xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">
+            What are you testing?
+          </label>
+          <p className="mt-1 text-sm text-[var(--ink-muted)]">Standards, sample size and weight, and your objective. Optional.</p>
+          <textarea
+            id="enquiry-message"
+            rows={6}
+            maxLength={MAX_MESSAGE}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            placeholder="e.g. CISPR 25 radiated emissions on an ECU, 300 × 200 × 80 mm, 2 kg"
+            className={`${FIELD} mt-4 border-[var(--border-hairline)]`}
+          />
+        </div>
+      )}
+
+      {step === 2 && (
+        <div className="mt-8">
+          <h3 className="text-xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">How do we reach you?</h3>
+          <div className="mt-5 flex flex-wrap gap-5">
+            <div className="w-full sm:w-[calc(50%-0.625rem)]">
+              <label htmlFor="enquiry-name" className={LABEL}>Full name <span className="text-[var(--accent-copper-ink)]">*</span></label>
+              <input id="enquiry-name" type="text" autoComplete="name" maxLength={MAX_FIELD} required aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'enquiry-name-error' : undefined} value={name} onChange={(e) => setName(e.target.value)} className={`${FIELD} ${errors.name ? 'border-red-600' : 'border-[var(--border-hairline)]'}`} />
+              {errors.name && <p id="enquiry-name-error" className="mt-1.5 text-sm text-red-700">{errors.name}</p>}
+            </div>
+            <div className="w-full sm:w-[calc(50%-0.625rem)]">
+              <label htmlFor="enquiry-email" className={LABEL}>Official email <span className="text-[var(--accent-copper-ink)]">*</span></label>
+              <input id="enquiry-email" type="email" autoComplete="email" maxLength={MAX_FIELD} required aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'enquiry-email-error' : undefined} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@company.com" className={`${FIELD} ${errors.email ? 'border-red-600' : 'border-[var(--border-hairline)]'}`} />
+              {errors.email && <p id="enquiry-email-error" className="mt-1.5 text-sm text-red-700">{errors.email}</p>}
+            </div>
+            <div className="w-full sm:w-[calc(50%-0.625rem)]">
+              <label htmlFor="enquiry-phone" className={LABEL}>Phone <span className="font-normal text-[var(--ink-muted)]">(optional)</span></label>
+              <input id="enquiry-phone" type="tel" autoComplete="tel" maxLength={MAX_FIELD} value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 XXXXX XXXXX" className={`${FIELD} border-[var(--border-hairline)]`} />
+            </div>
+            <div className="w-full sm:w-[calc(50%-0.625rem)]">
+              <label htmlFor="enquiry-org" className={LABEL}>Organisation <span className="font-normal text-[var(--ink-muted)]">(optional)</span></label>
+              <input id="enquiry-org" type="text" autoComplete="organization" maxLength={MAX_FIELD} value={organisation} onChange={(e) => setOrganisation(e.target.value)} className={`${FIELD} border-[var(--border-hairline)]`} />
+            </div>
+            {/* Honeypot: hidden from people, filled by bots. */}
+            <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+              <label>Website<input type="text" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} /></label>
+            </div>
+          </div>
+
+          <dl className="m-0 mt-8 border-t border-[var(--border-hairline)]">
+            <div className="flex gap-6 border-b border-[var(--border-hairline)] py-3 text-sm">
+              <dt className="w-24 flex-none font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">Lab</dt>
+              <dd className="m-0 text-[var(--ink-primary)]">{labTitle(lab)}</dd>
+            </div>
+            <div className="flex gap-6 border-b border-[var(--border-hairline)] py-3 text-sm">
+              <dt className="w-24 flex-none font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">Product</dt>
+              <dd className="m-0 min-w-0 break-words text-[var(--ink-primary)]">{message.trim() || 'Not provided'}</dd>
+            </div>
+          </dl>
+        </div>
+      )}
+
+      {send === 'failed' && (
+        <div role="alert" className="mt-6 flex items-start gap-2 border border-red-600 bg-[var(--canvas)] px-4 py-3 text-sm text-[var(--ink-primary)]">
+          <AlertCircle className="mt-0.5 h-4 w-4 flex-none text-red-700" aria-hidden="true" />
+          <span>
+            {failure}{' '}
+            <a href={mailtoHref} className="font-semibold text-[var(--accent-copper-ink)] underline underline-offset-2">Open an email draft</a>
+          </span>
+        </div>
+      )}
+
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        {step > 0 && (
+          <button type="button" onClick={() => setStep(step - 1)} className={QUIET_BUTTON}>Back</button>
+        )}
+        {step < STEPS.length - 1 ? (
+          <button type="button" onClick={() => setStep(step + 1)} className="btn-primary">
+            Continue <span aria-hidden="true">→</span>
+          </button>
+        ) : (
+          <button type="submit" disabled={send === 'sending'} className="btn-primary disabled:cursor-not-allowed disabled:opacity-60">
+            {send === 'sending' ? 'Sending…' : 'Send enquiry'} <span aria-hidden="true">→</span>
+          </button>
+        )}
+      </div>
+    </form>
+  );
+}
