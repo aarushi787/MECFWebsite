@@ -38,16 +38,16 @@ export function EngineeringJourney({ onNavigate }: EngineeringJourneyProps) {
   };
 
   return (
-    <section id="journey" aria-labelledby="journey-heading" className="border-t border-[#E5E5E0] bg-[#FAFAF9]">
-      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-10 lg:py-28">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#52525B]">Connected engineering journey</p>
+    <section id="journey" aria-labelledby="journey-heading" className="border-t border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
+      <div className="mx-auto max-w-7xl py-20 lg:py-28 px-6 md:px-12">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">Connected engineering journey</p>
         <h2
           id="journey-heading"
-          className="mt-4 max-w-[900px] font-sans text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-[#0B162C] md:text-4xl lg:text-5xl"
+          className="mt-4 max-w-[900px] font-sans text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-[var(--ink-primary)] md:text-4xl lg:text-5xl"
         >
           Different expertise. One connected facility.
         </h2>
-        <p className="mt-5 max-w-[640px] text-base leading-relaxed text-[#52525B] md:text-lg">
+        <p className="mt-5 max-w-[640px] text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
           Four service stages take a product from design to validation. Select a stage to see its capabilities and the
           partner behind it.
         </p>
@@ -55,14 +55,14 @@ export function EngineeringJourney({ onNavigate }: EngineeringJourneyProps) {
         <div className="relative mt-8 md:mt-12 lg:mt-14">
           <span
             aria-hidden="true"
-            className="absolute left-[18px] right-[calc(25%-18px)] top-[17px] hidden h-0.5 bg-[#E5E5E0] md:block"
+            className="absolute left-[18px] right-[calc(25%-18px)] top-[17px] hidden h-0.5 bg-[var(--border-hairline)] md:block"
           >
             <span
-              className="block h-full bg-[#D88A45] motion-safe:transition-[width] motion-safe:duration-500"
+              className="block h-full bg-[var(--accent-copper)] motion-safe:transition-[width] motion-safe:duration-500"
               style={{ width: `${fillPct}%` }}
             />
           </span>
-          <div role="tablist" aria-label="Engineering stages" className="grid gap-2 md:grid-cols-4 md:gap-0">
+          <div role="tablist" aria-label="Engineering stages" className="flex flex-col gap-2 md:flex-row md:gap-0">
             {JOURNEY_STAGES.map((s, i) => {
               const isActive = i === active;
               return (
@@ -79,22 +79,22 @@ export function EngineeringJourney({ onNavigate }: EngineeringJourneyProps) {
                   tabIndex={isActive ? 0 : -1}
                   onClick={() => setActive(i)}
                   onKeyDown={onKeyDown}
-                  className={`relative flex cursor-pointer items-center gap-3.5 rounded-md border bg-white p-3 text-left md:block md:rounded-none md:border-0 md:bg-transparent md:p-0 md:pt-[34px] ${
-                    isActive ? 'border-[#D88A45]' : 'border-[#E5E5E0]'
+                  className={`relative flex cursor-pointer items-center gap-3.5 rounded-md border bg-white p-3 text-left md:block md:flex-1 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:pt-[34px] ${
+                    isActive ? 'border-[var(--accent-copper)]' : 'border-[var(--border-hairline)]'
                   }`}
                 >
                   <span
                     className={`z-10 flex h-9 w-9 flex-none items-center justify-center rounded-full border-2 font-mono text-xs md:absolute md:left-0 md:top-0 ${
                       isActive
-                        ? 'border-[#D88A45] bg-[#D88A45] text-[#0B162C]'
-                        : 'border-[#E5E5E0] bg-white text-[#0B162C]'
+                        ? 'border-[var(--accent-copper)] bg-[var(--accent-copper)] text-[var(--ink-primary)]'
+                        : 'border-[var(--border-hairline)] bg-white text-[var(--ink-primary)]'
                     }`}
                   >
                     {s.n}
                   </span>
                   <span
                     className={`block font-sans text-base font-semibold leading-tight tracking-[-0.025em] md:mt-3.5 md:pr-4 lg:text-lg ${
-                      isActive ? 'text-[#0B162C]' : 'text-[#52525B]'
+                      isActive ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-muted)]'
                     }`}
                   >
                     {s.title}
@@ -109,40 +109,40 @@ export function EngineeringJourney({ onNavigate }: EngineeringJourneyProps) {
           role="tabpanel"
           id="journey-panel"
           aria-labelledby={`journey-tab-${stage.n}`}
-          className="mt-8 grid gap-7 border-t border-[#E5E5E0] pt-7 md:mt-12 md:grid-cols-2 md:gap-10 md:pt-10 lg:mt-14 lg:gap-16 lg:pt-12"
+          className="mt-8 flex flex-col gap-7 border-t border-[var(--border-hairline)] pt-7 md:mt-12 md:flex-row md:gap-10 md:pt-10 lg:mt-14 lg:gap-16 lg:pt-12"
         >
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#52525B]">
+          <div className="md:w-1/2">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">
               Stage {stage.n} · {stage.where}
             </p>
-            <h3 className="mt-3 font-sans text-[26px] font-semibold leading-tight tracking-[-0.025em] text-[#0B162C] md:text-3xl lg:text-4xl">
+            <h3 className="mt-3 font-sans text-[26px] font-semibold leading-tight tracking-[-0.025em] text-[var(--ink-primary)] md:text-3xl lg:text-4xl">
               {stage.title}
             </h3>
-            <p className="mt-4 max-w-[560px] text-[17px] leading-relaxed text-[#52525B]">
+            <p className="mt-4 max-w-[560px] text-[17px] leading-relaxed text-[var(--ink-muted)]">
               {stage.description}
             </p>
           </div>
-          <div>
-            <p className="mb-3.5 font-mono text-xs uppercase tracking-[0.14em] text-[#52525B]">MECF capabilities</p>
+          <div className="md:w-1/2">
+            <p className="mb-3.5 font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">MECF capabilities</p>
             <ul className="m-0 flex list-none flex-col p-0">
               {stage.capabilities.map((item) => (
                 <li
                   key={item}
-                  className="flex gap-3 border-t border-[#E5E5E0] py-3 text-[15px] leading-normal text-[#0B162C] last:border-b"
+                  className="flex gap-3 border-t border-[var(--border-hairline)] py-3 text-[15px] leading-normal text-[var(--ink-primary)] last:border-b"
                 >
-                  <Check aria-hidden="true" className="mt-1 h-3.5 w-3.5 flex-none text-[#2F6F52]" />
+                  <Check aria-hidden="true" className="mt-1 h-3.5 w-3.5 flex-none text-[var(--accent-copper-ink)]" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
-            <p className="mb-3 mt-7 font-mono text-xs uppercase tracking-[0.14em] text-[#52525B]">Partner connection</p>
+            <p className="mb-3 mt-7 font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">Partner connection</p>
             <div className="flex flex-wrap gap-2.5">
               {stage.partnerIds.map((id) => {
                 const partner = PARTNER_BY_ID[id];
                 return (
                   <span key={id} className="inline-flex items-center gap-3">
                     <PartnerLogo partner={partner} className="h-12 w-20" />
-                    <span className="text-sm font-medium text-[#0B162C]">{partner.name}</span>
+                    <span className="text-sm font-medium text-[var(--ink-primary)]">{partner.name}</span>
                   </span>
                 );
               })}
@@ -154,7 +154,7 @@ export function EngineeringJourney({ onNavigate }: EngineeringJourneyProps) {
           <button
             type="button"
             onClick={() => onNavigate('services')}
-            className="inline-flex min-h-[48px] cursor-pointer items-center rounded-md border border-[#E5E5E0] bg-white px-6 text-[15px] font-medium text-[#0B162C] transition-colors hover:bg-[#FAFAF9]"
+            className="inline-flex min-h-[48px] cursor-pointer items-center rounded-md border border-[var(--border-hairline)] bg-white px-6 text-[15px] font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--canvas-inset)]"
           >
             View the Services page
           </button>
