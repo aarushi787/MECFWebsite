@@ -57,6 +57,16 @@ export const SECTORS: readonly SectorItem[] = INDUSTRY_SECTORS;
 export const standardByCode = (code: string): ComplianceStandard | undefined =>
   COMPLIANCE_STANDARDS.find((s) => s.code === code);
 
+/** URL slug for /standards/<slug>: the short code, lower-cased (e.g. "iec-62368-1"). */
+export const standardSlug = (code: string): string =>
+  (SHORT_CODE[code] ?? code)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+export const standardBySlug = (slug: string): ComplianceStandard | undefined =>
+  COMPLIANCE_STANDARDS.find((s) => standardSlug(s.code) === slug);
+
 export const standardAnchor = (code: string): string => `std-${COMPLIANCE_STANDARDS.findIndex((s) => s.code === code)}`;
 
 /** True when a deliverable string makes an accreditation or certification claim that needs verifying. */

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, Search, X } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import type { ComplianceStandard } from '../../data/konkData';
@@ -9,35 +9,28 @@ import {
   STAGE_OF,
   STANDARDS,
   applicabilityOf,
+  standardBySlug,
+  standardSlug,
 } from '../../data/complianceContent';
 import { LAB_DOSSIERS, type LabDossier } from '../../data/labDossiers';
 import { DURATION, EASE } from '../../motion/tokens';
 import { jumpWhenReady } from '../../engine/scroll';
+import { navigate, useAppLocation } from '../../router';
 
 interface StandardsExplorerProps {
   onNavigate: (pageId: string) => void;
   onEnquire: (note: string) => void;
 }
 
-const MUTED = 'text-[#52525B]';
+const MUTED = 'text-[var(--ink-muted)]';
 const MONO_LABEL = `font-mono text-xs uppercase tracking-[0.14em] ${MUTED}`;
 const ALL = 'All';
-const TEXT_LINK = 'cursor-pointer text-sm font-medium text-[#8A4F16] underline-offset-4 hover:underline';
-const PRIMARY_BUTTON =
-  'inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2.5 rounded-md bg-[#D88A45] px-6 text-[15px] font-semibold text-[#0B162C] transition-[filter] hover:brightness-105';
+const TEXT_LINK = 'cursor-pointer text-sm font-medium text-[var(--accent-copper-ink)] underline-offset-4 hover:underline';
 
-/** The lab named by ?lab= in the hash (#compliance?lab=design), or undefined. */
-function readLabFromHash(): string {
-  return new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('lab') ?? '';
-}
-
-function subscribeToHash(notify: () => void): () => void {
-  window.addEventListener('hashchange', notify);
-  return () => window.removeEventListener('hashchange', notify);
-}
-
+/** The lab named by ?lab= in the URL (/standards?lab=design), or undefined. */
 function useLabFilter(): LabDossier | undefined {
-  const slug = useSyncExternalStore(subscribeToHash, readLabFromHash, () => '');
+  const { search } = useAppLocation();
+  const slug = search.get('lab') ?? '';
   return LAB_DOSSIERS.find((d) => d.slug === slug);
 }
 
@@ -55,8 +48,8 @@ function matches(standard: ComplianceStandard, term: string): boolean {
 function StatusBadge({ code }: { code: string }) {
   if (labFor(code) !== undefined) {
     return (
-      <span className="inline-flex items-center gap-1.5 text-[13px] font-medium leading-tight text-[#2F6F52]">
-        <span aria-hidden="true" className="h-1.5 w-1.5 flex-none rounded-full bg-[#2F6F52]" />
+      <span className="inline-flex items-center gap-1.5 text-[13px] font-medium leading-tight text-[var(--ink-primary)]">
+        <span aria-hidden="true" className="h-1.5 w-1.5 flex-none rounded-full bg-[var(--accent-copper)]" />
         Lab mapped
       </span>
     );
@@ -72,7 +65,7 @@ function FacilityBlock({ code, onNavigate }: { code: string; onNavigate: (id: st
   const stage = LAB_STAGES[lab.n as keyof typeof LAB_STAGES];
   return (
     <div className="mt-3">
-      <p className="text-base font-semibold text-[#0B162C]">{lab.lab}</p>
+      <p className="text-base font-semibold text-[var(--ink-primary)]">{lab.lab}</p>
       <p className={`mt-1 text-[13px] ${MUTED}`}>
         {lab.floor} · {stage?.operator ?? lab.operator}
       </p>
@@ -97,18 +90,18 @@ interface DetailPanelProps extends StandardsExplorerProps {
 function DetailPanel({ standard, onNavigate, onEnquire }: DetailPanelProps) {
   const { families, industries } = applicabilityOf(standard.code);
   const stage = STAGE_OF[standard.code] ? LAB_STAGES[STAGE_OF[standard.code]] : undefined;
-  const sectionHeading = `mt-6 border-t border-[#E5E5E0] pt-5 ${MONO_LABEL}`;
+  const sectionHeading = `mt-6 border-t border-[var(--border-hairline)] pt-5 ${MONO_LABEL}`;
   return (
-    <div className="rounded-lg border border-[#E5E5E0] bg-white p-6">
-      <p className="break-words font-mono text-sm text-[#8A4F16]">{standard.code}</p>
-      <h2 className="mt-2 text-xl font-semibold leading-tight tracking-[-0.025em] text-[#0B162C] lg:text-2xl">{standard.scope}</h2>
+    <div className="rounded-lg border border-[var(--border-hairline)] bg-white p-6">
+      <p className="break-words font-mono text-sm text-[var(--accent-copper-ink)]">{standard.code}</p>
+      <h2 className="mt-2 text-xl font-semibold leading-tight tracking-[-0.025em] text-[var(--ink-primary)] lg:text-2xl">{standard.scope}</h2>
       <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <span className={`font-mono text-xs uppercase tracking-[0.14em] ${MUTED}`}>{standard.category}</span>
         <StatusBadge code={standard.code} />
       </p>
 
       <h3 className={sectionHeading}>Scope &amp; applicability</h3>
-      <p className="mt-2.5 text-sm leading-relaxed text-[#52525B]">{standard.description}</p>
+      <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-muted)]">{standard.description}</p>
       {(families.length > 0 || industries.length > 0) && (
         <p className={`mt-2.5 text-[13px] leading-relaxed ${MUTED}`}>
           {families.length > 0 && <span className="block">Products: {families.join(', ')}</span>}
@@ -121,8 +114,8 @@ function DetailPanel({ standard, onNavigate, onEnquire }: DetailPanelProps) {
       {stage ? (
         <ul className="mt-3 flex list-none flex-col gap-2 p-0">
           {stage.capabilities.map((c) => (
-            <li key={c} className="flex gap-2.5 text-[13px] leading-snug text-[#52525B]">
-              <span aria-hidden="true" className="mt-[8px] h-px w-3 flex-none bg-[#0B162C]" />
+            <li key={c} className="flex gap-2.5 text-[13px] leading-snug text-[var(--ink-muted)]">
+              <span aria-hidden="true" className="mt-[8px] h-px w-3 flex-none bg-[var(--ink-primary)]" />
               <span className="min-w-0">{c}</span>
             </li>
           ))}
@@ -137,9 +130,9 @@ function DetailPanel({ standard, onNavigate, onEnquire }: DetailPanelProps) {
       <button
         type="button"
         onClick={() => onEnquire(`Testing enquiry for standard: ${standard.code}`)}
-        className={`mt-6 w-full ${PRIMARY_BUTTON}`}
+        className="btn-primary mt-6 w-full"
       >
-        Enquire for this standard <ArrowRight aria-hidden="true" className="h-4 w-4" />
+        Book a test slot for this standard <ArrowRight aria-hidden="true" className="h-4 w-4" />
       </button>
     </div>
   );
@@ -155,22 +148,16 @@ interface RowProps {
 
 function StandardRow({ standard, isActive, isOpen, onSelect, detail }: RowProps) {
   const lab = labFor(standard.code);
-  const cell = 'px-4 py-4 align-top text-[13px] text-[#52525B]';
+  const cell = 'px-4 py-4 align-top text-[13px] text-[var(--ink-muted)]';
   return (
     <>
       <tr
         onClick={onSelect}
         aria-current={isActive ? 'true' : undefined}
-        className={`cursor-pointer border-b border-[#E5E5E0] transition-colors hover:bg-[#FAFAF9] ${isOpen ? 'border-b-transparent' : ''}`}
+        className={`cursor-pointer border-b border-[var(--border-hairline)] transition-colors hover:bg-[var(--canvas-inset)] ${isOpen ? 'border-b-transparent' : ''}`}
       >
         <th scope="row" className="relative px-4 py-4 text-left align-top font-normal">
-          {isActive && (
-            <motion.span
-              layoutId="row-rule"
-              transition={{ duration: DURATION.base, ease: EASE }}
-              className="absolute inset-y-0 left-0 w-0.5 bg-[#D88A45]"
-            />
-          )}
+          {isActive && <span aria-hidden="true" className="absolute inset-y-0 left-0 w-0.5 bg-[var(--accent-copper)]" />}
           <button
             type="button"
             onClick={(e) => {
@@ -181,9 +168,9 @@ function StandardRow({ standard, isActive, isOpen, onSelect, detail }: RowProps)
             aria-expanded={isOpen}
             className="block w-full cursor-pointer text-left"
           >
-            <span className="block break-words font-mono text-[13px] font-medium text-[#0B162C]">{standard.code}</span>
-            <span className="mt-1 block text-[13px] leading-snug text-[#52525B]">{standard.scope}</span>
-            <span className="mt-1.5 block text-xs text-[#52525B] lg:hidden">{standard.category}</span>
+            <span className="block break-words font-mono text-[13px] font-medium text-[var(--ink-primary)]">{standard.code}</span>
+            <span className="mt-1 block text-[13px] leading-snug text-[var(--ink-muted)]">{standard.scope}</span>
+            <span className="mt-1.5 block text-xs text-[var(--ink-muted)] lg:hidden">{standard.category}</span>
           </button>
         </th>
         <td className={`hidden lg:table-cell ${cell}`}>{standard.category}</td>
@@ -194,7 +181,7 @@ function StandardRow({ standard, isActive, isOpen, onSelect, detail }: RowProps)
       </tr>
       <AnimatePresence initial={false}>
         {isOpen && (
-          <tr className="border-b border-[#E5E5E0] lg:hidden">
+          <tr className="border-b border-[var(--border-hairline)] lg:hidden">
             <td colSpan={4} className="p-0">
               <motion.div
                 initial={{ opacity: 0 }}
@@ -225,7 +212,7 @@ function SectorTabs({ sectors, activeSector, countFor, onChange }: SectorTabsPro
     <div
       role="group"
       aria-label="Filter by sector"
-      className="-mx-5 mt-6 flex gap-6 overflow-x-auto border-b border-[#E5E5E0] px-5 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
+      className="-mx-5 mt-6 flex gap-6 overflow-x-auto border-b border-[var(--border-hairline)] px-5 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
     >
       {[ALL, ...sectors].map((name) => {
         const isOn = activeSector === name;
@@ -236,19 +223,13 @@ function SectorTabs({ sectors, activeSector, countFor, onChange }: SectorTabsPro
             onClick={() => onChange(name)}
             aria-pressed={isOn}
             className={`relative flex-none cursor-pointer whitespace-nowrap py-3 text-sm font-medium transition-colors ${
-              isOn ? 'text-[#0B162C]' : 'text-[#52525B] hover:text-[#0B162C]'
+              isOn ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
             }`}
           >
-            <span className="relative z-10">
+            <span>
               {name} <span className="font-mono text-xs">{countFor(name)}</span>
             </span>
-            {isOn && (
-              <motion.span
-                layoutId="sector-underline"
-                transition={{ duration: DURATION.base, ease: EASE }}
-                className="absolute inset-x-0 bottom-0 z-0 h-0.5 bg-[#D88A45]"
-              />
-            )}
+            {isOn && <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-[var(--accent-copper)]" />}
           </button>
         );
       })}
@@ -260,7 +241,8 @@ function SectorTabs({ sectors, activeSector, countFor, onChange }: SectorTabsPro
 export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerProps) {
   const [query, setQuery] = useState('');
   const [sector, setSector] = useState(ALL);
-  const [selected, setSelected] = useState(STANDARDS[0].code);
+  const { slug: urlSlug, search } = useAppLocation();
+  const [selected, setSelected] = useState(() => standardBySlug(urlSlug)?.code ?? STANDARDS[0].code);
   const [openOnMobile, setOpenOnMobile] = useState<string | null>(null);
   const lab = useLabFilter();
   const labSlug = lab?.slug;
@@ -290,8 +272,15 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [labSlug]);
 
+  // A shared /standards/<slug> link selects that standard.
+  useEffect(() => {
+    const fromUrl = standardBySlug(urlSlug);
+    if (fromUrl) setSelected(fromUrl.code);
+  }, [urlSlug]);
+
+  const searchString = search.toString();
   const clearLab = () => {
-    window.location.hash = 'compliance';
+    navigate('compliance');
   };
   const reset = () => {
     setQuery('');
@@ -300,6 +289,8 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
   };
   const select = (code: string) => {
     setSelected(code);
+    // Keep the address bar shareable: /standards/<slug>, with any lab filter retained.
+    navigate(`/standards/${standardSlug(code)}${searchString ? `?${searchString}` : ''}`, { replace: true });
     setOpenOnMobile((prev) => (prev === code ? null : code));
   };
   const isLabEmpty = lab !== undefined && scoped.length === 0;
@@ -307,7 +298,7 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
   return (
     <MotionConfig reducedMotion="user">
       <section className="bg-white">
-        <div className="mx-auto max-w-7xl px-5 pb-10 pt-14 sm:px-10 md:pt-20 lg:pt-24">
+        <div className="mx-auto max-w-7xl pb-10 pt-14 md:pt-20 lg:pt-24 px-6 md:px-12">
           {lab && (
             <button
               type="button"
@@ -321,10 +312,10 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
             </button>
           )}
           <p className={MONO_LABEL}>Compliance &amp; standards</p>
-          <h1 className="mt-4 max-w-[820px] text-[clamp(2.25rem,4.4vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.025em] text-[#0B162C] text-balance">
+          <h1 className="mt-4 max-w-[820px] text-[clamp(2.25rem,4.4vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.025em] text-[var(--ink-primary)] text-balance">
             Find the right standard for your hardware.
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#52525B] md:text-lg">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
             {lab
               ? `${scoped.length} ${scoped.length === 1 ? 'standard is' : 'standards are'} mapped to the ${lab.lab} in MECF's compliance data.`
               : `${STANDARDS.length} standards across ${CATEGORIES.length} sectors. Select one to see its scope and the MECF lab it maps to.`}
@@ -332,13 +323,13 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
 
           {lab && (
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
-              <span className="inline-flex items-center gap-1 rounded-md border border-[#E5E5E0] py-1 pl-3 pr-1 text-sm text-[#0B162C]">
+              <span className="inline-flex items-center gap-1 rounded-md border border-[var(--border-hairline)] py-1 pl-3 pr-1 text-sm text-[var(--ink-primary)]">
                 Lab {lab.n} · {lab.lab}
                 <button
                   type="button"
                   onClick={clearLab}
                   aria-label={`Remove ${lab.lab} filter`}
-                  className="ml-1 flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-[#52525B] hover:bg-[#FAFAF9] hover:text-[#0B162C]"
+                  className="ml-1 flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-[var(--canvas-inset)] hover:text-[var(--ink-primary)]"
                 >
                   <X aria-hidden="true" className="h-3.5 w-3.5" />
                 </button>
@@ -351,27 +342,27 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
         </div>
       </section>
 
-      <section className="border-t border-[#E5E5E0] bg-[#FAFAF9]">
-        <div className="mx-auto max-w-7xl px-5 pt-10 sm:px-10 lg:pt-14">
-          <label className="flex h-[52px] items-center gap-3 border-b border-[#0B162C]/30 focus-within:border-[#D88A45]">
-            <Search aria-hidden="true" className="h-[18px] w-[18px] flex-none text-[#52525B]" />
+      <section className="border-t border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
+        <div className="mx-auto max-w-7xl pt-10 lg:pt-14 px-6 md:px-12">
+          <label className="flex h-16 items-center gap-4 border-b border-[var(--ink-primary)]/30 focus-within:border-[var(--accent-copper)] md:h-20">
+            <Search aria-hidden="true" className="h-6 w-6 flex-none text-[var(--ink-muted)]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search by standard code, title or sector"
+              placeholder="Search a standard, e.g. CISPR 25"
               aria-label="Search standards"
-              className="min-w-0 flex-1 bg-transparent text-[15px] text-[#0B162C] outline-none placeholder:text-[#71717A]"
+              className="min-w-0 flex-1 bg-transparent text-xl text-[var(--ink-primary)] outline-none placeholder:text-[var(--ink-faint)] md:text-3xl"
             />
           </label>
           <SectorTabs sectors={sectors} activeSector={activeSector} countFor={countFor} onChange={setSector} />
         </div>
 
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 pb-20 pt-8 sm:px-10 lg:grid-cols-[1.6fr_1fr] lg:gap-14 lg:pb-28">
-          <div className="min-w-0 self-start">
+        <div className="mx-auto flex max-w-7xl flex-col gap-10 px-6 pb-20 pt-8 md:px-12 lg:flex-row lg:items-start lg:gap-14 lg:pb-28">
+          <div className="min-w-0 lg:w-[61%] lg:shrink-0">
             {visible.length === 0 ? (
-              <div className="border-y border-[#E5E5E0] px-2 py-14 text-center">
-                <p className="text-lg font-semibold text-[#0B162C]">
+              <div className="border-y border-[var(--border-hairline)] px-2 py-14 text-center">
+                <p className="text-lg font-semibold text-[var(--ink-primary)]">
                   {isLabEmpty ? `No listed standard is mapped to the ${lab.lab}.` : 'No standards match your search.'}
                 </p>
                 <p className={`mt-1.5 text-sm ${MUTED}`}>
@@ -382,9 +373,9 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
                 </button>
               </div>
             ) : (
-              <table aria-label="Standards" className="w-full border-collapse border-t border-[#E5E5E0] text-left">
+              <table aria-label="Standards" className="w-full border-collapse border-t border-[var(--border-hairline)] text-left">
                 <thead className="hidden lg:table-header-group">
-                  <tr className="border-b border-[#E5E5E0]">
+                  <tr className="border-b border-[var(--border-hairline)]">
                     <th scope="col" className={`px-4 py-3 text-left font-normal ${MONO_LABEL}`}>Code &amp; title</th>
                     <th scope="col" className={`px-4 py-3 text-left font-normal ${MONO_LABEL}`}>Sector</th>
                     <th scope="col" className={`px-4 py-3 text-left font-normal ${MONO_LABEL}`}>Mapped lab</th>
@@ -407,7 +398,7 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
             )}
           </div>
 
-          <aside className="hidden lg:block" aria-label="Selected standard">
+          <aside className="hidden min-w-0 lg:block lg:flex-1" aria-label="Selected standard">
             <div className="sticky top-24 self-start">
               <AnimatePresence mode="wait">
                 {active && (
@@ -427,8 +418,8 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
         </div>
       </section>
 
-      <section className="border-t border-[#E5E5E0] bg-white">
-        <div className="mx-auto max-w-7xl px-5 py-10 sm:px-10">
+      <section className="border-t border-[var(--border-hairline)] bg-white">
+        <div className="mx-auto max-w-7xl py-10 px-6 md:px-12">
           <p className={`max-w-[820px] text-[13px] leading-relaxed ${MUTED}`}>
             The latest NABL scope is available from the MECF lab desk.{' '}
             <button type="button" onClick={() => onNavigate('contact')} className={`inline-flex items-center gap-1.5 ${TEXT_LINK}`}>
