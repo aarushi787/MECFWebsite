@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { ASSETS } from '../data/konkData';
 import { ResilientImage } from './ResilientImage';
 import { revealOnScroll } from '../engine/reveal';
+import { SectionEyebrow } from './SectionEyebrow';
 
 /** Read from the floor-directory sign at the MECF entrance. */
 const FLOORS: readonly { name: string; holds: string }[] = [
@@ -25,18 +26,22 @@ export function InstitutionalIntroSection() {
       <div className="page-container">
       <div className="grid grid-cols-12 gap-x-6 gap-y-12 lg:items-center lg:gap-x-8">
         <div data-reveal className="order-2 col-span-12 lg:order-1 lg:col-span-6">
-          <figure>
+          <figure className="relative m-0 overflow-hidden rounded-lg">
             <ResilientImage
               src={ASSETS.facilityExterior}
               alt="The MECF Common Facility Centre building at MIDC Bhosari, Pune"
-              className="aspect-[4/3] w-full rounded-lg object-cover"
+              className="aspect-[4/3] w-full object-cover saturate-[0.55]"
               fallbackTitle="MECF Common Facility Centre"
             />
+            {/* Cool slate grade so the warm daylight photo sits with the hero's cool laboratory tones. */}
+            <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[var(--ink-primary)] opacity-[0.12] mix-blend-multiply" />
           </figure>
         </div>
 
         <div className="order-1 col-span-12 lg:order-2 lg:col-span-6">
-          <p data-reveal className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">Our infrastructure</p>
+          <div data-reveal>
+            <SectionEyebrow>Our infrastructure</SectionEyebrow>
+          </div>
           <h2 data-reveal className="mt-4 text-3xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">
             Building the infrastructure for tomorrow&rsquo;s electronics.
           </h2>
@@ -51,7 +56,7 @@ export function InstitutionalIntroSection() {
       </div>
 
       <div data-reveal className="mt-14 lg:mt-16">
-        <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">Floor directory</h3>
+        <h3 className="m-0"><SectionEyebrow>Floor directory</SectionEyebrow></h3>
         <ol className="m-0 mt-4 list-none divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] p-0">
           {FLOORS.map((floor) => (
             <li key={floor.name} className="grid grid-cols-12 gap-x-6 gap-y-1 py-4">

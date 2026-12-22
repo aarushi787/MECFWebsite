@@ -93,7 +93,7 @@ export function ProductFinder({ onNavigate }: ProductFinderProps) {
                 <button
                   type="button"
                   onClick={() => openLab(row.labSectionId!)}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center text-left text-sm font-semibold text-[var(--accent-copper-ink)] underline decoration-[var(--border-hairline)] underline-offset-[6px] hover:decoration-[var(--accent-copper)] md:w-1/4"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center text-left text-sm font-semibold text-[var(--brand-green)] underline decoration-[var(--border-hairline)] underline-offset-[6px] hover:decoration-[var(--brand-green)] md:w-1/4"
                 >
                   {row.labName}
                 </button>

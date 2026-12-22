@@ -1,4 +1,8 @@
+import { useEffect, useRef } from 'react';
 import { FileCheck, Landmark, ShieldCheck, type LucideIcon } from 'lucide-react';
+import { revealOnScroll } from '../engine/reveal';
+import { CircuitTraceDecor } from './CircuitTraceDecor';
+import { SectionEyebrow } from './SectionEyebrow';
 
 interface Pillar {
   readonly icon: LucideIcon;
@@ -38,16 +42,27 @@ const SEALS: readonly Seal[] = [
 
 /** Trust & compliance showcase: flat, no calls to action. Address, hours and lab desk live in the footer. */
 export function ProofBand() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Columns rise 12px and fade in, staggered.
+  useEffect(() => {
+    if (!sectionRef.current) return;
+    return revealOnScroll(sectionRef.current, '[data-column]', { y: 12, duration: 0.4, stagger: 0.08 });
+  }, []);
+
   return (
-    <section aria-labelledby="proof-heading" className="bg-[#f6f8fa] py-16 lg:py-24">
-      <div className="page-container">
+    <section
+      ref={sectionRef}
+      aria-labelledby="proof-heading"
+      className="relative overflow-hidden border-t border-[var(--border-hairline)] bg-white py-16 lg:py-24"
+    >
+      <CircuitTraceDecor />
+      <div className="page-container relative">
         <header className="mx-auto max-w-[640px] text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--ink-muted)]">
-            Quality &amp; Accreditation
-          </p>
+          <SectionEyebrow isCentered>Quality &amp; Accreditation</SectionEyebrow>
           <h2
             id="proof-heading"
-            className="mt-4 text-balance text-3xl font-bold tracking-[-0.02em] text-[var(--ink-primary)] md:text-4xl"
+            className="mt-4 text-balance text-3xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)] md:text-4xl"
           >
             Test reports built to hold up.
           </h2>
@@ -59,8 +74,8 @@ export function ProofBand() {
 
         <ul className="m-0 mt-12 grid list-none grid-cols-1 divide-y divide-[var(--border-hairline)] p-0 md:grid-cols-3 md:divide-x md:divide-y-0 lg:mt-14">
           {PILLARS.map(({ icon: Icon, title, body }) => (
-            <li key={title} className="px-0 py-8 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
-              <Icon aria-hidden="true" strokeWidth={1.25} className="h-5 w-5 text-[var(--ink-primary)]" />
+            <li key={title} data-column className="px-0 py-8 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
+              <Icon aria-hidden="true" strokeWidth={1.25} className="h-5 w-5 text-[var(--brand-green)]" />
               <h3 className="mt-4 text-base font-semibold text-[var(--ink-primary)] lg:whitespace-nowrap">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">{body}</p>
             </li>

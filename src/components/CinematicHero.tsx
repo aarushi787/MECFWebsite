@@ -49,7 +49,7 @@ export function CinematicHero() {
           </motion.h1>
 
           <motion.p
-            {...rise(isReduced, 2)}
+            initial={false}
             className="mt-6 max-w-[40.6rem] text-base leading-relaxed text-[var(--ink-secondary)] md:text-lg lg:max-w-[min(60%,40.6rem)] lg:text-[clamp(1rem,1.35vw,1.25rem)]"
           >
             Advancing electronics through precision engineering, testing, research and industry collaboration.
