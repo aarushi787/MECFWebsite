@@ -18,7 +18,7 @@ export function ConsortiumSection() {
     <section
       ref={sectionRef}
       aria-label="The MECF Consortium — five partners, one unified facility"
-      className="border-t border-[var(--border-hairline)] bg-[var(--canvas-inset)] py-20 lg:py-28"
+      className="border-t border-[var(--border-hairline)] bg-[var(--canvas-inset)] py-16 lg:py-24"
     >
       <div className="page-container">
         <div data-reveal className="mx-auto max-w-2xl text-center">

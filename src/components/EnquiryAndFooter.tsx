@@ -34,7 +34,7 @@ export function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="border-t border-[var(--border-hairline)] bg-[var(--canvas)] pb-24 pt-12 text-[var(--ink-primary)] sm:pb-6">
+    <footer className="border-t border-[var(--line-strong)] bg-[#eef2f7] pb-24 pt-12 text-[var(--ink-primary)] sm:pb-6">
       <div className="page-container">
         <div className="flex flex-col gap-8 md:flex-row md:gap-12">
           {/* Column 1: Brand & Charter */}
@@ -117,7 +117,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   </a>
                 </li>
                 <li className="pt-1 text-[11px] leading-relaxed text-[var(--ink-muted)]">
-                  MECF, J/P-8, MIDC Bhosari, Telco Road, Ganesh Nagar, Pune 411026, Maharashtra, India
+                  MECF, J/P-8, MIDC Bhosari, Telco Road, Ganesh Nagar, Pune 411026, Maharashtra, India. Industrial plot of 2,500&nbsp;sq.&nbsp;m.
                 </li>
               </ul>
             </div>

@@ -1,17 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
 import { EASE } from '../motion/tokens';
 import { HeroCredibilityPanel } from './hero/HeroCredibilityPanel';
 import { ResilientImage } from './ResilientImage';
-
-interface CinematicHeroProps {
-  onNavigate: (pageId: string) => void;
-}
-
-const FOCUS_RING = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ink-primary)]';
-const BUTTON_BASE = `group inline-flex min-h-[52px] cursor-pointer items-center justify-center gap-3 rounded-xl border border-[var(--brand-green)] px-7 text-base font-semibold transition-[filter,background-color,box-shadow] duration-200 ${FOCUS_RING}`;
-const ARROW_CLASS =
-  'h-[18px] w-[18px] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0';
 
 const RISE_PX = 18;
 const RISE_S = 0.6;
@@ -28,11 +18,11 @@ const rise = (isReduced: boolean, step: number) =>
       };
 
 /**
- * Left-aligned editorial hero on the light canvas: eyebrow, a two-line navy headline, description and two actions
+ * Left-aligned editorial hero on the light canvas: eyebrow, a two-line navy headline and description
  * over a laboratory photograph (probes above a PCB) that fades in from the right. A credibility panel overlaps the
  * photograph's bottom edge. The photograph lives in one <figure>, so it can be swapped without touching the copy.
  */
-export function CinematicHero({ onNavigate }: CinematicHeroProps) {
+export function CinematicHero() {
   const isReduced = useReducedMotion() ?? false;
 
   return (
@@ -64,26 +54,6 @@ export function CinematicHero({ onNavigate }: CinematicHeroProps) {
           >
             Advancing electronics through precision engineering, testing, research and industry collaboration.
           </motion.p>
-
-          <motion.div
-            {...rise(isReduced, 3)}
-            className="mt-8 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4"
-          >
-            <button
-              type="button"
-              onClick={() => onNavigate('services')}
-              className={`${BUTTON_BASE} bg-[var(--brand-green)] text-white hover:brightness-110 hover:shadow-[0_10px_24px_-10px_color-mix(in_srgb,var(--brand-green)_75%,transparent)]`}
-            >
-              Explore Capabilities <ArrowUpRight className={ARROW_CLASS} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('about')}
-              className={`${BUTTON_BASE} bg-[color-mix(in_srgb,white_55%,transparent)] text-[color-mix(in_srgb,var(--brand-green)_80%,var(--ink-primary))] backdrop-blur-[2px] hover:bg-[color-mix(in_srgb,var(--brand-green)_10%,white)]`}
-            >
-              Discover MECF <ArrowUpRight className={ARROW_CLASS} aria-hidden="true" />
-            </button>
-          </motion.div>
         </div>
 
         {/* Below the copy on phones and tablets; full-bleed behind it from 1024px up. The left of the photo is pale haze, kept calm for the copy. */}
@@ -106,7 +76,7 @@ export function CinematicHero({ onNavigate }: CinematicHeroProps) {
         </figure>
       </div>
 
-      <div className="page-container relative z-20 -mt-12 pb-10 md:-mt-14 md:pb-12">
+      <div className="page-container relative z-20 -mt-12 pb-8 md:-mt-14 md:pb-10">
         <HeroCredibilityPanel />
       </div>
     </section>

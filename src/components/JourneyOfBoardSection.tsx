@@ -21,11 +21,7 @@ const TRACE_STAGGER_S = 0.06;
 /** Fraction of the viewport height where the active stage is read. */
 const READING_LINE = 0.5;
 
-interface JourneyOfBoardSectionProps {
-  onBookStage?: (stageTitle: string) => void;
-}
-
-export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProps) {
+export function JourneyOfBoardSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
   const currentStage = BOARD_JOURNEY[activeIndex] ?? BOARD_JOURNEY[0];
@@ -68,7 +64,7 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
   return (
     <section
       aria-label="Journey of a Board — four services and a certified pass under one roof"
-      className="relative w-full bg-[var(--canvas-inset)] py-20 text-[var(--ink-primary)] lg:py-28"
+      className="relative w-full bg-[var(--canvas-inset)] py-16 text-[var(--ink-primary)] lg:py-24"
     >
       <div className="page-container">
         <div className="max-w-3xl">
@@ -246,6 +242,18 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                   </h3>
                   <p className="mt-3 text-base leading-relaxed text-[var(--ink-muted)]">{stage.description}</p>
 
+                  {stage.photo && (
+                    <figure className="m-0 mt-5 aspect-[16/9] overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
+                      <img
+                        src={stage.photo}
+                        alt={stage.photoAlt ?? ''}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover"
+                      />
+                    </figure>
+                  )}
+
                   <dl className="m-0 mt-5 flex flex-col border-t border-[var(--border-hairline)] sm:flex-row">
                     {stage.metrics.map((m, mi) => (
                       <div key={m.label} className={`py-3 sm:flex-1 ${mi > 0 ? 'sm:border-l sm:border-[var(--border-hairline)] sm:pl-5' : ''}`}>
@@ -254,16 +262,6 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                       </div>
                     ))}
                   </dl>
-
-                  {onBookStage && (
-                    <button
-                      type="button"
-                      onClick={() => onBookStage(stage.title)}
-                      className="mt-1 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 text-sm font-semibold text-[var(--accent-copper-ink)] underline-offset-4 hover:text-[var(--ink-primary)] hover:underline"
-                    >
-                      Book a test slot for this stage
-                    </button>
-                  )}
                 </div>
               );
             })}

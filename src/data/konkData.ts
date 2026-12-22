@@ -1098,6 +1098,9 @@ export interface BoardStage {
   metrics: { label: string; value: string }[];
   accentColor: string;
   badgeText: string;
+  /** Real facility photograph for the stage, when one exists. */
+  photo?: string;
+  photoAlt?: string;
 }
 
 export const BOARD_JOURNEY: BoardStage[] = [
@@ -1116,6 +1119,8 @@ export const BOARD_JOURNEY: BoardStage[] = [
     ],
     accentColor: 'var(--accent-copper)',
     badgeText: 'EM Field Mapping',
+    photo: ASSETS.designPrototype,
+    photoAlt: 'Simulation workstation at 3D Engineering Automation with Ansys software on screen and bench instruments beside it',
   },
   {
     id: 'pre-compliance',
@@ -1132,6 +1137,8 @@ export const BOARD_JOURNEY: BoardStage[] = [
     ],
     accentColor: 'var(--accent-copper)',
     badgeText: 'Probe Diagnostics',
+    photo: ASSETS.rfInstrumentation,
+    photoAlt: 'Cyronics pre-compliance bench with a spectrum analyser, oscilloscope and a populated circuit board under test',
   },
   {
     id: 'emc-chamber',
@@ -1148,6 +1155,8 @@ export const BOARD_JOURNEY: BoardStage[] = [
     ],
     accentColor: 'var(--accent-copper)',
     badgeText: '10m Chamber Active',
+    photo: ASSETS.anechoicChamber,
+    photoAlt: 'Inside the 10 m semi-anechoic chamber: absorber-lined walls, a biconical antenna on its mast and the turntable',
   },
   {
     id: 'environmental',
@@ -1164,6 +1173,8 @@ export const BOARD_JOURNEY: BoardStage[] = [
     ],
     accentColor: 'var(--color-accent)',
     badgeText: 'Stress Envelope',
+    photo: ASSETS.vibrationShaker,
+    photoAlt: 'The electrodynamic vibration shaker table beside a climatic chamber in the shock and vibration lab',
   },
   {
     id: 'certification',

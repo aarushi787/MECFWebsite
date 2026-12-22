@@ -54,10 +54,6 @@ const HEADER_NAV: readonly HeaderNavItem[] = [
 const NAV_LINK_BASE =
   'relative flex items-center gap-1 whitespace-nowrap rounded-sm py-2 text-sm font-medium tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)] focus-visible:ring-offset-4 after:absolute after:-bottom-1 after:left-0 after:right-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-[var(--brand-green)] after:transition-transform after:duration-200 hover:after:scale-x-100 motion-reduce:after:transition-none';
 
-/** Contact is the one outlined, rounded action in the header. */
-const NAV_CTA_CLASS =
-  'inline-flex items-center whitespace-nowrap rounded-full border border-[var(--brand-green)] px-6 py-2 text-sm font-medium text-[color-mix(in_srgb,var(--brand-green)_80%,var(--ink-primary))] transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)] focus-visible:ring-offset-2';
-
 interface DesktopNavItemProps {
   readonly item: HeaderNavItem;
   readonly isActive: boolean;
@@ -67,10 +63,7 @@ interface DesktopNavItemProps {
 /** One header link; items with a menu open it on hover or keyboard focus and close it on Escape. */
 function DesktopNavItem({ item, isActive, onGo }: DesktopNavItemProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const isCta = item.id === 'contact';
-  const linkClass = isCta
-    ? `${NAV_CTA_CLASS} ${isActive ? 'bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)]' : ''}`
-    : `${NAV_LINK_BASE} ${isActive ? 'text-[var(--ink-primary)] after:scale-x-100' : 'text-[var(--ink-primary)]'}`;
+  const linkClass = `${NAV_LINK_BASE} ${isActive ? 'text-[var(--ink-primary)] after:scale-x-100' : 'text-[var(--ink-primary)]'}`;
 
   return (
     <div

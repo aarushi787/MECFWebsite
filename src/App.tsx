@@ -101,7 +101,7 @@ export default function App() {
             <PageErrorBoundary resetKey={currentPage}>
             <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
               {currentPage === 'home' && (
-                <HomePage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
+                <HomePage onNavigate={navigateTo} />
               )}
               {currentPage === 'about' && (
                 <AboutPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
@@ -128,7 +128,7 @@ export default function App() {
         </AnimatePresence>
       </main>
 
-      {currentPage !== 'contact' && <ClosingBand onBook={() => navigateTo('contact')} />}
+      {currentPage !== 'contact' && currentPage !== 'home' && <ClosingBand onBook={() => navigateTo('contact')} />}
 
       <Footer onNavigate={navigateTo} />
 

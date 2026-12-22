@@ -7,21 +7,20 @@ import { ProofBand } from '../components/ProofBand';
 
 interface HomePageProps {
   onNavigate: (pageId: string) => void;
-  onEnquireWithNote: (note: string) => void;
 }
 
-/** Six calm chapters: overview, one roof, journey, finder, consortium, proof. */
-export function HomePage({ onNavigate, onEnquireWithNote }: HomePageProps) {
+/** Six calm chapters: overview, one roof, journey, finder, consortium, proof. Informational only: no booking buttons. */
+export function HomePage({ onNavigate }: HomePageProps) {
   return (
     <>
-      <CinematicHero onNavigate={onNavigate} />
+      <CinematicHero />
       <div id="glance">
-        <InstitutionalIntroSection onNavigate={onNavigate} />
+        <InstitutionalIntroSection />
       </div>
-      <JourneyOfBoardSection onBookStage={onEnquireWithNote} />
-      <ProductFinder onNavigate={onNavigate} onEnquire={onEnquireWithNote} />
+      <JourneyOfBoardSection />
+      <ProductFinder onNavigate={onNavigate} />
       <ConsortiumSection />
-      <ProofBand onNavigate={onNavigate} />
+      <ProofBand />
     </>
   );
 }
