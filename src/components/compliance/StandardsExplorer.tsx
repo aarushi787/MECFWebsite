@@ -16,6 +16,9 @@ import { LAB_DOSSIERS, type LabDossier } from '../../data/labDossiers';
 import { DURATION, EASE } from '../../motion/tokens';
 import { jumpWhenReady } from '../../engine/scroll';
 import { navigate, useAppLocation } from '../../router';
+import { PAGE_H1_CLASS, SectionEyebrow } from '../SectionEyebrow';
+import { CircuitTraceDecor } from '../CircuitTraceDecor';
+import { useReveal } from '../../engine/reveal';
 
 interface StandardsExplorerProps {
   onNavigate: (pageId: string) => void;
@@ -92,7 +95,7 @@ function DetailPanel({ standard, onNavigate, onEnquire }: DetailPanelProps) {
   const stage = STAGE_OF[standard.code] ? LAB_STAGES[STAGE_OF[standard.code]] : undefined;
   const sectionHeading = `mt-6 border-t border-[var(--border-hairline)] pt-5 ${MONO_LABEL}`;
   return (
-    <div className="rounded-lg border border-[var(--border-hairline)] bg-white p-6">
+    <div className="rounded-lg border border-[color-mix(in_srgb,var(--brand-green)_16%,transparent)] bg-white p-6">
       <p className="break-words font-mono text-sm text-[var(--accent-copper-ink)]">{standard.code}</p>
       <h2 className="mt-2 text-xl font-semibold leading-tight tracking-[-0.025em] text-[var(--ink-primary)] lg:text-2xl">{standard.scope}</h2>
       <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
@@ -258,6 +261,7 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
   const sectors = useMemo(() => CATEGORIES.filter((c) => scoped.some((s) => s.category === c)), [scoped]);
   const activeSector = sector === ALL || sectors.includes(sector) ? sector : ALL;
 
+  const tableRef = useReveal<HTMLElement>({ y: 14, duration: 0.38 });
   const term = query.trim().toLowerCase();
   const visible = useMemo(
     () => scoped.filter((s) => (activeSector === ALL || s.category === activeSector) && matches(s, term)),
@@ -300,8 +304,9 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="bg-[var(--canvas)]">
-        <div className="page-container pb-10 pt-14 md:pt-20 lg:pt-24">
+      <section className="relative overflow-hidden bg-[var(--canvas)]">
+        <CircuitTraceDecor />
+        <div className="page-container relative pb-10 pt-14 md:pt-20 lg:pt-24">
           {lab && (
             <button
               type="button"
@@ -314,8 +319,8 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
               <ArrowLeft aria-hidden="true" className="h-4 w-4" /> Back to {lab.lab}
             </button>
           )}
-          <p className={MONO_LABEL}>Compliance &amp; standards</p>
-          <h1 className="mt-4 max-w-[820px] text-[clamp(2.25rem,4.4vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.025em] text-[var(--ink-primary)] text-balance">
+          <SectionEyebrow>Compliance &amp; standards</SectionEyebrow>
+          <h1 className={`mt-4 max-w-[820px] ${PAGE_H1_CLASS}`}>
             Find the right standard for your hardware.
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
@@ -345,7 +350,7 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
         </div>
       </section>
 
-      <section className="border-t border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
+      <section ref={tableRef} className="border-t border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
         <div className="page-container pt-10 lg:pt-14">
           <label className="flex h-16 items-center gap-4 border-b border-[var(--ink-primary)]/30 focus-within:border-[var(--accent-copper)] md:h-20">
             <Search aria-hidden="true" className="h-6 w-6 flex-none text-[var(--ink-muted)]" />
@@ -407,10 +412,10 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
                 {active && (
                   <motion.div
                     key={active.code}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: DURATION.fast, ease: EASE }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.18, ease: EASE }}
                   >
                     <DetailPanel standard={active} onNavigate={onNavigate} onEnquire={onEnquire} />
                   </motion.div>

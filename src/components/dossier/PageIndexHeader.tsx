@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import { StatusPill } from './StatusPill';
+import { PAGE_H1_CLASS, SectionEyebrow } from '../SectionEyebrow';
+import { CircuitTraceDecor } from '../CircuitTraceDecor';
 
 interface PageIndexHeaderProps {
   eyebrow: string;
@@ -28,17 +30,16 @@ export function PageIndexHeader({
   image,
 }: PageIndexHeaderProps) {
   return (
-    <section className="border-b border-[var(--border-hairline)] bg-[var(--canvas)]">
-      <div className="page-container grid grid-cols-12 gap-x-6 gap-y-10 py-14 lg:items-end lg:gap-x-8 lg:py-20">
+    <section className="relative overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--canvas)]">
+      <CircuitTraceDecor />
+      <div className="page-container relative grid grid-cols-12 gap-x-6 gap-y-10 py-14 lg:items-end lg:gap-x-8 lg:py-20">
         <div className={image ? 'col-span-12 lg:col-span-7' : 'col-span-12 max-w-3xl'}>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-copper-ink)]">
-              {eyebrow}
-            </p>
+            <SectionEyebrow>{eyebrow}</SectionEyebrow>
             {status && <StatusPill label={status} />}
           </div>
 
-          <h1 className="mt-5 font-sans text-4xl font-semibold leading-[1.06] tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl lg:text-[3.5rem]">
+          <h1 className={`mt-5 ${PAGE_H1_CLASS}`}>
             {title}
           </h1>
 
@@ -55,7 +56,7 @@ export function PageIndexHeader({
 
         {image && (
           <figure className="col-span-12 m-0 lg:col-span-5">
-            <div className="overflow-hidden border border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
+            <div className="overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--brand-green)_16%,transparent)] bg-[var(--canvas-inset)]">
               <img
                 src={image.src}
                 alt={image.alt}

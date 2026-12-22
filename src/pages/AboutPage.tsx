@@ -1,4 +1,3 @@
-import { ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { ASSETS, MECF_ACRONYM } from '../data/konkData';
 import { OriginStory } from '../components/about/OriginStory';
@@ -23,37 +22,50 @@ const SECTION = 'py-20 lg:py-28';
 const CONTAINER = 'page-container';
 const EYEBROW = 'font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]';
 const H2 = 'mt-3 font-sans text-3xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] text-balance md:text-4xl';
-const BTN_QUIET =
-  'inline-flex cursor-pointer items-center gap-2 rounded-md border border-[var(--border-hairline)] bg-white px-6 py-3 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--canvas-inset)]';
 
-export function AboutPage({ onNavigate }: AboutPageProps) {
-  const scrollToFacts = () => {
-    document.getElementById('about-facts')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+const PILLARS: readonly { title: string; body: string }[] = [
+  {
+    title: 'Governance',
+    body: 'A Section 8 non-profit created by MCCIA, with its surplus reinvested into lab upgrades under the MeitY EMC Scheme.',
+  },
+  {
+    title: 'Infrastructure',
+    body: 'Four floors at MIDC Bhosari: design simulation, SMT prototyping, environmental and vibration testing and a 10 m semi-anechoic EMI/EMC chamber.',
+  },
+  {
+    title: 'Open access',
+    body: 'Pay-per-use and open to every industry, MSME, startup and institution, with no membership required.',
+  },
+];
 
+export function AboutPage(_props: AboutPageProps) {
   return (
     <div>
       <PageHero
         eyebrow="About MECF"
         title="Building India’s electronics testing infrastructure."
         subtext="Created by MCCIA as a Section 8 Organisation, MECF gives startups, MSMEs, defence innovators and multinationals pay-per-use access to compliance-grade testing."
-        actions={
-          <>
-            <button type="button" onClick={() => onNavigate('about#origin')} className="btn-primary">
-              <span>Read our origin story</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <button type="button" onClick={scrollToFacts} className={BTN_QUIET}>
-              Know more
-            </button>
-          </>
-        }
+        isCoolGraded
         image={{
           src: ASSETS.facilityExterior,
           alt: 'MECF Common Facility Centre at MIDC Bhosari, Pune',
           caption: 'MECF Common Facility Centre, Plot J/P-8, MIDC Bhosari, Telco Road, Pune',
         }}
       />
+
+      {/* Governance, infrastructure, open access */}
+      <section aria-label="MECF in three parts" className="border-b border-[var(--border-hairline)] bg-white py-14 lg:py-16">
+        <div className="page-container">
+        <ul className="m-0 grid list-none grid-cols-1 divide-y divide-[var(--border-hairline)] p-0 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {PILLARS.map((pillar) => (
+            <li key={pillar.title} className="py-6 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
+              <h2 className="m-0 font-mono text-xs uppercase tracking-[0.14em] text-[var(--brand-green)]">{pillar.title}</h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)]">{pillar.body}</p>
+            </li>
+          ))}
+        </ul>
+        </div>
+      </section>
 
       {/* Institutional facts */}
       <section id="about-facts" className={`scroll-mt-[90px] border-b border-[var(--border-hairline)] bg-[var(--canvas-inset)] ${SECTION}`}>

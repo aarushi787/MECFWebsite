@@ -55,7 +55,7 @@ function toDisplay(mm: number, unit: Unit): string {
   return unit === 'mm' ? String(Math.round(mm)) : (mm / 1000).toFixed(2);
 }
 
-export function SpecimenFitCheck({ onBookSlot }: SpecimenFitCheckProps) {
+export function SpecimenFitCheck(_props: SpecimenFitCheckProps) {
   const [unit, setUnit] = useState<Unit>('mm');
   const [widthInput, setWidthInput] = useState<string>('600');
   const [depthInput, setDepthInput] = useState<string>('800');
@@ -158,52 +158,6 @@ export function SpecimenFitCheck({ onBookSlot }: SpecimenFitCheckProps) {
   const isVerify = computed.status === 'verify';
   const strokeColor =
     isVerify ? 'var(--accent-copper)' : 'var(--ink-primary)';
-
-  const handleBookClick = () => {
-    const fitParam: Exclude<FitStatus, 'empty'> =
-      computed.status === 'empty' ? 'verify' : computed.status;
-    const params = new URLSearchParams({
-      lab: TURNTABLE_CONFIG.labSlug,
-      w: String(computed.widthMm || ''),
-      d: String(computed.depthMm || ''),
-      h: computed.heightMm ? String(computed.heightMm) : '',
-      kg: computed.weightKg ? String(computed.weightKg) : '',
-      fit: fitParam,
-    });
-
-    const parts = [
-      `EMI/EMC Chamber (${TURNTABLE_CONFIG.diameterM.toFixed(1)} m turntable)`,
-      computed.widthMm && computed.depthMm
-        ? `Footprint: ${computed.widthMm} × ${computed.depthMm} mm (diagonal ${computed.diagonalM.toFixed(2)} m)`
-        : null,
-      computed.heightMm ? `Height: ${computed.heightMm} mm (confirm clearance with lab)` : null,
-      computed.weightKg ? `Weight: ${computed.weightKg} kg (${computed.loadPct.toFixed(0)}% load)` : null,
-      `Fit check: ${
-        fitParam === 'fits'
-          ? 'Fits 3 m turntable'
-          : fitParam === 'verify'
-            ? 'Verify clearance'
-            : 'Custom setup needed'
-      }`,
-    ].filter(Boolean);
-
-    const summaryNote = parts.join(' | ');
-    const queryString = params.toString();
-
-    if (onBookSlot) {
-      onBookSlot(queryString, summaryNote, {
-        widthMm: computed.widthMm,
-        depthMm: computed.depthMm,
-        heightMm: computed.heightMm,
-        weightKg: computed.weightKg,
-        diagonalM: computed.diagonalM,
-        loadPct: computed.loadPct,
-        fit: fitParam,
-      });
-    } else {
-      navigate(`contact?${queryString}`);
-    }
-  };
 
   return (
     <section
@@ -491,15 +445,6 @@ export function SpecimenFitCheck({ onBookSlot }: SpecimenFitCheckProps) {
                   Custom setup needed
                 </span>
               )}
-
-              <button
-                type="button"
-                onClick={handleBookClick}
-                className="inline-flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-md bg-[var(--accent-copper)] px-6 text-sm font-semibold text-[var(--ink-primary)] transition-[filter] hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-primary)]"
-              >
-                Book a test slot
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
             </div>
 
             <p className="mt-5 text-xs leading-relaxed text-[var(--ink-muted)]">

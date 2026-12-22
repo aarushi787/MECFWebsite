@@ -3,6 +3,7 @@ import { Phone, Mail, MapPin } from 'lucide-react';
 import { OPERATIONS_TEAM } from '../data/konkData';
 import { motion } from 'framer-motion';
 import { PageHero } from '../components/PageHero';
+import { SectionEyebrow } from '../components/SectionEyebrow';
 import { EnquiryForm, type EnquiryPrefill } from '../components/contact/EnquiryForm';
 import { useAppLocation } from '../router';
 import { DURATION, EASE, VIEWPORT } from '../motion/tokens';
@@ -18,10 +19,6 @@ const SECTION = 'py-20 lg:py-28';
 const CONTAINER = 'page-container';
 const EYEBROW = 'font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]';
 const H2 = 'mt-3 font-sans text-3xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] text-balance md:text-4xl';
-const BTN_QUIET =
-  'inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md border border-[var(--border-hairline)] bg-white px-6 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--canvas-inset)]';
-
-const LAB_DESK_TEL = 'tel:+919975606686';
 const MAP_QUERY = 'MCCIA Electronic Cluster Foundation, J/P-8, MIDC Bhosari, Pune 411026';
 const MAP_DIRECTIONS_URL = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}`;
 const MAP_EMBED_URL = `${MAP_DIRECTIONS_URL}&output=embed`;
@@ -54,33 +51,40 @@ function usePrefill(preselectedNote: string): EnquiryPrefill {
 export function ContactPage({ preselectedNote = '' }: ContactPageProps) {
   const prefill = usePrefill(preselectedNote);
 
-  const scrollToForm = () => {
-    document.getElementById('enquiry-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   return (
     <div>
       <PageHero
-        eyebrow="Book a test slot"
+        eyebrow="Contact MECF"
         title="Discuss your test requirements with us."
-        subtext="Book a chamber slot pay-per-use, open to every industry, MSME, startup and institution. Send an enquiry in three short steps or reach the team directly."
-        actions={
-          <>
-            <button type="button" onClick={scrollToForm} className="btn-primary">
-              <span>Start the enquiry</span>
-              <span aria-hidden="true">→</span>
-            </button>
-            <a href={LAB_DESK_TEL} className={BTN_QUIET}>
-              Contact the lab desk
-            </a>
-          </>
-        }
+        subtext="Pay-per-use access, open to every industry, MSME, startup and institution. Visit us in Pune, write to the lab desk, or send an enquiry in three short steps."
         image={{
           src: '/assets/images/facility/espec-environmental-chambers-row.jpg',
           alt: 'MECF testing laboratory at MIDC Bhosari, Pune',
           caption: 'MECF Common Facility Centre, MIDC Bhosari, Pune',
         }}
       />
+
+      <section aria-label="Visit and lab desk" className="border-b border-[var(--border-hairline)] bg-white py-14 lg:py-16">
+        <div className="page-container grid grid-cols-1 divide-y divide-[var(--border-hairline)] md:grid-cols-2 md:divide-x md:divide-y-0">
+          <div className="pb-8 md:pb-0 md:pr-10">
+            <SectionEyebrow>Visit</SectionEyebrow>
+            <address className="mt-5 text-base not-italic leading-relaxed text-[var(--ink-primary)]">
+              J/P-8, MIDC Bhosari, Telco Road, Ganesh Nagar, Pune 411026
+            </address>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">Industrial plot of 2,500&nbsp;sq.&nbsp;m.</p>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">Monday &ndash; Friday, 09:00&nbsp;AM &ndash; 05:00&nbsp;PM IST</p>
+          </div>
+          <div className="pt-8 md:pl-10 md:pt-0">
+            <SectionEyebrow>Lab desk</SectionEyebrow>
+            <ul className="m-0 mt-5 flex list-none flex-col gap-2 p-0 font-mono text-sm text-[var(--ink-primary)]">
+              <li><a href="tel:+919975606686" className="hover:underline">+91 99756 06686</a></li>
+              <li><a href="tel:+912029970416" className="hover:underline">+91 20 2997 0416</a></li>
+              <li><a href="mailto:gm@mecf.in" className="hover:underline">gm@mecf.in</a></li>
+              <li><a href="mailto:ceo@mecf.in" className="hover:underline">ceo@mecf.in</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
       <section id="enquiry-form" className={`scroll-mt-20 border-b border-[var(--border-hairline)] bg-[var(--canvas-inset)] ${SECTION}`}>
         <div className={CONTAINER}>

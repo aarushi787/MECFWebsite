@@ -1,8 +1,8 @@
 import { ASSETS } from '../data/konkData';
-import { prefersReducedMotion } from '../engine/env';
 import { EngineeringJourney } from '../components/partners/EngineeringJourney';
 import { ConsortiumLedger } from '../components/partners/ConsortiumLedger';
 import { PageHero } from '../components/PageHero';
+import { ConsortiumEmblem } from '../components/partners/ConsortiumEmblem';
 import { ResilientImage } from '../components/ResilientImage';
 
 interface OperatingPartnersPageProps {
@@ -10,43 +10,13 @@ interface OperatingPartnersPageProps {
   onEnquireWithNote?: (note: string) => void;
 }
 
-function jumpToSection(sectionId: string): void {
-  const el = document.getElementById(sectionId);
-  if (!el) return;
-  el.scrollIntoView({
-    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-    block: 'start',
-  });
-  // Move focus with the scroll so keyboard and screen-reader users land in the section.
-  if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
-  el.focus({ preventScroll: true });
-}
-
-const SECONDARY_BUTTON =
-  'inline-flex min-h-[48px] cursor-pointer items-center rounded-md border border-[var(--border-hairline)] bg-white px-6 text-[15px] font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--canvas-inset)]';
-
 function PartnersHero() {
   return (
     <PageHero
       eyebrow="Our consortium"
       title="Five partners, one engineering ecosystem."
       subtext="Organisations with complementary institutional and technical expertise, working together to support an integrated electronics engineering and testing ecosystem."
-      actions={
-        <>
-          <button type="button" onClick={() => jumpToSection('directory')} className="btn-primary">
-            Explore the consortium <span aria-hidden="true">&rarr;</span>
-          </button>
-          <button type="button" onClick={() => jumpToSection('journey')} className={SECONDARY_BUTTON}>
-            Explore our capabilities
-          </button>
-        </>
-      }
-      image={{
-        src: ASSETS.vibrationShaker,
-        alt: 'The 3.5-Ton electrodynamic shaker and environmental chamber in MECF\u2019s Shock and Vibration Lab',
-        caption: 'Shock and Vibration Lab \u00B7 Lower Ground \u00B7 MECF Pune',
-        positionClass: 'object-[50%_58%]',
-      }}
+      visual={<ConsortiumEmblem />}
     />
   );
 }
@@ -64,7 +34,7 @@ function ShowcaseFigure({
 }) {
   return (
     <figure className="m-0">
-      <div className="overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
+      <div className="overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--brand-green)_16%,transparent)] bg-[var(--canvas-inset)]">
         <ResilientImage src={src} alt={alt} className={`block w-full object-cover ${className}`} />
       </div>
       <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-faint)]">
@@ -92,9 +62,9 @@ function InfrastructureShowcase({ onNavigate }: { onNavigate: (pageId: string) =
         <div className="mt-10 grid grid-cols-12 gap-x-6 gap-y-8 md:mt-12 lg:mt-14 lg:gap-x-8">
           <div className="col-span-12 lg:col-span-7">
           <ShowcaseFigure
-            src={ASSETS.climaticChambers}
-            alt="Walk-in climatic chambers at MECF"
-            caption="Walk-in climatic chambers"
+            src={ASSETS.anechoicChamber}
+            alt="The 10 m semi-anechoic chamber at MECF"
+            caption="10 m semi-anechoic chamber"
             className="h-[240px] object-[40%_50%] md:h-[400px] lg:h-[520px]"
           />
           </div>
@@ -109,18 +79,13 @@ function InfrastructureShowcase({ onNavigate }: { onNavigate: (pageId: string) =
             </div>
             <div className="min-w-0 flex-1">
             <ShowcaseFigure
-              src={ASSETS.designPrototype}
-              alt="Design and Prototype Centre"
-              caption="Design Centre"
-              className="h-[150px] object-[50%_25%] md:h-[240px] lg:h-[210px]"
+              src="/assets/images/facility/bench-oscilloscope-engineer.jpg"
+              alt="An engineer inspecting a circuit board at an instrumented bench"
+              caption="Pre-compliance bench"
+              className="h-[150px] object-[50%_40%] md:h-[240px] lg:h-[210px]"
             />
             </div>
           </div>
-        </div>
-        <div className="mt-10">
-          <button type="button" onClick={() => onNavigate('services')} className={SECONDARY_BUTTON}>
-            Explore the Services page
-          </button>
         </div>
       </div>
     </section>

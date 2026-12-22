@@ -19,6 +19,9 @@ const STEPS = ['Lab', 'Product', 'Contact'] as const;
 const LABEL = 'mb-1.5 block text-sm font-medium text-[var(--ink-primary)]';
 const FIELD =
   'w-full rounded-md border bg-[var(--canvas)] px-4 py-3 text-sm text-[var(--ink-primary)] outline-none transition-colors placeholder:text-[var(--ink-faint)] focus-visible:border-[var(--ink-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent-copper)]/40';
+const FORM_BUTTON =
+  'inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-md border border-[var(--brand-green)] bg-white px-6 text-sm font-semibold text-[var(--brand-green)] transition-colors hover:bg-[color-mix(in_srgb,var(--brand-green)_8%,white)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-primary)]';
+
 const QUIET_BUTTON =
   'inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--canvas)] px-5 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--canvas-inset)]';
 
@@ -272,12 +275,12 @@ export function EnquiryForm({ prefill }: EnquiryFormProps) {
           <button type="button" onClick={() => setStep(step - 1)} className={`${QUIET_BUTTON} w-full sm:w-auto`}>Back</button>
         )}
         {step < STEPS.length - 1 ? (
-          <button type="button" onClick={() => setStep(step + 1)} className="btn-primary w-full sm:w-auto">
-            Continue <span aria-hidden="true">→</span>
+          <button type="button" onClick={() => setStep(step + 1)} className={`${FORM_BUTTON} w-full sm:w-auto`}>
+            Continue
           </button>
         ) : (
-          <button type="submit" disabled={send === 'sending'} className="btn-primary w-full sm:w-auto disabled:cursor-not-allowed disabled:opacity-60">
-            {send === 'sending' ? 'Sending…' : 'Send enquiry'} <span aria-hidden="true">→</span>
+          <button type="submit" disabled={send === 'sending'} className={`${FORM_BUTTON} w-full sm:w-auto disabled:cursor-not-allowed disabled:opacity-60`}>
+            {send === 'sending' ? 'Sending…' : 'Send enquiry'}
           </button>
         )}
       </div>

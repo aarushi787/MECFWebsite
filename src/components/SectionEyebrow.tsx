@@ -1,3 +1,7 @@
+/** Shared H1 for every inner page, so size and weight no longer drift page to page. */
+export const PAGE_H1_CLASS =
+  'font-sans text-[clamp(2.25rem,4vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--ink-primary)] text-balance';
+
 interface SectionEyebrowProps {
   readonly children: string;
   readonly isCentered?: boolean;

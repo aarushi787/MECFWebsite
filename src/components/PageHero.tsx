@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { ResilientImage } from './ResilientImage';
 import { DURATION, EASE } from '../motion/tokens';
+import { PAGE_H1_CLASS, SectionEyebrow } from './SectionEyebrow';
+import { CircuitTraceDecor } from './CircuitTraceDecor';
 
 export interface PageHeroImage {
   src: string;
@@ -18,16 +20,21 @@ interface PageHeroProps {
   subtext: ReactNode;
   actions?: ReactNode;
   image?: PageHeroImage;
+  /** Replaces the photo, e.g. a diagram. */
+  visual?: ReactNode;
+  /** Cool, desaturated grade for warm daylight photographs. */
+  isCoolGraded?: boolean;
 }
 
 /** Shared editorial hero for the inner pages: eyebrow, masked line-rise H1, short subtext, one framed photo. */
-export function PageHero({ eyebrow, title, subtext, actions, image }: PageHeroProps) {
+export function PageHero({ eyebrow, title, subtext, actions, image, visual, isCoolGraded = false }: PageHeroProps) {
   return (
-    <section className="border-b border-[var(--border-hairline)] bg-[var(--canvas)]">
-      <div className="page-container hero-y grid grid-cols-12 gap-x-6 gap-y-10 lg:items-center lg:gap-x-8">
-        <div className={image ? 'col-span-12 lg:col-span-6' : 'col-span-12 lg:col-span-9'}>
-          <p className="font-mono text-xs tracking-[0.12em] text-[var(--ink-muted)]">{eyebrow}</p>
-          <h1 className="mt-4 overflow-hidden pb-1 font-sans text-[clamp(2.25rem,4vw,3rem)] font-bold leading-[1.08] tracking-[-0.035em] text-[var(--ink-primary)] text-balance">
+    <section className="relative overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--canvas)]">
+      <CircuitTraceDecor />
+      <div className="page-container hero-y relative grid grid-cols-12 gap-x-6 gap-y-10 lg:items-center lg:gap-x-8">
+        <div className={image || visual ? 'col-span-12 lg:col-span-6' : 'col-span-12 lg:col-span-9'}>
+          <SectionEyebrow>{eyebrow}</SectionEyebrow>
+          <h1 className={`mt-4 overflow-hidden pb-1 ${PAGE_H1_CLASS}`}>
             <motion.span
               className="block"
               initial={{ y: '105%' }}
@@ -40,15 +47,19 @@ export function PageHero({ eyebrow, title, subtext, actions, image }: PageHeroPr
           <p className="mt-5 max-w-[38rem] text-base leading-[1.65] text-[var(--ink-muted)] md:text-[17px]">{subtext}</p>
           {actions && <div className="page-hero-actions mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">{actions}</div>}
         </div>
+        {visual && <div className="col-span-12 lg:col-span-6">{visual}</div>}
         {image && (
           <figure className="col-span-12 m-0 lg:col-span-6">
-            <div className="aspect-[16/10] w-full overflow-hidden bg-[var(--canvas-inset)] sm:aspect-[4/3]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--brand-green)_16%,transparent)] bg-[var(--canvas-inset)] sm:aspect-[4/3]">
               <ResilientImage
                 src={image.src}
                 alt={image.alt}
                 fetchPriority="high"
-                className={`h-full w-full object-cover ${image.positionClass ?? 'object-center'}`}
+                className={`h-full w-full object-cover ${isCoolGraded ? 'saturate-[0.55]' : ''} ${image.positionClass ?? 'object-center'}`}
               />
+              {isCoolGraded && (
+                <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[var(--ink-primary)] opacity-[0.12] mix-blend-multiply" />
+              )}
             </div>
           </figure>
         )}

@@ -23,7 +23,7 @@ function DetailPanel({ partner, onNavigate }: { partner: ConsortiumPartner; onNa
       <div className="col-span-12 lg:col-span-5">
         <PartnerLogo partner={partner} isStartAligned className="h-24 w-56" />
         <figure className="m-0 mt-6">
-          <div className="aspect-[16/10] overflow-hidden border border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
+          <div className="aspect-[16/10] overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--brand-green)_16%,transparent)] bg-[var(--canvas-inset)]">
             <ResilientImage
               src={partner.photo}
               alt={partner.photoCaption}

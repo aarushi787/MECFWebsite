@@ -86,7 +86,7 @@ export function EngineeringJourney({ onNavigate }: EngineeringJourneyProps) {
                   <span
                     className={`z-10 flex h-9 w-9 flex-none items-center justify-center rounded-full border-2 font-mono text-xs md:absolute md:left-0 md:top-0 ${
                       isActive
-                        ? 'border-[var(--accent-copper)] bg-[var(--accent-copper)] text-[var(--ink-primary)]'
+                        ? 'border-[var(--accent-copper)] bg-[var(--accent-copper)] text-white'
                         : 'border-[var(--border-hairline)] bg-white text-[var(--ink-primary)]'
                     }`}
                   >
@@ -150,15 +150,6 @@ export function EngineeringJourney({ onNavigate }: EngineeringJourneyProps) {
           </div>
         </div>
 
-        <div className="mt-8">
-          <button
-            type="button"
-            onClick={() => onNavigate('services')}
-            className="inline-flex min-h-[48px] cursor-pointer items-center rounded-md border border-[var(--border-hairline)] bg-white px-6 text-[15px] font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--canvas-inset)]"
-          >
-            View the Services page
-          </button>
-        </div>
       </div>
     </section>
   );

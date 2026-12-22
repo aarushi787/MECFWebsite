@@ -17,15 +17,15 @@
   --canvas: #f8fafc; /* page, header, hero, sticky visual frames: one background colour site-wide (cards stay white) */
   --canvas-inset: #f8fafc; /* alternating bands and quiet inset panels share the same colour; hairlines separate them */
   --ink-primary: #0b162c; /* headings, nav, strong outlines, button text on copper */
-  --ink-muted: #52525b; /* body copy, captions, inactive labels */
-  --border-hairline: #e5e5e0; /* every 1px divider and subtle border */
-  --accent-copper: #d88a45; /* primary CTA fill (with ink text), active underline, traces, spine */
-  --accent-copper-ink: #8a4f16; /* small mono numbers, eyebrows, links on white */
-  --status-pass: #2f6f52; /* strictly NABL PASS, ISO/IEC 17025 and verified indicators */
+  --ink-muted: #475569; /* body copy, captions, inactive labels */
+  --border-hairline: #e2e8f0; /* every 1px divider and subtle border */
+  --accent-copper: #477b60; /* site accent: brand green (CTA fill, active underline, traces). Journey of a Board keeps its own copper below. */
+  --accent-copper-ink: #477b60; /* small mono numbers, eyebrows, links on white */
+  --status-pass: #477b60; /* strictly NABL PASS, ISO/IEC 17025 and verified indicators */
 
   /* Supporting neutrals */
   --ink-raised: #121b30;
-  --ink-faint: #71717a;
+  --ink-faint: #64748b;
   --line-strong: #a1a1aa;
   --status-pass-tint: #ecfdf3;
 
@@ -267,6 +267,22 @@
 }
 
 /* The one primary action: copper fill with ink text (AA). Used by every "Book a test slot" button. */
+/* Inner pages: sections alternate slate and white (set by SubPageReveal). */
+[data-band='slate'] {
+  background-color: var(--canvas);
+}
+
+[data-band='white'] {
+  background-color: #fff;
+}
+
+/* Journey of a Board keeps its original copper-to-green palette. */
+section[aria-label^='Journey of a Board'] {
+  --accent-copper: #d88a45;
+  --accent-copper-ink: #8a4f16;
+  --status-pass: #2f6f52;
+}
+
 @layer components {
   .btn-primary {
     display: inline-flex;
@@ -280,7 +296,7 @@
     padding: 0.75rem 1.5rem;
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--ink-primary);
+    color: #fff;
     white-space: nowrap;
     transition: filter 150ms ease-out, transform 150ms ease-out;
   }

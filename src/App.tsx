@@ -5,6 +5,7 @@
 
 import { useState, useEffect, Suspense, lazy } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { SubPageReveal } from './components/SubPageReveal';
 import { Navbar } from './components/Navbar';
 import { navigate, useAppLocation, type PageId } from './router';
 import { SHORT_CODE, standardBySlug } from './data/complianceContent';
@@ -104,19 +105,29 @@ export default function App() {
                 <HomePage onNavigate={navigateTo} />
               )}
               {currentPage === 'about' && (
-                <AboutPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
+                <SubPageReveal>
+                  <AboutPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
+                </SubPageReveal>
               )}
               {currentPage === 'services' && (
-                <ServicesPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
+                <SubPageReveal>
+                  <ServicesPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
+                </SubPageReveal>
               )}
               {currentPage === 'operating-partners' && (
-                <OperatingPartnersPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
+                <SubPageReveal>
+                  <OperatingPartnersPage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
+                </SubPageReveal>
               )}
               {currentPage === 'compliance' && (
-                <CompliancePage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
+                <SubPageReveal>
+                  <CompliancePage onNavigate={navigateTo} onEnquireWithNote={handleEnquireWithNote} />
+                </SubPageReveal>
               )}
               {currentPage === 'contact' && (
-                <ContactPage onNavigate={navigateTo} preselectedNote={enquiryNote} />
+                <SubPageReveal>
+                  <ContactPage onNavigate={navigateTo} preselectedNote={enquiryNote} />
+                </SubPageReveal>
               )}
               {currentPage === 'emc-emi-environment' && (
                 <EmcEmiDatasheetPage onEnquire={handleEnquireWithNote} />

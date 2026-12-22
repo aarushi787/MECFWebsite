@@ -143,7 +143,7 @@ export function OriginStory() {
               <h2 className={H2}>Journey from cluster inception to operational excellence</h2>
             </div>
           </div>
-          <ol className="col-span-12 m-0 min-w-0 list-none border-l border-[var(--line-strong)] p-0 lg:col-span-8">
+          <ol className="col-span-12 m-0 min-w-0 list-none border-l border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] p-0 lg:col-span-8">
             {ORIGIN_MILESTONES.map((m) => {
               const isOperational = m.stage === 'Active Testing Hub';
               return (
@@ -151,7 +151,7 @@ export function OriginStory() {
                   <span
                     aria-hidden="true"
                     className={`absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full border-2 bg-[var(--canvas-inset)] ${
-                      isOperational ? 'border-[var(--accent-copper)] bg-[var(--accent-copper)]' : 'border-[var(--ink-primary)]'
+                      isOperational ? 'border-[var(--brand-green)] bg-[var(--brand-green)]' : 'border-[var(--brand-green)]'
                     }`}
                   />
                   <span className={`font-mono text-xs font-semibold ${isOperational ? 'text-[var(--accent-copper-ink)]' : 'text-[var(--ink-muted)]'}`}>
