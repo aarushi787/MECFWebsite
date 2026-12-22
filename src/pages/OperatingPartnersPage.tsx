@@ -76,7 +76,7 @@ function ShowcaseFigure({
 
 function InfrastructureShowcase({ onNavigate }: { onNavigate: (pageId: string) => void }) {
   return (
-    <section aria-labelledby="showcase-heading" className="border-t border-[var(--border-hairline)] bg-white">
+    <section aria-labelledby="showcase-heading" className="border-t border-[var(--border-hairline)] bg-[var(--canvas)]">
       <div className="page-container section-y">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">Unified infrastructure</p>
         <h2

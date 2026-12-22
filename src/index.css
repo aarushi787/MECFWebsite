@@ -14,8 +14,8 @@
  * Every colour in the app resolves to a token below. */
 :root {
   /* Semantic design tokens: Swiss Precision Navy + Copper. Every component resolves colour through these. */
-  --canvas: #ffffff; /* page, header, hero, sticky visual frames */
-  --canvas-inset: #fafaf9; /* alternating bands and quiet inset panels */
+  --canvas: #f8fafc; /* page, header, hero, sticky visual frames: one background colour site-wide (cards stay white) */
+  --canvas-inset: #f8fafc; /* alternating bands and quiet inset panels share the same colour; hairlines separate them */
   --ink-primary: #0b162c; /* headings, nav, strong outlines, button text on copper */
   --ink-muted: #52525b; /* body copy, captions, inactive labels */
   --border-hairline: #e5e5e0; /* every 1px divider and subtle border */
@@ -377,7 +377,8 @@
 
 /* Home hero palette additions (the only literals; components reference these tokens). */
 :root {
-  --canvas-hero: #f8f8f6; /* hero canvas and the transparent header over it */
+  --canvas-hero: var(--canvas); /* hero canvas and the transparent header over it (matches the hero photo's fade) */
+  --ink-secondary: #475569; /* hero description and panel captions */
   --brand-green: #477b60; /* MECF green: hero eyebrow, primary button, circuit linework */
   --metal-gold: #b8964f; /* muted gold connector pins */
   --glow-cyan: #bfe6ee; /* faint illumination under the processor */
@@ -400,5 +401,25 @@
 
   .page-container.hero-y {
     padding-block: clamp(3rem, 7vw, 5.5rem);
+  }
+}
+
+/* Touch comfort: on phones, tablets and touch screens every button and standalone link gets a 44px-tall target.
+   Zero-specificity selectors, so any component class can still override it. Desktop pointers are unaffected. */
+@layer components {
+  @media (max-width: 1023px), (pointer: coarse) {
+    :where(main, footer) :where(button, [role='button']):not(:disabled) {
+      min-height: 44px;
+    }
+
+    :where(main, footer) a:where(.flex, .inline-flex, .block) {
+      min-height: 44px;
+    }
+
+    footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
   }
 }

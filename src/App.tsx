@@ -83,7 +83,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[var(--ink-primary)] flex flex-col justify-between">
+    <div className="min-h-screen bg-[var(--canvas)] text-[var(--ink-primary)] flex flex-col justify-between">
       <a href="#main" className="skip-link">
         Skip to content
       </a>

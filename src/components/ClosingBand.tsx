@@ -18,7 +18,7 @@ export function ClosingBand({ onBook }: ClosingBandProps) {
         <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
           <a
             href={LAB_DESK_TEL}
-            className="font-mono text-sm font-semibold text-[var(--ink-primary)] underline decoration-[var(--border-hairline)] underline-offset-[6px] hover:decoration-[var(--accent-copper)]"
+            className="inline-flex min-h-[44px] items-center font-mono text-sm font-semibold text-[var(--ink-primary)] underline decoration-[var(--border-hairline)] underline-offset-[6px] hover:decoration-[var(--accent-copper)]"
           >
             {LAB_DESK_PHONE}
           </a>

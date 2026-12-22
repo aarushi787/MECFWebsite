@@ -211,7 +211,7 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                             </span>
                           )}
                           <span className={`h-2 w-px ${idx <= activeIndex ? 'bg-[var(--ink-primary)]' : 'bg-[var(--border-hairline)]'}`} />
-                          <span className={`font-mono text-[10px] ${idx === activeIndex ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-muted)]'}`}>
+                          <span className={`font-mono text-[11px] ${idx === activeIndex ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-muted)]'}`}>
                             {stage.step}
                           </span>
                         </button>

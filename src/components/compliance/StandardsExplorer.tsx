@@ -300,7 +300,7 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="bg-white">
+      <section className="bg-[var(--canvas)]">
         <div className="page-container pb-10 pt-14 md:pt-20 lg:pt-24">
           {lab && (
             <button
@@ -421,7 +421,7 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
         </div>
       </section>
 
-      <section className="border-t border-[var(--border-hairline)] bg-white">
+      <section className="border-t border-[var(--border-hairline)] bg-[var(--canvas)]">
         <div className="page-container py-10">
           <p className={`max-w-[820px] text-[13px] leading-relaxed ${MUTED}`}>
             The latest NABL scope is available from the MECF lab desk.{' '}

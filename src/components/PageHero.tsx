@@ -23,7 +23,7 @@ interface PageHeroProps {
 /** Shared editorial hero for the inner pages: eyebrow, masked line-rise H1, short subtext, one framed photo. */
 export function PageHero({ eyebrow, title, subtext, actions, image }: PageHeroProps) {
   return (
-    <section className="border-b border-[var(--border-hairline)] bg-white">
+    <section className="border-b border-[var(--border-hairline)] bg-[var(--canvas)]">
       <div className="page-container hero-y grid grid-cols-12 gap-x-6 gap-y-10 lg:items-center lg:gap-x-8">
         <div className={image ? 'col-span-12 lg:col-span-6' : 'col-span-12 lg:col-span-9'}>
           <p className="font-mono text-xs tracking-[0.12em] text-[var(--ink-muted)]">{eyebrow}</p>

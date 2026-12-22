@@ -74,7 +74,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       {/* Stakeholder engagement */}
-      <section className={`border-b border-[var(--border-hairline)] bg-white ${SECTION}`}>
+      <section className={`border-b border-[var(--border-hairline)] bg-[var(--canvas)] ${SECTION}`}>
         <div className={CONTAINER}>
           <div className="flex flex-col gap-12">
             <motion.div {...REVEAL} className="max-w-3xl">

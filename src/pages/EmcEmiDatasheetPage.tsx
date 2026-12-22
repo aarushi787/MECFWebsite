@@ -82,7 +82,7 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps) {
   });
 
   return (
-    <div className="pb-16 bg-white text-[var(--ink-primary)]">
+    <div className="pb-16 bg-[var(--canvas)] text-[var(--ink-primary)]">
       {/* Light architectural header / datasheet title */}
       <section className="bg-[var(--canvas-inset)] border-b border-[var(--border-hairline)] py-14 md:py-20">
         <div className="page-container">

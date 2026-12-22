@@ -163,13 +163,13 @@ export function EnquiryForm({ prefill }: EnquiryFormProps) {
         <dl className="mt-5 grid grid-cols-12 gap-3 border-y border-[var(--border-hairline)] py-3">
           {lab !== NOT_SURE && (
             <div className="col-span-12 sm:col-span-5">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">Selected lab</dt>
+              <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">Selected lab</dt>
               <dd className="mt-1 text-sm font-semibold text-[var(--ink-primary)]">{labTitle(lab)}</dd>
             </div>
           )}
           {message.trim() && (
             <div className="col-span-12 sm:col-span-7">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">Standard, product or objective</dt>
+              <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">Standard, product or objective</dt>
               <dd className="mt-1 line-clamp-2 text-sm text-[var(--ink-primary)]">{message.trim()}</dd>
             </div>
           )}
