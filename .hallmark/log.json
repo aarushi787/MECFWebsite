@@ -1,0 +1,34 @@
+[
+ {
+  "shape": "Continuity",
+  "theme": "custom",
+  "axes": "light/condensed-heavy/chromatic-copper",
+  "hero": "Stage, recomposed around the real 10m chamber photo",
+  "nav": "unchanged this pass",
+  "footer": "unchanged this pass",
+  "imagery": "the facility's own photography",
+  "photos": [],
+  "entry": "redesign . custom (Home page only)",
+  "fingerprint": "mecf-home-v1",
+  "sections": [
+   "Hero",
+   "MECF at a glance",
+   "Facility showcase",
+   "Operating partners",
+   "Promoted and supported by",
+   "Journey of a board",
+   "Testing verticals + EMC simulator",
+   "Quality beyond",
+   "Industries",
+   "How MECF came to be",
+   "Core advantages + closing CTA"
+  ],
+  "signature": "Continuity, the scroll-scrubbed copper trace spine",
+  "waived": [
+   "26a: global :focus-visible in base.css covers every interactive element on this page; no outline-none without a ring replacement found in HomePage.tsx"
+  ],
+  "prompt": "Make this an Awwwards-quality site for MECF. Start with the Home page only. Concept: one signature visual based on electronics testing, such as a circuit board that reacts as the visitor scrolls.",
+  "date": "2026-12-13",
+  "mode": "build"
+ }
+]

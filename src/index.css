@@ -1,0 +1,404 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
+
+@theme {
+  /* Wider page container: shrinks the left/right margins on large screens site-wide. */
+  --container-7xl: 90rem;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* One design system: single canvas, deep ink, muted body text, hairline border and one accent.
+ * Every colour in the app resolves to a token below. */
+:root {
+  /* Semantic design tokens: Swiss Precision Navy + Copper. Every component resolves colour through these. */
+  --canvas: #ffffff; /* page, header, hero, sticky visual frames */
+  --canvas-inset: #fafaf9; /* alternating bands and quiet inset panels */
+  --ink-primary: #0b162c; /* headings, nav, strong outlines, button text on copper */
+  --ink-muted: #52525b; /* body copy, captions, inactive labels */
+  --border-hairline: #e5e5e0; /* every 1px divider and subtle border */
+  --accent-copper: #d88a45; /* primary CTA fill (with ink text), active underline, traces, spine */
+  --accent-copper-ink: #8a4f16; /* small mono numbers, eyebrows, links on white */
+  --status-pass: #2f6f52; /* strictly NABL PASS, ISO/IEC 17025 and verified indicators */
+
+  /* Supporting neutrals */
+  --ink-raised: #121b30;
+  --ink-faint: #71717a;
+  --line-strong: #a1a1aa;
+  --status-pass-tint: #ecfdf3;
+
+  /* Simulator-only (dark surface) */
+}
+
+/* Interactive-card hover language: reserved for cards that are genuinely clickable. */
+.card-interactive {
+  transition:
+    border-color 150ms ease-out,
+    transform 150ms ease-out;
+}
+
+.card-interactive:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-copper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-interactive:hover {
+    transform: none;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+}
+
+/* Custom subtle architectural scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-hairline);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--line-strong);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* PCB journey choreography: copper traces draw in, field rings pulse outward. */
+@keyframes mecf-trace-draw {
+  from {
+    stroke-dashoffset: 240;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.trace-draw {
+  stroke-dasharray: 240;
+  animation: mecf-trace-draw 900ms ease-out forwards;
+}
+
+@keyframes mecf-field-pulse {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.94);
+  }
+  70% {
+    opacity: 0.15;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+}
+
+.field-pulse {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: mecf-field-pulse 2.2s ease-out infinite;
+}
+
+.field-pulse-delayed {
+  animation-delay: 0.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Accessibility: skip link + visible focus ring everywhere */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 200;
+  padding: 0.6em 1em;
+  background: var(--ink-primary);
+  color: var(--canvas);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 8px;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-copper-ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Page transition curtain: GSAP owns transform (yPercent); no CSS transform here. */
+#curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  pointer-events: none;
+  visibility: hidden;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.curtain__panel {
+  position: absolute;
+  inset: 0;
+  background: var(--ink-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: none;
+  }
+}
+
+/* Status glow & trace-draw animations */
+@keyframes mecf-status-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent-copper) 28%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in oklch, var(--accent-copper) 12%, transparent);
+  }
+}
+
+.status-glow {
+  animation: mecf-status-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes mecf-bento-trace-draw {
+  from {
+    stroke-dashoffset: var(--trace-length, 600);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.bento-trace-draw {
+  stroke-dasharray: var(--trace-length, 600);
+  animation: mecf-bento-trace-draw 1.4s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-glow {
+    animation: none;
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent-copper) 28%, transparent);
+  }
+
+  .bento-trace-draw {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+}
+
+/* Services page — engineering journey connector: a thin line that fills
+ * left-to-right once the section scrolls into view (reveal.ts's useReveal
+ * triggers the parent's fade-in, this just draws the line under it). */
+@keyframes mecf-journey-line-fill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.journey-line-fill {
+  width: 0%;
+  animation: mecf-journey-line-fill 1.6s ease-out 0.3s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-line-fill {
+    width: 100%;
+    animation: none;
+  }
+}
+
+/* Precision-instrument arrow nudge: translateX(4px) on hover, transform only. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, button) svg.lucide-arrow-right,
+  .arrow-shift {
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :is(a, button):hover svg.lucide-arrow-right,
+  :is(a, button):hover .arrow-shift {
+    transform: translateX(4px);
+  }
+}
+
+/* Scroll progress bar: JS drives transform once mounted; start collapsed. */
+.scroll-progress-bar {
+  transform: scaleX(0);
+}
+
+/* The one primary action: copper fill with ink text (AA). Used by every "Book a test slot" button. */
+@layer components {
+  .btn-primary {
+    display: inline-flex;
+    min-height: 48px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 6px;
+    background-color: var(--accent-copper);
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    white-space: nowrap;
+    transition: filter 150ms ease-out, transform 150ms ease-out;
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.08);
+  }
+
+  .btn-primary:active {
+    transform: translateY(1px) scale(0.985);
+    filter: brightness(0.96);
+  }
+
+  .btn-primary:focus-visible {
+    outline: 2px solid var(--ink-primary);
+    outline-offset: 2px;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: left bottom;
+    background-repeat: no-repeat;
+    background-size: 0 1px;
+    transition: background-size 180ms ease-out, color 180ms ease-out;
+  }
+
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  button:not(:disabled) {
+    transition-property: color, background-color, border-color, opacity, transform, filter;
+    transition-duration: 160ms;
+    transition-timing-function: ease-out;
+  }
+
+  button:not(:disabled):active {
+    transform: translateY(1px) scale(0.985);
+  }
+
+  @media (max-width: 40rem) {
+    main section[class*="py-20"] {
+      padding-block: 3.25rem;
+    }
+
+    .page-hero-actions > * {
+      width: 100%;
+      min-height: 48px;
+      justify-content: center;
+    }
+  }
+}
+
+/* Layout system: one page container (1440px max, 24 / 48 / 64px gutters) and two vertical-rhythm
+ * scales. Column splits use Tailwind's 12-col grid (grid grid-cols-12 gap-x-6 lg:gap-x-8). */
+@layer components {
+  .page-container {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  .hero-y {
+    padding-block: 3.5rem;
+  }
+
+  .section-y {
+    padding-block: 5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .page-container {
+      padding-inline: 3rem;
+    }
+    .hero-y {
+      padding-block: 5rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .page-container {
+      padding-inline: 4rem;
+    }
+    .hero-y {
+      padding-block: 6rem;
+    }
+    .section-y {
+      padding-block: 7rem;
+    }
+  }
+}
+
+/* Home hero palette additions (the only literals; components reference these tokens). */
+:root {
+  --canvas-hero: #f8f8f6; /* hero canvas and the transparent header over it */
+  --brand-green: #477b60; /* MECF green: hero eyebrow, primary button, circuit linework */
+  --metal-gold: #b8964f; /* muted gold connector pins */
+  --glow-cyan: #bfe6ee; /* faint illumination under the processor */
+}
+
+/* Shared typography and hierarchy for inner sections. */
+@layer components {
+  main h1,
+  main h2 {
+    text-wrap: balance;
+  }
+
+  main h2 {
+    letter-spacing: -0.035em;
+  }
+
+  main section:not(.hero-y) {
+    position: relative;
+  }
+
+  .page-container.hero-y {
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+  }
+}
