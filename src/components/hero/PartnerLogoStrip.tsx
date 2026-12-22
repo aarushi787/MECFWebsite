@@ -18,4 +18,14 @@ export function PartnerLogoStrip() {
               <ResilientImage
                 src={partner.logo}
                 alt={partner.name}
-                
+                loading="lazy"
+                fallbackTitle={partner.name}
+                className="max-h-14 w-auto max-w-full object-contain md:max-h-16"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
