@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Building2, DoorOpen, Landmark, type LucideIcon } from 'lucide-react';
 import { SectionHeading } from '../components/SectionHeading';
 import { ASSETS, MECF_ACRONYM } from '../data/konkData';
@@ -5,6 +6,7 @@ import { OriginStory } from '../components/about/OriginStory';
 import { GovernanceLedger } from '../components/about/GovernanceLedger';
 import { ResilientImage } from '../components/ResilientImage';
 import { EditorialHero } from '../components/EditorialHero';
+import { EASE } from '../motion/tokens';
 
 interface AboutPageProps {
   onNavigate: (pageId: string) => void;
@@ -14,6 +16,7 @@ interface AboutPageProps {
 const FACILITY_VISIT_NOTE = 'Enquiry about a facility visit to MECF, Bhosari, Pune.';
 const SECTION = 'section-y';
 const CONTAINER = 'page-container';
+const LETTER_STEP_S = 0.12;
 
 const PILLARS: readonly { icon: LucideIcon; title: string; body: string }[] = [
   {
@@ -34,6 +37,7 @@ const PILLARS: readonly { icon: LucideIcon; title: string; body: string }[] = [
 ];
 
 export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
+  const reduceMotion = useReducedMotion();
   return (
     <div>
       <EditorialHero
@@ -101,17 +105,25 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
       {/* Guiding principles */}
       <section className={`border-b border-[var(--border-hairline)] bg-[var(--canvas-inset)] ${SECTION}`}>
         <div className={CONTAINER}>
-          <SectionHeading eyebrow="MECF · MCCIA Electronic Cluster Foundation" title="Our guiding principles." />
-          <ol className="m-0 mt-12 flex list-none flex-col border-b border-[var(--border-hairline)] p-0">
+          <SectionHeading eyebrow="What MECF stands for" title="Our guiding principles." />
+          <ol className="m-0 mt-12 grid list-none grid-cols-1 gap-y-8 p-0 md:grid-cols-4 md:gap-x-8">
             {MECF_ACRONYM.map((item, idx) => (
-              <li key={item.letter} className="flex flex-col gap-3 border-t border-[var(--border-hairline)] py-6 md:flex-row md:items-baseline md:gap-10">
-                <div className="flex items-baseline gap-4 md:w-1/4">
-                  <span className="font-mono text-xs text-[var(--ink-faint)]">0{idx + 1}</span>
-                  <span className="text-5xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)]">{item.letter}</span>
+              <motion.li
+                key={item.letter}
+                className="group flex gap-5 md:flex-col md:gap-0"
+                initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.5, ease: EASE, delay: idx * LETTER_STEP_S }}
+              >
+                <span aria-hidden="true" className="w-14 flex-none text-6xl font-black leading-none text-[var(--ink-primary)] transition-colors duration-200 group-hover:text-[var(--brand-green)] md:w-auto md:border-b md:border-[var(--border-hairline)] md:pb-5 md:text-8xl">
+                  {item.letter}
+                </span>
+                <div className="md:pt-5">
+                  <h3 className="text-lg font-semibold text-[var(--ink-primary)]">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">{item.desc}</p>
                 </div>
-                <h3 className="text-lg font-semibold text-[var(--ink-primary)] md:w-1/4">{item.title}</h3>
-                <p className="text-sm leading-relaxed text-[var(--ink-muted)] md:flex-1">{item.desc}</p>
-              </li>
+              </motion.li>
             ))}
           </ol>
         </div>

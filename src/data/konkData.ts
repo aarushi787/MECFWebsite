@@ -811,23 +811,23 @@ export const OPERATIONS_TEAM: TeamContact[] = [
 export const MECF_ACRONYM = [
   {
     letter: 'M',
-    title: 'Maximising Potential',
-    desc: 'Maximising the growth potential of the regional electronics ecosystem.',
+    title: 'Maximising potential',
+    desc: 'Growth for the region’s electronics ecosystem.',
   },
   {
     letter: 'E',
-    title: 'Enabling Innovations',
-    desc: 'Enabling innovations through comprehensive, high-precision technical services.',
+    title: 'Enabling innovation',
+    desc: 'Comprehensive, high-precision technical services.',
   },
   {
     letter: 'C',
-    title: 'Competitive & Faster',
-    desc: 'Competitive and faster testing & certification services under one roof.',
+    title: 'Competitive & faster',
+    desc: 'Testing and certification under one roof.',
   },
   {
     letter: 'F',
-    title: 'Facilitating Industry',
-    desc: 'Helping MSMEs, startups and OEMs reduce product development cost and time.',
+    title: 'Facilitating industry',
+    desc: 'Lower development cost and time for MSMEs, startups and original equipment manufacturers (OEMs).',
   },
 ];
 
