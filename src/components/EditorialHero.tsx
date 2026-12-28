@@ -64,21 +64,13 @@ export function EditorialHero({ eyebrow, title, subtext, image, children, strip,
         </div>
 
         {/* Below the copy on phones and tablets; the right of the hero from 1024px up. */}
-        <figure className="relative z-0 m-0 h-[260px] w-full overflow-hidden sm:h-[340px] md:h-[400px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[60%]">
+        <figure className="relative z-0 m-0 h-[260px] w-full overflow-hidden sm:h-[340px] md:h-[400px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[60%] [mask-image:linear-gradient(to_bottom,transparent,black_4rem)] lg:[mask-image:linear-gradient(to_right,transparent,rgb(0_0_0/0.08)_21%,rgb(0_0_0/0.45)_38%,black_62%)]">
           <ResilientImage
             src={image.src}
             alt={image.alt}
             loading="eager"
             fetchPriority="high"
             className={`h-full w-full object-cover ${image.positionClass ?? ''}`}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 hidden w-1/2 bg-[linear-gradient(to_right,var(--canvas-hero)_0%,color-mix(in_srgb,var(--canvas-hero)_70%,transparent)_45%,transparent_100%)] lg:block"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-[linear-gradient(to_bottom,var(--canvas-hero),transparent)] lg:hidden"
           />
         </figure>
       </div>

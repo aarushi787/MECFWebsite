@@ -273,7 +273,7 @@
 }
 
 [data-band='white'] {
-  background-color: #fff;
+  background-color: var(--canvas-inset);
 }
 
 /* Journey of a Board keeps its original copper-to-green palette. */

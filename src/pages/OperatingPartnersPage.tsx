@@ -47,19 +47,19 @@ function InfrastructureShowcase({ onNavigate }: { onNavigate: (pageId: string) =
           <ShowcaseFigure
             src={ASSETS.anechoicChamber}
             alt="The 10 m semi-anechoic chamber at MECF"
-            caption="10 m semi-anechoic chamber"
+            caption="10 m semi-anechoic chamber · TÜV Rheinland India"
             className="aspect-[4/3] object-[40%_50%]"
           />
           <ShowcaseFigure
             src={ASSETS.vibrationShaker}
             alt="Shock and Vibration Lab"
-            caption="Shock and Vibration Lab"
+            caption="Shock and Vibration Lab · TÜV Rheinland India"
             className="aspect-[4/3] object-[50%_62%]"
           />
           <ShowcaseFigure
             src="/assets/images/facility/bench-oscilloscope-engineer.jpg"
             alt="An engineer inspecting a circuit board at an instrumented bench"
-            caption="Pre-compliance bench"
+            caption="Pre-compliance bench · Cyronics Instruments"
             className="aspect-[4/3] object-[50%_40%]"
           />
         </div>
@@ -78,7 +78,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
         image={{ src: ASSETS.teamMeet, alt: 'Representatives in discussion at the entrance of the MECF facility', positionClass: 'object-[45%_30%]' }}
       />
       <ConsortiumEcosystemDiagram onEnquireWithNote={onEnquireWithNote} />
-      <ConsortiumLedger onNavigate={onNavigate} />
+      <ConsortiumLedger onNavigate={onNavigate} onEnquire={onEnquireWithNote} />
       <InfrastructureShowcase onNavigate={onNavigate} />
     </div>
   );

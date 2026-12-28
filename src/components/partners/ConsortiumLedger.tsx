@@ -4,12 +4,13 @@ import { SectionHeading } from '../SectionHeading';
 
 interface ConsortiumLedgerProps {
   onNavigate: (pageId: string) => void;
+  onEnquire?: (note: string) => void;
 }
 
 const LABEL = 'font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]';
 
 /** The five consortium partners, one profile card pair each: identity and facility, then expertise and services. */
-export function ConsortiumLedger({ onNavigate }: ConsortiumLedgerProps) {
+export function ConsortiumLedger({ onNavigate, onEnquire }: ConsortiumLedgerProps) {
   return (
     <section id="directory" aria-labelledby="ledger-heading" className="bg-[var(--canvas)]">
       <div className="page-container section-y">
@@ -26,7 +27,7 @@ export function ConsortiumLedger({ onNavigate }: ConsortiumLedgerProps) {
               <p className={`mb-4 ${LABEL}`}>
                 <span className="text-[var(--accent-copper-ink)]">{partner.number}</span> · {partner.name}
               </p>
-              <PartnerProfileCard partner={partner} onNavigate={onNavigate} />
+              <PartnerProfileCard partner={partner} onNavigate={onNavigate} onEnquire={onEnquire} />
             </li>
           ))}
         </ol>

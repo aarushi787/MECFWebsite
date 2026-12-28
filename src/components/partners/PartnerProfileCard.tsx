@@ -10,6 +10,7 @@ import { PartnerLogo } from './PartnerLogo';
 interface PartnerProfileCardProps {
   partner: ConsortiumPartner;
   onNavigate: (pageId: string) => void;
+  onEnquire?: (note: string) => void;
 }
 
 const CARD = 'rounded-xl border border-[var(--border-hairline)] bg-white p-5 sm:p-6';
@@ -47,7 +48,7 @@ function StatTile({ value, label }: { value: number; label: string }) {
 }
 
 /** One partner as two linked cards: identity and facility on the left, expertise and services on the right. */
-export function PartnerProfileCard({ partner, onNavigate }: PartnerProfileCardProps) {
+export function PartnerProfileCard({ partner, onNavigate, onEnquire }: PartnerProfileCardProps) {
   const labs = labsFor(partner);
   const competencies = competenciesOf(partner);
   const isOperator = labs.length > 0;
@@ -58,12 +59,7 @@ export function PartnerProfileCard({ partner, onNavigate }: PartnerProfileCardPr
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start lg:gap-6">
       <motion.article whileHover={HOVER_LIFT} transition={FADE} className={`${GREEN_CARD} lg:col-span-5`}>
         <header className="flex items-start gap-3">
-          <span
-            aria-hidden="true"
-            className="flex h-10 w-10 flex-none items-center justify-center rounded-md bg-[var(--ink-primary)] text-base font-semibold text-white"
-          >
-            {partner.name.charAt(0)}
-          </span>
+          <PartnerLogo partner={partner} className="h-12 w-24 flex-none" />
           <div className="min-w-0">
             <h3 className="m-0 text-lg font-semibold leading-snug tracking-[-0.01em] text-[var(--ink-primary)]">
               {partner.fullName}
@@ -95,14 +91,19 @@ export function PartnerProfileCard({ partner, onNavigate }: PartnerProfileCardPr
           </figcaption>
         </figure>
 
-        <div className="mt-4 flex items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-white py-4">
-          <PartnerLogo partner={partner} className="h-20 w-48" />
-        </div>
-
         <div className="mt-4 grid grid-cols-2 gap-3">
           <StatTile value={competencies.length} label="Competencies" />
           <StatTile value={partner.contributions.length} label={servicesLabel} />
         </div>
+        {onEnquire && (
+          <button
+            type="button"
+            onClick={() => onEnquire(`Enquiry about ${partner.fullName}.`)}
+            className="mt-4 min-h-[44px] w-full cursor-pointer rounded-md border border-[var(--brand-green)] text-sm font-medium text-[var(--brand-green)] transition-colors hover:bg-[var(--brand-green)] hover:text-white"
+          >
+            Enquire about {partner.name}
+          </button>
+        )}
       </motion.article>
 
       <div className="flex min-w-0 flex-col gap-5 lg:col-span-7 lg:gap-6">

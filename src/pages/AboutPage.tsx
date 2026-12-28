@@ -44,7 +44,7 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
       />
 
       {/* Governance, infrastructure, open access */}
-      <section aria-label="MECF in three parts" className="border-b border-[var(--border-hairline)] bg-white section-y">
+      <section aria-label="MECF in three parts" className="border-b border-[var(--border-hairline)] bg-[var(--canvas)] section-y">
         <div className="page-container">
         <ul className="m-0 grid list-none grid-cols-1 divide-y divide-[var(--border-hairline)] p-0 md:grid-cols-3 md:divide-x md:divide-y-0">
           {PILLARS.map(({ icon: Icon, ...pillar }) => (

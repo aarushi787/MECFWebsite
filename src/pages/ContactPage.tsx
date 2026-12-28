@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { OPERATIONS_TEAM } from '../data/konkData';
-import { PageHero } from '../components/PageHero';
+import { EditorialHero } from '../components/EditorialHero';
 import { SectionEyebrow } from '../components/SectionEyebrow';
 import { SectionHeading } from '../components/SectionHeading';
 import { EnquiryForm, type EnquiryPrefill } from '../components/contact/EnquiryForm';
@@ -43,18 +43,14 @@ export function ContactPage({ preselectedNote = '' }: ContactPageProps) {
 
   return (
     <div>
-      <PageHero
+      <EditorialHero
         eyebrow="Contact MECF"
         title="Discuss your test requirements with us."
         subtext="Pay-per-use access, open to every industry, MSME, startup and institution. Visit us in Pune, write to the lab desk, or send an enquiry in three short steps."
-        image={{
-          src: '/assets/images/facility/espec-environmental-chambers-row.jpg',
-          alt: 'MECF testing laboratory at MIDC Bhosari, Pune',
-          caption: 'MECF Common Facility Centre, MIDC Bhosari, Pune',
-        }}
+        image={{ src: '/assets/images/facility/espec-environmental-chambers-row.jpg', alt: 'MECF testing laboratory at MIDC Bhosari, Pune' }}
       />
 
-      <section aria-label="Visit and lab desk" className="border-b border-[var(--border-hairline)] bg-white py-14 lg:py-16">
+      <section aria-label="Visit and lab desk" className="border-b border-[var(--border-hairline)] bg-[var(--canvas)] section-y">
         <div className="page-container grid grid-cols-1 divide-y divide-[var(--border-hairline)] md:grid-cols-2 md:divide-x md:divide-y-0">
           <div className="pb-8 md:pb-0 md:pr-10">
             <SectionEyebrow>Visit</SectionEyebrow>

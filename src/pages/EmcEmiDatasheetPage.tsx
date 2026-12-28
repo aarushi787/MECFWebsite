@@ -1,6 +1,6 @@
 ﻿import { useState } from 'react';
-import { PAGE_H1_CLASS, SectionEyebrow } from '../components/SectionEyebrow';
-import { CircuitTraceDecor } from '../components/CircuitTraceDecor';
+import { EditorialHero } from '../components/EditorialHero';
+import { SectionHeading } from '../components/SectionHeading';
 import { Activity, Shield, Wrench, Search, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 interface EmcEmiDatasheetPageProps {
@@ -70,7 +70,14 @@ const CAPABILITY_GROUPS = [
   { title: 'Other services', Icon: Wrench, items: ['Shielding Effectiveness Testing', 'Calibration'] },
 ] as const;
 
-export function EmcEmiDatasheetPage(_props: EmcEmiDatasheetPageProps = {}) {
+const ENQUIRY_NOTE = 'Enquiry about EMI/EMC testing at the MECF EMC/EMI laboratory.';
+
+export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps = {}) {
+  const enquireButton = (
+    <button type="button" onClick={() => onEnquire?.(ENQUIRY_NOTE)} className="btn-primary">
+      Enquire for EMI/EMC testing <ArrowRight className="h-4 w-4" aria-hidden="true" />
+    </button>
+  );
   const [familyFilter, setFamilyFilter] = useState<'ALL' | 'CISPR' | 'IEC' | 'EN'>('ALL');
   const [query, setQuery] = useState('');
   const [hoveredStandard, setHoveredStandard] = useState<StandardItem | null>(null);
@@ -84,48 +91,28 @@ export function EmcEmiDatasheetPage(_props: EmcEmiDatasheetPageProps = {}) {
   });
 
   return (
-    <div className="pb-16 bg-[var(--canvas)] text-[var(--ink-primary)]">
-      {/* Light architectural header / datasheet title */}
-      <section className="relative overflow-hidden bg-[var(--canvas-inset)] border-b border-[var(--border-hairline)] py-14 md:py-20">
-        <CircuitTraceDecor />
-        <div className="page-container relative">
-          <SectionEyebrow>Compliance testing</SectionEyebrow>
-          <h1
-            className={`mt-4 max-w-3xl ${PAGE_H1_CLASS}`}
-          >
-            EMC / EMI laboratory
-          </h1>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-[var(--ink-muted)]">
-            MECF&rsquo;s EMC/EMI laboratory evaluates how products emit electromagnetic energy and how
-            well they withstand it, so they can be verified against recognised industry standards
-            before reaching the market. The lab measures conducted and radiated emissions and runs
-            immunity tests in controlled conditions using semi-anechoic chambers and calibrated
-            generators.
-          </p>
-
-          {/* Badges row */}
-          <div className="mt-6 flex flex-wrap items-center gap-2.5">
-            {['NABL accredited', 'Pre-compliance testing', 'Full compliance testing'].map(
-              (badge) => (
-                <span
-                  key={badge}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)]"
-                >
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[var(--ink-primary)]" />
-                  {badge}
-                </span>
-              )
-            )}
-          </div>
-        </div>
-      </section>
+    <div className="bg-[var(--canvas)] text-[var(--ink-primary)]">
+      <EditorialHero
+        eyebrow="Compliance testing"
+        title="EMC / EMI laboratory."
+        subtext="MECF’s EMC/EMI laboratory evaluates how products emit electromagnetic energy and how well they withstand it, so they can be verified against recognised industry standards before reaching the market. The lab measures conducted and radiated emissions and runs immunity tests in controlled conditions using semi-anechoic chambers and calibrated generators."
+        image={{ src: '/assets/images/facility/emc-chamber-antenna-rf.jpg', alt: 'An antenna and measuring instruments inside a semi-anechoic chamber' }}
+      >
+        <ul className="m-0 mt-6 flex list-none flex-wrap gap-2.5 p-0">
+          {['NABL accredited', 'Pre-compliance testing', 'Full compliance testing'].map((badge) => (
+            <li key={badge} className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)]">
+              <CheckCircle2 className="h-3.5 w-3.5 text-[var(--brand-green)]" aria-hidden="true" />
+              {badge}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6">{enquireButton}</div>
+      </EditorialHero>
 
       {/* What you can do here */}
-      <section className="py-16 border-b border-[var(--border-hairline)]">
+      <section className="section-y border-b border-[var(--border-hairline)]">
         <div className="page-container">
-          <h2 className="font-display text-2xl font-bold text-[var(--ink-primary)]">
-            What you can do here
-          </h2>
+          <SectionHeading eyebrow="Capabilities" title="What you can do here" />
           <div className="mt-8 flex flex-col border-b border-[var(--border-hairline)]">
             {CAPABILITY_GROUPS.map(({ title, Icon, items }) => (
               <div
@@ -148,11 +135,9 @@ export function EmcEmiDatasheetPage(_props: EmcEmiDatasheetPageProps = {}) {
       </section>
 
       {/* Spec table (datasheet style) */}
-      <section className="py-16 border-b border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
+      <section className="section-y border-b border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
         <div className="page-container">
-          <h2 className="font-display text-2xl font-bold text-[var(--ink-primary)]">
-            Facility specifications
-          </h2>
+          <SectionHeading eyebrow="Specifications" title="Facility specifications" />
           <div className="mt-6 overflow-x-auto border border-[var(--border-hairline)] bg-white">
             <table className="w-full text-left border-collapse font-mono text-xs sm:text-sm">
               <tbody className="divide-y divide-[var(--border-hairline)]">
@@ -171,17 +156,14 @@ export function EmcEmiDatasheetPage(_props: EmcEmiDatasheetPageProps = {}) {
       </section>
 
       {/* Standards supported */}
-      <section className="py-16 border-b border-[var(--border-hairline)]">
+      <section className="section-y border-b border-[var(--border-hairline)]">
         <div className="page-container">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <h2 className="font-display text-2xl font-bold text-[var(--ink-primary)]">
-                Standards supported
-              </h2>
-              <p className="mt-1 text-sm text-[var(--ink-muted)]">
-                Filter by family or search by standard code. Hover any chip for a plain-English summary.
-              </p>
-            </div>
+            <SectionHeading
+              eyebrow="Standards"
+              title="Standards supported"
+              intro="Filter by family or search by standard code. Hover any chip for a plain-English summary."
+            />
 
             <div className="relative w-full md:w-72">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-muted)]" />
@@ -248,9 +230,9 @@ export function EmcEmiDatasheetPage(_props: EmcEmiDatasheetPageProps = {}) {
       </section>
 
       {/* Process-flow figure */}
-      <section className="py-16 bg-[var(--canvas-inset)]">
+      <section className="section-y bg-[var(--canvas-inset)]">
         <div className="page-container">
-          <h2 className="font-display text-2xl font-bold text-[var(--ink-primary)]">Testing process</h2>
+          <SectionHeading eyebrow="Process" title="Testing process" />
 
           <ol className="mt-6 flex flex-wrap items-center gap-3">
             {PROCESS_STEPS.map((step, idx) => (
@@ -267,6 +249,7 @@ export function EmcEmiDatasheetPage(_props: EmcEmiDatasheetPageProps = {}) {
               </li>
             ))}
           </ol>
+          <div className="mt-10">{enquireButton}</div>
         </div>
       </section>
     </div>

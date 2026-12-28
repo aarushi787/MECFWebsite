@@ -47,7 +47,7 @@ export function LabDossierSection({ dossier, index, onEnquire }: LabDossierSecti
 
         <div className={`col-span-12 min-w-0 lg:col-span-6 ${isPhotoRight ? 'lg:order-1' : ''}`}>
           <p className="m-0 font-mono text-xs uppercase tracking-[0.14em] text-[var(--brand-green)]">
-            {dossier.n} · {dossier.floorCode} · {dossier.floor}
+            {dossier.n} · {dossier.floor}
           </p>
           <h3 className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] md:text-3xl">
             {dossier.title}

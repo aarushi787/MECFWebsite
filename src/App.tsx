@@ -130,7 +130,7 @@ export default function App() {
               )}
               {currentPage === 'emc-emi-environment' && (
                 <SubPageReveal>
-                  <EmcEmiDatasheetPage />
+                  <EmcEmiDatasheetPage onEnquire={handleEnquireWithNote} />
                 </SubPageReveal>
               )}
             </Suspense>
