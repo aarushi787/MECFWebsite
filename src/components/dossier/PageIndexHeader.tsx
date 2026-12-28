@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { StatusPill } from './StatusPill';
 import { PAGE_H1_CLASS, SectionEyebrow } from '../SectionEyebrow';
 import { CircuitTraceDecor } from '../CircuitTraceDecor';
+import { ParallaxFrame } from '../../motion/ParallaxFrame';
 
 interface PageIndexHeaderProps {
   eyebrow: string;

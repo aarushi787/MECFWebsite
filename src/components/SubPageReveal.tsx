@@ -1,12 +1,10 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { gsap, ScrollTrigger } from '../engine/scroll';
 import { prefersReducedMotion } from '../engine/env';
-
-const REVEAL_Y_PX = 14;
-const REVEAL_S = 0.38;
+import { REVEAL } from '../motion/tokens';
 
 /**
- * One calm entrance for every inner-page section after the hero: opacity 0 → 1 and translateY(14px) → 0 in 0.38 s.
+ * One calm entrance for every inner-page section after the hero, using the shared REVEAL preset.
  * Transforms are cleared afterwards so sticky children keep working. Skipped entirely under reduced motion.
  */
 export function SubPageReveal({ children }: { children: ReactNode }) {
@@ -25,13 +23,19 @@ export function SubPageReveal({ children }: { children: ReactNode }) {
     const [, ...rest] = Array.from(root.querySelectorAll<HTMLElement>('section > .page-container'));
     const ctx = gsap.context(() => {
       rest.forEach((el) => {
-        gsap.set(el, { opacity: 0, y: REVEAL_Y_PX });
+        gsap.set(el, { opacity: 0, y: REVEAL.y });
         ScrollTrigger.create({
           trigger: el,
           start: 'top 92%',
           once: true,
           onEnter: () =>
-            gsap.to(el, { opacity: 1, y: 0, duration: REVEAL_S, ease: 'power2.out', clearProps: 'opacity,transform' }),
+            gsap.to(el, {
+              opacity: 1,
+              y: 0,
+              duration: REVEAL.duration,
+              ease: REVEAL.gsapEase,
+              clearProps: 'opacity,transform',
+            }),
         });
       });
     }, root);

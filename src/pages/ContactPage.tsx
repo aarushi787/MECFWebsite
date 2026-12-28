@@ -1,19 +1,10 @@
 import { useMemo } from 'react';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { OPERATIONS_TEAM } from '../data/konkData';
-import { motion } from 'framer-motion';
 import { PageHero } from '../components/PageHero';
 import { SectionEyebrow } from '../components/SectionEyebrow';
 import { EnquiryForm, type EnquiryPrefill } from '../components/contact/EnquiryForm';
 import { useAppLocation } from '../router';
-import { DURATION, EASE, VIEWPORT } from '../motion/tokens';
-
-const REVEAL = {
-  initial: { opacity: 0, y: 12 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: VIEWPORT,
-  transition: { duration: DURATION.base, ease: EASE },
-} as const;
 
 const SECTION = 'py-20 lg:py-28';
 const CONTAINER = 'page-container';
@@ -89,7 +80,7 @@ export function ContactPage({ preselectedNote = '' }: ContactPageProps) {
       <section id="enquiry-form" className={`scroll-mt-20 border-b border-[var(--border-hairline)] bg-[var(--canvas-inset)] ${SECTION}`}>
         <div className={CONTAINER}>
           <div className="grid grid-cols-12 gap-x-6 gap-y-14 lg:gap-x-8">
-            <motion.div {...REVEAL} className="col-span-12 min-w-0 lg:col-span-7">
+            <div className="col-span-12 min-w-0 lg:col-span-7">
               <p className={EYEBROW}>Technical enquiry</p>
               <h2 className={H2}>Chamber slot &amp; testing enquiry</h2>
               <p className="mt-3 mb-8 text-base text-[var(--ink-muted)]">
@@ -97,10 +88,10 @@ export function ContactPage({ preselectedNote = '' }: ContactPageProps) {
                 availability and a pay-per-use rate quote.
               </p>
               <EnquiryForm key={`${prefill.lab}|${prefill.note}`} prefill={prefill} />
-            </motion.div>
+            </div>
 
             {/* Direct contacts and location */}
-            <motion.div {...REVEAL} className="col-span-12 min-w-0 lg:col-span-5">
+            <div className="col-span-12 min-w-0 lg:col-span-5">
               <h3 className="text-lg font-semibold text-[var(--ink-primary)]">Our Operations &amp; Technical Team</h3>
               <p className="mt-1 text-sm text-[var(--ink-muted)]">
                 Direct contacts for lab chamber scheduling, test quotes, facility maintenance, and accounts.
@@ -185,17 +176,17 @@ export function ContactPage({ preselectedNote = '' }: ContactPageProps) {
                   <span>Get directions</span>
                 </a>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
       <section className={`bg-[var(--canvas)] ${SECTION}`}>
         <div className={CONTAINER}>
-          <motion.div {...REVEAL}>
+          <div>
             <p className={EYEBROW}>What happens after you submit</p>
             <h2 className={H2}>From enquiry to a confirmed slot</h2>
-          </motion.div>
+          </div>
 
           <ol className="m-0 mt-12 flex list-none flex-col gap-x-10 p-0 sm:flex-row">
             {[
@@ -203,11 +194,11 @@ export function ContactPage({ preselectedNote = '' }: ContactPageProps) {
               { title: 'We check availability', text: 'Our Pune coordination team reviews your request and confirms chamber or lab availability within 24 business hours.' },
               { title: 'You receive a quotation', text: 'A pay-per-use rate quote follows by email or phone; your slot is confirmed once you accept it. Submitting an enquiry does not itself book a slot.' },
             ].map((step, idx) => (
-              <motion.li key={step.title} {...REVEAL} className="border-t border-[var(--border-hairline)] py-6 sm:flex-1">
+              <li key={step.title}className="border-t border-[var(--border-hairline)] py-6 sm:flex-1">
                 <span className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">0{idx + 1}</span>
                 <h3 className="mt-2 text-base font-semibold text-[var(--ink-primary)]">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">{step.text}</p>
-              </motion.li>
+              </li>
             ))}
           </ol>
 

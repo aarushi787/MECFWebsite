@@ -47,7 +47,7 @@ export function ProofBand() {
   // Columns rise 12px and fade in, staggered.
   useEffect(() => {
     if (!sectionRef.current) return;
-    return revealOnScroll(sectionRef.current, '[data-column]', { y: 12, duration: 0.4, stagger: 0.08 });
+    return revealOnScroll(sectionRef.current, '[data-column]');
   }, []);
 
   return (

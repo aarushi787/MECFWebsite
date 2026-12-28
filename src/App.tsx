@@ -13,7 +13,7 @@ import { Footer } from './components/EnquiryAndFooter';
 import { ScrollWaveformIndicator } from './components/ScrollWaveformIndicator';
 import { PageErrorBoundary } from './components/PageErrorBoundary';
 import { HomePage } from './pages/HomePage';
-import { FADE } from './motion/tokens';
+import { FADE, PAGE_SHIFT_Y } from './motion/tokens';
 import { jumpWhenReady, resetScrollInstant, refreshScroll } from './engine/scroll';
 
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
@@ -93,8 +93,8 @@ export default function App() {
         <AnimatePresence mode="wait" onExitComplete={handleExitComplete}>
           <motion.div
             key={currentPage}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={{ opacity: 0, y: PAGE_SHIFT_Y }}
+            animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={FADE}
           >

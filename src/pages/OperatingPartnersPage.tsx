@@ -1,6 +1,7 @@
 import { ASSETS } from '../data/konkData';
 import { EngineeringJourney } from '../components/partners/EngineeringJourney';
 import { ConsortiumLedger } from '../components/partners/ConsortiumLedger';
+import { ConsortiumEcosystemDiagram } from '../components/partners/ConsortiumEcosystemDiagram';
 import { PageHero } from '../components/PageHero';
 import { ConsortiumEmblem } from '../components/partners/ConsortiumEmblem';
 import { ResilientImage } from '../components/ResilientImage';
@@ -92,10 +93,11 @@ function InfrastructureShowcase({ onNavigate }: { onNavigate: (pageId: string) =
   );
 }
 
-export function OperatingPartnersPage({ onNavigate }: OperatingPartnersPageProps) {
+export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: OperatingPartnersPageProps) {
   return (
     <div>
       <PartnersHero />
+      <ConsortiumEcosystemDiagram onEnquireWithNote={onEnquireWithNote} />
       <ConsortiumLedger onNavigate={onNavigate} />
       <EngineeringJourney onNavigate={onNavigate} />
       <InfrastructureShowcase onNavigate={onNavigate} />

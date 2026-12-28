@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { ResilientImage } from './ResilientImage';
 import { DURATION, EASE } from '../motion/tokens';
+import { ParallaxFrame } from '../motion/ParallaxFrame';
 import { PAGE_H1_CLASS, SectionEyebrow } from './SectionEyebrow';
 import { CircuitTraceDecor } from './CircuitTraceDecor';
 

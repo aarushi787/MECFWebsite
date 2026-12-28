@@ -153,6 +153,8 @@ export function competenciesOf(partner: ConsortiumPartner): readonly string[] {
 export interface JourneyStage {
   readonly n: StageNumber;
   readonly title: string;
+  /** Short label for the ecosystem diagram. */
+  readonly shortTitle: string;
   readonly description: string;
   readonly capabilities: readonly string[];
   readonly partnerIds: readonly PartnerId[];
@@ -163,6 +165,7 @@ export const JOURNEY_STAGES: readonly JourneyStage[] = [
   {
     n: '01',
     title: 'Virtual Prototyping & Design',
+    shortTitle: 'Design & CAE Simulation',
     description:
       'Simulation and design tools resolve electromagnetic, thermal and signal-integrity risk before copper is etched.',
     capabilities: [
@@ -176,6 +179,7 @@ export const JOURNEY_STAGES: readonly JourneyStage[] = [
   {
     n: '02',
     title: 'Pre-Compliance & RF Testing',
+    shortTitle: 'Pre-Compliance & Debugging',
     description: 'Find and fix the EMI peak on the bench first, so the paid chamber slot confirms rather than debugs.',
     capabilities: ['Pre-compliance EMI testing', 'On-demand equipment rental', 'PCB, SMT and BGA soldering'],
     partnerIds: ['cyronics'],
@@ -184,6 +188,7 @@ export const JOURNEY_STAGES: readonly JourneyStage[] = [
   {
     n: '03',
     title: 'Environmental & Mechanical Testing',
+    shortTitle: 'Safety & Environmental Testing',
     description: 'Thermal, ingress and vibration screening shows failures that only surface under real-world stress.',
     capabilities: [
       'Climatic chambers, -70°C to +180°C',
@@ -196,6 +201,7 @@ export const JOURNEY_STAGES: readonly JourneyStage[] = [
   {
     n: '04',
     title: 'EMI/EMC Testing & Validation',
+    shortTitle: '10m Semi-Anechoic EMI/EMC Chamber',
     description: 'A 10-metre semi-anechoic chamber for radiated and conducted emissions and immunity.',
     capabilities: ['9 kHz – 40 GHz', '3 m turntable, 3,000 kg load', 'Emissions and immunity testing'],
     partnerIds: ['tuv'],

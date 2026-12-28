@@ -13,14 +13,13 @@ import {
   standardSlug,
 } from '../../data/complianceContent';
 import { LAB_DOSSIERS, type LabDossier } from '../../data/labDossiers';
-import { DURATION, EASE } from '../../motion/tokens';
+import { EASE, FADE, LAYOUT } from '../../motion/tokens';
 import { jumpWhenReady } from '../../engine/scroll';
 import { navigate, useAppLocation } from '../../router';
 import { PAGE_H1_CLASS, SectionEyebrow } from '../SectionEyebrow';
 import { CircuitTraceDecor } from '../CircuitTraceDecor';
 import { useReveal } from '../../engine/reveal';
 import { Pagination } from './Pagination';
-import { StandardsSkeleton } from './StandardsSkeleton';
 
 interface StandardsExplorerProps {
   onNavigate: (pageId: string) => void;
@@ -31,7 +30,6 @@ const MUTED = 'text-[var(--ink-muted)]';
 const MONO_LABEL = `font-mono text-xs font-medium tracking-[0.1em] ${MUTED}`;
 const ALL = 'All';
 const PAGE_SIZE = 10;
-const SKELETON_MS = 400;
 const TEXT_LINK = 'cursor-pointer text-sm font-medium text-[var(--accent-copper-ink)] underline-offset-4 hover:underline';
 
 /** The lab named by ?lab= in the URL (/standards?lab=design), or undefined. */
@@ -94,7 +92,7 @@ interface DetailPanelProps extends StandardsExplorerProps {
   standard: ComplianceStandard;
 }
 
-function DetailPanel({ standard, onNavigate }: DetailPanelProps) {
+function DetailPanel({ standard, onNavigate, onEnquire }: DetailPanelProps) {
   const { families, industries } = applicabilityOf(standard.code);
   const stage = STAGE_OF[standard.code] ? LAB_STAGES[STAGE_OF[standard.code]] : undefined;
   const sectionHeading = `mt-6 border-t border-[var(--border-hairline)] pt-5 ${MONO_LABEL}`;
@@ -133,6 +131,14 @@ function DetailPanel({ standard, onNavigate }: DetailPanelProps) {
 
       <h3 className={sectionHeading}>Mapped testing facility</h3>
       <FacilityBlock code={standard.code} onNavigate={onNavigate} />
+
+      <button
+        type="button"
+        onClick={() => onEnquire(`Enquiry about ${standard.code}: ${standard.scope}.`)}
+        className={`mt-6 ${TEXT_LINK}`}
+      >
+        {labFor(standard.code) ? 'Enquire about this standard' : 'Request scope confirmation'}
+      </button>
     </div>
   );
 }
@@ -177,22 +183,19 @@ function StandardRow({ standard, isActive, isOpen, onSelect, detail }: RowProps)
         </th>
         <td className={`hidden lg:table-cell ${cell}`}>{standard.category}</td>
         <td className={`hidden lg:table-cell ${cell}`}>{lab ? lab.lab : 'Lab mapping on enquiry'}</td>
-        <td className={`hidden xl:table-cell ${cell}`}>
-          <StatusBadge code={standard.code} />
-        </td>
       </tr>
       <AnimatePresence initial={false}>
         {isOpen && (
           <tr className="border-b border-[var(--border-hairline)] lg:hidden">
-            <td colSpan={4} className="p-0">
+            <td colSpan={3} className="p-0">
               <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: DURATION.fast, ease: EASE }}
-                className="px-2 pb-4"
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={LAYOUT}
+                className="overflow-hidden"
               >
-                {detail}
+                <div className="px-2 pb-4">{detail}</div>
               </motion.div>
             </td>
           </tr>
@@ -231,7 +234,14 @@ function SectorTabs({ sectors, activeSector, countFor, onChange }: SectorTabsPro
             <span>
               {name} <span className="font-mono text-xs">{countFor(name)}</span>
             </span>
-            {isOn && <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-[var(--accent-copper)]" />}
+            {isOn && (
+              <motion.span
+                layoutId="sector-underline"
+                aria-hidden="true"
+                transition={LAYOUT}
+                className="absolute inset-x-0 bottom-0 h-0.5 bg-[var(--accent-copper)]"
+              />
+            )}
           </button>
         );
       })}
@@ -247,7 +257,6 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
   const [selected, setSelected] = useState(() => standardBySlug(urlSlug)?.code ?? STANDARDS[0].code);
   const [openOnMobile, setOpenOnMobile] = useState<string | null>(null);
   const [page, setPage] = useState(1);
-  const [isLoading, setIsLoading] = useState(true);
   const listRef = useRef<HTMLDivElement>(null);
   const lab = useLabFilter();
   const labSlug = lab?.slug;
@@ -260,7 +269,7 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
   const sectors = useMemo(() => CATEGORIES.filter((c) => scoped.some((s) => s.category === c)), [scoped]);
   const activeSector = sector === ALL || sectors.includes(sector) ? sector : ALL;
 
-  const tableRef = useReveal<HTMLElement>({ y: 14, duration: 0.38 });
+  const tableRef = useReveal<HTMLElement>();
   const term = query.trim().toLowerCase();
   const visible = useMemo(
     () => scoped.filter((s) => (activeSector === ALL || s.category === activeSector) && matches(s, term)),
@@ -276,12 +285,6 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
   // Tab counts follow the search term, so each tab says how many rows it would show.
   const countFor = (name: string): number =>
     scoped.filter((s) => (name === ALL || s.category === name) && matches(s, term)).length;
-
-  // Standards are bundled with the site, so the skeleton is a brief first-paint placeholder.
-  useEffect(() => {
-    const timer = window.setTimeout(() => setIsLoading(false), SKELETON_MS);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   // Any change to the result set returns to the first page.
   useEffect(() => {
@@ -393,13 +396,15 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
           <SectorTabs sectors={sectors} activeSector={activeSector} countFor={countFor} onChange={setSector} />
         </div>
 
-        {isLoading ? (
-          <div className="page-container pb-20 pt-8 lg:pb-28">
-            <StandardsSkeleton rows={PAGE_SIZE} />
-          </div>
-        ) : (
         <div className="page-container grid grid-cols-12 gap-x-6 gap-y-10 pb-16 pt-8 sm:pb-20 lg:items-start lg:gap-x-8 lg:pb-28">
           <div ref={listRef} className="col-span-12 min-w-0 scroll-mt-24 lg:col-span-7">
+            <p className={`mb-4 max-w-[60ch] text-[13px] leading-relaxed ${MUTED}`}>
+              <span className="font-medium text-[var(--ink-primary)]">Lab mapped</span> means the compliance data links the
+              standard to a MECF lab; it is not a statement of accreditation.{' '}
+              <span className="font-medium text-[var(--ink-primary)]">Scope confirmed on request</span> means no lab is
+              mapped yet, so the lab desk confirms scope. CISPR is the International Special Committee on Radio
+              Interference.
+            </p>
             {visible.length === 0 ? (
               <div className="border-y border-[var(--border-hairline)] px-2 py-14 text-center">
                 <p className="text-lg font-semibold text-[var(--ink-primary)]">
@@ -420,10 +425,14 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
                     <th scope="col" className={`px-4 py-3 text-left font-normal ${MONO_LABEL}`}>Code &amp; title</th>
                     <th scope="col" className={`px-4 py-3 text-left font-normal ${MONO_LABEL}`}>Sector</th>
                     <th scope="col" className={`px-4 py-3 text-left font-normal ${MONO_LABEL}`}>Mapped lab</th>
-                    <th scope="col" className={`hidden px-4 py-3 text-left font-normal xl:table-cell ${MONO_LABEL}`}>Status</th>
                   </tr>
                 </thead>
-                <tbody>
+                <motion.tbody
+                  key={`${activeSector}-${currentPage}`}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={FADE}
+                >
                   {pageRows.map((s) => (
                     <StandardRow
                       key={s.code}
@@ -434,7 +443,7 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
                       detail={<DetailPanel standard={s} onNavigate={onNavigate} onEnquire={onEnquire} />}
                     />
                   ))}
-                </tbody>
+                </motion.tbody>
               </table>
               <Pagination
                 page={currentPage}
@@ -465,13 +474,13 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
             </div>
           </aside>
         </div>
-        )}
       </section>
 
       <section className="border-t border-[var(--border-hairline)] bg-[var(--canvas)]">
         <div className="page-container py-10">
           <p className={`max-w-[820px] text-[13px] leading-relaxed ${MUTED}`}>
-            The latest NABL scope is available from the MECF lab desk.{' '}
+            The latest scope under NABL (the National Accreditation Board for Testing and Calibration Laboratories, India&rsquo;s
+            laboratory accreditation body) is available from the MECF lab desk.{' '}
             <button type="button" onClick={() => onNavigate('contact')} className={`inline-flex items-center gap-1.5 ${TEXT_LINK}`}>
               Contact the lab desk <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
             </button>

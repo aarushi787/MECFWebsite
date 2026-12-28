@@ -1,15 +1,6 @@
-import { motion } from 'framer-motion';
 import { ORIGIN_MILESTONES, PROJECT_FUNDING_BREAKDOWN, ASSETS } from '../../data/konkData';
 import { ResilientImage } from '../ResilientImage';
 import { CountUp } from '../../motion/CountUp';
-import { DURATION, EASE, VIEWPORT } from '../../motion/tokens';
-
-const REVEAL = {
-  initial: { opacity: 0, y: 12 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: VIEWPORT,
-  transition: { duration: DURATION.base, ease: EASE },
-} as const;
 
 const SECTION = 'py-20 lg:py-28';
 const CONTAINER = 'page-container';
@@ -30,7 +21,7 @@ export function OriginStory() {
       <section className={`border-b border-[var(--border-hairline)] bg-[var(--canvas)] ${SECTION}`}>
         <div className={CONTAINER}>
           <div className="grid grid-cols-12 gap-x-6 gap-y-12 lg:items-start lg:gap-x-8">
-            <motion.div {...REVEAL} className="col-span-12 lg:col-span-7">
+            <div className="col-span-12 lg:col-span-7">
               <p className={EYEBROW}>Origin · a policy-backed answer to expensive infrastructure</p>
               <h2 className={H2}>
                 A 10&nbsp;m semi-anechoic chamber or high-tonnage shaker is too capital-intensive for individual manufacturers
@@ -57,9 +48,9 @@ export function OriginStory() {
                   are directly reinvested to add newer international standards, RF amplifiers, and environmental chambers.
                 </p>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.figure {...REVEAL} className="col-span-12 m-0 lg:col-span-5">
+            <figure className="col-span-12 m-0 lg:col-span-5">
               <div className="aspect-[4/3] w-full overflow-hidden border border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
                 <ResilientImage
                   src={ASSETS.anechoicChamber}
@@ -70,7 +61,7 @@ export function OriginStory() {
               <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
                 EMI/EMC Laboratory, MIDC Bhosari. 10&nbsp;m SAC operated with TÜV Rheinland India.
               </figcaption>
-            </motion.figure>
+            </figure>
           </div>
         </div>
       </section>
@@ -93,16 +84,16 @@ export function OriginStory() {
 
       <section className={`border-b border-[var(--border-hairline)] bg-[var(--canvas)] ${SECTION}`}>
         <div className={CONTAINER}>
-          <motion.div {...REVEAL} className="max-w-3xl">
+          <div className="max-w-3xl">
             <p className={EYEBROW}>Financial architecture</p>
             <h2 className={H2}>₹67.00&nbsp;Crore project cost breakdown</h2>
             <p className="mt-4 text-base leading-relaxed text-[var(--ink-muted)]">
               Public-Private Partnership (PPP) model backed by Central Government, State Government,
               MCCIA, and user-industry contributions.
             </p>
-          </motion.div>
+          </div>
 
-          <motion.div {...REVEAL} className="mt-12 overflow-x-auto">
+          <div className="mt-12 overflow-x-auto">
             <table className="w-full min-w-[720px] border-collapse text-left text-sm">
               <caption className="sr-only">Project funding breakdown by source</caption>
               <thead>
@@ -130,7 +121,7 @@ export function OriginStory() {
                 ))}
               </tbody>
             </table>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -147,7 +138,7 @@ export function OriginStory() {
             {ORIGIN_MILESTONES.map((m) => {
               const isOperational = m.stage === 'Active Testing Hub';
               return (
-                <motion.li key={m.year} {...REVEAL} className="relative pb-12 pl-8 last:pb-0">
+                <li key={m.year}className="relative pb-12 pl-8 last:pb-0">
                   <span
                     aria-hidden="true"
                     className={`absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full border-2 bg-[var(--canvas-inset)] ${
@@ -159,7 +150,7 @@ export function OriginStory() {
                   </span>
                   <h3 className="mt-1 text-lg font-semibold text-[var(--ink-primary)]">{m.title}</h3>
                   <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-[var(--ink-muted)]">{m.details}</p>
-                </motion.li>
+                </li>
               );
             })}
           </ol>

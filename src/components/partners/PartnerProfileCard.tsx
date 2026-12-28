@@ -54,7 +54,7 @@ export function PartnerProfileCard({ partner, onNavigate }: PartnerProfileCardPr
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start lg:gap-6">
-      <article className={`${GREEN_CARD} lg:col-span-5`}>
+      <motion.article whileHover={HOVER_LIFT} transition={FADE} className={`${GREEN_CARD} lg:col-span-5`}>
         <header className="flex items-start gap-3">
           <span
             aria-hidden="true"
@@ -101,7 +101,7 @@ export function PartnerProfileCard({ partner, onNavigate }: PartnerProfileCardPr
           <StatTile value={competencies.length} label="Competencies" />
           <StatTile value={partner.contributions.length} label={servicesLabel} />
         </div>
-      </article>
+      </motion.article>
 
       <div className="flex min-w-0 flex-col gap-5 lg:col-span-7 lg:gap-6">
         {competencies.length > 0 && (

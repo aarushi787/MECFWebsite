@@ -1,6 +1,9 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { Check } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { LAYOUT } from '../../motion/tokens';
 import { JOURNEY_STAGES, PARTNER_BY_ID } from '../../data/partnersContent';
+import { jumpWhenReady } from '../../engine/scroll';
 import { PartnerLogo } from './PartnerLogo';
 
 const DEFAULT_STAGE = 2;
@@ -105,7 +108,11 @@ export function EngineeringJourney({ onNavigate }: EngineeringJourneyProps) {
           </div>
         </div>
 
-        <div
+        <motion.div
+          key={stage.n}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={LAYOUT}
           role="tabpanel"
           id="journey-panel"
           aria-labelledby={`journey-tab-${stage.n}`}
@@ -140,15 +147,23 @@ export function EngineeringJourney({ onNavigate }: EngineeringJourneyProps) {
               {stage.partnerIds.map((id) => {
                 const partner = PARTNER_BY_ID[id];
                 return (
-                  <span key={id} className="inline-flex items-center gap-3">
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => jumpWhenReady(`partner-${id}`)}
+                    aria-label={`${partner.name}. View partner profile.`}
+                    className="group inline-flex cursor-pointer items-center gap-3 rounded-md text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-copper)]"
+                  >
                     <PartnerLogo partner={partner} className="h-12 w-20" />
-                    <span className="text-sm font-medium text-[var(--ink-primary)]">{partner.name}</span>
-                  </span>
+                    <span className="text-sm font-medium text-[var(--ink-primary)] underline-offset-4 group-hover:underline">
+                      {partner.name}
+                    </span>
+                  </button>
                 );
               })}
             </div>
           </div>
-        </div>
+        </motion.div>
 
       </div>
     </section>

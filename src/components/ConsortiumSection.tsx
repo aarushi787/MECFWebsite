@@ -13,7 +13,7 @@ export function ConsortiumSection() {
 
   useEffect(() => {
     if (!sectionRef.current) return;
-    return revealOnScroll(sectionRef.current, '[data-reveal]', { y: 20, stagger: 0.08 });
+    return revealOnScroll(sectionRef.current, '[data-reveal]');
   }, []);
 
   // Connector lines draw downward, then the five cards fade in on a 60 ms stagger.

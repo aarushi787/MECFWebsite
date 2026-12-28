@@ -10,7 +10,7 @@ export function InstitutionalIntroSection() {
 
   useEffect(() => {
     if (!sectionRef.current) return;
-    return revealOnScroll(sectionRef.current, '[data-reveal]', { y: 20, stagger: 0.08 });
+    return revealOnScroll(sectionRef.current, '[data-reveal]');
   }, []);
 
   return (
