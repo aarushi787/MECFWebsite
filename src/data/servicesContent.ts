@@ -37,7 +37,7 @@ export const STAGES: readonly StageMeta[] = [
     n: '02',
     sectionId: 'stage-measurement',
     title: 'Pre-Compliance & RF Testing',
-    operator: 'Cyronics Instruments Pvt. Ltd.',
+    operator: 'Cyronics Instruments Private Limited',
     location: 'Test & Measurement Lab · Ground floor',
     lead: 'Find and fix the EMI peak on the bench first, so the paid chamber slot is spent on confirmation, not debugging.',
     enquiryLabel: 'Enquire about pre-compliance',

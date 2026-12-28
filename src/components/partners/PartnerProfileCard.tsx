@@ -1,4 +1,6 @@
 import { CircleCheck } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { FADE, HOVER_LIFT } from '../../motion/tokens';
 import { competenciesOf, stageLabel, type ConsortiumPartner } from '../../data/partnersContent';
 import { LAB_DOSSIERS } from '../../data/labDossiers';
 import { jumpWhenReady } from '../../engine/scroll';

@@ -36,7 +36,7 @@ export function LabJumpBar() {
   return (
     <nav
       aria-label="Jump to a laboratory"
-      className="sticky top-[72px] z-40 border-b border-[var(--border-hairline)] bg-[var(--canvas)] sm:top-[84px]"
+      className="sticky top-[72px] z-40 border-b border-[var(--border-hairline)] bg-[var(--canvas)] sm:top-[90px]"
     >
       <div className="page-container">
         <ul className="m-0 flex list-none gap-x-8 overflow-x-auto p-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

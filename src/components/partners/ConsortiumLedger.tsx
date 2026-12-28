@@ -1,5 +1,6 @@
 import { PARTNERS } from '../../data/partnersContent';
 import { PartnerProfileCard } from './PartnerProfileCard';
+import { SectionHeading } from '../SectionHeading';
 
 interface ConsortiumLedgerProps {
   onNavigate: (pageId: string) => void;
@@ -12,20 +13,16 @@ export function ConsortiumLedger({ onNavigate }: ConsortiumLedgerProps) {
   return (
     <section id="directory" aria-labelledby="ledger-heading" className="bg-[var(--canvas)]">
       <div className="page-container section-y">
-        <p className={LABEL}>Consortium ledger</p>
-        <h2
+        <SectionHeading
           id="ledger-heading"
-          className="mt-4 max-w-[900px] text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-[var(--ink-primary)] md:text-4xl lg:text-5xl"
-        >
-          Five organisations. One consortium.
-        </h2>
-        <p className="mt-5 max-w-[640px] text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
-          Each partner, its role and what it contributes to MECF.
-        </p>
+          eyebrow="Consortium ledger"
+          title="Five organisations. One consortium."
+          intro="Each partner, its role and what it contributes to MECF."
+        />
 
         <ol className="m-0 mt-12 flex list-none flex-col gap-12 p-0 lg:gap-16">
           {PARTNERS.map((partner) => (
-            <li key={partner.id} id={`partner-${partner.id}`} className="scroll-mt-28">
+            <li key={partner.id} id={`partner-${partner.id}`} className="scroll-mt-6">
               <p className={`mb-4 ${LABEL}`}>
                 <span className="text-[var(--accent-copper-ink)]">{partner.number}</span> · {partner.name}
               </p>

@@ -3,13 +3,12 @@ import { Phone, Mail, MapPin } from 'lucide-react';
 import { OPERATIONS_TEAM } from '../data/konkData';
 import { PageHero } from '../components/PageHero';
 import { SectionEyebrow } from '../components/SectionEyebrow';
+import { SectionHeading } from '../components/SectionHeading';
 import { EnquiryForm, type EnquiryPrefill } from '../components/contact/EnquiryForm';
 import { useAppLocation } from '../router';
 
-const SECTION = 'py-20 lg:py-28';
+const SECTION = 'section-y';
 const CONTAINER = 'page-container';
-const EYEBROW = 'font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]';
-const H2 = 'mt-3 font-sans text-3xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] text-balance md:text-4xl';
 const MAP_QUERY = 'MCCIA Electronic Cluster Foundation, J/P-8, MIDC Bhosari, Pune 411026';
 const MAP_DIRECTIONS_URL = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}`;
 const MAP_EMBED_URL = `${MAP_DIRECTIONS_URL}&output=embed`;
@@ -81,8 +80,7 @@ export function ContactPage({ preselectedNote = '' }: ContactPageProps) {
         <div className={CONTAINER}>
           <div className="grid grid-cols-12 gap-x-6 gap-y-14 lg:gap-x-8">
             <div className="col-span-12 min-w-0 lg:col-span-7">
-              <p className={EYEBROW}>Technical enquiry</p>
-              <h2 className={H2}>Chamber slot &amp; testing enquiry</h2>
+              <SectionHeading eyebrow="Technical enquiry" title="Chamber slot & testing enquiry" />
               <p className="mt-3 mb-8 text-base text-[var(--ink-muted)]">
                 Our Pune test coordination team responds within 24&nbsp;business hours with chamber
                 availability and a pay-per-use rate quote.
@@ -184,8 +182,7 @@ export function ContactPage({ preselectedNote = '' }: ContactPageProps) {
       <section className={`bg-[var(--canvas)] ${SECTION}`}>
         <div className={CONTAINER}>
           <div>
-            <p className={EYEBROW}>What happens after you submit</p>
-            <h2 className={H2}>From enquiry to a confirmed slot</h2>
+            <SectionHeading eyebrow="What happens after you submit" title="From enquiry to a confirmed slot" />
           </div>
 
           <ol className="m-0 mt-12 flex list-none flex-col gap-x-10 p-0 sm:flex-row">

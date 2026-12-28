@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { navigate } from '../router';
+import { SectionHeading } from './SectionHeading';
 
 /**
  * Verified 10 m Semi-Anechoic Chamber turntable limits (from servicesContent.ts STAGE_FOUR_SPECS):
@@ -163,7 +164,7 @@ export function SpecimenFitCheck(_props: SpecimenFitCheckProps) {
     <section
       id="specimen-fit-check"
       aria-label="Specimen size and load fit check for the 3 m turntable"
-      className="border-t border-[var(--border-hairline)] bg-[var(--canvas)] py-20 lg:py-24"
+      className="border-t border-[var(--border-hairline)] bg-[var(--canvas)] section-y"
     >
       <div className="page-container">
         <div className="grid grid-cols-12 gap-x-6 gap-y-12 lg:items-center lg:gap-x-8">
@@ -269,12 +270,7 @@ export function SpecimenFitCheck(_props: SpecimenFitCheckProps) {
 
           {/* Right: Controls, readouts & booking handoff */}
           <div className="col-span-12 lg:col-span-7">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-copper-ink)]">
-              Specimen fit check
-            </p>
-            <h2 className="mt-3 font-sans text-3xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] md:text-4xl">
-              Will your hardware fit the chamber?
-            </h2>
+            <SectionHeading eyebrow="Specimen fit check" title="Will your hardware fit the chamber?" />
 
             {/* Preset links + unit toggle */}
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-hairline)] pb-4">

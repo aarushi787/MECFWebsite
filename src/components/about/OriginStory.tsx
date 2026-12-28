@@ -1,11 +1,11 @@
 import { ORIGIN_MILESTONES, PROJECT_FUNDING_BREAKDOWN, ASSETS } from '../../data/konkData';
 import { ResilientImage } from '../ResilientImage';
 import { CountUp } from '../../motion/CountUp';
+import { SectionHeading } from '../SectionHeading';
 
-const SECTION = 'py-20 lg:py-28';
+const SECTION = 'section-y';
 const CONTAINER = 'page-container';
 const EYEBROW = 'font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]';
-const H2 = 'mt-3 font-sans text-3xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] text-balance md:text-4xl';
 
 const FUNDING_KPIS = [
   { label: 'MeitY grant-in-aid', value: 50, note: 'Direct central grant (74.6%)' },
@@ -22,10 +22,10 @@ export function OriginStory() {
         <div className={CONTAINER}>
           <div className="grid grid-cols-12 gap-x-6 gap-y-12 lg:items-start lg:gap-x-8">
             <div className="col-span-12 lg:col-span-7">
-              <p className={EYEBROW}>Origin · a policy-backed answer to expensive infrastructure</p>
-              <h2 className={H2}>
-                A 10&nbsp;m semi-anechoic chamber or high-tonnage shaker is too capital-intensive for individual manufacturers
-              </h2>
+              <SectionHeading
+                eyebrow="Origin · a policy-backed answer to expensive infrastructure"
+                title={<>A 10&nbsp;m semi-anechoic chamber or high-tonnage shaker is too capital-intensive for individual manufacturers</>}
+              />
               <p className="mt-6 text-base leading-relaxed text-[var(--ink-muted)]">
                 MCCIA used the MeitY Electronics Manufacturing Cluster framework to create shared
                 infrastructure that industry can access when it needs it.
@@ -84,14 +84,11 @@ export function OriginStory() {
 
       <section className={`border-b border-[var(--border-hairline)] bg-[var(--canvas)] ${SECTION}`}>
         <div className={CONTAINER}>
-          <div className="max-w-3xl">
-            <p className={EYEBROW}>Financial architecture</p>
-            <h2 className={H2}>₹67.00&nbsp;Crore project cost breakdown</h2>
-            <p className="mt-4 text-base leading-relaxed text-[var(--ink-muted)]">
-              Public-Private Partnership (PPP) model backed by Central Government, State Government,
-              MCCIA, and user-industry contributions.
-            </p>
-          </div>
+          <SectionHeading
+            eyebrow="Financial architecture"
+            title={<>₹67.00&nbsp;Crore project cost breakdown</>}
+            intro="Public-Private Partnership (PPP) model backed by Central Government, State Government, MCCIA, and user-industry contributions."
+          />
 
           <div className="mt-12 overflow-x-auto">
             <table className="w-full min-w-[720px] border-collapse text-left text-sm">
@@ -130,8 +127,7 @@ export function OriginStory() {
         <div className={`${CONTAINER} grid grid-cols-12 gap-x-6 gap-y-12 lg:gap-x-8`}>
           <div className="col-span-12 lg:col-span-4">
             <div className="lg:sticky lg:top-28">
-              <p className={EYEBROW}>Historical milestones</p>
-              <h2 className={H2}>Journey from cluster inception to operational excellence</h2>
+              <SectionHeading eyebrow="Historical milestones" title="Journey from cluster inception to operational excellence" />
             </div>
           </div>
           <ol className="col-span-12 m-0 min-w-0 list-none border-l border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] p-0 lg:col-span-8">

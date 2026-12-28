@@ -25,7 +25,7 @@ export function LabDossierSection({ dossier, index, onEnquire }: LabDossierSecti
     <section
       id={dossier.sectionId}
       aria-label={dossier.lab}
-      className={`section-y scroll-mt-32 border-b border-[var(--border-hairline)] ${surface}`}
+      className={`section-y scroll-mt-10 border-b border-[var(--border-hairline)] ${surface}`}
     >
       <div className="page-container grid grid-cols-12 gap-x-8 gap-y-10 lg:items-center lg:gap-x-12">
         <figure className={`col-span-12 m-0 lg:col-span-6 ${isPhotoRight ? 'lg:order-2' : ''}`}>
@@ -57,7 +57,7 @@ export function LabDossierSection({ dossier, index, onEnquire }: LabDossierSecti
           <SpecPairList items={[{ label: 'Operated by', value: dossier.operator }]} className="mt-6" />
 
           <p className={`mt-6 ${SUBHEAD}`}>Equipment and specifications</p>
-          <ul className="m-0 mt-3 list-none border-t border-[var(--border-hairline)] p-0">
+          <ul className="m-0 mt-3 grid list-none grid-cols-1 gap-x-6 border-t border-[var(--border-hairline)] p-0 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             {dossier.equipment.map((item) => (
               <li key={item} className="border-b border-[var(--border-hairline)] py-2.5 text-sm text-[var(--ink-primary)]">
                 {nb(item)}

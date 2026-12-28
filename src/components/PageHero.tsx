@@ -52,12 +52,14 @@ export function PageHero({ eyebrow, title, subtext, actions, image, visual, isCo
         {image && (
           <figure className="col-span-12 m-0 lg:col-span-6">
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--brand-green)_16%,transparent)] bg-[var(--canvas-inset)] sm:aspect-[4/3]">
-              <ResilientImage
-                src={image.src}
-                alt={image.alt}
-                fetchPriority="high"
-                className={`h-full w-full object-cover ${isCoolGraded ? 'saturate-[0.55]' : ''} ${image.positionClass ?? 'object-center'}`}
-              />
+              <ParallaxFrame>
+                <ResilientImage
+                  src={image.src}
+                  alt={image.alt}
+                  fetchPriority="high"
+                  className={`h-full w-full object-cover ${isCoolGraded ? 'saturate-[0.55]' : ''} ${image.positionClass ?? 'object-center'}`}
+                />
+              </ParallaxFrame>
               {isCoolGraded && (
                 <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[var(--ink-primary)] opacity-[0.12] mix-blend-multiply" />
               )}

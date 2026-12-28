@@ -295,7 +295,7 @@ export const TUNNEL_VALUES: TunnelValue[] = [
   {
     num: '04',
     title: 'Pay-Per-Use',
-    body: 'Non-profit Section 8 pricing, open to every industry on a pay-per-use basis. No membership required.',
+    body: 'Non-profit pricing, open to every industry on a pay-per-use basis. No membership required.',
     side: 'right',
     fromPct: 73,
     toPct: 85,
@@ -472,7 +472,7 @@ export const TESTING_VERTICALS: TestingVertical[] = [
     id: 'measurement',
     index: '03',
     title: 'Test & Measurement Vertical',
-    partner: 'Partner: Cyronics Instruments Pvt. Ltd.',
+    partner: 'Partner: Cyronics Instruments Private Limited',
     blurb:
       'High-performance RF instrument access, pre-compliance EMI testing, customized test solutions, solar simulation & monitoring, and PCB, SMT & BGA soldering.',
     image: ASSETS.rfInstrumentation,
@@ -578,7 +578,7 @@ export const CORE_ADVANTAGES: AdvantageCard[] = [
   {
     id: 'adv-3',
     title: 'Market-Competitive Rates',
-    tag: 'Section 8 Non-Profit',
+    tag: 'Non-Profit',
     caption: 'Not-for-profit pricing on hardware R&D testing, open to every MSME, startup and industry user on a pay-per-use basis.',
     image: ASSETS.climaticChambers,
   },
@@ -608,7 +608,7 @@ export const CORE_ADVANTAGES: AdvantageCard[] = [
 export const GOVERNANCE_TIMELINE = [
   {
     yr: 'SPV',
-    note: 'Incorporated as a Section 8 Organisation by the Mahratta Chamber of Commerce, Industries and Agriculture (MCCIA).',
+    note: 'Incorporated as a non-profit organisation by the Mahratta Chamber of Commerce, Industries and Agriculture (MCCIA).',
   },
   {
     yr: 'MeitY',
@@ -616,7 +616,7 @@ export const GOVERNANCE_TIMELINE = [
   },
   {
     yr: 'Partners',
-    note: 'Operated with global TIC leader TÜV Rheinland India, Cyronics Instruments Pvt. Ltd., and 3D Engineering Automation LLP.',
+    note: 'Operated with global TIC leader TÜV Rheinland India, Cyronics Instruments Private Limited, and 3D Engineering Automation LLP.',
   },
   {
     yr: 'Access',
@@ -901,7 +901,7 @@ export const PARTNER_PROFILES: DetailedPartner[] = [
   },
   {
     id: 'cyronics',
-    name: 'Cyronics Instruments Pvt. Ltd.',
+    name: 'Cyronics Instruments Private Limited',
     role: 'Test & Measurement Equipment, Debugging & Rental Partner',
     badge: 'Precision Instrumentation',
     description:
@@ -946,10 +946,10 @@ export const PARTNER_PROFILES: DetailedPartner[] = [
   {
     id: 'mccia',
     name: 'MCCIA (Mahratta Chamber of Commerce, Industries and Agriculture)',
-    role: 'Founding Promoter, Industry Custodian & Section 8 SPV',
+    role: 'Founding Promoter, Industry Custodian & SPV',
     badge: 'Founding Chamber · 1934',
     description:
-      'One of India’s most influential industrial chambers, MCCIA established MECF as an independent Section 8 Special Purpose Vehicle (SPV) to furnish Pune and Western India’s burgeoning automotive, defence, and electronics manufacturing ecosystem with world-standard testing infrastructure.',
+      'One of India’s most influential industrial chambers, MCCIA established MECF as an independent non-profit Special Purpose Vehicle (SPV) to furnish Pune and Western India’s burgeoning automotive, defence, and electronics manufacturing ecosystem with world-standard testing infrastructure.',
     scope: [
       'Promoter & Strategic Governance of MECF SPV',
       'Land Grant & Founding Capital Contribution',
@@ -1125,7 +1125,7 @@ export const BOARD_JOURNEY: BoardStage[] = [
   {
     id: 'pre-compliance',
     step: '02',
-    partner: 'Cyronics Instruments Pvt. Ltd.',
+    partner: 'Cyronics Instruments Private Limited',
     floorTag: 'Pre-Compliance & Rework Bench',
     title: 'Near-Field Diagnostics & SMT / BGA Rework',
     invisibleReveal: 'Pinpoints radiating IC pins & filter gaps early — before formal chamber time is booked.',
@@ -1388,7 +1388,7 @@ export const OPERATED_AND_SUPPORTED_BY: PartnerCard[] = [
   },
   {
     id: 'cyronics',
-    name: 'Cyronics Instruments Pvt. Ltd.',
+    name: 'Cyronics Instruments Private Limited',
     tagline: 'Precision Instrumentation',
     logo: ASSETS.partnerCyronics,
   },

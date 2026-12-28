@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { BOARD_JOURNEY } from '../data/konkData';
 import { prefersReducedMotion } from '../engine/env';
 import { DURATION, EASE, LAYOUT } from '../motion/tokens';
+import { SectionEyebrow } from './SectionEyebrow';
 
 const AMBER = 'var(--accent-copper)';
 const SAGE = 'var(--status-pass)';
@@ -68,7 +69,7 @@ export function JourneyOfBoardSection() {
     >
       <div className="page-container">
         <div className="max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">Journey of a board</p>
+          <SectionEyebrow>Journey of a board</SectionEyebrow>
           <h2 className="mt-4 text-3xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">
             One board, four floors, one certified pass.
           </h2>

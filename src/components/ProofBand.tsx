@@ -24,7 +24,7 @@ const PILLARS: readonly Pillar[] = [
   {
     icon: Landmark,
     title: 'MeitY-Approved CFC',
-    body: 'Established as a Section 8 non-profit under MCCIA for neutral, pay-per-use industry access with no membership required.',
+    body: 'Established as a non-profit under MCCIA for neutral, pay-per-use industry access with no membership required.',
   },
   {
     icon: FileCheck,
@@ -36,7 +36,6 @@ const PILLARS: readonly Pillar[] = [
 const SEALS: readonly Seal[] = [
   { label: 'ISO/IEC 17025', caption: 'NABL Accredited Scope' },
   { label: 'MeitY Approved', caption: 'Common Facility Centre' },
-  { label: 'Section 8 Non-Profit', caption: 'Governed by MCCIA' },
   { label: 'Traceable Calibration', caption: 'Documented per Test Run' },
 ];
 

@@ -5,6 +5,7 @@ import { LAYOUT } from '../../motion/tokens';
 import { JOURNEY_STAGES, PARTNER_BY_ID } from '../../data/partnersContent';
 import { jumpWhenReady } from '../../engine/scroll';
 import { PartnerLogo } from './PartnerLogo';
+import { SectionHeading } from '../SectionHeading';
 
 const DEFAULT_STAGE = 2;
 const STAGE_COUNT = JOURNEY_STAGES.length;
@@ -43,17 +44,12 @@ export function EngineeringJourney({ onNavigate }: EngineeringJourneyProps) {
   return (
     <section id="journey" aria-labelledby="journey-heading" className="border-t border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
       <div className="page-container section-y">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">Connected engineering journey</p>
-        <h2
+        <SectionHeading
           id="journey-heading"
-          className="mt-4 max-w-[900px] font-sans text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-[var(--ink-primary)] md:text-4xl lg:text-5xl"
-        >
-          Different expertise. One connected facility.
-        </h2>
-        <p className="mt-5 max-w-[640px] text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
-          Four service stages take a product from design to validation. Select a stage to see its capabilities and the
-          partner behind it.
-        </p>
+          eyebrow="Connected engineering journey"
+          title="Different expertise. One connected facility."
+          intro="Four service stages take a product from design to validation. Select a stage to see its capabilities and the partner behind it."
+        />
 
         <div className="relative mt-8 md:mt-12 lg:mt-14">
           <span
@@ -122,7 +118,7 @@ export function EngineeringJourney({ onNavigate }: EngineeringJourneyProps) {
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">
               Stage {stage.n} · {stage.where}
             </p>
-            <h3 className="mt-3 font-sans text-[26px] font-semibold leading-tight tracking-[-0.025em] text-[var(--ink-primary)] md:text-3xl lg:text-4xl">
+            <h3 className="mt-3 font-sans text-2xl font-semibold leading-tight tracking-[-0.025em] text-[var(--ink-primary)] md:text-3xl">
               {stage.title}
             </h3>
             <p className="mt-4 max-w-[560px] text-[17px] leading-relaxed text-[var(--ink-muted)]">

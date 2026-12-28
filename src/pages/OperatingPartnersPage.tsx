@@ -5,6 +5,7 @@ import { ConsortiumEcosystemDiagram } from '../components/partners/ConsortiumEco
 import { PageHero } from '../components/PageHero';
 import { ConsortiumEmblem } from '../components/partners/ConsortiumEmblem';
 import { ResilientImage } from '../components/ResilientImage';
+import { SectionHeading } from '../components/SectionHeading';
 
 interface OperatingPartnersPageProps {
   onNavigate: (pageId: string) => void;
@@ -49,44 +50,31 @@ function InfrastructureShowcase({ onNavigate }: { onNavigate: (pageId: string) =
   return (
     <section aria-labelledby="showcase-heading" className="border-t border-[var(--border-hairline)] bg-[var(--canvas)]">
       <div className="page-container section-y">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">Unified infrastructure</p>
-        <h2
+        <SectionHeading
           id="showcase-heading"
-          className="mt-4 max-w-[900px] font-sans text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-[var(--ink-primary)] md:text-4xl lg:text-5xl"
-        >
-          An integrated environment for engineering progress.
-        </h2>
-        <p className="mt-5 max-w-[640px] text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
-          The directory at the entrance lists the laboratories on each floor. Each is run by the operator named in its
-          profile; one building does not mean every partner performs every test.
-        </p>
-        <div className="mt-10 grid grid-cols-12 gap-x-6 gap-y-8 md:mt-12 lg:mt-14 lg:gap-x-8">
-          <div className="col-span-12 lg:col-span-7">
+          eyebrow="Unified infrastructure"
+          title="An integrated environment for engineering progress."
+          intro="The directory at the entrance lists the laboratories on each floor. Each is run by the operator named in its profile; one building does not mean every partner performs every test."
+        />
+        <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-3 lg:gap-x-8">
           <ShowcaseFigure
             src={ASSETS.anechoicChamber}
             alt="The 10 m semi-anechoic chamber at MECF"
             caption="10 m semi-anechoic chamber"
-            className="h-[240px] object-[40%_50%] md:h-[400px] lg:h-[520px]"
+            className="aspect-[4/3] object-[40%_50%]"
           />
-          </div>
-          <div className="col-span-12 flex gap-5 lg:col-span-5 lg:flex-col lg:gap-8">
-            <div className="min-w-0 flex-1">
-            <ShowcaseFigure
-              src={ASSETS.vibrationShaker}
-              alt="Shock and Vibration Lab"
-              caption="Shock and Vibration Lab"
-              className="h-[150px] object-[50%_62%] md:h-[240px] lg:h-[210px]"
-            />
-            </div>
-            <div className="min-w-0 flex-1">
-            <ShowcaseFigure
-              src="/assets/images/facility/bench-oscilloscope-engineer.jpg"
-              alt="An engineer inspecting a circuit board at an instrumented bench"
-              caption="Pre-compliance bench"
-              className="h-[150px] object-[50%_40%] md:h-[240px] lg:h-[210px]"
-            />
-            </div>
-          </div>
+          <ShowcaseFigure
+            src={ASSETS.vibrationShaker}
+            alt="Shock and Vibration Lab"
+            caption="Shock and Vibration Lab"
+            className="aspect-[4/3] object-[50%_62%]"
+          />
+          <ShowcaseFigure
+            src="/assets/images/facility/bench-oscilloscope-engineer.jpg"
+            alt="An engineer inspecting a circuit board at an instrumented bench"
+            caption="Pre-compliance bench"
+            className="aspect-[4/3] object-[50%_40%]"
+          />
         </div>
       </div>
     </section>

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Mail, Phone } from 'lucide-react';
 import { EXECUTIVE_BOARD, EXECUTIVE_COMMITTEE, OPERATIONS_TEAM } from '../../data/konkData';
 
-const EYEBROW = 'font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]';
+import { SectionHeading } from '../SectionHeading';
 const GROUP_LABEL = 'font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-copper-ink)]';
 
 /** First letter of a name, ignoring honorifics ("Shri D. G. Karandikar" -> "D"). */
@@ -67,12 +67,9 @@ function Group({ label, children }: { label: string; children: ReactNode }) {
 /** Governance & leadership as one hairline ledger: board, executive committee and operations team. */
 export function GovernanceLedger() {
   return (
-    <section id="governance" aria-labelledby="governance-heading" className="scroll-mt-24 bg-[var(--canvas)] py-20 lg:py-28">
+    <section id="governance" aria-labelledby="governance-heading" className="scroll-mt-24 bg-[var(--canvas)] section-y">
       <div className="page-container">
-        <p className={EYEBROW}>Governance &amp; leadership</p>
-        <h2 id="governance-heading" className="mt-3 max-w-3xl font-sans text-3xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] text-balance md:text-4xl">
-          The people who govern and run MECF.
-        </h2>
+        <SectionHeading id="governance-heading" eyebrow="Governance & leadership" title="The people who govern and run MECF." />
 
         <Group label="Executive Board">
           {EXECUTIVE_BOARD.map((m, i) => (

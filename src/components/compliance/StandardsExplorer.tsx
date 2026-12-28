@@ -336,7 +336,7 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
     <MotionConfig reducedMotion="user">
       <section className="relative overflow-hidden bg-[var(--canvas)]">
         <CircuitTraceDecor />
-        <div className="page-container relative pb-10 pt-14 md:pt-20 lg:pt-24">
+        <div className="page-container hero-y relative">
           {lab && (
             <button
               type="button"
@@ -396,7 +396,7 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
           <SectorTabs sectors={sectors} activeSector={activeSector} countFor={countFor} onChange={setSector} />
         </div>
 
-        <div className="page-container grid grid-cols-12 gap-x-6 gap-y-10 pb-16 pt-8 sm:pb-20 lg:items-start lg:gap-x-8 lg:pb-28">
+        <div className="page-container grid grid-cols-12 gap-x-6 gap-y-10 pb-20 pt-8 lg:items-start lg:gap-x-8 lg:pb-28">
           <div ref={listRef} className="col-span-12 min-w-0 scroll-mt-24 lg:col-span-7">
             <p className={`mb-4 max-w-[60ch] text-[13px] leading-relaxed ${MUTED}`}>
               <span className="font-medium text-[var(--ink-primary)]">Lab mapped</span> means the compliance data links the

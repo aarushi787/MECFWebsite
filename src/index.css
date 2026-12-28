@@ -303,6 +303,7 @@ section[aria-label^='Journey of a Board'] {
 
   .btn-primary:hover {
     filter: brightness(1.08);
+    transform: translateY(-2px);
   }
 
   .btn-primary:active {

@@ -1,6 +1,9 @@
 import { ChevronRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { FADE, HOVER_LIFT, TAP } from '../../motion/tokens';
 import { JOURNEY_STAGES, PARTNER_BY_ID, type JourneyStage, type PartnerId } from '../../data/partnersContent';
 import { jumpWhenReady } from '../../engine/scroll';
+import { SectionHeading } from '../SectionHeading';
 
 interface ConsortiumEcosystemDiagramProps {
   /** When given, each stage offers a pre-filled enquiry. */
@@ -85,17 +88,12 @@ export function ConsortiumEcosystemDiagram({ onEnquireWithNote }: ConsortiumEcos
       className="border-t border-[var(--border-hairline)] bg-[var(--canvas-inset)]"
     >
       <div className="page-container section-y">
-        <p className={LABEL}>Consortium ecosystem</p>
-        <h2
+        <SectionHeading
           id="ecosystem-heading"
-          className="mt-4 max-w-[900px] text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-[var(--ink-primary)] md:text-4xl lg:text-5xl"
-        >
-          How five partners carry a product from design to validation.
-        </h2>
-        <p className="mt-5 max-w-[640px] text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
-          Four operating stages, two institutional pillars. Select a stage or a pillar to jump to that partner&rsquo;s
-          full profile.
-        </p>
+          eyebrow="Consortium ecosystem"
+          title="How five partners carry a product from design to validation."
+          intro="Four operating stages, two institutional pillars. Select a stage or a pillar to jump to that partner’s full profile."
+        />
 
         <ol className="m-0 mt-10 grid list-none grid-cols-1 gap-x-8 p-0 md:mt-14 md:grid-cols-4">
           {JOURNEY_STAGES.map((stage, index) => (
@@ -119,7 +117,10 @@ export function ConsortiumEcosystemDiagram({ onEnquireWithNote }: ConsortiumEcos
               const partner = PARTNER_BY_ID[id];
               return (
                 <li key={id}>
-                  <button
+                  <motion.button
+                    whileHover={HOVER_LIFT}
+                    whileTap={TAP}
+                    transition={FADE}
                     type="button"
                     onClick={() => jumpToProfile(id)}
                     aria-label={`${partner.name}, ${partner.role}. View partner profile.`}
@@ -133,7 +134,7 @@ export function ConsortiumEcosystemDiagram({ onEnquireWithNote }: ConsortiumEcos
                       aria-hidden="true"
                       className="h-4 w-4 flex-none text-[var(--accent-copper-ink)] transition-transform group-hover:translate-x-1"
                     />
-                  </button>
+                  </motion.button>
                 </li>
               );
             })}

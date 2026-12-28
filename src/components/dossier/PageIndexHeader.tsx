@@ -58,13 +58,15 @@ export function PageIndexHeader({
         {image && (
           <figure className="col-span-12 m-0 lg:col-span-5">
             <div className="overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--brand-green)_16%,transparent)] bg-[var(--canvas-inset)]">
-              <img
-                src={image.src}
-                alt={image.alt}
-                loading="eager"
-                decoding="async"
-                className={`aspect-[16/10] w-full object-cover ${image.positionClass ?? 'object-center'}`}
-              />
+              <ParallaxFrame>
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  loading="eager"
+                  decoding="async"
+                  className={`aspect-[16/10] w-full object-cover ${image.positionClass ?? 'object-center'}`}
+                />
+              </ParallaxFrame>
             </div>
             <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
               {image.caption}
