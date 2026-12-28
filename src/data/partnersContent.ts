@@ -2,7 +2,7 @@
 // konkData.ts (PARTNER_PROFILES, OPERATED_AND_SUPPORTED_BY) and the floor directory sign
 // at the MECF entrance. Nothing here asserts an accreditation, certification, client or
 // capability that is not already in the source data.
-import { ASSETS } from './konkData';
+import { ASSETS, PARTNER_PROFILES } from './konkData';
 import type { StageNumber } from './servicesContent';
 
 export type PartnerId = 'mccia' | 'meity' | 'tuv' | 'cyronics' | 'd3';
@@ -135,6 +135,20 @@ export const PARTNERS: readonly ConsortiumPartner[] = [
 export const PARTNER_BY_ID: Readonly<Record<PartnerId, ConsortiumPartner>> = Object.fromEntries(
   PARTNERS.map((p) => [p.id, p]),
 ) as Record<PartnerId, ConsortiumPartner>;
+
+/** Consortium partner id -> id of the same organisation in PARTNER_PROFILES (konkData.ts). */
+const PROFILE_ID: Readonly<Record<PartnerId, string>> = {
+  tuv: 'tuv',
+  cyronics: 'cyronics',
+  d3: '3d-eng',
+  mccia: 'mccia',
+  meity: 'meity-gom',
+};
+
+/** Areas of expertise and scope for a partner, from its detailed profile. Empty if no profile exists. */
+export function competenciesOf(partner: ConsortiumPartner): readonly string[] {
+  return PARTNER_PROFILES.find((p) => p.id === PROFILE_ID[partner.id])?.scope ?? [];
+}
 
 export interface JourneyStage {
   readonly n: StageNumber;

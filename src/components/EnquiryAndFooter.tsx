@@ -34,7 +34,7 @@ export function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="border-t border-[var(--line-strong)] bg-[#eef2f7] pb-24 pt-12 text-[var(--ink-primary)] sm:pb-6">
+    <footer className="border-t border-[var(--line-strong)] bg-[#eef2f7] pb-10 pt-12 text-[var(--ink-primary)] sm:pb-6">
       <div className="page-container">
         <div className="flex flex-col gap-8 md:flex-row md:gap-12">
           {/* Column 1: Brand & Charter */}

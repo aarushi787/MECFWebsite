@@ -15,7 +15,6 @@ import { PageErrorBoundary } from './components/PageErrorBoundary';
 import { HomePage } from './pages/HomePage';
 import { FADE } from './motion/tokens';
 import { jumpWhenReady, resetScrollInstant, refreshScroll } from './engine/scroll';
-import { ClosingBand } from './components/ClosingBand';
 
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const ServicesPage = lazy(() => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })));
@@ -130,7 +129,9 @@ export default function App() {
                 </SubPageReveal>
               )}
               {currentPage === 'emc-emi-environment' && (
-                <EmcEmiDatasheetPage onEnquire={handleEnquireWithNote} />
+                <SubPageReveal>
+                  <EmcEmiDatasheetPage />
+                </SubPageReveal>
               )}
             </Suspense>
             </PageErrorBoundary>
@@ -139,17 +140,9 @@ export default function App() {
         </AnimatePresence>
       </main>
 
-      {currentPage !== 'contact' && currentPage !== 'home' && <ClosingBand onBook={() => navigateTo('contact')} />}
-
       <Footer onNavigate={navigateTo} />
 
       <ScrollWaveformIndicator />
-
-      {currentPage !== 'home' && <div className="fixed inset-x-0 bottom-0 z-[60] border-t border-[var(--border-hairline)] bg-[var(--canvas)] p-2 sm:hidden">
-        <button type="button" onClick={() => navigateTo('contact')} className="btn-primary w-full">
-          Book a test slot <span aria-hidden="true">&rarr;</span>
-        </button>
-      </div>}
     </div>
   );
 }

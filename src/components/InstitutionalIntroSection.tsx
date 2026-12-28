@@ -4,14 +4,6 @@ import { ResilientImage } from './ResilientImage';
 import { revealOnScroll } from '../engine/reveal';
 import { SectionEyebrow } from './SectionEyebrow';
 
-/** Read from the floor-directory sign at the MECF entrance. */
-const FLOORS: readonly { name: string; holds: string }[] = [
-  { name: 'Lower Ground Floor', holds: 'Reception, Parking, Shock and Vibration Lab' },
-  { name: 'Ground Floor', holds: 'MECF Office, Test and Measurement Lab, Design Center' },
-  { name: 'First Floor', holds: 'Test and Certification' },
-  { name: 'Second Floor', holds: 'EMI EMC Lab, Anechoic Chamber, Training Rooms' },
-];
-
 /** Split section introducing MECF right after the hero: facility photograph and the claim. */
 export function InstitutionalIntroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -55,17 +47,6 @@ export function InstitutionalIntroSection() {
         </div>
       </div>
 
-      <div data-reveal className="mt-14 lg:mt-16">
-        <h3 className="m-0"><SectionEyebrow>Floor directory</SectionEyebrow></h3>
-        <ol className="m-0 mt-4 list-none divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] p-0">
-          {FLOORS.map((floor) => (
-            <li key={floor.name} className="grid grid-cols-12 gap-x-6 gap-y-1 py-4">
-              <span className="col-span-12 text-sm font-semibold text-[var(--ink-primary)] md:col-span-3">{floor.name}</span>
-              <span className="col-span-12 text-sm leading-relaxed text-[var(--ink-muted)] md:col-span-9">{floor.holds}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
       </div>
     </section>
   );

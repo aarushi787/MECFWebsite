@@ -1,8 +1,10 @@
 ﻿import { useState } from 'react';
+import { PAGE_H1_CLASS, SectionEyebrow } from '../components/SectionEyebrow';
+import { CircuitTraceDecor } from '../components/CircuitTraceDecor';
 import { Activity, Shield, Wrench, Search, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 interface EmcEmiDatasheetPageProps {
-  onEnquire: (facilityNote: string) => void;
+  onEnquire?: (facilityNote: string) => void;
 }
 
 interface StandardItem {
@@ -68,7 +70,7 @@ const CAPABILITY_GROUPS = [
   { title: 'Other services', Icon: Wrench, items: ['Shielding Effectiveness Testing', 'Calibration'] },
 ] as const;
 
-export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps) {
+export function EmcEmiDatasheetPage(_props: EmcEmiDatasheetPageProps = {}) {
   const [familyFilter, setFamilyFilter] = useState<'ALL' | 'CISPR' | 'IEC' | 'EN'>('ALL');
   const [query, setQuery] = useState('');
   const [hoveredStandard, setHoveredStandard] = useState<StandardItem | null>(null);
@@ -84,10 +86,12 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps) {
   return (
     <div className="pb-16 bg-[var(--canvas)] text-[var(--ink-primary)]">
       {/* Light architectural header / datasheet title */}
-      <section className="bg-[var(--canvas-inset)] border-b border-[var(--border-hairline)] py-14 md:py-20">
-        <div className="page-container">
+      <section className="relative overflow-hidden bg-[var(--canvas-inset)] border-b border-[var(--border-hairline)] py-14 md:py-20">
+        <CircuitTraceDecor />
+        <div className="page-container relative">
+          <SectionEyebrow>Compliance testing</SectionEyebrow>
           <h1
-            className="mt-3 font-display text-[length:var(--text-display-s)] font-bold leading-[1.05] tracking-tight text-[var(--ink-primary)] text-balance max-w-3xl"
+            className={`mt-4 max-w-3xl ${PAGE_H1_CLASS}`}
           >
             EMC / EMI laboratory
           </h1>
@@ -243,7 +247,7 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps) {
         </div>
       </section>
 
-      {/* Process-flow figure + CTA */}
+      {/* Process-flow figure */}
       <section className="py-16 bg-[var(--canvas-inset)]">
         <div className="page-container">
           <h2 className="font-display text-2xl font-bold text-[var(--ink-primary)]">Testing process</h2>
@@ -263,17 +267,6 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps) {
               </li>
             ))}
           </ol>
-
-          <div className="mt-12">
-            <button
-              type="button"
-              onClick={() => onEnquire('EMC / EMI Laboratory')}
-              className="btn-primary"
-            >
-              <span>Book a test slot</span>
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
         </div>
       </section>
     </div>

@@ -439,3 +439,46 @@ section[aria-label^='Journey of a Board'] {
     }
   }
 }
+
+/* Industries marquee: two rows scroll in opposite directions, pause on hover/focus, and fall back to a manual scroller for reduced motion. */
+.mecf-marquee {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.mecf-marquee::-webkit-scrollbar {
+  display: none;
+}
+.mecf-marquee-track {
+  display: flex;
+  width: max-content;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mecf-marquee {
+    overflow: hidden;
+  }
+  .mecf-marquee-track {
+    animation: mecf-marquee-scroll 70s linear infinite;
+  }
+  .mecf-marquee-reverse {
+    animation-direction: reverse;
+  }
+  .mecf-marquee:hover .mecf-marquee-track,
+  .mecf-marquee:focus-within .mecf-marquee-track {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mecf-marquee-track > ul[aria-hidden='true'] {
+    display: none;
+  }
+}
+@keyframes mecf-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}

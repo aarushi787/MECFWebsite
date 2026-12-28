@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, Search, X } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import type { ComplianceStandard } from '../../data/konkData';
@@ -19,6 +19,8 @@ import { navigate, useAppLocation } from '../../router';
 import { PAGE_H1_CLASS, SectionEyebrow } from '../SectionEyebrow';
 import { CircuitTraceDecor } from '../CircuitTraceDecor';
 import { useReveal } from '../../engine/reveal';
+import { Pagination } from './Pagination';
+import { StandardsSkeleton } from './StandardsSkeleton';
 
 interface StandardsExplorerProps {
   onNavigate: (pageId: string) => void;
@@ -28,6 +30,8 @@ interface StandardsExplorerProps {
 const MUTED = 'text-[var(--ink-muted)]';
 const MONO_LABEL = `font-mono text-xs font-medium tracking-[0.1em] ${MUTED}`;
 const ALL = 'All';
+const PAGE_SIZE = 10;
+const SKELETON_MS = 400;
 const TEXT_LINK = 'cursor-pointer text-sm font-medium text-[var(--accent-copper-ink)] underline-offset-4 hover:underline';
 
 /** The lab named by ?lab= in the URL (/standards?lab=design), or undefined. */
@@ -90,12 +94,12 @@ interface DetailPanelProps extends StandardsExplorerProps {
   standard: ComplianceStandard;
 }
 
-function DetailPanel({ standard, onNavigate, onEnquire }: DetailPanelProps) {
+function DetailPanel({ standard, onNavigate }: DetailPanelProps) {
   const { families, industries } = applicabilityOf(standard.code);
   const stage = STAGE_OF[standard.code] ? LAB_STAGES[STAGE_OF[standard.code]] : undefined;
   const sectionHeading = `mt-6 border-t border-[var(--border-hairline)] pt-5 ${MONO_LABEL}`;
   return (
-    <div className="rounded-lg border border-[color-mix(in_srgb,var(--brand-green)_16%,transparent)] bg-white p-6">
+    <div className="rounded-lg border border-[color-mix(in_srgb,var(--brand-green)_16%,transparent)] bg-white p-4 sm:p-6">
       <p className="break-words font-mono text-sm text-[var(--accent-copper-ink)]">{standard.code}</p>
       <h2 className="mt-2 text-xl font-semibold leading-tight tracking-[-0.025em] text-[var(--ink-primary)] lg:text-2xl">{standard.scope}</h2>
       <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
@@ -129,14 +133,6 @@ function DetailPanel({ standard, onNavigate, onEnquire }: DetailPanelProps) {
 
       <h3 className={sectionHeading}>Mapped testing facility</h3>
       <FacilityBlock code={standard.code} onNavigate={onNavigate} />
-
-      <button
-        type="button"
-        onClick={() => onEnquire(`Testing enquiry for standard: ${standard.code}`)}
-        className="btn-primary mt-6 w-full"
-      >
-        Book a test slot for this standard <ArrowRight aria-hidden="true" className="h-4 w-4" />
-      </button>
     </div>
   );
 }
@@ -250,6 +246,9 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
   const { slug: urlSlug, search } = useAppLocation();
   const [selected, setSelected] = useState(() => standardBySlug(urlSlug)?.code ?? STANDARDS[0].code);
   const [openOnMobile, setOpenOnMobile] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+  const [isLoading, setIsLoading] = useState(true);
+  const listRef = useRef<HTMLDivElement>(null);
   const lab = useLabFilter();
   const labSlug = lab?.slug;
 
@@ -267,10 +266,33 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
     () => scoped.filter((s) => (activeSector === ALL || s.category === activeSector) && matches(s, term)),
     [scoped, activeSector, term],
   );
-  const active = visible.find((s) => s.code === selected) ?? visible[0];
+  const pageCount = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount);
+  const pageRows = useMemo(
+    () => visible.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE),
+    [visible, currentPage],
+  );
+  const active = pageRows.find((s) => s.code === selected) ?? pageRows[0];
   // Tab counts follow the search term, so each tab says how many rows it would show.
   const countFor = (name: string): number =>
     scoped.filter((s) => (name === ALL || s.category === name) && matches(s, term)).length;
+
+  // Standards are bundled with the site, so the skeleton is a brief first-paint placeholder.
+  useEffect(() => {
+    const timer = window.setTimeout(() => setIsLoading(false), SKELETON_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  // Any change to the result set returns to the first page.
+  useEffect(() => {
+    setPage(1);
+  }, [query, sector, labSlug]);
+
+  const changePage = (next: number) => {
+    setPage(next);
+    setOpenOnMobile(null);
+    listRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  };
 
   // Choosing a lab selects its first mapped standard.
   useEffect(() => {
@@ -282,7 +304,12 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
   // A shared /standards/<slug> link selects that standard.
   useEffect(() => {
     const fromUrl = standardBySlug(urlSlug);
-    if (fromUrl) setSelected(fromUrl.code);
+    if (!fromUrl) return;
+    setSelected(fromUrl.code);
+    const index = scoped.findIndex((s) => s.code === fromUrl.code);
+    // Land on the page that holds the linked standard (runs after the reset effect above).
+    if (index >= 0) setPage(Math.floor(index / PAGE_SIZE) + 1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [urlSlug]);
 
   const searchString = search.toString();
@@ -353,21 +380,26 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
       <section ref={tableRef} className="border-t border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
         <div className="page-container pt-10 lg:pt-14">
           <label className="flex h-16 items-center gap-4 border-b border-[var(--ink-primary)]/30 focus-within:border-[var(--accent-copper)] md:h-20">
-            <Search aria-hidden="true" className="h-6 w-6 flex-none text-[var(--ink-muted)]" />
+            <Search aria-hidden="true" className="h-5 w-5 flex-none text-[var(--ink-muted)] md:h-6 md:w-6" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search a standard, e.g. CISPR 25"
               aria-label="Search standards"
-              className="min-w-0 flex-1 bg-transparent text-xl text-[var(--ink-primary)] outline-none placeholder:text-[var(--ink-faint)] md:text-3xl"
+              className="min-w-0 flex-1 bg-transparent text-base text-[var(--ink-primary)] outline-none placeholder:text-[var(--ink-faint)] sm:text-xl md:text-3xl"
             />
           </label>
           <SectorTabs sectors={sectors} activeSector={activeSector} countFor={countFor} onChange={setSector} />
         </div>
 
-        <div className="page-container grid grid-cols-12 gap-x-6 gap-y-10 pb-20 pt-8 lg:items-start lg:gap-x-8 lg:pb-28">
-          <div className="col-span-12 min-w-0 lg:col-span-7">
+        {isLoading ? (
+          <div className="page-container pb-20 pt-8 lg:pb-28">
+            <StandardsSkeleton rows={PAGE_SIZE} />
+          </div>
+        ) : (
+        <div className="page-container grid grid-cols-12 gap-x-6 gap-y-10 pb-16 pt-8 sm:pb-20 lg:items-start lg:gap-x-8 lg:pb-28">
+          <div ref={listRef} className="col-span-12 min-w-0 scroll-mt-24 lg:col-span-7">
             {visible.length === 0 ? (
               <div className="border-y border-[var(--border-hairline)] px-2 py-14 text-center">
                 <p className="text-lg font-semibold text-[var(--ink-primary)]">
@@ -381,6 +413,7 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
                 </button>
               </div>
             ) : (
+              <>
               <table aria-label="Standards" className="w-full border-collapse border-t border-[var(--border-hairline)] text-left">
                 <thead className="hidden lg:table-header-group">
                   <tr className="border-b border-[var(--border-hairline)]">
@@ -391,7 +424,7 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
                   </tr>
                 </thead>
                 <tbody>
-                  {visible.map((s) => (
+                  {pageRows.map((s) => (
                     <StandardRow
                       key={s.code}
                       standard={s}
@@ -403,6 +436,14 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
                   ))}
                 </tbody>
               </table>
+              <Pagination
+                page={currentPage}
+                pageCount={pageCount}
+                total={visible.length}
+                pageSize={PAGE_SIZE}
+                onChange={changePage}
+              />
+              </>
             )}
           </div>
 
@@ -424,6 +465,7 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
             </div>
           </aside>
         </div>
+        )}
       </section>
 
       <section className="border-t border-[var(--border-hairline)] bg-[var(--canvas)]">

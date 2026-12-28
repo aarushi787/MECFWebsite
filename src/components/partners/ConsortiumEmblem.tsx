@@ -1,4 +1,10 @@
-const LABELS = ['TÜV Rheinland', 'Cyronics', '3D Engineering', 'MCCIA', 'MeitY & Govt. of Maharashtra'] as const;
+const LABELS: readonly (readonly string[])[] = [
+  ['TÜV', 'Rheinland'],
+  ['Cyronics'],
+  ['3D', 'Engineering'],
+  ['MCCIA'],
+  ['MeitY &', 'Govt. of', 'Maharashtra'],
+];
 const NODE_X = [60, 150, 240, 330, 420] as const;
 
 /** Monochrome diagram echoing the homepage tree: the MECF hub above its five partners. Decorative, with a text alternative. */
@@ -7,7 +13,7 @@ export function ConsortiumEmblem() {
     <figure className="m-0">
       <div className="rounded-lg border border-[color-mix(in_srgb,var(--brand-green)_16%,transparent)] bg-white p-4 sm:p-6">
         <svg
-          viewBox="0 0 480 270"
+          viewBox="0 0 480 256"
           role="img"
           aria-label="Diagram: MECF at the centre, connected to five partners: TÜV Rheinland, Cyronics, 3D Engineering, MCCIA, and MeitY with the Government of Maharashtra."
           className="h-auto w-full"
@@ -26,15 +32,21 @@ export function ConsortiumEmblem() {
           {NODE_X.map((x, i) => (
             <g key={x}>
               <circle cx={x} cy="122" r="3.5" fill="white" stroke="var(--brand-green)" strokeWidth="1.25" />
-              <rect x={x - 40} y="158" width="80" height="72" rx="6" fill="white" stroke="color-mix(in srgb, var(--brand-green) 30%, transparent)" />
-              <text x={x} y="198" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--ink-primary)" fontFamily="var(--font-sans)">
-                {LABELS[i].length > 14 ? LABELS[i].split(' ').slice(0, 2).join(' ') : LABELS[i]}
-              </text>
-              {LABELS[i].length > 14 && (
-                <text x={x} y="212" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--ink-primary)" fontFamily="var(--font-sans)">
-                  {LABELS[i].split(' ').slice(2).join(' ')}
+              <rect x={x - 41} y="158" width="82" height="84" rx="6" fill="white" stroke="color-mix(in srgb, var(--brand-green) 30%, transparent)" />
+              {LABELS[i].map((line, row) => (
+                <text
+                  key={line}
+                  x={x}
+                  y={200 - (LABELS[i].length - 1) * 8 + row * 16}
+                  textAnchor="middle"
+                  fontSize="12.5"
+                  fontWeight="600"
+                  fill="var(--ink-primary)"
+                  fontFamily="var(--font-sans)"
+                >
+                  {line}
                 </text>
-              )}
+              ))}
             </g>
           ))}
         </svg>
