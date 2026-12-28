@@ -92,7 +92,7 @@ export function ConsortiumEcosystemDiagram({ onEnquireWithNote }: ConsortiumEcos
           id="ecosystem-heading"
           eyebrow="Consortium ecosystem"
           title="How five partners carry a product from design to validation."
-          intro="Four operating stages, two institutional pillars. Select a stage or a pillar to jump to that partner’s full profile."
+          intro="Three operating partners run the four stages, backed by two institutional pillars. Select a stage or a pillar to jump to that partner’s full profile."
         />
 
         <ol className="m-0 mt-10 grid list-none grid-cols-1 gap-x-8 p-0 md:mt-14 md:grid-cols-4">

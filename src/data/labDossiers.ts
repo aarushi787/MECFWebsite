@@ -116,3 +116,9 @@ export const LAB_DOSSIERS: readonly LabDossier[] = STAGES.map((stage) => ({
   standards: standardsFor(stage.n),
   enquiryNote: stage.enquiryNote,
 }));
+
+/** The lab dossier that covers a standard, or undefined when no facility mapping is documented. */
+export function labFor(code: string): LabDossier | undefined {
+  const stageId = STAGE_OF[code];
+  return stageId ? LAB_DOSSIERS.find((d) => d.n === stageId) : undefined;
+}

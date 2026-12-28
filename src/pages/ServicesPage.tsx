@@ -1,6 +1,7 @@
 import { LAB_DOSSIERS } from '../data/labDossiers';
 import { LabDossierSection } from '../components/dossier/LabDossierSection';
 import { LabJumpBar } from '../components/dossier/LabJumpBar';
+import { LabComparison } from '../components/dossier/LabComparison';
 import { EditorialHero } from '../components/EditorialHero';
 import { ASSETS } from '../data/konkData';
 import { SpecimenFitCheck } from '../components/SpecimenFitCheck';
@@ -27,9 +28,13 @@ export function ServicesPage({ onEnquireWithNote }: ServicesPageProps) {
 
       <LabJumpBar />
 
+      <h2 className="sr-only">The four laboratories</h2>
+
       {LAB_DOSSIERS.map((dossier, index) => (
         <LabDossierSection key={dossier.slug} dossier={dossier} index={index} onEnquire={onEnquireWithNote} />
       ))}
+
+      <LabComparison />
 
       <SpecimenFitCheck />
     </div>

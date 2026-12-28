@@ -119,6 +119,29 @@ export const STAGE_OF: Readonly<Record<string, StageId>> = {
   [CODES.fcc]: '04',
 };
 
+/** Kind of testing each standard calls for, as described in its entry in konkData.ts. */
+export const TEST_TYPES: Readonly<Record<string, readonly string[]>> = {
+  [CODES.bis]: ['Safety'],
+  [CODES.cispr]: ['Emissions', 'Immunity'],
+  [CODES.iso]: ['Environmental'],
+  [CODES.medical]: ['Safety', 'Immunity'],
+  [CODES.mil810]: ['Environmental'],
+  [CODES.mil461]: ['Emissions', 'Immunity'],
+  [CODES.it]: ['Safety'],
+  [CODES.household]: ['Safety'],
+  [CODES.ip]: ['Ingress'],
+  [CODES.ce]: ['Emissions', 'Immunity', 'Safety'],
+  [CODES.fcc]: ['Emissions'],
+};
+
+export const SHORT_LAB: Readonly<Record<StageId, string>> = { '03': 'Environmental lab', '04': 'EMI/EMC lab' };
+
+/**
+ * Standards confirmed as inside MECF's accredited scope. Empty until the NABL scope document is on file;
+ * add a code here only after checking it against that document.
+ */
+export const ACCREDITED_CODES: ReadonlySet<string> = new Set<string>();
+
 export interface ProductFamily {
   readonly name: string;
   readonly codes: readonly string[];
@@ -259,6 +282,19 @@ export const HERO_STATS = {
   categories: CATEGORIES.length,
   industries: INDUSTRY_SECTORS.length,
 } as const;
+
+/** Other standards in the same sector, then those used by the same product family. */
+export function relatedStandards(code: string): readonly ComplianceStandard[] {
+  const own = standardByCode(code);
+  const sameSector = COMPLIANCE_STANDARDS.filter((s) => s.category === own?.category);
+  const sameFamily = PRODUCT_FAMILIES.filter((f) => f.codes.includes(code))
+    .flatMap((f) => f.codes)
+    .map(standardByCode)
+    .filter((s): s is ComplianceStandard => s !== undefined);
+  return Array.from(new Set([...sameSector, ...sameFamily]))
+    .filter((s) => s.code !== code)
+    .slice(0, 4);
+}
 
 export interface Applicability {
   readonly families: readonly string[];

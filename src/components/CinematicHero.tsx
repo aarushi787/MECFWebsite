@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 import { EASE } from '../motion/tokens';
 import { HeroCredibilityPanel } from './hero/HeroCredibilityPanel';
 import { ResilientImage } from './ResilientImage';
@@ -22,7 +23,7 @@ const rise = (isReduced: boolean, step: number) =>
  * over a laboratory photograph (probes above a PCB) that fades in from the right. A credibility panel overlaps the
  * photograph's bottom edge. The photograph lives in one <figure>, so it can be swapped without touching the copy.
  */
-export function CinematicHero() {
+export function CinematicHero({ onNavigate }: { onNavigate: (pageId: string) => void }) {
   const isReduced = useReducedMotion() ?? false;
 
   return (
@@ -32,7 +33,7 @@ export function CinematicHero() {
       className="relative bg-[var(--canvas-hero)]"
     >
       <div className="relative overflow-hidden">
-        <div className="page-container relative z-10 flex flex-col items-start justify-center py-10 md:py-12 lg:min-h-[620px] lg:py-14 lg:pb-24">
+        <div className="page-container relative z-10 flex flex-col items-start justify-center py-10 md:py-12 lg:min-h-[560px] lg:py-14 lg:pb-24">
           <motion.p
             {...rise(isReduced, 0)}
             className="flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--brand-green)] sm:text-[13px] sm:tracking-[0.18em]"
@@ -54,6 +55,19 @@ export function CinematicHero() {
           >
             Advancing electronics through precision engineering, testing, research and industry collaboration.
           </motion.p>
+
+          <motion.div {...rise(isReduced, 2)} className="mt-8 flex flex-wrap items-center gap-3">
+            <button type="button" onClick={() => onNavigate('contact')} className="btn-primary">
+              Request a quote <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('services')}
+              className="inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-md border border-[var(--brand-green)] bg-white px-6 text-sm font-semibold text-[var(--brand-green)] transition-colors hover:bg-[color-mix(in_srgb,var(--brand-green)_8%,white)]"
+            >
+              Explore capabilities
+            </button>
+          </motion.div>
         </div>
 
         {/* Below the copy on phones and tablets; full-bleed behind it from 1024px up. The left of the photo is pale haze, kept calm for the copy. */}
@@ -76,7 +90,7 @@ export function CinematicHero() {
         </figure>
       </div>
 
-      <div className="page-container relative z-20 -mt-12 pb-8 md:-mt-14 md:pb-10">
+      <div className="page-container relative z-20 -mt-16 pb-8 md:-mt-20 md:pb-10">
         <HeroCredibilityPanel />
       </div>
     </section>

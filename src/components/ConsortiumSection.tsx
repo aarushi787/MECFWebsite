@@ -87,7 +87,7 @@ export function ConsortiumSection() {
                   <ResilientImage
                     src={partner.logo}
                     alt={partner.name}
-                    className="max-h-16 w-auto max-w-full object-contain"
+                    className={`w-auto max-w-full object-contain ${partner.id === 'meity-maharashtra' ? 'h-24 rounded-full border border-[var(--line-strong)] bg-[var(--line-strong)]/25 p-3' : 'max-h-16'}`}
                     fallbackTitle={partner.name}
                   />
                 </div>

@@ -12,12 +12,10 @@ interface FooterLink {
   page: PageId;
 }
 
-const FOOTER_LABELS: Record<string, string> = { compliance: 'Standards', 'operating-partners': 'Partners' };
-
 // Same order as the header: Home, then NAV_PAGES.
 const FOOTER_LINKS: ReadonlyArray<FooterLink> = [
   { label: 'Home', page: 'home' },
-  ...NAV_PAGES.map(({ id, label }) => ({ label: FOOTER_LABELS[id] ?? label, page: id })),
+  ...NAV_PAGES.map(({ id, label }) => ({ label, page: id })),
 ];
 
 const FOOTER_COLUMNS: ReadonlyArray<{ heading: string; links: ReadonlyArray<FooterLink> }> = [
@@ -66,7 +64,7 @@ export function Footer({ onNavigate }: FooterProps) {
           <div className="flex flex-wrap gap-x-8 gap-y-8 md:flex-1">
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.heading} className="min-w-[8rem] flex-1">
-                <h2 className="text-xs font-semibold text-[var(--ink-primary)]">{column.heading}</h2>
+                <p className="m-0 text-xs font-semibold text-[var(--ink-primary)]">{column.heading}</p>
                 <ul className="mt-3 space-y-1.5 text-sm text-[var(--ink-muted)]">
                   {column.links.map((item) => (
                     <li key={item.label}>
@@ -84,9 +82,9 @@ export function Footer({ onNavigate }: FooterProps) {
             ))}
 
             <div className="basis-full sm:min-w-[10rem] sm:flex-1 sm:basis-0">
-              <h2 className="text-xs font-semibold text-[var(--ink-primary)]">
+              <p className="m-0 text-xs font-semibold text-[var(--ink-primary)]">
                 Talk to the lab desk
-              </h2>
+              </p>
               <ul className="mt-3 space-y-1.5 text-xs text-[var(--ink-muted)]">
                 <li>
                   <a

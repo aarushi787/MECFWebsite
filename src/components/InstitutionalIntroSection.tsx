@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { ASSETS } from '../data/konkData';
 import { ResilientImage } from './ResilientImage';
 import { revealOnScroll } from '../engine/reveal';
 import { SectionEyebrow } from './SectionEyebrow';
@@ -20,8 +19,8 @@ export function InstitutionalIntroSection() {
         <div data-reveal className="order-2 col-span-12 lg:order-1 lg:col-span-6">
           <figure className="relative m-0 overflow-hidden rounded-lg">
             <ResilientImage
-              src={ASSETS.facilityExterior}
-              alt="The MECF Common Facility Centre building at MIDC Bhosari, Pune"
+              src="/assets/images/facility/mecf-entrance.jpg"
+              alt="The entrance and floor directory of the MECF Common Facility Centre at MIDC Bhosari, Pune"
               className="aspect-[4/3] w-full object-cover saturate-[0.55]"
               fallbackTitle="MECF Common Facility Centre"
             />

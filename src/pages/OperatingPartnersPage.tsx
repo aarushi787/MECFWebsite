@@ -75,7 +75,7 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
         eyebrow="Our Consortium · 5 Partners"
         title="Five partners, one engineering ecosystem."
         subtext="Organisations with complementary institutional and technical expertise, working together to support an integrated electronics engineering and testing ecosystem."
-        image={{ src: ASSETS.teamMeet, alt: 'Representatives in discussion at the entrance of the MECF facility', positionClass: 'object-[45%_30%]' }}
+        image={{ src: ASSETS.teamMeet, alt: 'Representatives in discussion at the entrance of the MECF facility', positionClass: 'object-[45%_30%]', hasShortFade: true }}
       />
       <ConsortiumEcosystemDiagram onEnquireWithNote={onEnquireWithNote} />
       <ConsortiumLedger onNavigate={onNavigate} onEnquire={onEnquireWithNote} />

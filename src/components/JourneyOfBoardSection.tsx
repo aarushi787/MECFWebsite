@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
+import { CheckCircle2 } from 'lucide-react';
 import { BOARD_JOURNEY } from '../data/konkData';
 import { prefersReducedMotion } from '../engine/env';
 import { DURATION, EASE, LAYOUT } from '../motion/tokens';
@@ -19,6 +20,9 @@ const TRACE_PATHS = [
   'M 180 142 L 180 172 L 225 172',
 ] as const;
 const TRACE_STAGGER_S = 0.06;
+/** What leaves the building after the last stage. */
+const REPORT_PACK = ['NABL ISO/IEC 17025 test report', 'Calibrated instrument traceability', 'Formal compliance report'] as const;
+const REPORT_MARKS = ['BIS', 'CE', 'FCC', 'MIL-STD'] as const;
 /** Fraction of the viewport height where the active stage is read. */
 const READING_LINE = 0.5;
 
@@ -82,7 +86,7 @@ export function JourneyOfBoardSection() {
 
         <div className="mt-14 grid grid-cols-12 gap-x-6 gap-y-12 lg:items-start lg:gap-x-8">
           {/* Sticky PCB visualiser: pure CSS sticky, so mobile falls back to normal flow */}
-          <div className="col-span-12 lg:sticky lg:top-24 lg:col-span-5">
+          <div className="col-span-12 lg:sticky lg:top-28 lg:col-span-5">
             <div className="rounded-lg border border-[var(--border-hairline)] bg-white p-6">
               <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-4">
                 <span className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-primary)]">
@@ -195,7 +199,7 @@ export function JourneyOfBoardSection() {
                           type="button"
                           aria-label={`Jump to stage ${stage.step}: ${stage.title}`}
                           onClick={() => cardRefs.current[idx]?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
-                          className="absolute top-0 flex h-full w-8 -translate-x-1/2 cursor-pointer flex-col items-center gap-3 pt-[6px]"
+                          className="absolute top-0 flex h-full w-11 -translate-x-1/2 cursor-pointer flex-col items-center gap-3 pt-[6px]"
                           style={{ left: `${leftPct}%` }}
                         >
                           {idx === activeIndex && (
@@ -231,7 +235,7 @@ export function JourneyOfBoardSection() {
                   }}
                   data-stage-index={index}
                   aria-current={isActive ? 'step' : undefined}
-                  className={`border-l py-2 pl-6 transition-[border-color,opacity] duration-300 sm:pl-8 ${
+                  className={`scroll-mt-28 border-l py-2 pl-6 transition-[border-color,opacity] duration-300 sm:pl-8 ${
                     isActive ? 'border-l-[var(--accent-copper)]' : 'border-l-[var(--border-hairline)] opacity-60'
                   }`}
                 >
@@ -252,6 +256,27 @@ export function JourneyOfBoardSection() {
                         decoding="async"
                         className="h-full w-full object-cover"
                       />
+                    </figure>
+                  )}
+
+                  {!stage.photo && index === BOARD_JOURNEY.length - 1 && (
+                    <figure aria-label="What you leave with" className="m-0 mt-5 rounded-lg border border-[var(--border-hairline)] bg-white p-6">
+                      <figcaption className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">What you leave with</figcaption>
+                      <ul className="m-0 mt-4 list-none p-0">
+                        {REPORT_PACK.map((item) => (
+                          <li key={item} className="flex items-center gap-3 border-t border-[var(--border-hairline)] py-3 text-sm font-medium text-[var(--ink-primary)]">
+                            <CheckCircle2 className="h-4 w-4 flex-none text-[var(--brand-green)]" aria-hidden="true" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                      <ul aria-label="Approvals supported" className="m-0 flex list-none flex-wrap gap-2 border-t border-[var(--border-hairline)] p-0 pt-4">
+                        {REPORT_MARKS.map((mark) => (
+                          <li key={mark} className="rounded-md border border-[var(--brand-green)] px-3 py-1 font-mono text-xs font-medium text-[var(--brand-green)]">
+                            {mark}
+                          </li>
+                        ))}
+                      </ul>
                     </figure>
                   )}
 

@@ -1,25 +1,26 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Search, X } from 'lucide-react';
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { MotionConfig, motion } from 'framer-motion';
 import { ASSETS, type ComplianceStandard } from '../../data/konkData';
 import {
   CATEGORIES,
-  LAB_STAGES,
   REGULATORY_DISCLAIMER,
-  STAGE_OF,
+  SHORT_CODE,
   STANDARDS,
-  applicabilityOf,
+  TEST_TYPES,
   standardBySlug,
   standardSlug,
 } from '../../data/complianceContent';
-import { LAB_DOSSIERS, type LabDossier } from '../../data/labDossiers';
-import { EASE, FADE, LAYOUT } from '../../motion/tokens';
+import { LAB_DOSSIERS, type LabDossier, labFor } from '../../data/labDossiers';
+import { FADE, LAYOUT } from '../../motion/tokens';
 import { jumpWhenReady } from '../../engine/scroll';
 import { navigate, useAppLocation } from '../../router';
 import { EditorialHero } from '../EditorialHero';
 import { useReveal } from '../../engine/reveal';
+import { TestPathBuilder } from './TestPathBuilder';
 import { Pagination } from './Pagination';
-import { SelectionToolbar, StandardTile } from './StandardTiles';
+import { ScopeBadge, StandardRow } from './StandardRow';
+import { EnquiryTray } from './EnquiryTray';
 
 interface StandardsExplorerProps {
   onNavigate: (pageId: string) => void;
@@ -39,108 +40,27 @@ function useLabFilter(): LabDossier | undefined {
   return LAB_DOSSIERS.find((d) => d.slug === slug);
 }
 
-/** The lab dossier card that covers a standard, or undefined when no facility mapping is documented. */
-function labFor(code: string): LabDossier | undefined {
-  const stageId = STAGE_OF[code];
-  return stageId ? LAB_DOSSIERS.find((d) => d.n === stageId) : undefined;
-}
-
 function matches(standard: ComplianceStandard, term: string): boolean {
   if (!term) return true;
-  return `${standard.code} ${standard.scope} ${standard.category}`.toLowerCase().includes(term);
+  const types = (TEST_TYPES[standard.code] ?? []).join(' ');
+  return `${standard.code} ${standard.scope} ${standard.category} ${types}`.toLowerCase().includes(term);
 }
 
-function StatusBadge({ code }: { code: string }) {
-  if (labFor(code) !== undefined) {
-    return (
-      <span className="inline-flex items-center gap-1.5 text-[13px] font-medium leading-tight text-[var(--ink-primary)]">
-        <span aria-hidden="true" className="h-1.5 w-1.5 flex-none rounded-full bg-[var(--accent-copper)]" />
-        Lab mapped
-      </span>
-    );
-  }
-  return <span className={`text-[13px] leading-tight ${MUTED}`}>Scope confirmed on request</span>;
-}
+/** "Automotive & EV" -> "automotive-ev", for ?sector=. */
+const sectorSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
-function FacilityBlock({ code, onNavigate }: { code: string; onNavigate: (id: string) => void }) {
-  const lab = labFor(code);
-  if (!lab) {
-    return <p className={`mt-3 text-sm ${MUTED}`}>Lab mapping available upon enquiry.</p>;
-  }
-  const stage = LAB_STAGES[lab.n as keyof typeof LAB_STAGES];
-  return (
-    <div className="mt-3">
-      <p className="text-base font-semibold text-[var(--ink-primary)]">{lab.lab}</p>
-      <p className={`mt-1 text-[13px] ${MUTED}`}>
-        {lab.floor} · {stage?.operator ?? lab.operator}
-      </p>
-      <button
-        type="button"
-        onClick={() => {
-          onNavigate('services');
-          jumpWhenReady(lab.sectionId);
-        }}
-        className={`mt-3 inline-flex items-center gap-2 ${TEXT_LINK}`}
-      >
-        View lab specs <ArrowRight aria-hidden="true" className="h-4 w-4" />
-      </button>
-    </div>
-  );
-}
+/** Accepts the full slug or its first words, so ?sector=automotive also works. */
+const sectorFromParam = (param: string | null): string =>
+  CATEGORIES.find((c) => param && (sectorSlug(c) === param || sectorSlug(c).startsWith(`${param}-`))) ?? ALL;
 
-interface DetailPanelProps extends StandardsExplorerProps {
-  standard: ComplianceStandard;
-}
-
-function DetailPanel({ standard, onNavigate, onEnquire }: DetailPanelProps) {
-  const { families, industries } = applicabilityOf(standard.code);
-  const stage = STAGE_OF[standard.code] ? LAB_STAGES[STAGE_OF[standard.code]] : undefined;
-  const sectionHeading = `mt-6 border-t border-[var(--border-hairline)] pt-5 ${MONO_LABEL}`;
-  return (
-    <div className="rounded-lg border border-[color-mix(in_srgb,var(--brand-green)_16%,transparent)] bg-white p-4 sm:p-6">
-      <p className="break-words font-mono text-sm text-[var(--accent-copper-ink)]">{standard.code}</p>
-      <h2 className="mt-2 text-xl font-semibold leading-tight tracking-[-0.025em] text-[var(--ink-primary)] lg:text-2xl">{standard.scope}</h2>
-      <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-        <span className={`font-mono text-xs uppercase tracking-[0.14em] ${MUTED}`}>{standard.category}</span>
-        <StatusBadge code={standard.code} />
-      </p>
-
-      <h3 className={sectionHeading}>Scope &amp; applicability</h3>
-      <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-muted)]">{standard.description}</p>
-      {(families.length > 0 || industries.length > 0) && (
-        <p className={`mt-2.5 text-[13px] leading-relaxed ${MUTED}`}>
-          {families.length > 0 && <span className="block">Products: {families.join(', ')}</span>}
-          {industries.length > 0 && <span className="block">Industries: {industries.join(', ')}</span>}
-        </p>
-      )}
-      <p className={`mt-2.5 text-[12px] ${MUTED}`}>Applicability depends on product, intended use and market.</p>
-
-      <h3 className={sectionHeading}>Testing capabilities</h3>
-      {stage ? (
-        <ul className="mt-3 flex list-none flex-col gap-2 p-0">
-          {stage.capabilities.map((c) => (
-            <li key={c} className="flex gap-2.5 text-[13px] leading-snug text-[var(--ink-muted)]">
-              <span aria-hidden="true" className="mt-[8px] h-px w-3 flex-none bg-[var(--ink-primary)]" />
-              <span className="min-w-0">{c}</span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className={`mt-2.5 text-[13px] ${MUTED}`}>No facility capability is documented for this standard. Scope confirmed on request.</p>
-      )}
-
-      <h3 className={sectionHeading}>Mapped testing facility</h3>
-      <FacilityBlock code={standard.code} onNavigate={onNavigate} />
-
-      <button
-        type="button"
-        onClick={() => onEnquire(`Enquiry about ${standard.code}: ${standard.scope}.`)}
-        className={`mt-6 ${TEXT_LINK}`}
-      >
-        {labFor(standard.code) ? 'Enquire about this standard' : 'Request scope confirmation'}
-      </button>
-    </div>
-  );
+/** /standards, or /standards/<slug> for an open row, with the filters in the query string. */
+function urlFor(filters: { q: string; sector: string; lab: string }, code?: string): string {
+  const params = new URLSearchParams();
+  if (filters.lab) params.set('lab', filters.lab);
+  if (filters.sector !== ALL) params.set('sector', sectorSlug(filters.sector));
+  if (filters.q) params.set('q', filters.q);
+  const query = params.toString();
+  return `/standards${code ? `/${standardSlug(code)}` : ''}${query ? `?${query}` : ''}`;
 }
 
 interface SectorTabsProps {
@@ -155,7 +75,7 @@ function SectorTabs({ sectors, activeSector, countFor, onChange }: SectorTabsPro
     <div
       role="group"
       aria-label="Filter by sector"
-      className="-mx-5 mt-6 flex gap-6 overflow-x-auto border-b border-[var(--border-hairline)] px-5 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
+      className="-mx-5 mt-6 flex gap-x-6 overflow-x-auto sm:flex-wrap sm:overflow-visible border-b border-[var(--border-hairline)] px-5 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
     >
       {[ALL, ...sectors].map((name) => {
         const isOn = activeSector === name;
@@ -187,19 +107,25 @@ function SectorTabs({ sectors, activeSector, countFor, onChange }: SectorTabsPro
   );
 }
 
-/** Master-detail view of every standard in the compliance data. */
+/** Filterable list of every standard in the compliance data. The URL holds the filters and the open row. */
 export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerProps) {
-  const [query, setQuery] = useState('');
-  const [sector, setSector] = useState(ALL);
   const { slug: urlSlug, search } = useAppLocation();
-  const [selected, setSelected] = useState(() => standardBySlug(urlSlug)?.code ?? STANDARDS[0].code);
-  const [openOnMobile, setOpenOnMobile] = useState<string | null>(null);
   const [page, setPage] = useState(1);
   // Ticked standards, kept across pages and filters so one enquiry can cover several.
   const [checked, setChecked] = useState<readonly string[]>([]);
   const listRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const lab = useLabFilter();
   const labSlug = lab?.slug;
+
+  const query = search.get('q') ?? '';
+  const sector = sectorFromParam(search.get('sector'));
+  const filters = { q: query, sector, lab: labSlug ?? '' };
+  const openCode = standardBySlug(urlSlug)?.code;
+
+  // Changing a filter closes the open row; replace keeps the back button useful.
+  const setFilters = (next: Partial<typeof filters>) => navigate(urlFor({ ...filters, ...next }), { replace: true });
+  const open = (code?: string) => navigate(urlFor(filters, code), { replace: true });
 
   // Standards in scope: all of them, or only those the compliance data maps to the chosen lab.
   const scoped = useMemo(
@@ -221,7 +147,6 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
     () => visible.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE),
     [visible, currentPage],
   );
-  const active = pageRows.find((s) => s.code === selected) ?? pageRows[0];
   // Tab counts follow the search term, so each tab says how many rows it would show.
   const countFor = (name: string): number =>
     scoped.filter((s) => (name === ALL || s.category === name) && matches(s, term)).length;
@@ -231,54 +156,53 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
     setPage(1);
   }, [query, sector, labSlug]);
 
-  const changePage = (next: number) => {
-    setPage(next);
-    setOpenOnMobile(null);
-    listRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-  };
-
-  // Choosing a lab selects its first mapped standard.
+  // The open row is always on the page being shown (runs after the reset effect above).
   useEffect(() => {
-    if (labSlug && scoped[0]) setSelected(scoped[0].code);
-    setOpenOnMobile(null);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [labSlug]);
-
-  // A shared /standards/<slug> link selects that standard.
-  useEffect(() => {
-    const fromUrl = standardBySlug(urlSlug);
-    if (!fromUrl) return;
-    setSelected(fromUrl.code);
-    const index = scoped.findIndex((s) => s.code === fromUrl.code);
-    // Land on the page that holds the linked standard (runs after the reset effect above).
+    const index = visible.findIndex((s) => s.code === openCode);
     if (index >= 0) setPage(Math.floor(index / PAGE_SIZE) + 1);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [urlSlug]);
+  }, [openCode]);
 
-  const searchString = search.toString();
-  const clearLab = () => {
-    navigate('compliance');
+  // A shared /standards/<slug> link scrolls to its row.
+  useEffect(() => {
+    if (openCode) jumpWhenReady(`std-row-${standardSlug(openCode)}`);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // "/" focuses the search field.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement;
+      const isTyping = target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName);
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || isTyping) return;
+      e.preventDefault();
+      inputRef.current?.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const changePage = (next: number) => {
+    setPage(next);
+    listRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   };
-  const reset = () => {
-    setQuery('');
-    setSector(ALL);
-    clearLab();
-  };
-  const select = (code: string) => {
-    setSelected(code);
-    // Keep the address bar shareable: /standards/<slug>, with any lab filter retained.
-    navigate(`/standards/${standardSlug(code)}${searchString ? `?${searchString}` : ''}`, { replace: true });
-    setOpenOnMobile((prev) => (prev === code ? null : code));
-  };
+  const clearLab = () => setFilters({ lab: '' });
+  const reset = () => navigate(urlFor({ q: '', sector: ALL, lab: '' }), { replace: true });
   const toggle = (code: string) => {
     setChecked((prev) => (prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code]));
   };
-  // The hero pills filter the list and bring it into view.
-  const quickFilter = (name: string) => {
-    setSector(name);
-    listRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  /** Opens a standard, dropping the filters if they would hide it. */
+  const show = (code: string) => {
+    const isListed = visible.some((s) => s.code === code);
+    navigate(urlFor(isListed ? filters : { q: '', sector: ALL, lab: '' }, code), { replace: true });
+  };
+  const neighbour = (index: number) => {
+    const s = visible[index];
+    return s ? { label: SHORT_CODE[s.code] ?? s.code, onSelect: () => open(s.code) } : undefined;
   };
   const isLabEmpty = lab !== undefined && scoped.length === 0;
+  const typed = query.trim();
+  const elsewhere = countFor(ALL);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -288,32 +212,17 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
         subtext={
           lab
             ? `${scoped.length} ${scoped.length === 1 ? 'standard is' : 'standards are'} mapped to the ${lab.lab} in MECF's compliance data.`
-            : `${STANDARDS.length} standards across ${CATEGORIES.length} sectors. Select one to see its scope and the MECF lab it maps to.`
+            : `${STANDARDS.length} standards across ${CATEGORIES.length} sectors. Open one to see its scope and the MECF lab it maps to.`
         }
         image={{ src: ASSETS.complianceBench, alt: 'An oscilloscope and spectrum analyser probing a circuit board on a test bench', positionClass: 'object-[70%_15%]' }}
-        strip={
-          <div className="rounded-lg border border-[var(--border-hairline)] bg-white px-4 py-4 shadow-sm sm:px-6">
-            <p className="m-0 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">Jump to a sector</p>
-            <div role="group" aria-label="Quick sector filter" className="mt-3 flex flex-wrap gap-2">
-              {[ALL, ...sectors].map((name) => (
-                <button
-                  key={name}
-                  type="button"
-                  onClick={() => quickFilter(name)}
-                  aria-pressed={activeSector === name}
-                  className={`min-h-[34px] cursor-pointer rounded-full border px-3.5 text-xs font-medium transition-colors ${
-                    activeSector === name
-                      ? 'border-[var(--brand-green)] bg-[var(--brand-green)] text-white'
-                      : 'border-[var(--border-hairline)] text-[var(--ink-muted)] hover:border-[var(--brand-green)]'
-                  }`}
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
-          </div>
-        }
       >
+        <button
+          type="button"
+          onClick={() => document.getElementById('path-builder')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          className={`mt-5 inline-flex min-h-[44px] items-center gap-2 ${TEXT_LINK}`}
+        >
+          Not sure which standard? Build a test path <ArrowRight aria-hidden="true" className="h-4 w-4" />
+        </button>
         {lab && (
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
             <button
@@ -349,98 +258,118 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
           <label className="flex h-16 items-center gap-4 border-b border-[var(--ink-primary)]/30 focus-within:border-[var(--accent-copper)] md:h-20">
             <Search aria-hidden="true" className="h-5 w-5 flex-none text-[var(--ink-muted)] md:h-6 md:w-6" />
             <input
+              ref={inputRef}
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => setFilters({ q: e.target.value })}
+              onKeyDown={(e) => {
+                if (e.key !== 'Escape') return;
+                e.preventDefault();
+                setFilters({ q: '' });
+              }}
               placeholder="Search a standard, e.g. CISPR 25"
               aria-label="Search standards"
+              aria-keyshortcuts="/"
               className="min-w-0 flex-1 bg-transparent text-base text-[var(--ink-primary)] outline-none placeholder:text-[var(--ink-faint)] sm:text-xl md:text-3xl"
             />
+            <kbd aria-hidden="true" className="hidden rounded-sm border border-[var(--border-hairline)] bg-white px-2 py-1 font-mono text-xs text-[var(--ink-muted)] md:inline">/</kbd>
           </label>
-          <SectorTabs sectors={sectors} activeSector={activeSector} countFor={countFor} onChange={setSector} />
+          <SectorTabs sectors={sectors} activeSector={activeSector} countFor={countFor} onChange={(name) => setFilters({ sector: name })} />
         </div>
 
-        <div className="page-container grid grid-cols-12 gap-x-6 gap-y-10 pb-20 pt-8 lg:items-start lg:gap-x-8 lg:pb-28">
-          <div ref={listRef} className="col-span-12 min-w-0 scroll-mt-24 lg:col-span-7">
-            <p className={`mb-4 max-w-[60ch] text-[13px] leading-relaxed ${MUTED}`}>
-              <span className="font-medium text-[var(--ink-primary)]">Lab mapped</span> means the compliance data links the
-              standard to a MECF lab; it is not a statement of accreditation.{' '}
-              <span className="font-medium text-[var(--ink-primary)]">Scope confirmed on request</span> means no lab is
-              mapped yet, so the lab desk confirms scope. CISPR is the International Special Committee on Radio
-              Interference.
-            </p>
-            {visible.length === 0 ? (
-              <div className="border-y border-[var(--border-hairline)] px-2 py-14 text-center">
-                <p className="text-lg font-semibold text-[var(--ink-primary)]">
-                  {isLabEmpty ? `No listed standard is mapped to the ${lab.lab}.` : 'No standards match your search.'}
-                </p>
-                <p className={`mt-1.5 text-sm ${MUTED}`}>
-                  {isLabEmpty ? 'Scope is confirmed on request from the MECF lab desk.' : 'Try a different code, title or sector.'}
-                </p>
-                <button type="button" onClick={reset} className={`mt-5 ${TEXT_LINK}`}>
+        <div ref={listRef} className="page-container scroll-mt-24 pb-20 pt-8 lg:pb-28">
+          <dl className={`m-0 mb-5 flex flex-col gap-2 text-[13px] leading-relaxed md:flex-row md:flex-wrap md:gap-x-8 ${MUTED}`}>
+            <div className="flex items-center gap-2">
+              <dt><ScopeBadge status="accredited" /></dt>
+              <dd className="m-0">Marked only once confirmed against the NABL scope</dd>
+            </div>
+            <div className="flex items-center gap-2">
+              <dt><ScopeBadge status="mapped" /></dt>
+              <dd className="m-0">Linked to a MECF lab; not a statement of accreditation</dd>
+            </div>
+            <div className="flex items-center gap-2">
+              <dt><ScopeBadge status="request" /></dt>
+              <dd className="m-0">The lab desk confirms scope</dd>
+            </div>
+          </dl>
+
+          {visible.length === 0 ? (
+            <div className="border-y border-[var(--border-hairline)] bg-white px-4 py-12 text-center">
+              <p className="m-0 text-lg font-semibold text-[var(--ink-primary)]">
+                {isLabEmpty ? `No listed standard is mapped to the ${lab.lab}.` : 'No standards match your search.'}
+              </p>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+                {typed && (
+                  <button type="button" onClick={() => onEnquire(`Please confirm whether MECF can test to "${typed}".`)} className="btn-primary max-w-full break-all">
+                    Ask the lab desk about {typed} <ArrowRight aria-hidden="true" className="h-4 w-4 flex-none" />
+                  </button>
+                )}
+                {elsewhere > 0 && activeSector !== ALL && (
+                  <button type="button" onClick={() => setFilters({ sector: ALL })} className={`min-h-[44px] ${TEXT_LINK}`}>
+                    {elsewhere} in other sectors
+                  </button>
+                )}
+                <button type="button" onClick={reset} className={`min-h-[44px] ${TEXT_LINK}`}>
                   {isLabEmpty ? `Show all ${LAB_DOSSIERS.length} labs` : 'Reset filters'}
                 </button>
               </div>
-            ) : (
-              <>
-              <SelectionToolbar
-                selectedCount={checked.length}
-                total={scoped.length}
-                onClear={() => setChecked([])}
-                onEnquire={() => onEnquire(`Enquiry about these standards: ${checked.join(', ')}.`)}
-              />
+            </div>
+          ) : (
+            <>
               <motion.ul
                 key={`${activeSector}-${currentPage}`}
                 aria-label="Standards"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={FADE}
-                className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 xl:grid-cols-3"
+                className="m-0 list-none border-t border-[var(--border-hairline)] bg-white p-0 px-1 sm:px-3"
               >
-                {pageRows.map((s) => (
-                  <StandardTile
-                    key={s.code}
-                    standard={s}
-                    labName={labFor(s.code)?.lab}
-                    isActive={active?.code === s.code}
-                    isOpen={openOnMobile === s.code}
-                    isChecked={checked.includes(s.code)}
-                    onOpen={() => select(s.code)}
-                    onToggle={() => toggle(s.code)}
-                    detail={<DetailPanel standard={s} onNavigate={onNavigate} onEnquire={onEnquire} />}
-                  />
-                ))}
+                {pageRows.map((s) => {
+                  const index = visible.indexOf(s);
+                  const isOpen = openCode === s.code;
+                  return (
+                    <StandardRow
+                      key={s.code}
+                      standard={s}
+                      isOpen={isOpen}
+                      isChecked={checked.includes(s.code)}
+                      href={urlFor(filters, s.code)}
+                      onOpenChange={() => open(isOpen ? undefined : s.code)}
+                      onToggle={() => toggle(s.code)}
+                      onShow={show}
+                      previous={neighbour(index - 1)}
+                      next={neighbour(index + 1)}
+                    />
+                  );
+                })}
               </motion.ul>
-              <Pagination
-                page={currentPage}
-                pageCount={pageCount}
-                total={visible.length}
-                pageSize={PAGE_SIZE}
-                onChange={changePage}
-              />
-              </>
-            )}
-          </div>
+              <Pagination page={currentPage} pageCount={pageCount} total={visible.length} pageSize={PAGE_SIZE} onChange={changePage} />
+            </>
+          )}
 
-          <aside className="hidden min-w-0 lg:col-span-5 lg:block" aria-label="Selected standard">
-            <div className="sticky top-24 self-start">
-              <AnimatePresence mode="wait">
-                {active && (
-                  <motion.div
-                    key={active.code}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.18, ease: EASE }}
-                  >
-                    <DetailPanel standard={active} onNavigate={onNavigate} onEnquire={onEnquire} />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          </aside>
+          <div className="mt-8 flex flex-col items-start gap-3 border-y border-[var(--border-hairline)] py-5 md:flex-row md:items-center md:justify-between">
+            <p className="m-0 max-w-[70ch] text-sm leading-relaxed text-[var(--ink-muted)]">
+              <span className="font-semibold text-[var(--ink-primary)]">Don&rsquo;t see your standard?</span> Send the code or
+              test plan. Our lab desk confirms applicability within 24&nbsp;business hours.
+            </p>
+            <button
+              type="button"
+              onClick={() => onEnquire(typed ? `Please confirm whether MECF can test to "${typed}".` : 'Please confirm whether MECF can test to this standard or test plan: ')}
+              className={`inline-flex min-h-[44px] flex-none items-center gap-2 ${TEXT_LINK}`}
+            >
+              Ask lab desk <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </button>
+          </div>
         </div>
       </section>
+
+      <EnquiryTray
+        codes={checked}
+        onClear={() => setChecked([])}
+        onEnquire={() => onEnquire(`Enquiry about these standards: ${checked.join(', ')}.`)}
+      />
+
+      <TestPathBuilder onEnquire={onEnquire} />
 
       <section className="border-t border-[var(--border-hairline)] bg-[var(--canvas)]">
         <div className="page-container py-10">

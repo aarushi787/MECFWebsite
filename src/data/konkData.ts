@@ -91,8 +91,8 @@ export const ASSETS = {
   emiEmcLab: '/assets/images/facility/emi-emc-lab.jpg',
   vibrationShaker: '/assets/images/facility/shock-vibration-lab.jpg',
   climaticChambers: '/assets/images/facility/environmental-chambers.jpg',
-  rfInstrumentation: '/assets/images/facility/smt-line.jpg',
-  designPrototype: '/assets/images/facility/design-prototype-center.jpg',
+  rfInstrumentation: '/assets/images/facility/cyronics-bench.jpg',
+  designPrototype: '/assets/images/facility/design-centre-bright.jpg',
   facilityExterior: '/assets/images/facility/mecf-building-exterior.jpg',
   facilityEntrance: '/assets/images/facility/mecf-entrance.jpg',
   tuvRheinland: '/assets/images/facility/TUV-Rheinland.jpg',
@@ -152,7 +152,7 @@ export const TUNNEL_PLANES: TunnelPlane[] = [
   {
     id: 'p4',
     image: ASSETS.rfInstrumentation,
-    caption: 'High-frequency spectrum analyzers and pre-compliance RF debugging',
+    caption: 'High-frequency spectrum analysers and pre-compliance RF debugging',
     xVw: 34,
     yVh: -12,
     zStart: -4600,
@@ -870,7 +870,7 @@ export const PARTNER_PROFILES: DetailedPartner[] = [
     role: 'Test & Measurement Equipment, Debugging & Rental Partner',
     badge: 'Precision Instrumentation',
     description:
-      'Cyronics Instruments powers MECF’s pre-compliance and precision diagnostic bench. Providing hardware innovators with direct access to high-end spectrum analyzers, oscilloscopes, signal generators, and rental measurement fixtures, Cyronics eliminates early-stage capex barriers.',
+      'Cyronics Instruments powers MECF’s pre-compliance and precision diagnostic bench. Providing hardware innovators with direct access to high-end spectrum analysers, oscilloscopes, signal generators, and rental measurement fixtures, Cyronics eliminates early-stage capex barriers.',
     scope: [
       'Pre-Compliance EMI/RF Troubleshooting & Sniffing',
       'Near-Field Probe Diagnostic Workstations',
@@ -906,7 +906,7 @@ export const PARTNER_PROFILES: DetailedPartner[] = [
       'Rapid Prototype Iteration Consultation',
       'Digital Twin & Manufacturing Process Modeling',
     ],
-    image: '/assets/images/facility/design-prototype-center.jpg',
+    image: '/assets/images/facility/design-centre-bright.jpg',
   },
   {
     id: 'mccia',
@@ -1095,7 +1095,7 @@ export const BOARD_JOURNEY: BoardStage[] = [
     title: 'Near-Field Diagnostics & SMT / BGA Rework',
     invisibleReveal: 'Pinpoints radiating IC pins & filter gaps early — before formal chamber time is booked.',
     description:
-      'Probe the populated PCB with RF spectrum analyzers and near-field scanners. Swap chokes, add shielding, or rework BGA/SMT components on-site at MIDC Bhosari the same day.',
+      'Probe the populated PCB with RF spectrum analysers and near-field scanners. Swap chokes, add shielding, or rework BGA/SMT components on-site at MIDC Bhosari the same day.',
     metrics: [
       { label: 'Capabilities', value: 'Pre-Compliance EMI · RF' },
       { label: 'Focus', value: 'Find problems early' },
@@ -1149,7 +1149,7 @@ export const BOARD_JOURNEY: BoardStage[] = [
     title: 'Export-Ready Compliance Documentation',
     invisibleReveal: 'Turns validated test telemetry into globally accepted certification reports.',
     description:
-      'Leave MIDC Bhosari with NABL-accredited test reports recognized for BIS CRS, CE marking, FCC, CISPR, IEC, and MIL-STD approvals — without shipping prototypes overseas.',
+      'Leave MIDC Bhosari with NABL-accredited test reports recognised for BIS CRS, CE marking, FCC, CISPR, IEC, and MIL-STD approvals — without shipping prototypes overseas.',
     metrics: [
       { label: 'Accreditation', value: 'NABL ISO/IEC 17025' },
       { label: 'Marks supported', value: 'BIS · CE · FCC · MIL-STD' },

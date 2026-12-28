@@ -118,38 +118,10 @@ export function ContactPage({ preselectedNote = '' }: ContactPageProps) {
               </ul>
 
               <div className="mt-10">
-                <div className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
-                  <div>
-                    <h4 className="text-base font-semibold text-[var(--ink-primary)]">MECF Common Facility Centre</h4>
-                    <p className="mt-1 text-sm leading-relaxed text-[var(--ink-muted)]">
-                      MECF, J/P-8, MIDC Bhosari, Telco Road,
-                      <br />
-                      Ganesh Nagar, Pune 411026, Maharashtra, India
-                    </p>
-                    <p className="mt-2 text-sm text-[var(--ink-muted)]">
-                      Phone:{' '}
-                      <a href="tel:+912029970416" className="font-mono text-[var(--ink-primary)] hover:underline">
-                        +91 20 2997 0416
-                      </a>
-                    </p>
-                    <p className="mt-1 text-sm text-[var(--ink-muted)]">
-                      Lab desk &amp; testing:{' '}
-                      <a href="mailto:gm@mecf.in" className="text-[var(--ink-primary)] hover:underline">
-                        gm@mecf.in
-                      </a>
-                    </p>
-                    <p className="mt-1 text-sm text-[var(--ink-muted)]">
-                      Leadership:{' '}
-                      <a href="mailto:ceo@mecf.in" className="text-[var(--ink-primary)] hover:underline">
-                        ceo@mecf.in
-                      </a>
-                    </p>
-                    <p className="mt-1 font-mono text-xs text-[var(--ink-muted)]">
-                      Monday &ndash; Friday: 09:00&nbsp;AM &ndash; 05:00&nbsp;PM IST
-                    </p>
-                  </div>
-                </div>
+                <h4 className="flex items-center gap-2 text-base font-semibold text-[var(--ink-primary)]">
+                  <MapPin className="h-5 w-5 shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
+                  Find us at MIDC Bhosari
+                </h4>
 
                 {/* Embedded map, pin centred on MIDC Bhosari */}
                 <div className="mt-5 aspect-[4/3] w-full overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-white">

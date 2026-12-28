@@ -22,17 +22,17 @@ const PILLARS: readonly { icon: LucideIcon; title: string; body: string }[] = [
   {
     icon: Landmark,
     title: 'Governance',
-    body: 'Created by MCCIA as a non-profit company that reinvests all of its surplus into lab upgrades. Supported under the Ministry of Electronics and Information Technology (MeitY) Electronics Manufacturing Cluster (EMC) Scheme.',
+    body: 'Created by MCCIA as a non-profit company that reinvests all of its surplus into lab upgrades, under the Electronics Manufacturing Cluster (EMC) Scheme of the Ministry of Electronics and Information Technology (MeitY).',
   },
   {
     icon: Building2,
     title: 'Infrastructure',
-    body: 'Four floors on a 2,500 sq. m. industrial plot in the Maharashtra Industrial Development Corporation (MIDC) estate at Bhosari: design simulation, surface-mount technology (SMT) prototyping, environmental and vibration testing, and a 10 m semi-anechoic chamber for electromagnetic interference and compatibility (EMI/EMC) testing.',
+    body: 'Four floors on a 2,500 sq. m. plot at Bhosari: design simulation, surface-mount (SMT) prototyping, environmental and vibration testing, and a 10 m chamber for electromagnetic interference and compatibility (EMI/EMC).',
   },
   {
     icon: DoorOpen,
     title: 'Open access',
-    body: 'Pay-per-use and open to every industry, micro, small and medium enterprise (MSME), startup and institution, with no membership required.',
+    body: 'Pay-per-use, with no membership required. Micro, small and medium enterprises (MSMEs), startups, institutions and larger manufacturers book the same labs on the same uniform basis.',
   },
 ];
 

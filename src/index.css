@@ -142,6 +142,9 @@
   left: 1rem;
   top: 1rem;
   z-index: 200;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   padding: 0.6em 1em;
   background: var(--ink-primary);
   color: var(--canvas);
@@ -466,7 +469,8 @@ section[aria-label^='Journey of a Board'] {
     animation-direction: reverse;
   }
   .mecf-marquee:hover .mecf-marquee-track,
-  .mecf-marquee:focus-within .mecf-marquee-track {
+  .mecf-marquee:focus-within .mecf-marquee-track,
+  .mecf-marquee-paused .mecf-marquee-track {
     animation-play-state: paused;
   }
 }

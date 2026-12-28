@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import { LAB_DOSSIERS } from '../data/labDossiers';
 import { jumpWhenReady } from '../engine/scroll';
@@ -8,10 +8,10 @@ import { PAGE_PATH, type PageId } from '../router';
 export type { PageId };
 
 export const NAV_PAGES: { id: PageId; label: string }[] = [
-  { id: 'services', label: 'Services' },
-  { id: 'compliance', label: 'Standards' },
-  { id: 'operating-partners', label: 'Partners' },
   { id: 'about', label: 'About' },
+  { id: 'services', label: 'Capabilities' },
+  { id: 'operating-partners', label: 'Partners' },
+  { id: 'compliance', label: 'Compliance' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -48,7 +48,7 @@ const HEADER_NAV: readonly HeaderNavItem[] = [
 ];
 
 const NAV_LINK_BASE =
-  'relative flex items-center gap-1 whitespace-nowrap rounded-sm py-2 text-sm font-medium tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)] focus-visible:ring-offset-4 after:absolute after:-bottom-1 after:left-0 after:right-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-[var(--brand-green)] after:transition-transform after:duration-200 hover:after:scale-x-100 motion-reduce:after:transition-none';
+  'relative flex items-center gap-1 whitespace-nowrap rounded-sm py-3 text-sm font-medium tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)] focus-visible:ring-offset-4 after:absolute after:-bottom-1 after:left-0 after:right-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-[var(--brand-green)] after:transition-transform after:duration-200 hover:after:scale-x-100 motion-reduce:after:transition-none';
 
 interface DesktopNavItemProps {
   readonly item: HeaderNavItem;
@@ -56,17 +56,18 @@ interface DesktopNavItemProps {
   readonly onGo: (page: PageId, jump?: string) => void;
 }
 
-/** One header link; items with a menu open it on hover or keyboard focus and close it on Escape. */
+/** One header link. A menu has its own chevron button (tap, click or keyboard); a mouse can also hover to open it. */
 function DesktopNavItem({ item, isActive, onGo }: DesktopNavItemProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const pointer = useRef('');
+  const menuId = `nav-menu-${item.id}`;
   const linkClass = `${NAV_LINK_BASE} ${isActive ? 'text-[var(--ink-primary)] after:scale-x-100' : 'text-[var(--ink-primary)]'}`;
 
   return (
     <div
-      className="relative"
-      onMouseEnter={() => item.menu && setIsOpen(true)}
-      onMouseLeave={() => setIsOpen(false)}
-      onFocus={() => item.menu && setIsOpen(true)}
+      className="relative flex items-center gap-1"
+      onPointerEnter={(e) => e.pointerType === 'mouse' && item.menu && setIsOpen(true)}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && setIsOpen(false)}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setIsOpen(false);
       }}
@@ -81,25 +82,40 @@ function DesktopNavItem({ item, isActive, onGo }: DesktopNavItemProps) {
           setIsOpen(false);
           onGo(item.id);
         }}
-        aria-haspopup={item.menu ? 'menu' : undefined}
-        aria-expanded={item.menu ? isOpen : undefined}
         className={linkClass}
       >
         {item.label}
-        {item.menu && <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} aria-hidden="true" />}
       </a>
+      {item.menu && (
+        <button
+          type="button"
+          aria-label={`${item.label} menu`}
+          aria-expanded={isOpen}
+          aria-controls={menuId}
+          onPointerDown={(e) => {
+            pointer.current = e.pointerType;
+          }}
+          onClick={() => {
+            // A mouse has already opened the menu by hovering, so its click must not close it again.
+            setIsOpen((open) => (pointer.current === 'mouse' ? true : !open));
+            pointer.current = '';
+          }}
+          className="flex h-11 w-8 cursor-pointer items-center justify-center rounded-sm text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)]"
+        >
+          <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+        </button>
+      )}
 
       {item.menu && isOpen && (
         <div className="absolute left-0 top-full z-50 pt-2">
           <ul
-            role="menu"
+            id={menuId}
             aria-label={item.label}
             className="m-0 min-w-[230px] list-none rounded-md border border-[var(--border-hairline)] bg-[var(--canvas)] p-1.5 shadow-[0_12px_32px_-12px_color-mix(in_srgb,var(--ink-primary)_28%,transparent)]"
           >
             {item.menu.map((entry) => (
-              <li key={entry.label} role="none">
+              <li key={entry.label}>
                 <a
-                  role="menuitem"
                   href={PAGE_PATH[entry.page]}
                   onClick={(e) => {
                     e.preventDefault();
@@ -169,7 +185,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           : 'border-[var(--border-hairline)] bg-[color-mix(in_srgb,var(--canvas)_92%,transparent)] backdrop-blur-md'
       }`}
     >
-      <div className="page-container flex items-center justify-between py-3">
+      <div className="page-container flex items-center justify-between py-2">
         {/* Brand Logo Only - Clean & Uncluttered */}
         <a
           href={PAGE_PATH.home}
@@ -181,7 +197,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
         >
           <MecfMonogram
             variant="ink"
-            className="h-11 w-auto transition-transform hover:scale-[1.02] sm:h-14"
+            className="h-11 w-auto transition-transform hover:scale-[1.02] sm:h-12"
           />
           <span aria-hidden="true" className="mx-1 hidden h-11 w-px bg-[var(--line-strong)]/60 sm:block" />
           <span className="flex flex-col leading-none">

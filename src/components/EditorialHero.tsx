@@ -21,17 +21,15 @@ interface EditorialHeroProps {
   eyebrow: string;
   title: string;
   subtext: ReactNode;
-  image: { src: string; alt: string; /** Tailwind object-position class. */ positionClass?: string };
+  image: { src: string; alt: string; /** Tailwind object-position class. */ positionClass?: string; /** Keeps more of the photo solid, for pictures with people on the left. */ hasShortFade?: boolean };
   /** Optional extras under the description. */
   children?: ReactNode;
-  /** Optional card overlapping the bottom edge: quick facts or filters. */
-  strip?: ReactNode;
   /** Leaves room for something outside the hero that overlaps its bottom edge. */
   hasOverlap?: boolean;
 }
 
 /** Inner-page opener modelled on the home hero: copy on the left, a photograph fading in from the right. */
-export function EditorialHero({ eyebrow, title, subtext, image, children, strip, hasOverlap = false }: EditorialHeroProps) {
+export function EditorialHero({ eyebrow, title, subtext, image, children, hasOverlap = false }: EditorialHeroProps) {
   const isReduced = useReducedMotion() ?? false;
   const headingId = useId();
 
@@ -40,7 +38,7 @@ export function EditorialHero({ eyebrow, title, subtext, image, children, strip,
       <div className="relative overflow-hidden">
         <div
           className={`page-container relative z-10 flex flex-col items-start justify-center py-10 md:py-12 lg:min-h-[520px] lg:py-14 ${
-            strip || hasOverlap ? 'lg:pb-24' : ''
+            hasOverlap ? 'lg:pb-24' : ''
           }`}
         >
           <motion.p
@@ -64,7 +62,11 @@ export function EditorialHero({ eyebrow, title, subtext, image, children, strip,
         </div>
 
         {/* Below the copy on phones and tablets; the right of the hero from 1024px up. */}
-        <figure className="relative z-0 m-0 h-[260px] w-full overflow-hidden sm:h-[340px] md:h-[400px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[60%] [mask-image:linear-gradient(to_bottom,transparent,black_4rem)] lg:[mask-image:linear-gradient(to_right,transparent,rgb(0_0_0/0.08)_21%,rgb(0_0_0/0.45)_38%,black_62%)]">
+        <figure className={`relative z-0 m-0 h-[260px] w-full overflow-hidden sm:h-[340px] md:h-[400px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[60%] [mask-image:linear-gradient(to_bottom,transparent,black_4rem)] ${
+          image.hasShortFade
+            ? 'lg:[mask-image:linear-gradient(to_right,transparent,rgb(0_0_0/0.25)_12%,black_34%)]'
+            : 'lg:[mask-image:linear-gradient(to_right,transparent,rgb(0_0_0/0.08)_21%,rgb(0_0_0/0.45)_38%,black_62%)]'
+        }`}>
           <ResilientImage
             src={image.src}
             alt={image.alt}
@@ -75,7 +77,6 @@ export function EditorialHero({ eyebrow, title, subtext, image, children, strip,
         </figure>
       </div>
 
-      {strip && <div className="page-container relative z-20 -mt-10 pb-8 md:-mt-12 md:pb-10">{strip}</div>}
     </section>
   );
 }

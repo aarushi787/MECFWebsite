@@ -19,7 +19,7 @@ const PILLARS: readonly Pillar[] = [
   {
     icon: ShieldCheck,
     title: 'NABL ISO/IEC 17025 Accredited',
-    body: 'Testing conducted within an accredited ISO/IEC 17025 scope, ensuring repeatable methods and recognized technical competence.',
+    body: 'Testing conducted within an accredited ISO/IEC 17025 scope, ensuring repeatable methods and recognised technical competence.',
   },
   {
     icon: Landmark,
@@ -34,9 +34,10 @@ const PILLARS: readonly Pillar[] = [
 ];
 
 const SEALS: readonly Seal[] = [
-  { label: 'ISO/IEC 17025', caption: 'NABL Accredited Scope' },
-  { label: 'MeitY Approved', caption: 'Common Facility Centre' },
-  { label: 'Traceable Calibration', caption: 'Documented per Test Run' },
+  { label: '10 m semi-anechoic chamber', caption: '9 kHz – 40 GHz' },
+  { label: '3 m turntable', caption: 'Loads up to 3,000 kg' },
+  { label: 'Walk-in climatic chambers', caption: '−70 °C to +180 °C' },
+  { label: '3.5-ton shaker', caption: 'Vibration and mechanical shock' },
 ];
 
 /** Trust & compliance showcase: flat, no calls to action. Address, hours and lab desk live in the footer. */

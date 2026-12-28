@@ -32,19 +32,18 @@ const PRESETS: readonly SpecimenPreset[] = [
   { label: 'EV Charger', widthMm: 780, depthMm: 620, heightMm: 1850, weightKg: 260 },
 ];
 
-export interface SpecimenFitResult {
-  widthMm: number;
-  depthMm: number;
-  heightMm: number | null;
-  weightKg: number;
-  diagonalM: number;
-  loadPct: number;
-  fit: Exclude<FitStatus, 'empty'>;
-}
-
-interface SpecimenFitCheckProps {
-  onBookSlot?: (queryString: string, summaryNote: string, result: SpecimenFitResult) => void;
-}
+const STATUS_LABEL: Readonly<Record<FitStatus, string>> = {
+  empty: 'Enter dimensions and weight',
+  fits: 'Fits turntable',
+  verify: 'Check rigging',
+  custom: 'Exceeds limit',
+};
+const STATUS_STYLE: Readonly<Record<FitStatus, string>> = {
+  empty: 'border-[var(--border-hairline)] text-[var(--ink-muted)]',
+  fits: 'border-[var(--brand-green)] bg-[var(--brand-green)] text-white',
+  verify: 'border-amber-700 bg-amber-50 text-amber-900',
+  custom: 'border-red-700 bg-red-50 text-red-800',
+};
 
 function parsePositive(value: string): number | null {
   const n = Number(value.trim());
@@ -56,7 +55,7 @@ function toDisplay(mm: number, unit: Unit): string {
   return unit === 'mm' ? String(Math.round(mm)) : (mm / 1000).toFixed(2);
 }
 
-export function SpecimenFitCheck(_props: SpecimenFitCheckProps) {
+export function SpecimenFitCheck() {
   const [unit, setUnit] = useState<Unit>('mm');
   const [widthInput, setWidthInput] = useState<string>('600');
   const [depthInput, setDepthInput] = useState<string>('800');
@@ -155,10 +154,22 @@ export function SpecimenFitCheck(_props: SpecimenFitCheckProps) {
   const rectX = cx - rectW / 2;
   const rectY = cy - rectH / 2;
 
+  /** Radial gap between the specimen's corner and the turntable edge; negative when it overhangs. */
+  const marginM = computed.diagonalM > 0 ? (TURNTABLE_CONFIG.diameterM - computed.diagonalM) / 2 : null;
+
+  const sendToEnquiry = () => {
+    const params = new URLSearchParams({ lab: TURNTABLE_CONFIG.labSlug });
+    if (computed.widthMm) params.set('w', String(computed.widthMm));
+    if (computed.depthMm) params.set('d', String(computed.depthMm));
+    if (computed.heightMm) params.set('h', String(computed.heightMm));
+    if (computed.weightKg) params.set('kg', String(computed.weightKg));
+    params.set('fit', STATUS_LABEL[computed.status]);
+    navigate(`/contact?${params.toString()}`);
+  };
+
   const isOversized = computed.status === 'custom';
   const isVerify = computed.status === 'verify';
-  const strokeColor =
-    isVerify ? 'var(--accent-copper)' : 'var(--ink-primary)';
+  const strokeColor = isOversized ? '#b91c1c' : isVerify ? '#b45309' : 'var(--brand-green)';
 
   return (
     <section
@@ -213,16 +224,12 @@ export function SpecimenFitCheck(_props: SpecimenFitCheckProps) {
                     y={rectY}
                     width={rectW}
                     height={rectH}
-                    fill={
-                      computed.status === 'fits'
-                        ? 'rgba(47, 111, 82, 0.08)'
-                        : isVerify
-                          ? 'rgba(216, 138, 69, 0.10)'
-                          : 'rgba(11, 22, 44, 0.06)'
-                    }
+                    fill={strokeColor}
+                    fillOpacity={0.1}
                     stroke={strokeColor}
                     strokeWidth="1.5"
                     strokeDasharray={isOversized ? '5 4' : undefined}
+                    className="transition-all duration-300 motion-reduce:transition-none"
                   />
                   {/* Rotating corner diagonal line */}
                   <line
@@ -415,33 +422,30 @@ export function SpecimenFitCheck(_props: SpecimenFitCheckProps) {
               </span>
             </div>
 
-            {/* Calm status pill readout */}
-            <div className="mt-6 flex flex-wrap items-center gap-6" aria-live="polite">
-              {computed.status === 'empty' && (
-                <span className="inline-flex items-center gap-2 border border-[var(--border-hairline)] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink-muted)]" aria-hidden="true" />
-                  Enter dimensions &amp; weight
-                </span>
-              )}
-              {computed.status === 'fits' && (
-                <span className="inline-flex items-center gap-2 border border-[var(--ink-primary)] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ink-primary)]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink-primary)]" aria-hidden="true" />
-                  Fits 3 m turntable
-                </span>
-              )}
-              {computed.status === 'verify' && (
-                <span className="inline-flex items-center gap-2 bg-[var(--canvas-inset)] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--accent-copper-ink)] border border-[var(--accent-copper)]/40">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-copper-ink)]" aria-hidden="true" />
-                  Verify clearance
-                </span>
-              )}
-              {computed.status === 'custom' && (
-                <span className="inline-flex items-center gap-2 border border-[var(--ink-primary)] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ink-primary)]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink-primary)]" aria-hidden="true" />
-                  Custom setup needed
+            {/* Load bar */}
+            <div className="mt-4 h-2 overflow-hidden rounded-full bg-[var(--border-hairline)]" role="img" aria-label={`Turntable load ${computed.loadPct.toFixed(0)} percent`}>
+              <div
+                className={`h-full origin-left transition-transform duration-300 motion-reduce:transition-none ${computed.weightKg > TURNTABLE_CONFIG.maxLoadKg ? 'bg-red-700' : computed.weightKg > TURNTABLE_CONFIG.fitLoadLimitKg ? 'bg-amber-600' : 'bg-[var(--brand-green)]'}`}
+                style={{ transform: `scaleX(${Math.min(computed.loadPct, 100) / 100})` }}
+              />
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3" aria-live="polite">
+              <span className={`inline-flex items-center rounded-md border px-3 py-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] ${STATUS_STYLE[computed.status]}`}>
+                {STATUS_LABEL[computed.status]}
+              </span>
+              {marginM !== null && (
+                <span className="font-mono text-xs text-[var(--ink-muted)]">
+                  {marginM >= 0 ? `Edge margin ${marginM.toFixed(2)} m` : `Overhangs by ${Math.abs(marginM).toFixed(2)} m`}
                 </span>
               )}
             </div>
+
+            {computed.status !== 'empty' && (
+              <button type="button" onClick={sendToEnquiry} className="btn-primary mt-6">
+                Send these dimensions with an enquiry <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
 
             <p className="mt-5 text-xs leading-relaxed text-[var(--ink-muted)]">
               Turntable check only — confirm chamber door clearance, cable routing, and test-rig height with the lab desk.

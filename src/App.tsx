@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect, Suspense, lazy } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useState, useEffect, useLayoutEffect, Suspense, lazy } from 'react';
+import { motion } from 'framer-motion';
 import { SubPageReveal } from './components/SubPageReveal';
 import { Navbar } from './components/Navbar';
 import { navigate, useAppLocation, type PageId } from './router';
@@ -13,7 +13,7 @@ import { Footer } from './components/EnquiryAndFooter';
 import { ScrollWaveformIndicator } from './components/ScrollWaveformIndicator';
 import { PageErrorBoundary } from './components/PageErrorBoundary';
 import { HomePage } from './pages/HomePage';
-import { FADE, PAGE_SHIFT_Y } from './motion/tokens';
+import { FADE } from './motion/tokens';
 import { jumpWhenReady, resetScrollInstant, refreshScroll } from './engine/scroll';
 
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
@@ -26,6 +26,22 @@ const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ defa
 const EmcEmiDatasheetPage = lazy(() =>
   import('./pages/EmcEmiDatasheetPage').then((m) => ({ default: m.EmcEmiDatasheetPage }))
 );
+
+const SITE_ORIGIN = 'https://mecf.in';
+
+/** Creates the head tag if it is missing, then sets its value. */
+function setHeadTag(selector: string, create: () => HTMLElement, attribute: string, value: string): void {
+  const tag = document.querySelector(selector) ?? document.head.appendChild(create());
+  tag.setAttribute(attribute, value);
+}
+
+function metaTag(key: 'name' | 'property', id: string): () => HTMLElement {
+  return () => {
+    const meta = document.createElement('meta');
+    meta.setAttribute(key, id);
+    return meta;
+  };
+}
 
 const SITE_TITLE = 'MECF | MCCIA Electronic Cluster Foundation';
 
@@ -42,9 +58,9 @@ const PAGE_DESCRIPTIONS: Record<PageId, string> = {
 const PAGE_TITLES: Record<PageId, string> = {
   home: `${SITE_TITLE} — Pune, MIDC Bhosari`,
   about: `About MECF | ${SITE_TITLE}`,
-  services: `Services | ${SITE_TITLE}`,
+  services: `Capabilities | ${SITE_TITLE}`,
   'operating-partners': `Partners | ${SITE_TITLE}`,
-  compliance: `Standards | ${SITE_TITLE}`,
+  compliance: `Compliance | ${SITE_TITLE}`,
   contact: `Book a test slot | ${SITE_TITLE}`,
   'emc-emi-environment': `EMC/EMI & Environmental Testing | ${SITE_TITLE}`,
 };
@@ -56,12 +72,26 @@ export default function App() {
   // Per-page title and description; a /standards/<slug> page names its standard.
   useEffect(() => {
     const standard = slug ? standardBySlug(slug) : undefined;
-    document.title = standard
-      ? `${SHORT_CODE[standard.code] ?? standard.code} | Standards | ${SITE_TITLE}`
+    const title = standard
+      ? `${SHORT_CODE[standard.code] ?? standard.code} | Compliance | ${SITE_TITLE}`
       : PAGE_TITLES[currentPage];
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute('content', standard ? `${standard.code}: ${standard.scope}. See which MECF lab it maps to.` : PAGE_DESCRIPTIONS[currentPage]);
+    const description = standard
+      ? `${standard.code}: ${standard.scope}. See which MECF lab it maps to.`
+      : PAGE_DESCRIPTIONS[currentPage];
+    const url = `${SITE_ORIGIN}${window.location.pathname}`;
+
+    document.title = title;
+    setHeadTag('meta[name="description"]', metaTag('name', 'description'), 'content', description);
+    setHeadTag('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' }), 'href', url);
+    setHeadTag('meta[property="og:url"]', metaTag('property', 'og:url'), 'content', url);
+    for (const [key, id, value] of [
+      ['property', 'og:title', title],
+      ['property', 'og:description', description],
+      ['name', 'twitter:title', title],
+      ['name', 'twitter:description', description],
+    ] as const) {
+      setHeadTag(`meta[${key}="${id}"]`, metaTag(key, id), 'content', value);
+    }
   }, [currentPage, slug]);
 
   // A link such as /about#origin scrolls to its anchor once the page has mounted.
@@ -71,11 +101,17 @@ export default function App() {
 
   const navigateTo = (target: string) => navigate(target);
 
-  // The outgoing page has finished fading: start the incoming one at the top.
-  const handleExitComplete = () => {
+  // A note carried to the enquiry form is used once; it must not override a later hand-off.
+  useEffect(() => {
+    if (currentPage !== 'contact') setEnquiryNote('');
+  }, [currentPage]);
+
+  // A new page starts at the top, before it is painted.
+  useLayoutEffect(() => {
     resetScrollInstant();
-    requestAnimationFrame(refreshScroll);
-  };
+    const frame = requestAnimationFrame(refreshScroll);
+    return () => cancelAnimationFrame(frame);
+  }, [currentPage]);
 
   const handleEnquireWithNote = (note: string) => {
     setEnquiryNote(note);
@@ -90,12 +126,10 @@ export default function App() {
       <Navbar currentPage={currentPage} onNavigate={navigateTo} />
 
       <main id="main" tabIndex={-1} className="flex-grow">
-        <AnimatePresence mode="wait" onExitComplete={handleExitComplete}>
           <motion.div
             key={currentPage}
-            initial={{ opacity: 0, y: PAGE_SHIFT_Y }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={FADE}
           >
             <PageErrorBoundary resetKey={currentPage}>
@@ -137,7 +171,6 @@ export default function App() {
             </PageErrorBoundary>
 
           </motion.div>
-        </AnimatePresence>
       </main>
 
       <Footer onNavigate={navigateTo} />
