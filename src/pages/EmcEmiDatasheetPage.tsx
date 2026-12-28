@@ -96,7 +96,7 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps = {}
         eyebrow="Compliance testing"
         title="EMC / EMI laboratory."
         subtext="MECF’s EMC/EMI laboratory evaluates how products emit electromagnetic energy and how well they withstand it, so they can be verified against recognised industry standards before reaching the market. The lab measures conducted and radiated emissions and runs immunity tests in controlled conditions using semi-anechoic chambers and calibrated generators."
-        image={{ src: '/assets/images/facility/emc-chamber-antenna-rf.jpg', alt: 'An antenna and measuring instruments inside a semi-anechoic chamber' }}
+        image={{ src: '/assets/images/facility/emc-hero-chamber.jpg', alt: 'A log-periodic antenna facing equipment on a turntable inside a semi-anechoic chamber', positionClass: 'object-[60%_55%]' }}
       >
         <ul className="m-0 mt-6 flex list-none flex-wrap gap-2.5 p-0">
           {['NABL accredited', 'Pre-compliance testing', 'Full compliance testing'].map((badge) => (

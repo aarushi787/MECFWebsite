@@ -290,7 +290,7 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
             ? `${scoped.length} ${scoped.length === 1 ? 'standard is' : 'standards are'} mapped to the ${lab.lab} in MECF's compliance data.`
             : `${STANDARDS.length} standards across ${CATEGORIES.length} sectors. Select one to see its scope and the MECF lab it maps to.`
         }
-        image={{ src: ASSETS.complianceBench, alt: 'An engineer inspecting a circuit board at an instrumented test bench', positionClass: 'object-[45%_40%]' }}
+        image={{ src: ASSETS.complianceBench, alt: 'An oscilloscope and spectrum analyser probing a circuit board on a test bench', positionClass: 'object-[70%_15%]' }}
         strip={
           <div className="rounded-lg border border-[var(--border-hairline)] bg-white px-4 py-4 shadow-sm sm:px-6">
             <p className="m-0 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">Jump to a sector</p>
