@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Search, X } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import type { ComplianceStandard } from '../../data/konkData';
@@ -20,6 +20,7 @@ import { PAGE_H1_CLASS, SectionEyebrow } from '../SectionEyebrow';
 import { CircuitTraceDecor } from '../CircuitTraceDecor';
 import { useReveal } from '../../engine/reveal';
 import { Pagination } from './Pagination';
+import { SelectionToolbar, StandardTile } from './StandardTiles';
 
 interface StandardsExplorerProps {
   onNavigate: (pageId: string) => void;
@@ -29,7 +30,7 @@ interface StandardsExplorerProps {
 const MUTED = 'text-[var(--ink-muted)]';
 const MONO_LABEL = `font-mono text-xs font-medium tracking-[0.1em] ${MUTED}`;
 const ALL = 'All';
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 9;
 const TEXT_LINK = 'cursor-pointer text-sm font-medium text-[var(--accent-copper-ink)] underline-offset-4 hover:underline';
 
 /** The lab named by ?lab= in the URL (/standards?lab=design), or undefined. */
@@ -143,68 +144,6 @@ function DetailPanel({ standard, onNavigate, onEnquire }: DetailPanelProps) {
   );
 }
 
-interface RowProps {
-  standard: ComplianceStandard;
-  isActive: boolean;
-  isOpen: boolean;
-  onSelect: () => void;
-  detail: ReactNode;
-}
-
-function StandardRow({ standard, isActive, isOpen, onSelect, detail }: RowProps) {
-  const lab = labFor(standard.code);
-  const cell = 'px-4 py-4 align-top text-[13px] text-[var(--ink-muted)]';
-  return (
-    <>
-      <tr
-        onClick={onSelect}
-        aria-current={isActive ? 'true' : undefined}
-        className={`group cursor-pointer border-b border-[var(--border-hairline)] transition-colors hover:bg-[var(--canvas-inset)] ${isOpen ? 'border-b-transparent' : ''}`}
-      >
-        <th scope="row" className="relative px-4 py-4 text-left align-top font-normal">
-          {isActive && <span aria-hidden="true" className="absolute inset-y-0 left-0 w-0.5 bg-[var(--accent-copper)]" />}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onSelect();
-            }}
-            aria-pressed={isActive}
-            aria-expanded={isOpen}
-            className="block w-full cursor-pointer text-left"
-          >
-            <span className="flex items-center justify-between gap-3 break-words font-mono text-[13px] font-medium text-[var(--ink-primary)] transition-colors group-hover:text-[var(--brand-green)]">
-              {standard.code}
-              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 flex-none transition-transform group-hover:translate-x-1" />
-            </span>
-            <span className="mt-1 block text-[13px] leading-snug text-[var(--ink-muted)]">{standard.scope}</span>
-            <span className="mt-1.5 block text-xs text-[var(--ink-muted)] lg:hidden">{standard.category}</span>
-          </button>
-        </th>
-        <td className={`hidden lg:table-cell ${cell}`}>{standard.category}</td>
-        <td className={`hidden lg:table-cell ${cell}`}>{lab ? lab.lab : 'Lab mapping on enquiry'}</td>
-      </tr>
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <tr className="border-b border-[var(--border-hairline)] lg:hidden">
-            <td colSpan={3} className="p-0">
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={LAYOUT}
-                className="overflow-hidden"
-              >
-                <div className="px-2 pb-4">{detail}</div>
-              </motion.div>
-            </td>
-          </tr>
-        )}
-      </AnimatePresence>
-    </>
-  );
-}
-
 interface SectorTabsProps {
   sectors: readonly string[];
   activeSector: string;
@@ -257,6 +196,8 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
   const [selected, setSelected] = useState(() => standardBySlug(urlSlug)?.code ?? STANDARDS[0].code);
   const [openOnMobile, setOpenOnMobile] = useState<string | null>(null);
   const [page, setPage] = useState(1);
+  // Ticked standards, kept across pages and filters so one enquiry can cover several.
+  const [checked, setChecked] = useState<readonly string[]>([]);
   const listRef = useRef<HTMLDivElement>(null);
   const lab = useLabFilter();
   const labSlug = lab?.slug;
@@ -329,6 +270,9 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
     // Keep the address bar shareable: /standards/<slug>, with any lab filter retained.
     navigate(`/standards/${standardSlug(code)}${searchString ? `?${searchString}` : ''}`, { replace: true });
     setOpenOnMobile((prev) => (prev === code ? null : code));
+  };
+  const toggle = (code: string) => {
+    setChecked((prev) => (prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code]));
   };
   const isLabEmpty = lab !== undefined && scoped.length === 0;
 
@@ -419,32 +363,34 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
               </div>
             ) : (
               <>
-              <table aria-label="Standards" className="w-full border-collapse border-t border-[var(--border-hairline)] text-left">
-                <thead className="hidden lg:table-header-group">
-                  <tr className="border-b border-[var(--border-hairline)]">
-                    <th scope="col" className={`px-4 py-3 text-left font-normal ${MONO_LABEL}`}>Code &amp; title</th>
-                    <th scope="col" className={`px-4 py-3 text-left font-normal ${MONO_LABEL}`}>Sector</th>
-                    <th scope="col" className={`px-4 py-3 text-left font-normal ${MONO_LABEL}`}>Mapped lab</th>
-                  </tr>
-                </thead>
-                <motion.tbody
-                  key={`${activeSector}-${currentPage}`}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={FADE}
-                >
-                  {pageRows.map((s) => (
-                    <StandardRow
-                      key={s.code}
-                      standard={s}
-                      isActive={active?.code === s.code}
-                      isOpen={openOnMobile === s.code}
-                      onSelect={() => select(s.code)}
-                      detail={<DetailPanel standard={s} onNavigate={onNavigate} onEnquire={onEnquire} />}
-                    />
-                  ))}
-                </motion.tbody>
-              </table>
+              <SelectionToolbar
+                selectedCount={checked.length}
+                total={scoped.length}
+                onClear={() => setChecked([])}
+                onEnquire={() => onEnquire(`Enquiry about these standards: ${checked.join(', ')}.`)}
+              />
+              <motion.ul
+                key={`${activeSector}-${currentPage}`}
+                aria-label="Standards"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={FADE}
+                className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 xl:grid-cols-3"
+              >
+                {pageRows.map((s) => (
+                  <StandardTile
+                    key={s.code}
+                    standard={s}
+                    labName={labFor(s.code)?.lab}
+                    isActive={active?.code === s.code}
+                    isOpen={openOnMobile === s.code}
+                    isChecked={checked.includes(s.code)}
+                    onOpen={() => select(s.code)}
+                    onToggle={() => toggle(s.code)}
+                    detail={<DetailPanel standard={s} onNavigate={onNavigate} onEnquire={onEnquire} />}
+                  />
+                ))}
+              </motion.ul>
               <Pagination
                 page={currentPage}
                 pageCount={pageCount}

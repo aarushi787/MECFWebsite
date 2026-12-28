@@ -55,7 +55,7 @@ export function Footer({ onNavigate }: FooterProps) {
               Monday – Friday, 09:00 AM – 05:00 PM IST
             </p>
             <p className="mt-3 text-[11px] font-medium text-[var(--ink-muted)]">
-              Section&nbsp;8 Non-Profit SPV · MeitY EMC Scheme
+              Non-Profit SPV · MeitY EMC Scheme
             </p>
             <p className="mt-2 inline-flex min-h-8 items-center border-l-2 border-[var(--brand-green)] pl-3 text-[11px] font-semibold text-[var(--ink-primary)]">
               NABL ISO/IEC 17025 accredited scope

@@ -697,13 +697,6 @@ export interface TeamContact {
   image?: string;
 }
 
-export interface FundingRow {
-  source: string;
-  amount: string;
-  share: string;
-  allocation: string;
-}
-
 export const EXECUTIVE_BOARD: BoardMember[] = [
   {
     name: 'Shri D. G. Karandikar',
@@ -813,32 +806,6 @@ export const OPERATIONS_TEAM: TeamContact[] = [
   },
 ];
 
-export const PROJECT_FUNDING_BREAKDOWN: FundingRow[] = [
-  {
-    source: 'MeitY Grant-in-Aid (Govt. of India)',
-    amount: '₹50.00 Cr',
-    share: '74.6%',
-    allocation: 'Approved under EMC Scheme for capital equipment & anechoic chamber',
-  },
-  {
-    source: 'Government of Maharashtra Assistance',
-    amount: '₹6.70 Cr',
-    share: '10.0%',
-    allocation: 'State Electronics Policy 2016 incentive support',
-  },
-  {
-    source: 'Industry Contributing Members & MCCIA SPV',
-    amount: '₹10.30 Cr',
-    share: '15.4%',
-    allocation: 'Direct private sector equity & user-industry participation',
-  },
-  {
-    source: 'MCCIA Land Grant',
-    amount: '2,500 sq. m.',
-    share: 'In-Kind',
-    allocation: 'Prime industrial plot J/P-8, MIDC Bhosari, Pune',
-  },
-];
 
 export const MECF_ACRONYM = [
   {
@@ -1002,22 +969,22 @@ export const ORIGIN_MILESTONES: OriginMilestone[] = [
   },
   {
     year: 'October 2017',
-    stage: 'Section 8 SPV',
-    title: 'Section 8 Organisation Incorporation',
+    stage: 'SPV',
+    title: 'Non-Profit Organisation Incorporation',
     details:
-      'MCCIA leads the incorporation of MCCIA Electronic Cluster Foundation as a dedicated non-profit Section 8 Organisation.',
+      'MCCIA leads the incorporation of MCCIA Electronic Cluster Foundation as a dedicated non-profit organisation.',
   },
   {
     year: 'December 2017',
     stage: 'Sanction & Funding',
     title: 'Formal MeitY & State Approval',
     details:
-      'Ministry of Electronics & IT (MeitY), Government of India formally sanctions the CFC with ₹50.00 Cr grant-in-aid alongside Maharashtra Government support.',
+      'Ministry of Electronics & IT (MeitY), Government of India formally sanctions the CFC alongside Maharashtra Government support.',
   },
   {
     year: 'Operational Phase',
     stage: 'Active Testing Hub',
-    title: '₹71.00 Cr World-Class Testing CFC',
+    title: 'World-Class Testing CFC',
     details:
       'Installation of the 10 m Semi-Anechoic Chamber, 3.5-Ton vibration shaker and climatic chambers, with partner integration across TÜV Rheinland India, Cyronics Instruments and 3D Engineering Automation LLP.',
   },

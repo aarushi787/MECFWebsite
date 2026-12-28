@@ -239,7 +239,7 @@ export const DOCUMENTS: readonly InstitutionalDocument[] = [
     description: 'Incorporation of MCCIA Electronic Cluster Foundation as a non-profit company.',
     issuer: 'Ministry of Corporate Affairs',
     type: 'Incorporation certificate · PDF',
-    dateOrVersion: 'Section 8 SPV · Oct 2017',
+    dateOrVersion: 'SPV · Oct 2017',
     href: '/assets/docs/section-8-incorporation.pdf',
     isAvailable: false,
   },

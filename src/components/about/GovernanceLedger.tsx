@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { Mail, Phone } from 'lucide-react';
 import { EXECUTIVE_BOARD, EXECUTIVE_COMMITTEE, OPERATIONS_TEAM } from '../../data/konkData';
-
 import { SectionHeading } from '../SectionHeading';
+import { TeamCard } from './TeamCard';
+
 const GROUP_LABEL = 'font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-copper-ink)]';
 
 /** First letter of a name, ignoring honorifics ("Shri D. G. Karandikar" -> "D"). */
@@ -26,10 +26,9 @@ interface LedgerRowProps {
   name: string;
   role: string;
   detail: string;
-  contact?: { email: string; phone: string };
 }
 
-function LedgerRow({ index, name, role, detail, contact }: LedgerRowProps) {
+function LedgerRow({ index, name, role, detail }: LedgerRowProps) {
   return (
     <li className="flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-[var(--border-hairline)] py-5">
       <span className="w-6 flex-none font-mono text-xs text-[var(--ink-muted)] tabular-nums">{String(index).padStart(2, '0')}</span>
@@ -39,18 +38,6 @@ function LedgerRow({ index, name, role, detail, contact }: LedgerRowProps) {
         <p className="mt-0.5 text-sm text-[var(--accent-copper-ink)] md:mt-0 md:w-3/12">{role}</p>
         <p className="mt-0.5 text-sm leading-snug text-[var(--ink-muted)] md:mt-0 md:flex-1">{detail}</p>
       </div>
-      {contact && (
-        <div className="flex flex-none items-center gap-4 text-sm">
-          <a href={`mailto:${contact.email}`} aria-label={`Email ${name}`} className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs text-[var(--ink-primary)] hover:underline">
-            <Mail className="h-3.5 w-3.5 text-[var(--ink-muted)]" aria-hidden="true" />
-            <span className="hidden lg:inline">{contact.email}</span>
-          </a>
-          <a href={`tel:${contact.phone.replace(/[^0-9+]/g, '')}`} aria-label={`Call ${name}`} className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs text-[var(--ink-primary)] hover:underline">
-            <Phone className="h-3.5 w-3.5 text-[var(--ink-muted)]" aria-hidden="true" />
-            <span className="hidden lg:inline">{contact.phone}</span>
-          </a>
-        </div>
-      )}
     </li>
   );
 }
@@ -81,18 +68,14 @@ export function GovernanceLedger() {
             <LedgerRow key={m.sr} index={m.sr} name={m.name} role={m.role} detail={m.organization} />
           ))}
         </Group>
-        <Group label="Operations & technical team">
-          {OPERATIONS_TEAM.map((m, i) => (
-            <LedgerRow
-              key={m.name}
-              index={i + 1}
-              name={m.name}
-              role={m.role}
-              detail={m.department}
-              contact={{ email: m.email, phone: m.phone }}
-            />
-          ))}
-        </Group>
+        <div className="mt-14">
+          <h3 className={GROUP_LABEL}>Operations & technical team</h3>
+          <ul className="m-0 mt-4 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+            {OPERATIONS_TEAM.map((m) => (
+              <TeamCard key={m.name} member={m} />
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
