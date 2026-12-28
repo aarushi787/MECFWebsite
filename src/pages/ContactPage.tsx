@@ -2,7 +2,6 @@ import { useMemo } from 'react';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { OPERATIONS_TEAM } from '../data/konkData';
 import { EditorialHero } from '../components/EditorialHero';
-import { SectionEyebrow } from '../components/SectionEyebrow';
 import { SectionHeading } from '../components/SectionHeading';
 import { EnquiryForm, type EnquiryPrefill } from '../components/contact/EnquiryForm';
 import { useAppLocation } from '../router';
@@ -44,7 +43,6 @@ export function ContactPage({ preselectedNote = '' }: ContactPageProps) {
   return (
     <div>
       <EditorialHero
-        eyebrow="Contact MECF"
         title="Discuss your test requirements with us."
         subtext="Pay-per-use access, open to every industry, MSME, startup and institution. Visit us in Pune, write to the lab desk, or send an enquiry in three short steps."
         image={{ src: '/assets/images/facility/espec-environmental-chambers-row.jpg', alt: 'MECF testing laboratory at MIDC Bhosari, Pune' }}
@@ -53,16 +51,14 @@ export function ContactPage({ preselectedNote = '' }: ContactPageProps) {
       <section aria-label="Visit and lab desk" className="border-b border-[var(--border-hairline)] bg-[var(--canvas)] section-y">
         <div className="page-container grid grid-cols-1 divide-y divide-[var(--border-hairline)] md:grid-cols-2 md:divide-x md:divide-y-0">
           <div className="pb-8 md:pb-0 md:pr-10">
-            <SectionEyebrow>Visit</SectionEyebrow>
-            <address className="mt-5 text-base not-italic leading-relaxed text-[var(--ink-primary)]">
+            <address className="text-base not-italic leading-relaxed text-[var(--ink-primary)]">
               J/P-8, MIDC Bhosari, Telco Road, Ganesh Nagar, Pune 411026
             </address>
             <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">Industrial plot of 2,500&nbsp;sq.&nbsp;m.</p>
             <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">Monday &ndash; Friday, 09:00&nbsp;AM &ndash; 05:00&nbsp;PM IST</p>
           </div>
           <div className="pt-8 md:pl-10 md:pt-0">
-            <SectionEyebrow>Lab desk</SectionEyebrow>
-            <ul className="m-0 mt-5 flex list-none flex-col gap-2 p-0 font-mono text-sm text-[var(--ink-primary)]">
+            <ul className="m-0 flex list-none flex-col gap-2 p-0 font-mono text-sm text-[var(--ink-primary)]">
               <li><a href="tel:+919975606686" className="hover:underline">+91 99756 06686</a></li>
               <li><a href="tel:+912029970416" className="hover:underline">+91 20 2997 0416</a></li>
               <li><a href="mailto:gm@mecf.in" className="hover:underline">gm@mecf.in</a></li>
@@ -76,7 +72,7 @@ export function ContactPage({ preselectedNote = '' }: ContactPageProps) {
         <div className={CONTAINER}>
           <div className="grid grid-cols-12 gap-x-6 gap-y-14 lg:gap-x-8">
             <div className="col-span-12 min-w-0 lg:col-span-7">
-              <SectionHeading eyebrow="Technical enquiry" title="Chamber slot & testing enquiry" />
+              <SectionHeading title="Chamber slot & testing enquiry" />
               <p className="mt-3 mb-8 text-base text-[var(--ink-muted)]">
                 Our Pune test coordination team responds within 24&nbsp;business hours with chamber
                 availability and a pay-per-use rate quote.
@@ -150,7 +146,7 @@ export function ContactPage({ preselectedNote = '' }: ContactPageProps) {
       <section className={`bg-[var(--canvas)] ${SECTION}`}>
         <div className={CONTAINER}>
           <div>
-            <SectionHeading eyebrow="What happens after you submit" title="From enquiry to a confirmed slot" />
+            <SectionHeading title="From enquiry to a confirmed slot" />
           </div>
 
           <ol className="m-0 mt-12 flex list-none flex-col gap-x-10 p-0 sm:flex-row">

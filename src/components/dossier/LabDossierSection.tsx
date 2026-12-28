@@ -1,7 +1,9 @@
+import { Link2 } from 'lucide-react';
 import { nb, type LabDossier } from '../../data/labDossiers';
 import { ResilientImage } from '../ResilientImage';
 import { HoverZoom } from '../../motion/HoverZoom';
 import { SpecPairList } from './SpecPairList';
+import { CopyButton, labUrl } from './CopyButton';
 
 interface LabDossierSectionProps {
   dossier: LabDossier;
@@ -27,16 +29,18 @@ export function LabDossierSection({ dossier, index, onEnquire }: LabDossierSecti
       aria-label={dossier.lab}
       className={`section-y scroll-mt-10 border-b border-[var(--border-hairline)] ${surface}`}
     >
+      {/* Target of /services#<lab-slug>. */}
+      <span id={dossier.slug} className="absolute inset-x-0 top-0 scroll-mt-10" />
       <div className="page-container grid grid-cols-12 gap-x-8 gap-y-10 lg:items-center lg:gap-x-12">
         <figure className={`col-span-12 m-0 lg:col-span-6 ${isPhotoRight ? 'lg:order-2' : ''}`}>
-          <div className="aspect-[4/3] overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--brand-green)_16%,transparent)] bg-[var(--canvas-inset)]">
+          <div className={`overflow-hidden rounded-[var(--mecf-blueprint-radius)] border border-[color-mix(in_srgb,var(--brand-green)_16%,transparent)] bg-[var(--canvas-inset)] ${dossier.photoRatio}`}>
             <HoverZoom className="h-full">
               <ResilientImage
                 src={dossier.photo}
                 alt={dossier.photoAlt}
                 fallbackTitle={dossier.lab}
                 loading="lazy"
-                className={`h-full w-full object-cover ${dossier.photoPosition}`}
+                className="h-full w-full object-cover"
               />
             </HoverZoom>
           </div>
@@ -46,10 +50,15 @@ export function LabDossierSection({ dossier, index, onEnquire }: LabDossierSecti
         </figure>
 
         <div className={`col-span-12 min-w-0 lg:col-span-6 ${isPhotoRight ? 'lg:order-1' : ''}`}>
-          <p className="m-0 font-mono text-xs uppercase tracking-[0.14em] text-[var(--brand-green)]">
-            {dossier.n} · {dossier.floor}
-          </p>
-          <h3 className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] md:text-3xl">
+          <div className="flex flex-wrap items-center gap-x-2">
+            <p className="m-0 font-mono text-xs uppercase tabular-nums tracking-[0.14em] text-[var(--brand-green)]">
+              {dossier.n} · {dossier.floor}
+            </p>
+            <CopyButton getText={() => labUrl(dossier.slug)} label={`Copy link to ${dossier.lab}`} doneMessage="Link copied" className="text-[var(--ink-muted)] hover:text-[var(--ink-primary)]">
+              <Link2 aria-hidden="true" className="h-4 w-4" />
+            </CopyButton>
+          </div>
+          <h3 className="mt-1 text-2xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] md:text-3xl">
             {dossier.title}
           </h3>
           <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)] md:text-[15px]">{nb(dossier.summary)}</p>
@@ -72,7 +81,7 @@ export function LabDossierSection({ dossier, index, onEnquire }: LabDossierSecti
                 {dossier.standards.map((std) => (
                   <li
                     key={std}
-                    className="rounded border border-[color-mix(in_srgb,var(--brand-green)_16%,transparent)] bg-white px-3 py-1.5 font-mono text-xs text-[var(--ink-primary)]"
+                    className="rounded-[var(--mecf-blueprint-radius)] border-[color-mix(in_srgb,var(--brand-green)_16%,transparent)] bg-white px-3 py-1.5 font-mono text-xs text-[var(--ink-primary)]"
                   >
                     {nb(std)}
                   </li>

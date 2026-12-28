@@ -18,7 +18,7 @@ const rise = (isReduced: boolean, step: number) =>
       };
 
 interface EditorialHeroProps {
-  eyebrow: string;
+
   title: string;
   subtext: ReactNode;
   image: { src: string; alt: string; /** Tailwind object-position class. */ positionClass?: string; /** Keeps more of the photo solid, for pictures with people on the left. */ hasShortFade?: boolean };
@@ -29,7 +29,7 @@ interface EditorialHeroProps {
 }
 
 /** Inner-page opener modelled on the home hero: copy on the left, a photograph fading in from the right. */
-export function EditorialHero({ eyebrow, title, subtext, image, children, hasOverlap = false }: EditorialHeroProps) {
+export function EditorialHero({ title, subtext, image, children, hasOverlap = false }: EditorialHeroProps) {
   const isReduced = useReducedMotion() ?? false;
   const headingId = useId();
 
@@ -41,17 +41,10 @@ export function EditorialHero({ eyebrow, title, subtext, image, children, hasOve
             hasOverlap ? 'lg:pb-24' : ''
           }`}
         >
-          <motion.p
-            {...rise(isReduced, 0)}
-            className="flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--brand-green)] sm:text-[13px]"
-          >
-            <span aria-hidden="true" className="h-px w-8 flex-none bg-[var(--brand-green)] sm:w-14" />
-            {eyebrow}
-          </motion.p>
           <motion.h1
             {...rise(isReduced, 1)}
             id={headingId}
-            className="mt-5 text-balance text-[clamp(1.85rem,4.2vw,3.75rem)] font-black uppercase leading-[0.98] tracking-[-0.035em] text-[var(--ink-primary)] lg:max-w-[52%]"
+            className="text-balance text-[clamp(1.85rem,4.2vw,3.75rem)] font-black uppercase leading-[0.98] tracking-[-0.035em] text-[var(--ink-primary)] lg:max-w-[52%]"
           >
             {title}
           </motion.h1>

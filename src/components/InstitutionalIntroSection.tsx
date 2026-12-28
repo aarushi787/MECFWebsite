@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ResilientImage } from './ResilientImage';
 import { revealOnScroll } from '../engine/reveal';
-import { SectionEyebrow } from './SectionEyebrow';
 
 /** Split section introducing MECF right after the hero: facility photograph and the claim. */
 export function InstitutionalIntroSection() {
@@ -30,10 +29,7 @@ export function InstitutionalIntroSection() {
         </div>
 
         <div className="order-1 col-span-12 lg:order-2 lg:col-span-6">
-          <div data-reveal>
-            <SectionEyebrow>Our infrastructure</SectionEyebrow>
-          </div>
-          <h2 data-reveal className="mt-4 text-3xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">
+          <h2 data-reveal className="text-3xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">
             Building the infrastructure for tomorrow&rsquo;s electronics.
           </h2>
           <p data-reveal className="mt-5 max-w-xl text-base leading-relaxed text-[var(--ink-muted)]">

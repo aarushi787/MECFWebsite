@@ -277,7 +277,7 @@ export function SpecimenFitCheck() {
 
           {/* Right: Controls, readouts & booking handoff */}
           <div className="col-span-12 lg:col-span-7">
-            <SectionHeading eyebrow="Specimen fit check" title="Will your hardware fit the chamber?" />
+            <SectionHeading title="Will your hardware fit the chamber?" />
 
             {/* Preset links + unit toggle */}
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-hairline)] pb-4">

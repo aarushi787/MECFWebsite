@@ -13,7 +13,6 @@ export function OriginStory() {
           <div className="grid grid-cols-12 gap-x-6 gap-y-12 lg:items-start lg:gap-x-8">
             <div className="col-span-12 lg:col-span-7">
               <SectionHeading
-                eyebrow="Origin · a policy-backed answer to expensive infrastructure"
                 title={<>A 10&nbsp;m semi-anechoic chamber or high-tonnage shaker is too capital-intensive for individual manufacturers</>}
               />
               <p className="mt-6 text-base leading-relaxed text-[var(--ink-muted)]">
@@ -50,7 +49,7 @@ export function OriginStory() {
         <div className={`${CONTAINER} grid grid-cols-12 gap-x-6 gap-y-12 lg:gap-x-8`}>
           <div className="col-span-12 lg:col-span-4">
             <div className="lg:sticky lg:top-28">
-              <SectionHeading eyebrow="Historical milestones" title="Journey from cluster inception to operational excellence" />
+              <SectionHeading title="Journey from cluster inception to operational excellence" />
             </div>
           </div>
           <ol className="col-span-12 m-0 min-w-0 list-none border-l border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] p-0 lg:col-span-8">

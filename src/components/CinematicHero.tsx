@@ -19,7 +19,7 @@ const rise = (isReduced: boolean, step: number) =>
       };
 
 /**
- * Left-aligned editorial hero on the light canvas: eyebrow, a two-line navy headline and description
+ * Left-aligned editorial hero on the light canvas: a two-line navy headline and description
  * over a laboratory photograph (probes above a PCB) that fades in from the right. A credibility panel overlaps the
  * photograph's bottom edge. The photograph lives in one <figure>, so it can be swapped without touching the copy.
  */
@@ -34,17 +34,9 @@ export function CinematicHero({ onNavigate }: { onNavigate: (pageId: string) => 
     >
       <div className="relative overflow-hidden">
         <div className="page-container relative z-10 flex flex-col items-start justify-center py-10 md:py-12 lg:min-h-[560px] lg:py-14 lg:pb-24">
-          <motion.p
-            {...rise(isReduced, 0)}
-            className="flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--brand-green)] sm:text-[13px] sm:tracking-[0.18em]"
-          >
-            <span aria-hidden="true" className="h-px w-8 flex-none bg-[var(--brand-green)] sm:w-14" />
-            MCCIA Electronic Cluster Foundation · Pune, India
-          </motion.p>
-
           <motion.h1
             {...rise(isReduced, 1)}
-            className="mt-5 text-[clamp(1.85rem,4.6vw,4.25rem)] font-black uppercase leading-[0.98] tracking-[-0.035em] text-[var(--ink-primary)]"
+            className="text-[clamp(1.85rem,4.6vw,4.25rem)] font-black uppercase leading-[0.98] tracking-[-0.035em] text-[var(--ink-primary)]"
           >
             <span className="sm:block">Engineering the future</span> <span className="sm:block">of electronics.</span>
           </motion.h1>

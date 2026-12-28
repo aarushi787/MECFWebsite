@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react';
 import { FileCheck, Landmark, ShieldCheck, type LucideIcon } from 'lucide-react';
 import { revealOnScroll } from '../engine/reveal';
 import { CircuitTraceDecor } from './CircuitTraceDecor';
-import { SectionEyebrow } from './SectionEyebrow';
 
 interface Pillar {
   readonly icon: LucideIcon;
@@ -59,10 +58,9 @@ export function ProofBand() {
       <CircuitTraceDecor />
       <div className="page-container relative">
         <header className="mx-auto max-w-[640px] text-center">
-          <SectionEyebrow isCentered>Quality &amp; Accreditation</SectionEyebrow>
           <h2
             id="proof-heading"
-            className="mt-4 text-balance text-3xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)] md:text-4xl"
+            className="text-balance text-3xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)] md:text-4xl"
           >
             Test reports built to hold up.
           </h2>

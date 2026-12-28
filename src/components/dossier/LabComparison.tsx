@@ -11,7 +11,7 @@ export function LabComparison() {
   return (
     <section aria-labelledby="lab-compare-heading" className="border-t border-[var(--border-hairline)] section-y">
       <div className="page-container">
-        <SectionHeading id="lab-compare-heading" eyebrow="At a glance" title="Compare the four labs." />
+        <SectionHeading id="lab-compare-heading" title="Compare the four labs." />
         <div className="mt-10 overflow-x-auto rounded-lg border border-[var(--border-hairline)] bg-white" tabIndex={0} role="region" aria-label="Lab comparison table">
           <table className="w-full min-w-[760px] border-collapse">
             <thead className="border-b border-[var(--border-hairline)]">

@@ -5,11 +5,6 @@ import { JOURNEY_STAGES, PARTNER_BY_ID, type JourneyStage, type PartnerId } from
 import { jumpWhenReady } from '../../engine/scroll';
 import { SectionHeading } from '../SectionHeading';
 
-interface ConsortiumEcosystemDiagramProps {
-  /** When given, each stage offers a pre-filled enquiry. */
-  onEnquireWithNote?: (note: string) => void;
-}
-
 /** The two institutional partners that stand behind every stage. */
 const PILLAR_IDS: readonly PartnerId[] = ['mccia', 'meity'];
 
@@ -21,21 +16,15 @@ function jumpToProfile(id: PartnerId): void {
   jumpWhenReady(`partner-${id}`);
 }
 
-function enquiryNote(stage: JourneyStage): string {
-  const operators = stage.partnerIds.map((id) => PARTNER_BY_ID[id].fullName).join(', ');
-  return `Enquiry about Stage ${stage.n}: ${stage.shortTitle}. Operating partner: ${operators}.`;
-}
-
 interface StageNodeProps {
   stage: JourneyStage;
   isLast: boolean;
-  onEnquireWithNote?: (note: string) => void;
 }
 
-function StageNode({ stage, isLast, onEnquireWithNote }: StageNodeProps) {
+function StageNode({ stage, isLast }: StageNodeProps) {
   const partner = PARTNER_BY_ID[stage.partnerIds[0]];
   return (
-    <li className="relative pb-6 last:pb-0 md:pb-0">
+    <li className="relative flex flex-col pb-6 last:pb-0 md:pb-0">
       {/* Mobile: vertical hairline to the next stage. */}
       {!isLast && (
         <span aria-hidden="true" className="absolute bottom-0 left-[17px] top-10 w-px bg-[var(--border-hairline)] md:hidden" />
@@ -51,37 +40,31 @@ function StageNode({ stage, isLast, onEnquireWithNote }: StageNodeProps) {
       <button
         type="button"
         onClick={() => jumpToProfile(partner.id)}
-        aria-label={`Stage ${stage.n}, ${stage.shortTitle}, operated by ${partner.fullName}. View partner profile.`}
-        className={`group flex w-full cursor-pointer items-start gap-3.5 rounded-md text-left md:block ${FOCUS}`}
+        aria-label={`Stage ${stage.n}, ${stage.title}, operated by ${partner.fullName}. View partner profile.`}
+        className={`group flex w-full cursor-pointer flex-1 items-start gap-3.5 rounded-md text-left md:flex-col md:gap-0 ${FOCUS}`}
       >
         <span className="relative z-10 flex h-9 w-9 flex-none items-center justify-center rounded-full border-2 border-[var(--brand-green)] bg-[var(--canvas-inset)] font-mono text-xs font-medium text-[var(--brand-green)] transition-colors group-hover:bg-[var(--brand-green)] group-hover:text-white">
           {stage.n}
         </span>
-        <span className="block min-w-0 md:mt-4">
+        <span className="flex min-w-0 flex-col md:mt-4 md:flex-1">
           <span className="block text-base font-semibold leading-snug tracking-[-0.015em] text-[var(--ink-primary)] md:pr-6 lg:text-lg">
-            {stage.shortTitle}
+            {stage.title}
           </span>
           <span className="mt-1.5 block text-sm font-medium text-[var(--accent-copper-ink)] underline-offset-4 group-hover:underline">
             {partner.fullName}
           </span>
+          <span className="mt-auto pt-3 text-[13px] font-medium text-[var(--ink-muted)] underline-offset-4 group-hover:underline">
+            View profile ↓
+          </span>
         </span>
       </button>
 
-      {onEnquireWithNote && (
-        <button
-          type="button"
-          onClick={() => onEnquireWithNote(enquiryNote(stage))}
-          className={`ml-[50px] mt-3 cursor-pointer rounded-sm text-[13px] font-medium text-[var(--ink-muted)] underline decoration-[var(--border-hairline)] underline-offset-[5px] hover:text-[var(--ink-primary)] hover:decoration-[var(--accent-copper)] md:ml-0 ${FOCUS}`}
-        >
-          Enquire about this stage
-        </button>
-      )}
     </li>
   );
 }
 
 /** Four-stage engineering flow with the two institutional pillars beneath it. Every node opens a partner profile. */
-export function ConsortiumEcosystemDiagram({ onEnquireWithNote }: ConsortiumEcosystemDiagramProps) {
+export function ConsortiumEcosystemDiagram() {
   return (
     <section
       aria-labelledby="ecosystem-heading"
@@ -90,7 +73,6 @@ export function ConsortiumEcosystemDiagram({ onEnquireWithNote }: ConsortiumEcos
       <div className="page-container section-y">
         <SectionHeading
           id="ecosystem-heading"
-          eyebrow="Consortium ecosystem"
           title="How five partners carry a product from design to validation."
           intro="Three operating partners run the four stages, backed by two institutional pillars. Select a stage or a pillar to jump to that partner’s full profile."
         />
@@ -101,7 +83,6 @@ export function ConsortiumEcosystemDiagram({ onEnquireWithNote }: ConsortiumEcos
               key={stage.n}
               stage={stage}
               isLast={index === JOURNEY_STAGES.length - 1}
-              onEnquireWithNote={onEnquireWithNote}
             />
           ))}
         </ol>

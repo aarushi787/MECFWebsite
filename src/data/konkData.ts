@@ -756,7 +756,7 @@ export const EXECUTIVE_BOARD: BoardMember[] = [
     image: '/assets/images/team/portrait/bhagwat.jpg',
   },
   {
-    name: 'Nikhil Jain',
+    name: 'Shri Nikhil Jain',
     role: 'Chief Executive Officer (CEO)',
     organization: 'MECF',
     image: '/assets/images/team/portrait/nikhil-jain.jpg',
@@ -773,7 +773,7 @@ export const EXECUTIVE_COMMITTEE: CommitteeMember[] = [
   { sr: 1, name: 'Shri Prashant Girbane', role: 'Director General', organization: 'MCCIA' },
   { sr: 2, name: 'Shri Sunil Sapre', role: 'Director', organization: 'Persistent Systems' },
   { sr: 3, name: 'Shri Narayan Bedarkar', role: 'Director', organization: 'SBEM Pvt. Ltd.' },
-  { sr: 4, name: 'Nikhil Jain', role: 'Chief Executive Officer (CEO)', organization: 'MECF' },
+  { sr: 4, name: 'Shri Nikhil Jain', role: 'Chief Executive Officer (CEO)', organization: 'MECF' },
 ];
 
 export const OPERATIONS_TEAM: TeamContact[] = [
@@ -980,7 +980,7 @@ export const ORIGIN_MILESTONES: OriginMilestone[] = [
       'Ministry of Electronics & IT (MeitY), Government of India formally sanctions the CFC alongside Maharashtra Government support.',
   },
   {
-    year: 'Operational Phase',
+    year: 'Today',
     stage: 'Active Testing Hub',
     title: 'World-Class Testing CFC',
     details:

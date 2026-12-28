@@ -57,7 +57,7 @@ export const STAGES: readonly StageMeta[] = [
     n: '04',
     sectionId: 'stage-emc',
     title: 'EMI/EMC Testing & Validation',
-    operator: 'EMI/EMC Facility (TÜV Rheinland)',
+    operator: 'TÜV Rheinland India',
     location: 'EMI/EMC Lab · Anechoic Chamber · Second floor',
     lead: 'A 10 m semi-anechoic chamber for radiated and conducted emissions and immunity, close to where the product was designed.',
     enquiryLabel: 'Enquire about EMI/EMC testing',

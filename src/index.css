@@ -404,6 +404,58 @@ section[aria-label^='Journey of a Board'] {
   --glow-cyan: #bfe6ee; /* faint illumination under the processor */
 }
 
+/* Blueprint tokens: hairline corners, and the matte chamber surface with its text colours (all 7:1 or better on it). */
+:root {
+  --mecf-blueprint-radius: 2px;
+  --mecf-blueprint-surface: #14181d;
+  --mecf-blueprint-ink: #f1f5f9;
+  --mecf-blueprint-muted: #aab6c5;
+  --mecf-blueprint-accent: #93ceae;
+  --mecf-blueprint-line: rgb(241 245 249 / 0.18);
+}
+
+/* Outranks the [data-band] rule that SubPageReveal adds to every section. */
+section[data-surface='chamber'] {
+  background-color: var(--mecf-blueprint-surface);
+}
+
+/* A page with a spec sheet prints only that: monochrome, on A4, without navigation or controls. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html:has([data-spec-sheet]) {
+    background: #fff !important;
+  }
+
+  body:has([data-spec-sheet]) {
+    background: #fff !important;
+    --canvas: #fff;
+    --ink-primary: #000;
+    --ink-muted: #333;
+    --accent-copper-ink: #000;
+    --border-hairline: #999;
+  }
+
+  body:has([data-spec-sheet]) :is(header, footer, nav, .skip-link, .scroll-progress-bar) {
+    display: none !important;
+  }
+
+  body:has([data-spec-sheet]) :is(#root > div, main) {
+    display: block;
+    min-height: 0;
+    background: #fff;
+  }
+
+  body:has([data-spec-sheet]) main * {
+    opacity: 1 !important;
+    transform: none !important;
+    background-color: transparent !important;
+  }
+}
+
 /* Shared typography and hierarchy for inner sections. */
 @layer components {
   main h1,

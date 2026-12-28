@@ -3,7 +3,6 @@ import { ArrowRight, Pause, Play, Car, Factory, FlaskConical, Gauge, GraduationC
 import { INDUSTRY_SECTORS } from '../data/konkData';
 import type { SectorItem } from '../data/konkData';
 import { SECTOR_STANDARDS, standardSlug } from '../data/complianceContent';
-import { SectionEyebrow } from './SectionEyebrow';
 import { SpaLink } from './SpaLink';
 
 const ICONS: Readonly<Record<string, LucideIcon>> = {
@@ -102,10 +101,9 @@ export function IndustriesMarquee() {
     >
       <div className="page-container">
         <header className="mx-auto max-w-[640px] text-center">
-          <SectionEyebrow isCentered>Industries</SectionEyebrow>
           <h2
             id="industries-heading"
-            className="mt-4 text-balance text-3xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)] md:text-4xl"
+            className="text-balance text-3xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)] md:text-4xl"
           >
             Who we serve across India
           </h2>

@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react';
 import { ASSETS } from '../data/konkData';
 import { ConsortiumLedger } from '../components/partners/ConsortiumLedger';
 import { ConsortiumEcosystemDiagram } from '../components/partners/ConsortiumEcosystemDiagram';
@@ -10,58 +11,68 @@ interface OperatingPartnersPageProps {
   onEnquireWithNote?: (note: string) => void;
 }
 
-function ShowcaseFigure({
-  src,
-  alt,
-  caption,
-  className,
-}: {
-  src: string;
-  alt: string;
-  caption: string;
-  className: string;
-}) {
-  return (
-    <figure className="m-0">
-      <div className="overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--brand-green)_16%,transparent)] bg-[var(--canvas-inset)]">
-        <ResilientImage src={src} alt={alt} className={`block w-full object-cover ${className}`} />
-      </div>
-      <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-faint)]">
-        {caption}
-      </figcaption>
-    </figure>
-  );
-}
+/** One photo per laboratory, in stage order. */
+const LAB_PHOTOS = [
+  { src: ASSETS.designPrototype, alt: 'Workstations and instruments at the Design Centre', lab: 'Design Centre', operator: '3D Engineering Automation', position: 'object-[55%_50%]' },
+  { src: ASSETS.rfInstrumentation, alt: 'Circuit board and instruments on a test bench', lab: 'Test & Measurement Lab', operator: 'Cyronics Instruments', position: 'object-center' },
+  { src: ASSETS.vibrationShaker, alt: 'Electrodynamic shaker in the Shock and Vibration Lab', lab: 'Environmental Labs', operator: 'TÜV Rheinland India', position: 'object-[50%_62%]' },
+  { src: '/assets/images/facility/emc-chamber-antenna-rf.jpg', alt: 'Antenna and equipment inside an anechoic chamber', lab: 'EMI/EMC Chamber', operator: 'TÜV Rheinland India', position: 'object-center' },
+] as const;
 
-function InfrastructureShowcase({ onNavigate }: { onNavigate: (pageId: string) => void }) {
+function InfrastructureShowcase() {
   return (
     <section aria-labelledby="showcase-heading" className="border-t border-[var(--border-hairline)] bg-[var(--canvas)]">
       <div className="page-container section-y">
         <SectionHeading
           id="showcase-heading"
-          eyebrow="Unified infrastructure"
           title="An integrated environment for engineering progress."
           intro="The directory at the entrance lists the laboratories on each floor. Each is run by the operator named in its profile; one building does not mean every partner performs every test."
         />
-        <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-3 lg:gap-x-8">
-          <ShowcaseFigure
-            src={ASSETS.anechoicChamber}
-            alt="The 10 m semi-anechoic chamber at MECF"
-            caption="10 m semi-anechoic chamber · TÜV Rheinland India"
-            className="aspect-[4/3] object-[40%_50%]"
-          />
-          <ShowcaseFigure
-            src={ASSETS.vibrationShaker}
-            alt="Shock and Vibration Lab"
-            caption="Shock and Vibration Lab · TÜV Rheinland India"
-            className="aspect-[4/3] object-[50%_62%]"
-          />
-          <ShowcaseFigure
-            src="/assets/images/facility/bench-oscilloscope-engineer.jpg"
-            alt="An engineer inspecting a circuit board at an instrumented bench"
-            caption="Pre-compliance bench · Cyronics Instruments"
-            className="aspect-[4/3] object-[50%_40%]"
-          />
+        <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {LAB_PHOTOS.map((photo) => (
+            <figure key={photo.lab} className="m-0">
+              <div className="overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--brand-green)_16%,transparent)] bg-[var(--canvas-inset)]">
+                <ResilientImage src={photo.src} alt={photo.alt} className={`block aspect-[4/3] w-full object-cover ${photo.position}`} />
+              </div>
+              <figcaption className="mt-3">
+                <span className="block text-sm font-semibold text-[var(--ink-primary)]">{photo.lab}</span>
+                <span className="block text-[13px] text-[var(--ink-muted)]">{photo.operator}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ClosingStrip({ onNavigate }: { onNavigate: (pageId: string) => void }) {
+  return (
+    <section aria-labelledby="partners-next-heading" className="border-t border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
+      <div className="page-container section-y flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+        <SectionHeading
+          id="partners-next-heading"
+          className="max-w-2xl"
+          title="Put the consortium to work on your product."
+          intro="See what each laboratory offers, or send the lab desk your test requirements."
+        />
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+          <button type="button" onClick={() => onNavigate('services')} className="btn-primary">
+            Explore testing capabilities <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+          {[
+            { label: 'Contact the lab desk', target: 'contact' },
+            { label: 'Governance & non-profit framework', target: 'about' },
+          ].map((link) => (
+            <button
+              key={link.target}
+              type="button"
+              onClick={() => onNavigate(link.target)}
+              className="inline-flex min-h-[44px] cursor-pointer items-center text-sm font-medium text-[var(--accent-copper-ink)] underline-offset-4 hover:underline"
+            >
+              {link.label}
+            </button>
+          ))}
         </div>
       </div>
     </section>
@@ -72,14 +83,14 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
   return (
     <div>
       <EditorialHero
-        eyebrow="Our Consortium · 5 Partners"
         title="Five partners, one engineering ecosystem."
         subtext="Organisations with complementary institutional and technical expertise, working together to support an integrated electronics engineering and testing ecosystem."
         image={{ src: ASSETS.teamMeet, alt: 'Representatives in discussion at the entrance of the MECF facility', positionClass: 'object-[45%_30%]', hasShortFade: true }}
       />
-      <ConsortiumEcosystemDiagram onEnquireWithNote={onEnquireWithNote} />
+      <ConsortiumEcosystemDiagram />
       <ConsortiumLedger onNavigate={onNavigate} onEnquire={onEnquireWithNote} />
-      <InfrastructureShowcase onNavigate={onNavigate} />
+      <InfrastructureShowcase />
+      <ClosingStrip onNavigate={onNavigate} />
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { Mail, Phone } from 'lucide-react';
 import type { TeamContact } from '../../data/konkData';
 import { HOVER_LIFT } from '../../motion/tokens';
 import { ResilientImage } from '../ResilientImage';
+import { Monogram } from './Monogram';
 
 const ACTION =
   'inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-md border border-[var(--border-hairline)] text-sm font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--brand-green)] hover:text-[var(--brand-green)]';
@@ -12,14 +13,9 @@ export function TeamCard({ member }: { member: TeamContact }) {
   return (
     <motion.li whileHover={HOVER_LIFT} className="flex flex-col rounded-md border border-[var(--border-hairline)] bg-white p-6">
       {member.image ? (
-        <ResilientImage src={member.image} alt="" className="h-20 w-20 rounded-full object-cover" />
+        <ResilientImage src={member.image} alt="" className="h-20 w-20 rounded-full object-cover object-top contrast-[1.05] grayscale" />
       ) : (
-        <span
-          aria-hidden="true"
-          className="flex h-20 w-20 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--canvas)] text-2xl font-semibold text-[var(--ink-primary)]"
-        >
-          {member.name.charAt(0)}
-        </span>
+        <Monogram name={member.name} className="h-20 w-20 rounded-full border border-[var(--border-hairline)] text-lg" />
       )}
       <h4 className="m-0 mt-5 text-lg font-semibold leading-snug text-[var(--ink-primary)]">{member.name}</h4>
       <p className="mt-1 text-sm text-[var(--accent-copper-ink)]">{member.role}</p>

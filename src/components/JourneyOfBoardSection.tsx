@@ -4,7 +4,6 @@ import { CheckCircle2 } from 'lucide-react';
 import { BOARD_JOURNEY } from '../data/konkData';
 import { prefersReducedMotion } from '../engine/env';
 import { DURATION, EASE, LAYOUT } from '../motion/tokens';
-import { SectionEyebrow } from './SectionEyebrow';
 
 const AMBER = 'var(--accent-copper)';
 const SAGE = 'var(--status-pass)';
@@ -73,8 +72,7 @@ export function JourneyOfBoardSection() {
     >
       <div className="page-container">
         <div className="max-w-3xl">
-          <SectionEyebrow>Journey of a board</SectionEyebrow>
-          <h2 className="mt-4 text-3xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">
+          <h2 className="text-3xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">
             One board, four floors, one certified pass.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[var(--ink-muted)]">

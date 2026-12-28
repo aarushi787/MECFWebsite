@@ -93,7 +93,6 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps = {}
   return (
     <div className="bg-[var(--canvas)] text-[var(--ink-primary)]">
       <EditorialHero
-        eyebrow="Compliance testing"
         title="EMC / EMI laboratory."
         subtext="MECF’s EMC/EMI laboratory evaluates how products emit electromagnetic energy and how well they withstand it, so they can be verified against recognised industry standards before reaching the market. The lab measures conducted and radiated emissions and runs immunity tests in controlled conditions using semi-anechoic chambers and calibrated generators."
         image={{ src: '/assets/images/facility/emc-hero-chamber.jpg', alt: 'A log-periodic antenna facing equipment on a turntable inside a semi-anechoic chamber', positionClass: 'object-[60%_55%]' }}
@@ -112,7 +111,7 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps = {}
       {/* What you can do here */}
       <section className="section-y border-b border-[var(--border-hairline)]">
         <div className="page-container">
-          <SectionHeading eyebrow="Capabilities" title="What you can do here" />
+          <SectionHeading title="What you can do here" />
           <div className="mt-8 flex flex-col border-b border-[var(--border-hairline)]">
             {CAPABILITY_GROUPS.map(({ title, Icon, items }) => (
               <div
@@ -137,7 +136,7 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps = {}
       {/* Spec table (datasheet style) */}
       <section className="section-y border-b border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
         <div className="page-container">
-          <SectionHeading eyebrow="Specifications" title="Facility specifications" />
+          <SectionHeading title="Facility specifications" />
           <div className="mt-6 overflow-x-auto border border-[var(--border-hairline)] bg-white">
             <table className="w-full text-left border-collapse font-mono text-xs sm:text-sm">
               <tbody className="divide-y divide-[var(--border-hairline)]">
@@ -160,7 +159,6 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps = {}
         <div className="page-container">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <SectionHeading
-              eyebrow="Standards"
               title="Standards supported"
               intro="Filter by family or search by standard code. Hover any chip for a plain-English summary."
             />
@@ -232,7 +230,7 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps = {}
       {/* Process-flow figure */}
       <section className="section-y bg-[var(--canvas-inset)]">
         <div className="page-container">
-          <SectionHeading eyebrow="Process" title="Testing process" />
+          <SectionHeading title="Testing process" />
 
           <ol className="mt-6 flex flex-wrap items-center gap-3">
             {PROCESS_STEPS.map((step, idx) => (

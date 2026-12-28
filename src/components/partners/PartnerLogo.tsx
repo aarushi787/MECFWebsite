@@ -15,9 +15,10 @@ interface PartnerLogoProps {
  */
 export function PartnerLogo({ partner, className = 'h-16 w-24', isStartAligned = false }: PartnerLogoProps) {
   return (
-    <span className={`flex flex-none items-center overflow-hidden ${isStartAligned ? 'justify-start' : 'justify-center'} ${className}`}>
+    // The pale gold Ashoka emblem needs a darker ground than white to read.
+    <span className={`flex flex-none items-center overflow-hidden ${partner.id === 'meity' ? 'rounded-md bg-[color-mix(in_srgb,var(--brand-green)_55%,var(--ink-primary))]' : ''} ${isStartAligned ? 'justify-start' : 'justify-center'} ${className}`}>
       <span
-        className={`flex h-full w-full items-center mix-blend-multiply ${isStartAligned ? 'justify-start' : 'justify-center'}`}
+        className={`flex h-full w-full items-center ${partner.id === 'meity' ? '' : 'mix-blend-multiply'} ${isStartAligned ? 'justify-start' : 'justify-center'}`}
         style={{ transform: `scale(${partner.logoScale})`, transformOrigin: isStartAligned ? 'left center' : 'center' }}
       >
         <ResilientImage

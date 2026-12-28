@@ -80,7 +80,7 @@ export function TestPathBuilder({ onEnquire }: { onEnquire: (note: string) => vo
     <MotionConfig reducedMotion="user">
       <section id="path-builder" aria-labelledby="path-heading" className="scroll-mt-24 border-t border-[var(--border-hairline)] section-y">
         <div className="page-container">
-          <SectionHeading id="path-heading" eyebrow="Test path builder" title="Not sure which tests you need?" />
+          <SectionHeading id="path-heading" title="Not sure which tests you need?" />
 
           <div className="mt-8 flex flex-col gap-6">
             <Choice legend="Product type" options={PRODUCT_FAMILIES.map((f) => f.name)} value={family.name} onChange={setFamilyName} />

@@ -4,6 +4,7 @@ import { SectionHeading } from '../components/SectionHeading';
 import { ASSETS, MECF_ACRONYM } from '../data/konkData';
 import { OriginStory } from '../components/about/OriginStory';
 import { GovernanceLedger } from '../components/about/GovernanceLedger';
+import { GovernanceDiagram } from '../components/about/GovernanceDiagram';
 import { ResilientImage } from '../components/ResilientImage';
 import { EditorialHero } from '../components/EditorialHero';
 import { EASE } from '../motion/tokens';
@@ -41,7 +42,6 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
   return (
     <div>
       <EditorialHero
-        eyebrow="About MECF · Non-Profit"
         title="Building India’s electronics testing infrastructure."
         subtext="The MCCIA Electronic Cluster Foundation (MECF) was created by the Mahratta Chamber of Commerce, Industries and Agriculture (MCCIA) as a non-profit. It gives startups, small and medium businesses, defence innovators and multinationals pay-per-use access to compliance-grade testing."
         image={{ src: ASSETS.facilityExterior, alt: 'MECF Common Facility Centre at MIDC Bhosari, Pune', positionClass: 'object-[35%_50%]' }}
@@ -62,27 +62,26 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
         </div>
       </section>
 
-      {/* Facility visits */}
+      {/* Testing floor and equipment */}
       <section className={`border-b border-[var(--border-hairline)] bg-[var(--canvas)] ${SECTION}`}>
         <div className={CONTAINER}>
           <div className="flex flex-col gap-12">
             <SectionHeading
-              eyebrow="Facility visits"
-              title="Facility visits and test planning."
-              intro="Industry leaders, chamber members and technology partners regularly visit the facility to review capabilities and plan testing programmes with the MECF team."
+              title="Testing floor and equipment."
+              intro="Some of the equipment used on site. Visit the facility to review capabilities and plan a testing programme with the MECF team."
             />
 
             <div className="flex flex-col gap-8 sm:flex-row">
               {[
                 {
-                  src: ASSETS.teamMeet,
-                  title: 'Industry leaders on the testing floor',
-                  text: 'Senior executives and engineering heads visiting the Bhosari testing floor.',
+                  src: '/assets/images/facility/vibration-test-rig-pcb.jpg',
+                  title: 'Vibration testing',
+                  text: 'Circuit boards mounted on a test rig on the vibration shaker.',
                 },
                 {
-                  src: ASSETS.teamDiscussion,
-                  title: 'Test planning with MECF engineers',
-                  text: 'Planning custom multi-chamber testing sequences with MECF and partner engineers.',
+                  src: '/assets/images/facility/espec-environmental-chambers-row.jpg',
+                  title: 'Environmental chambers',
+                  text: 'The chambers used for temperature and humidity testing.',
                 },
               ].map((item) => (
                 <figure key={item.title} className="m-0 sm:flex-1">
@@ -105,7 +104,7 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
       {/* Guiding principles */}
       <section className={`border-b border-[var(--border-hairline)] bg-[var(--canvas-inset)] ${SECTION}`}>
         <div className={CONTAINER}>
-          <SectionHeading eyebrow="What MECF stands for" title="Our guiding principles." />
+          <SectionHeading title="Our guiding principles." />
           <ol className="m-0 mt-12 grid list-none grid-cols-1 gap-y-8 p-0 md:grid-cols-4 md:gap-x-8">
             {MECF_ACRONYM.map((item, idx) => (
               <motion.li
@@ -129,6 +128,8 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
         </div>
       </section>
 
+      <GovernanceDiagram onNavigate={onNavigate} />
+
       <GovernanceLedger />
 
       <section aria-labelledby="about-next-heading" className={`bg-[var(--canvas)] ${SECTION}`}>
@@ -136,7 +137,6 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
           <SectionHeading
             className="max-w-2xl"
             id="about-next-heading"
-            eyebrow="Next steps"
             title="See what MECF can test, or plan a visit."
             intro="Review the testing capabilities on each floor, or send the lab desk a note about visiting the facility."
           />

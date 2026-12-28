@@ -2,7 +2,7 @@
 // konkData.ts (PARTNER_PROFILES, OPERATED_AND_SUPPORTED_BY) and the floor directory sign
 // at the MECF entrance. Nothing here asserts an accreditation, certification, client or
 // capability that is not already in the source data.
-import { ASSETS, PARTNER_PROFILES } from './konkData';
+import { ASSETS } from './konkData';
 import type { StageNumber } from './servicesContent';
 
 export type PartnerId = 'mccia' | 'meity' | 'tuv' | 'cyronics' | 'd3';
@@ -28,25 +28,25 @@ export interface ConsortiumPartner {
 
 export const PARTNERS: readonly ConsortiumPartner[] = [
   {
-    id: 'tuv',
+    id: 'd3',
     number: '01',
-    name: 'TÜV Rheinland India',
-    fullName: 'TÜV Rheinland (India) Pvt. Ltd.',
-    role: 'Primary TIC Operating Partner · Testing & Certification',
-    logo: ASSETS.partnerTuv,
-    logoScale: 1.5,
-    photo: ASSETS.climaticChambers,
-    photoPosition: '40% 50%',
-    photoCaption: 'Walk-in climatic chambers, MECF Pune',
+    name: '3D Engineering Automation',
+    fullName: '3D Engineering Automation LLP',
+    role: 'Design, CAE Simulation, CAD/CAM & PLM Operating Partner',
+    logo: ASSETS.partner3D,
+    logoScale: 1.7,
+    photo: ASSETS.designPrototype,
+    photoPosition: '50% 20%',
+    photoCaption: 'Design Centre, Ground floor',
     description:
-      'Global testing, inspection and certification organisation. Operates MECF’s 10m Semi-Anechoic Chamber and the Electrical Safety & Environmental Testing Laboratories.',
+      'Bridges physical testing with virtual simulation: electromagnetic fields, thermal dissipation and structural stress modelled before fabrication.',
     contributions: [
-      '10m Semi-Anechoic EMI/EMC Chamber (9 kHz – 40 GHz)',
-      'Walk-in climatic chambers (-70°C to +180°C) & IP68 ingress tanks',
-      '3.5-Ton electrodynamic vibration & mechanical shock testing',
-      'Product safety testing (IEC 60601, 62368, 60335)',
+      '3D electromagnetic field & RF simulation',
+      'PCB signal & power integrity modelling',
+      'Multiphysics thermal analysis & CFD',
+      'Ansys Electronics Enterprise suite',
     ],
-    stages: ['03', '04'],
+    stages: ['01'],
   },
   {
     id: 'cyronics',
@@ -70,25 +70,25 @@ export const PARTNERS: readonly ConsortiumPartner[] = [
     stages: ['02'],
   },
   {
-    id: 'd3',
+    id: 'tuv',
     number: '03',
-    name: '3D Engineering Automation',
-    fullName: '3D Engineering Automation LLP',
-    role: 'Design, CAE Simulation, CAD/CAM & PLM Operating Partner',
-    logo: ASSETS.partner3D,
-    logoScale: 1.7,
-    photo: ASSETS.designPrototype,
-    photoPosition: '50% 20%',
-    photoCaption: 'Design Centre, Ground floor',
+    name: 'TÜV Rheinland India',
+    fullName: 'TÜV Rheinland (India) Pvt. Ltd.',
+    role: 'Primary TIC Operating Partner · Testing & Certification',
+    logo: ASSETS.partnerTuv,
+    logoScale: 1.5,
+    photo: ASSETS.climaticChambers,
+    photoPosition: '40% 50%',
+    photoCaption: 'Walk-in climatic chambers, MECF Pune',
     description:
-      'Bridges physical testing with virtual simulation: electromagnetic fields, thermal dissipation and structural stress modelled before fabrication.',
+      'Global testing, inspection and certification organisation. Operates MECF’s 10m Semi-Anechoic Chamber and the Electrical Safety & Environmental Testing Laboratories.',
     contributions: [
-      '3D electromagnetic field & RF simulation',
-      'PCB signal & power integrity modelling',
-      'Multiphysics thermal analysis & CFD',
-      'Ansys Electronics Enterprise suite',
+      '10m Semi-Anechoic EMI/EMC Chamber (9 kHz – 40 GHz)',
+      'Walk-in climatic chambers (-70°C to +180°C) & IP68 ingress tanks',
+      '3.5-Ton electrodynamic vibration & mechanical shock testing',
+      'Product safety testing (IEC 60601, 62368, 60335)',
     ],
-    stages: ['01'],
+    stages: ['03', '04'],
   },
   {
     id: 'mccia',
@@ -98,9 +98,9 @@ export const PARTNERS: readonly ConsortiumPartner[] = [
     role: 'Founding Promoter, Industry Custodian & SPV',
     logo: ASSETS.institutionalMccia,
     logoScale: 1.3,
-    photo: ASSETS.facilityEntrance,
+    photo: ASSETS.signboard,
     photoPosition: '30% 30%',
-    photoCaption: 'MECF entrance signage',
+    photoCaption: 'MECF signboard, MIDC Bhosari',
     description:
       'MCCIA incorporated MECF as a non-profit organisation. It is the promoter and provides strategic governance of the SPV.',
     contributions: [
@@ -118,9 +118,9 @@ export const PARTNERS: readonly ConsortiumPartner[] = [
     role: 'Government Sponsor & National Cluster Scheme Authority',
     logo: ASSETS.institutionalMeity,
     logoScale: 1,
-    photo: ASSETS.facilityExterior,
+    photo: ASSETS.floorDirectory,
     photoPosition: '12% 35%',
-    photoCaption: 'MECF building, MIDC Bhosari, Pune',
+    photoCaption: 'Entrance directory naming MECF’s supporters',
     description:
       'MECF is a designated Common Facility Centre supported under the Electronics Manufacturing Cluster (EMC) Scheme by the Ministry of Electronics & IT, along with the Directorate of Industries, Government of Maharashtra.',
     contributions: [
@@ -136,25 +136,9 @@ export const PARTNER_BY_ID: Readonly<Record<PartnerId, ConsortiumPartner>> = Obj
   PARTNERS.map((p) => [p.id, p]),
 ) as Record<PartnerId, ConsortiumPartner>;
 
-/** Consortium partner id -> id of the same organisation in PARTNER_PROFILES (konkData.ts). */
-const PROFILE_ID: Readonly<Record<PartnerId, string>> = {
-  tuv: 'tuv',
-  cyronics: 'cyronics',
-  d3: '3d-eng',
-  mccia: 'mccia',
-  meity: 'meity-gom',
-};
-
-/** Areas of expertise and scope for a partner, from its detailed profile. Empty if no profile exists. */
-export function competenciesOf(partner: ConsortiumPartner): readonly string[] {
-  return PARTNER_PROFILES.find((p) => p.id === PROFILE_ID[partner.id])?.scope ?? [];
-}
-
 export interface JourneyStage {
   readonly n: StageNumber;
   readonly title: string;
-  /** Short label for the ecosystem diagram. */
-  readonly shortTitle: string;
   readonly description: string;
   readonly capabilities: readonly string[];
   readonly partnerIds: readonly PartnerId[];
@@ -164,8 +148,7 @@ export interface JourneyStage {
 export const JOURNEY_STAGES: readonly JourneyStage[] = [
   {
     n: '01',
-    title: 'Virtual Prototyping & Design',
-    shortTitle: 'Design & CAE Simulation',
+    title: 'Design & CAE Simulation',
     description:
       'Simulation and design tools resolve electromagnetic, thermal and signal-integrity risk before copper is etched.',
     capabilities: [
@@ -178,8 +161,7 @@ export const JOURNEY_STAGES: readonly JourneyStage[] = [
   },
   {
     n: '02',
-    title: 'Pre-Compliance & RF Testing',
-    shortTitle: 'Pre-Compliance & Debugging',
+    title: 'Pre-Compliance & Debugging',
     description: 'Find and fix the EMI peak on the bench first, so the paid chamber slot confirms rather than debugs.',
     capabilities: ['Pre-compliance EMI testing', 'On-demand equipment rental', 'PCB, SMT and BGA soldering'],
     partnerIds: ['cyronics'],
@@ -187,8 +169,7 @@ export const JOURNEY_STAGES: readonly JourneyStage[] = [
   },
   {
     n: '03',
-    title: 'Environmental & Mechanical Testing',
-    shortTitle: 'Safety & Environmental Testing',
+    title: 'Safety & Environmental Testing',
     description: 'Thermal, ingress and vibration screening shows failures that only surface under real-world stress.',
     capabilities: [
       'Climatic chambers, -70°C to +180°C',
@@ -201,7 +182,6 @@ export const JOURNEY_STAGES: readonly JourneyStage[] = [
   {
     n: '04',
     title: 'EMI/EMC Testing & Validation',
-    shortTitle: '10m Semi-Anechoic EMI/EMC Chamber',
     description: 'A 10-metre semi-anechoic chamber for radiated and conducted emissions and immunity.',
     capabilities: ['9 kHz – 40 GHz', '3 m turntable, 3,000 kg load', 'Emissions and immunity testing'],
     partnerIds: ['tuv'],
@@ -209,8 +189,3 @@ export const JOURNEY_STAGES: readonly JourneyStage[] = [
   },
 ];
 
-/** "03 Environmental & Mechanical Testing" style label for a service stage number. */
-export function stageLabel(stageNumber: StageNumber): string {
-  const stage = JOURNEY_STAGES.find((s) => s.n === stageNumber);
-  return stage ? `${stage.n} ${stage.title}` : stageNumber;
-}

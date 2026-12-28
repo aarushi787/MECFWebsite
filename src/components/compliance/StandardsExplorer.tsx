@@ -18,7 +18,6 @@ import { navigate, useAppLocation } from '../../router';
 import { EditorialHero } from '../EditorialHero';
 import { useReveal } from '../../engine/reveal';
 import { TestPathBuilder } from './TestPathBuilder';
-import { Pagination } from './Pagination';
 import { ScopeBadge, StandardRow } from './StandardRow';
 import { EnquiryTray } from './EnquiryTray';
 
@@ -30,7 +29,6 @@ interface StandardsExplorerProps {
 const MUTED = 'text-[var(--ink-muted)]';
 const MONO_LABEL = `font-mono text-xs font-medium tracking-[0.1em] ${MUTED}`;
 const ALL = 'All';
-const PAGE_SIZE = 9;
 const TEXT_LINK = 'cursor-pointer text-sm font-medium text-[var(--accent-copper-ink)] underline-offset-4 hover:underline';
 
 /** The lab named by ?lab= in the URL (/standards?lab=design), or undefined. */
@@ -110,10 +108,8 @@ function SectorTabs({ sectors, activeSector, countFor, onChange }: SectorTabsPro
 /** Filterable list of every standard in the compliance data. The URL holds the filters and the open row. */
 export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerProps) {
   const { slug: urlSlug, search } = useAppLocation();
-  const [page, setPage] = useState(1);
   // Ticked standards, kept across pages and filters so one enquiry can cover several.
   const [checked, setChecked] = useState<readonly string[]>([]);
-  const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const lab = useLabFilter();
   const labSlug = lab?.slug;
@@ -141,27 +137,9 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
     () => scoped.filter((s) => (activeSector === ALL || s.category === activeSector) && matches(s, term)),
     [scoped, activeSector, term],
   );
-  const pageCount = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
-  const currentPage = Math.min(page, pageCount);
-  const pageRows = useMemo(
-    () => visible.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE),
-    [visible, currentPage],
-  );
   // Tab counts follow the search term, so each tab says how many rows it would show.
   const countFor = (name: string): number =>
     scoped.filter((s) => (name === ALL || s.category === name) && matches(s, term)).length;
-
-  // Any change to the result set returns to the first page.
-  useEffect(() => {
-    setPage(1);
-  }, [query, sector, labSlug]);
-
-  // The open row is always on the page being shown (runs after the reset effect above).
-  useEffect(() => {
-    const index = visible.findIndex((s) => s.code === openCode);
-    if (index >= 0) setPage(Math.floor(index / PAGE_SIZE) + 1);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openCode]);
 
   // A shared /standards/<slug> link scrolls to its row.
   useEffect(() => {
@@ -182,10 +160,6 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const changePage = (next: number) => {
-    setPage(next);
-    listRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-  };
   const clearLab = () => setFilters({ lab: '' });
   const reset = () => navigate(urlFor({ q: '', sector: ALL, lab: '' }), { replace: true });
   const toggle = (code: string) => {
@@ -207,7 +181,6 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
   return (
     <MotionConfig reducedMotion="user">
       <EditorialHero
-        eyebrow="Standards Directory · NABL & Global"
         title="Find the right standard for your hardware."
         subtext={
           lab
@@ -277,7 +250,7 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
           <SectorTabs sectors={sectors} activeSector={activeSector} countFor={countFor} onChange={(name) => setFilters({ sector: name })} />
         </div>
 
-        <div ref={listRef} className="page-container scroll-mt-24 pb-20 pt-8 lg:pb-28">
+        <div className="page-container pb-20 pt-8 lg:pb-28">
           <dl className={`m-0 mb-5 flex flex-col gap-2 text-[13px] leading-relaxed md:flex-row md:flex-wrap md:gap-x-8 ${MUTED}`}>
             <div className="flex items-center gap-2">
               <dt><ScopeBadge status="accredited" /></dt>
@@ -317,15 +290,14 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
           ) : (
             <>
               <motion.ul
-                key={`${activeSector}-${currentPage}`}
+                key={activeSector}
                 aria-label="Standards"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={FADE}
                 className="m-0 list-none border-t border-[var(--border-hairline)] bg-white p-0 px-1 sm:px-3"
               >
-                {pageRows.map((s) => {
-                  const index = visible.indexOf(s);
+                {visible.map((s, index) => {
                   const isOpen = openCode === s.code;
                   return (
                     <StandardRow
@@ -343,7 +315,6 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
                   );
                 })}
               </motion.ul>
-              <Pagination page={currentPage} pageCount={pageCount} total={visible.length} pageSize={PAGE_SIZE} onChange={changePage} />
             </>
           )}
 
