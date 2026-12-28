@@ -36,10 +36,10 @@ export function LabJumpBar() {
   return (
     <nav
       aria-label="Jump to a laboratory"
-      className="sticky top-[72px] z-40 border-b border-[var(--border-hairline)] bg-[var(--canvas)] sm:top-[90px]"
+      className="sticky top-[72px] z-40 -mt-8 sm:top-[90px]"
     >
       <div className="page-container">
-        <ul className="m-0 flex list-none gap-x-8 overflow-x-auto p-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <ul className="m-0 flex list-none gap-x-8 overflow-x-auto rounded-lg border border-[var(--border-hairline)] bg-white px-4 py-0 shadow-sm [scrollbar-width:none] sm:px-6 lg:justify-between [&::-webkit-scrollbar]:hidden">
           {LAB_DOSSIERS.map((dossier) => {
             const isActive = activeId === dossier.sectionId;
             return (
@@ -48,11 +48,11 @@ export function LabJumpBar() {
                   type="button"
                   onClick={() => jumpWhenReady(dossier.sectionId)}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`relative cursor-pointer whitespace-nowrap py-3.5 font-mono text-xs uppercase tracking-[0.12em] transition-colors hover:text-[var(--ink-primary)] ${
+                  className={`relative cursor-pointer whitespace-nowrap py-5 font-mono text-xs uppercase tracking-[0.12em] transition-colors hover:text-[var(--ink-primary)] ${
                     isActive ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-muted)]'
                   }`}
                 >
-                  <span className="text-[var(--accent-copper-ink)]">{dossier.n}</span> {dossier.pill}
+                  <span className="text-[var(--accent-copper-ink)]">{dossier.n}</span> {dossier.lab}
                   {isActive && (
                     <motion.span
                       layoutId="lab-jump-underline"

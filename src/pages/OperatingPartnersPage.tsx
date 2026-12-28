@@ -1,26 +1,13 @@
 import { ASSETS } from '../data/konkData';
-import { EngineeringJourney } from '../components/partners/EngineeringJourney';
 import { ConsortiumLedger } from '../components/partners/ConsortiumLedger';
 import { ConsortiumEcosystemDiagram } from '../components/partners/ConsortiumEcosystemDiagram';
-import { PageHero } from '../components/PageHero';
-import { ConsortiumEmblem } from '../components/partners/ConsortiumEmblem';
+import { EditorialHero } from '../components/EditorialHero';
 import { ResilientImage } from '../components/ResilientImage';
 import { SectionHeading } from '../components/SectionHeading';
 
 interface OperatingPartnersPageProps {
   onNavigate: (pageId: string) => void;
   onEnquireWithNote?: (note: string) => void;
-}
-
-function PartnersHero() {
-  return (
-    <PageHero
-      eyebrow="Our consortium"
-      title="Five partners, one engineering ecosystem."
-      subtext="Organisations with complementary institutional and technical expertise, working together to support an integrated electronics engineering and testing ecosystem."
-      visual={<ConsortiumEmblem />}
-    />
-  );
 }
 
 function ShowcaseFigure({
@@ -84,10 +71,14 @@ function InfrastructureShowcase({ onNavigate }: { onNavigate: (pageId: string) =
 export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: OperatingPartnersPageProps) {
   return (
     <div>
-      <PartnersHero />
+      <EditorialHero
+        eyebrow="Our Consortium · 5 Partners"
+        title="Five partners, one engineering ecosystem."
+        subtext="Organisations with complementary institutional and technical expertise, working together to support an integrated electronics engineering and testing ecosystem."
+        image={{ src: ASSETS.teamMeet, alt: 'Representatives in discussion at the entrance of the MECF facility', positionClass: 'object-[45%_30%]' }}
+      />
       <ConsortiumEcosystemDiagram onEnquireWithNote={onEnquireWithNote} />
       <ConsortiumLedger onNavigate={onNavigate} />
-      <EngineeringJourney onNavigate={onNavigate} />
       <InfrastructureShowcase onNavigate={onNavigate} />
     </div>
   );

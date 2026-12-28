@@ -4,7 +4,7 @@ import { ASSETS, MECF_ACRONYM } from '../data/konkData';
 import { OriginStory } from '../components/about/OriginStory';
 import { GovernanceLedger } from '../components/about/GovernanceLedger';
 import { ResilientImage } from '../components/ResilientImage';
-import { PageHero } from '../components/PageHero';
+import { EditorialHero } from '../components/EditorialHero';
 
 interface AboutPageProps {
   onNavigate: (pageId: string) => void;
@@ -36,16 +36,11 @@ const PILLARS: readonly { icon: LucideIcon; title: string; body: string }[] = [
 export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
   return (
     <div>
-      <PageHero
-        eyebrow="About MECF"
+      <EditorialHero
+        eyebrow="About MECF · Non-Profit"
         title="Building India’s electronics testing infrastructure."
         subtext="The MCCIA Electronic Cluster Foundation (MECF) was created by the Mahratta Chamber of Commerce, Industries and Agriculture (MCCIA) as a non-profit. It gives startups, small and medium businesses, defence innovators and multinationals pay-per-use access to compliance-grade testing."
-        isCoolGraded
-        image={{
-          src: ASSETS.facilityExterior,
-          alt: 'MECF Common Facility Centre at MIDC Bhosari, Pune',
-          caption: 'MECF Common Facility Centre, Plot J/P-8, MIDC Bhosari, Telco Road, Pune',
-        }}
+        image={{ src: ASSETS.facilityExterior, alt: 'MECF Common Facility Centre at MIDC Bhosari, Pune', positionClass: 'object-[35%_50%]' }}
       />
 
       {/* Governance, infrastructure, open access */}

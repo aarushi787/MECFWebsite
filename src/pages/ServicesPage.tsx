@@ -1,8 +1,8 @@
-import { ASSETS } from '../data/konkData';
 import { LAB_DOSSIERS } from '../data/labDossiers';
 import { LabDossierSection } from '../components/dossier/LabDossierSection';
 import { LabJumpBar } from '../components/dossier/LabJumpBar';
-import { PageIndexHeader } from '../components/dossier/PageIndexHeader';
+import { EditorialHero } from '../components/EditorialHero';
+import { ASSETS } from '../data/konkData';
 import { SpecimenFitCheck } from '../components/SpecimenFitCheck';
 
 interface ServicesPageProps {
@@ -13,18 +13,17 @@ interface ServicesPageProps {
 export function ServicesPage({ onEnquireWithNote }: ServicesPageProps) {
   return (
     <div className="bg-[var(--canvas)]">
-      <PageIndexHeader
-        eyebrow="Engineering infrastructure"
-        status="ISO/IEC 17025"
+      <EditorialHero
+        eyebrow="Testing & Validation · 4 Laboratories"
         title="From first design to final validation."
-        subtext="Design, diagnostics, environmental stress and electromagnetic interference and compatibility (EMI/EMC) chamber testing on one campus in the Maharashtra Industrial Development Corporation (MIDC) estate at Bhosari, Pune. Open to industry, micro, small and medium enterprises (MSMEs), startups and institutions. ISO/IEC 17025 is the international standard for testing-laboratory competence."
-        image={{
-          src: ASSETS.vibrationShaker,
-          alt: 'The 3.5-Ton electrodynamic shaker and environmental chamber in MECF’s Shock and Vibration Lab',
-          caption: 'Shock and Vibration Lab · Lower Ground · MECF Pune',
-          positionClass: 'object-[60%_50%]',
-        }}
-      />
+        subtext="Design, diagnostics, environmental stress and electromagnetic interference and compatibility (EMI/EMC) chamber testing on one campus in the Maharashtra Industrial Development Corporation (MIDC) estate at Bhosari, Pune. Open to industry, micro, small and medium enterprises (MSMEs), startups and institutions."
+        image={{ src: ASSETS.anechoicChamber, alt: 'The 10 m semi-anechoic chamber at MECF Pune', positionClass: 'object-[70%_50%]' }}
+        hasOverlap
+      >
+        <p className="mt-6 border-l-2 border-[var(--brand-green)] pl-3 text-sm leading-relaxed text-[var(--ink-muted)]">
+          ISO/IEC 17025 is the international standard for testing-laboratory competence.
+        </p>
+      </EditorialHero>
 
       <LabJumpBar />
 

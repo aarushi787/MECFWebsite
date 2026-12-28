@@ -106,6 +106,7 @@ export const ASSETS = {
   institutionalMeity: '/assets/images/institutional/meity-emblem.png',
   institutionalMaharashtra: '/assets/images/institutional/maharashtra-emblem.png',
   institutionalMccia: '/assets/images/institutional/mccia-logo.png',
+  complianceBench: '/assets/images/facility/bench-oscilloscope-engineer.jpg',
 };
 
 export const TUNNEL_PLANES: TunnelPlane[] = [

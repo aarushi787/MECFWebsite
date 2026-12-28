@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Search, X } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import type { ComplianceStandard } from '../../data/konkData';
+import { ASSETS, type ComplianceStandard } from '../../data/konkData';
 import {
   CATEGORIES,
   LAB_STAGES,
@@ -16,8 +16,7 @@ import { LAB_DOSSIERS, type LabDossier } from '../../data/labDossiers';
 import { EASE, FADE, LAYOUT } from '../../motion/tokens';
 import { jumpWhenReady } from '../../engine/scroll';
 import { navigate, useAppLocation } from '../../router';
-import { PAGE_H1_CLASS, SectionEyebrow } from '../SectionEyebrow';
-import { CircuitTraceDecor } from '../CircuitTraceDecor';
+import { EditorialHero } from '../EditorialHero';
 import { useReveal } from '../../engine/reveal';
 import { Pagination } from './Pagination';
 import { SelectionToolbar, StandardTile } from './StandardTiles';
@@ -274,55 +273,76 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
   const toggle = (code: string) => {
     setChecked((prev) => (prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code]));
   };
+  // The hero pills filter the list and bring it into view.
+  const quickFilter = (name: string) => {
+    setSector(name);
+    listRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  };
   const isLabEmpty = lab !== undefined && scoped.length === 0;
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative overflow-hidden bg-[var(--canvas)]">
-        <CircuitTraceDecor />
-        <div className="page-container hero-y relative">
-          {lab && (
+      <EditorialHero
+        eyebrow="Standards Directory · NABL & Global"
+        title="Find the right standard for your hardware."
+        subtext={
+          lab
+            ? `${scoped.length} ${scoped.length === 1 ? 'standard is' : 'standards are'} mapped to the ${lab.lab} in MECF's compliance data.`
+            : `${STANDARDS.length} standards across ${CATEGORIES.length} sectors. Select one to see its scope and the MECF lab it maps to.`
+        }
+        image={{ src: ASSETS.complianceBench, alt: 'An engineer inspecting a circuit board at an instrumented test bench', positionClass: 'object-[45%_40%]' }}
+        strip={
+          <div className="rounded-lg border border-[var(--border-hairline)] bg-white px-4 py-4 shadow-sm sm:px-6">
+            <p className="m-0 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">Jump to a sector</p>
+            <div role="group" aria-label="Quick sector filter" className="mt-3 flex flex-wrap gap-2">
+              {[ALL, ...sectors].map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  onClick={() => quickFilter(name)}
+                  aria-pressed={activeSector === name}
+                  className={`min-h-[34px] cursor-pointer rounded-full border px-3.5 text-xs font-medium transition-colors ${
+                    activeSector === name
+                      ? 'border-[var(--brand-green)] bg-[var(--brand-green)] text-white'
+                      : 'border-[var(--border-hairline)] text-[var(--ink-muted)] hover:border-[var(--brand-green)]'
+                  }`}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          </div>
+        }
+      >
+        {lab && (
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
             <button
               type="button"
               onClick={() => {
                 onNavigate('services');
                 jumpWhenReady(lab.sectionId);
               }}
-              className={`mb-6 inline-flex items-center gap-2 ${TEXT_LINK}`}
+              className={`inline-flex items-center gap-2 ${TEXT_LINK}`}
             >
               <ArrowLeft aria-hidden="true" className="h-4 w-4" /> Back to {lab.lab}
             </button>
-          )}
-          <SectionEyebrow>Compliance &amp; standards</SectionEyebrow>
-          <h1 className={`mt-4 max-w-[820px] ${PAGE_H1_CLASS}`}>
-            Find the right standard for your hardware.
-          </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
-            {lab
-              ? `${scoped.length} ${scoped.length === 1 ? 'standard is' : 'standards are'} mapped to the ${lab.lab} in MECF's compliance data.`
-              : `${STANDARDS.length} standards across ${CATEGORIES.length} sectors. Select one to see its scope and the MECF lab it maps to.`}
-          </p>
-
-          {lab && (
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
-              <span className="inline-flex items-center gap-1 rounded-md border border-[var(--border-hairline)] py-1 pl-3 pr-1 text-sm text-[var(--ink-primary)]">
-                Lab {lab.n} · {lab.lab}
-                <button
-                  type="button"
-                  onClick={clearLab}
-                  aria-label={`Remove ${lab.lab} filter`}
-                  className="ml-1 flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-[var(--canvas-inset)] hover:text-[var(--ink-primary)]"
-                >
-                  <X aria-hidden="true" className="h-3.5 w-3.5" />
-                </button>
-              </span>
-              <button type="button" onClick={clearLab} className={TEXT_LINK}>
-                Show all {LAB_DOSSIERS.length} labs
+            <span className="inline-flex items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-white py-1 pl-3 pr-1 text-sm text-[var(--ink-primary)]">
+              Lab {lab.n} · {lab.lab}
+              <button
+                type="button"
+                onClick={clearLab}
+                aria-label={`Remove ${lab.lab} filter`}
+                className="ml-1 flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-[var(--canvas-inset)] hover:text-[var(--ink-primary)]"
+              >
+                <X aria-hidden="true" className="h-3.5 w-3.5" />
               </button>
-            </div>
-          )}
-        </div>
-      </section>
+            </span>
+            <button type="button" onClick={clearLab} className={TEXT_LINK}>
+              Show all {LAB_DOSSIERS.length} labs
+            </button>
+          </div>
+        )}
+      </EditorialHero>
 
       <section ref={tableRef} className="border-t border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
         <div className="page-container pt-10 lg:pt-14">
