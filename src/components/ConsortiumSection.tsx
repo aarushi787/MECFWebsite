@@ -56,32 +56,32 @@ export function ConsortiumSection() {
         </div>
 
         <div data-tree className="mt-14 flex flex-col items-center">
-          <span data-reveal className="flex h-40 w-40 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-white md:h-48 md:w-48">
+          <span data-reveal className="flex h-40 w-40 items-center justify-center rounded-full border-2 border-[color-mix(in_srgb,var(--brand-green)_45%,transparent)] bg-white md:h-48 md:w-48">
             <MecfMonogram variant="ink" className="h-20 w-auto md:h-24" />
           </span>
           {/* Stem from the hub down to the connector bus (desktop only) */}
-          <span data-stem aria-hidden="true" className="hidden h-8 w-px bg-[var(--line-strong)] lg:block" />
+          <span data-stem aria-hidden="true" className="hidden h-8 w-0.5 bg-[var(--line-strong)] lg:block" />
 
           <ul className="m-0 mt-8 flex w-full list-none flex-col gap-5 p-0 lg:mt-0 lg:flex-row">
             {OPERATED_AND_SUPPORTED_BY.map((partner, i) => (
               <li
                 key={partner.id}
                 data-card
-                className="relative flex flex-col rounded-lg border border-[color-mix(in_srgb,var(--brand-green)_16%,transparent)] bg-white p-6 transition-colors duration-200 hover:border-[color-mix(in_srgb,var(--brand-green)_55%,transparent)] lg:mt-8 lg:flex-1"
+                className="relative flex flex-col rounded-lg border-2 border-[color-mix(in_srgb,var(--brand-green)_45%,transparent)] bg-white p-6 transition-colors duration-200 hover:border-[var(--brand-green)] lg:mt-8 lg:flex-1"
               >
                 <span aria-hidden="true" className="hidden lg:block">
                   <span
                     data-bus
-                    className={`absolute -top-8 h-px bg-[var(--line-strong)] ${
+                    className={`absolute -top-[34px] h-0.5 bg-[var(--line-strong)] ${
                       i === 0
-                        ? 'left-1/2 right-[-0.7rem]'
+                        ? 'left-1/2 right-[-0.8rem]'
                         : i === lastIndex
-                          ? 'left-[-0.7rem] right-1/2'
-                          : 'left-[-0.7rem] right-[-0.7rem]'
+                          ? 'left-[-0.8rem] right-1/2'
+                          : 'left-[-0.8rem] right-[-0.8rem]'
                     }`}
                   />
-                  <span data-drop className="absolute -top-8 left-1/2 h-[calc(2rem-6px)] w-px bg-[var(--line-strong)]" />
-                  <span className="absolute -top-[6px] left-1/2 h-[6px] w-[6px] -translate-x-1/2 rounded-full border border-[var(--brand-green)] bg-white" />
+                  <span data-drop className="absolute -top-[34px] left-1/2 h-7 w-0.5 -translate-x-1/2 bg-[var(--line-strong)]" />
+                  <span className="absolute -top-[6px] left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full border-2 border-[var(--brand-green)] bg-white" />
                 </span>
                 <div className="flex h-28 items-center justify-center">
                   <ResilientImage
@@ -91,7 +91,7 @@ export function ConsortiumSection() {
                     fallbackTitle={partner.name}
                   />
                 </div>
-                <h3 className="mt-5 border-t border-[var(--border-hairline)] pt-5 text-center text-sm font-semibold leading-snug text-[var(--ink-primary)]">
+                <h3 className="mt-5 border-t-2 border-[var(--border-hairline)] pt-5 text-center text-sm font-semibold leading-snug text-[var(--ink-primary)]">
                   {partner.name}
                 </h3>
               </li>
