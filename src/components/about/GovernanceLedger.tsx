@@ -1,81 +1,86 @@
 import type { ReactNode } from 'react';
-import { EXECUTIVE_BOARD, EXECUTIVE_COMMITTEE, OPERATIONS_TEAM } from '../../data/konkData';
+import { EXECUTIVE_BOARD, EXECUTIVE_COMMITTEE, OPERATIONS_TEAM, type BoardMember } from '../../data/konkData';
+import { ResilientImage } from '../ResilientImage';
 import { SectionHeading } from '../SectionHeading';
 import { TeamCard } from './TeamCard';
 
 const GROUP_LABEL = 'font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-copper-ink)]';
+/** President, Director General and Chairman lead the board, in data order. */
+const LEAD_COUNT = 3;
 
 /** First letter of a name, ignoring honorifics ("Shri D. G. Karandikar" -> "D"). */
 function monogramOf(name: string): string {
   return name.replace(/^(Shri|Ms\.|Mr\.|Dr\.)\s+/, '').charAt(0).toUpperCase();
 }
 
-function Monogram({ name }: { name: string }) {
+/** Square portrait, or an initial tile of the same size when there is no photo. */
+function Portrait({ member, isLead }: { member: BoardMember; isLead?: boolean }) {
   return (
-    <span
-      aria-hidden="true"
-      className="flex h-11 w-11 flex-none items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--canvas)] text-base font-semibold text-[var(--ink-primary)]"
-    >
-      {monogramOf(name)}
-    </span>
-  );
-}
-
-interface LedgerRowProps {
-  index: number;
-  name: string;
-  role: string;
-  detail: string;
-}
-
-function LedgerRow({ index, name, role, detail }: LedgerRowProps) {
-  return (
-    <li className="flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-[var(--border-hairline)] py-5">
-      <span className="w-6 flex-none font-mono text-xs text-[var(--ink-muted)] tabular-nums">{String(index).padStart(2, '0')}</span>
-      <Monogram name={name} />
-      <div className="min-w-0 flex-1 md:flex md:items-baseline md:gap-8">
-        <h4 className="text-base font-semibold leading-snug text-[var(--ink-primary)] md:w-5/12">{name}</h4>
-        <p className="mt-0.5 text-sm text-[var(--accent-copper-ink)] md:mt-0 md:w-3/12">{role}</p>
-        <p className="mt-0.5 text-sm leading-snug text-[var(--ink-muted)] md:mt-0 md:flex-1">{detail}</p>
+    <li className="min-w-0">
+      <div className="aspect-square w-full overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-white">
+        {member.image ? (
+          <ResilientImage src={member.image} alt="" className="h-full w-full object-cover" />
+        ) : (
+          <span aria-hidden="true" className="flex h-full w-full items-center justify-center text-4xl font-semibold text-[var(--ink-faint)]">
+            {monogramOf(member.name)}
+          </span>
+        )}
       </div>
+      <h4 className={`m-0 mt-3 font-semibold leading-snug text-[var(--ink-primary)] ${isLead ? 'text-lg' : 'text-sm'}`}>{member.name}</h4>
+      <p className="mt-1 text-sm text-[var(--accent-copper-ink)]">{member.role}</p>
+      <p className="mt-0.5 text-sm leading-snug text-[var(--ink-muted)]">{member.organization}</p>
     </li>
   );
 }
 
 function Group({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="mt-14 first:mt-12">
+    <div className="mt-14 first-of-type:mt-12">
       <h3 className={GROUP_LABEL}>{label}</h3>
-      <ul className="m-0 mt-4 list-none border-t border-[var(--border-hairline)] p-0">{children}</ul>
+      {children}
     </div>
   );
 }
 
-/** Governance & leadership as one hairline ledger: board, executive committee and operations team. */
+/** Governance & leadership: the contactable team first, then the board as portraits, then the committee. */
 export function GovernanceLedger() {
   return (
     <section id="governance" aria-labelledby="governance-heading" className="scroll-mt-24 bg-[var(--canvas)] section-y">
       <div className="page-container">
         <SectionHeading id="governance-heading" eyebrow="Governance & leadership" title="The people who govern and run MECF." />
 
-        <Group label="Executive Board">
-          {EXECUTIVE_BOARD.map((m, i) => (
-            <LedgerRow key={m.name} index={i + 1} name={m.name} role={m.role} detail={m.organization} />
-          ))}
-        </Group>
-        <Group label="Executive Committee">
-          {EXECUTIVE_COMMITTEE.map((m) => (
-            <LedgerRow key={m.sr} index={m.sr} name={m.name} role={m.role} detail={m.organization} />
-          ))}
-        </Group>
-        <div className="mt-14">
-          <h3 className={GROUP_LABEL}>Operations & technical team</h3>
+        <Group label="Talk to our team">
           <ul className="m-0 mt-4 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
             {OPERATIONS_TEAM.map((m) => (
               <TeamCard key={m.name} member={m} />
             ))}
           </ul>
-        </div>
+        </Group>
+
+        <Group label="Executive Board">
+          <ul className="m-0 mt-4 grid max-w-4xl list-none grid-cols-2 gap-x-6 gap-y-8 p-0 sm:grid-cols-3">
+            {EXECUTIVE_BOARD.slice(0, LEAD_COUNT).map((m) => (
+              <Portrait key={m.name} member={m} isLead />
+            ))}
+          </ul>
+          <ul className="m-0 mt-10 grid list-none grid-cols-2 gap-x-6 gap-y-8 border-t border-[var(--border-hairline)] p-0 pt-10 sm:grid-cols-3 lg:grid-cols-6">
+            {EXECUTIVE_BOARD.slice(LEAD_COUNT).map((m) => (
+              <Portrait key={m.name} member={m} />
+            ))}
+          </ul>
+        </Group>
+
+        <Group label="Executive Committee">
+          <ul className="m-0 mt-4 list-none border-t border-[var(--border-hairline)] p-0">
+            {EXECUTIVE_COMMITTEE.map((m) => (
+              <li key={m.sr} className="border-b border-[var(--border-hairline)] py-4 md:flex md:items-baseline md:gap-8">
+                <h4 className="m-0 text-base font-semibold leading-snug text-[var(--ink-primary)] md:w-5/12">{m.name}</h4>
+                <p className="mt-0.5 text-sm text-[var(--accent-copper-ink)] md:mt-0 md:w-3/12">{m.role}</p>
+                <p className="mt-0.5 text-sm leading-snug text-[var(--ink-muted)] md:mt-0 md:flex-1">{m.organization}</p>
+              </li>
+            ))}
+          </ul>
+        </Group>
       </div>
     </section>
   );

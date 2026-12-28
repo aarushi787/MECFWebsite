@@ -33,10 +33,6 @@ const HEADER_NAV: readonly HeaderNavItem[] = [
   {
     id: 'about',
     label: 'About',
-    menu: [
-      { label: 'Origin story', page: 'about', jump: 'origin' },
-      { label: 'Governance', page: 'about', jump: 'governance' },
-    ],
   },
   {
     id: 'services',

@@ -677,8 +677,6 @@ export interface BoardMember {
   role: string;
   organization: string;
   image?: string;
-  /** Portrait is pre-cropped on a white matte; blend it into the card background. */
-  hasWhiteMatte?: boolean;
 }
 
 export interface CommitteeMember {
@@ -703,31 +701,31 @@ export const EXECUTIVE_BOARD: BoardMember[] = [
     name: 'Shri D. G. Karandikar',
     role: 'President',
     organization: 'MCCIA',
-    image: '/assets/images/team/karandikar.jpg',
+    image: '/assets/images/team/portrait/karandikar.jpg',
   },
   {
     name: 'Shri Prashant Girbane',
     role: 'Director General',
     organization: 'MCCIA',
-    image: '/assets/images/team/girbane.jpg',
+    image: '/assets/images/team/portrait/girbane.jpg',
   },
   {
     name: 'Shri Pradeep Bhargava',
     role: 'Director & Chairman',
     organization: 'MECF',
-    image: '/assets/images/team/bhargava.jpg',
+    image: '/assets/images/team/portrait/bhargava.jpg',
   },
   {
     name: 'Shri Anup Sable',
     role: 'Director',
     organization: 'KPIT Technologies Ltd.',
-    image: '/assets/images/team/sable.jpg',
+    image: '/assets/images/team/portrait/sable.jpg',
   },
   {
     name: 'Shri Aditya Paranjpe',
     role: 'Director',
     organization: 'Kloudq Technologies',
-    image: '/assets/images/team/paranjpe.jpg',
+    image: '/assets/images/team/portrait/paranjpe.jpg',
   },
   {
     name: 'Shri Narayan Bedarkar',
@@ -738,13 +736,13 @@ export const EXECUTIVE_BOARD: BoardMember[] = [
     name: 'Shri Girish Ranade',
     role: 'Director',
     organization: 'Futuras Apsol Pvt. Ltd.',
-    image: '/assets/images/team/ranade.jpg',
+    image: '/assets/images/team/portrait/ranade.jpg',
   },
   {
     name: 'Shri Sunil Sapre',
     role: 'Director',
     organization: 'Persistent Systems',
-    image: '/assets/images/team/sapre.jpg',
+    image: '/assets/images/team/portrait/sapre.jpg',
   },
   {
     name: 'Ms. Manasi Bidkar',
@@ -755,20 +753,19 @@ export const EXECUTIVE_BOARD: BoardMember[] = [
     name: 'Shri Ajay Bhagwat',
     role: 'Director',
     organization: 'Renu Electronics Pvt. Ltd.',
-    image: '/assets/images/team/bhagwat.jpg',
-    hasWhiteMatte: true,
+    image: '/assets/images/team/portrait/bhagwat.jpg',
   },
   {
     name: 'Nikhil Jain',
     role: 'Chief Executive Officer (CEO)',
     organization: 'MECF',
-    image: '/assets/images/team/nikhil-jain.jpg',
+    image: '/assets/images/team/portrait/nikhil-jain.jpg',
   },
   {
     name: 'Shri Sadashiv Survase',
     role: 'Joint Director of Industries',
     organization: 'DIC, Government of Maharashtra',
-    image: '/assets/images/team/survase.jpg',
+    image: '/assets/images/team/portrait/survase.jpg',
   },
 ];
 
@@ -787,7 +784,7 @@ export const OPERATIONS_TEAM: TeamContact[] = [
     department: 'Executive Leadership & General Administration',
     email: 'ceo@mecf.in',
     phone: '+91 90211 95528',
-    image: '/assets/images/team/nikhil-jain.jpg',
+    image: '/assets/images/team/portrait/nikhil-jain.jpg',
   },
   {
     initial: 'V',
