@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
 import {
   DEFAULT_FAMILY,
   PRODUCT_FAMILIES,
@@ -13,7 +12,6 @@ import { jumpWhenReady } from '../engine/scroll';
 
 interface ProductFinderProps {
   onNavigate: (pageId: string) => void;
-  onEnquire: (note: string) => void;
 }
 
 interface FinderRow {
@@ -40,13 +38,8 @@ function rowsFor(family: ProductFamily): readonly FinderRow[] {
   });
 }
 
-function enquiryNoteFor(family: ProductFamily, rows: readonly FinderRow[]): string {
-  const standards = rows.map((r) => r.shortCode).join(', ');
-  return `Enquiry for ${family.name}. Standards of interest: ${standards}.`;
-}
-
-/** "What do I need?": pick a product type, see its mapped standards and the MECF lab for each, then book. */
-export function ProductFinder({ onNavigate, onEnquire }: ProductFinderProps) {
+/** "What do I need?": pick a product type and see its mapped standards and the MECF lab for each. */
+export function ProductFinder({ onNavigate }: ProductFinderProps) {
   const [selected, setSelected] = useState(DEFAULT_FAMILY);
   const family = PRODUCT_FAMILIES[selected];
   const rows = rowsFor(family);
@@ -60,9 +53,9 @@ export function ProductFinder({ onNavigate, onEnquire }: ProductFinderProps) {
     <section
       id="finder"
       aria-label="What do I need? Find the standards and lab for your product"
-      className="border-t border-[var(--border-hairline)] bg-[var(--canvas)] py-20 lg:py-28"
+      className="border-t border-[var(--border-hairline)] bg-white py-16 lg:py-24"
     >
-      <div className="mx-auto max-w-7xl px-6 md:px-12">
+      <div className="page-container">
         <h2 className="m-0 max-w-3xl text-3xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">
           Start with your product. We&rsquo;ll show the standards and the lab.
         </h2>
@@ -100,7 +93,7 @@ export function ProductFinder({ onNavigate, onEnquire }: ProductFinderProps) {
                 <button
                   type="button"
                   onClick={() => openLab(row.labSectionId!)}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center text-left text-sm font-semibold text-[var(--accent-copper-ink)] underline decoration-[var(--border-hairline)] underline-offset-[6px] hover:decoration-[var(--accent-copper)] md:w-1/4"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center text-left text-sm font-semibold text-[var(--accent-copper-ink)] underline decoration-[var(--border-hairline)] underline-offset-[6px] hover:decoration-[var(--brand-green)] md:w-1/4"
                 >
                   {row.labName}
                 </button>
@@ -110,19 +103,6 @@ export function ProductFinder({ onNavigate, onEnquire }: ProductFinderProps) {
             </li>
           ))}
         </ul>
-
-        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <button type="button" onClick={() => onEnquire(enquiryNoteFor(family, rows))} className="btn-primary">
-            Book a test slot <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('compliance')}
-            className="inline-flex min-h-[44px] cursor-pointer items-center text-sm font-semibold text-[var(--ink-primary)] underline decoration-[var(--border-hairline)] underline-offset-[6px] hover:decoration-[var(--accent-copper)]"
-          >
-            Browse all standards &rarr;
-          </button>
-        </div>
       </div>
     </section>
   );

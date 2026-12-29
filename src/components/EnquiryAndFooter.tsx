@@ -12,12 +12,10 @@ interface FooterLink {
   page: PageId;
 }
 
-const FOOTER_LABELS: Record<string, string> = { compliance: 'Standards', 'operating-partners': 'Partners' };
-
 // Same order as the header: Home, then NAV_PAGES.
 const FOOTER_LINKS: ReadonlyArray<FooterLink> = [
   { label: 'Home', page: 'home' },
-  ...NAV_PAGES.map(({ id, label }) => ({ label: FOOTER_LABELS[id] ?? label, page: id })),
+  ...NAV_PAGES.map(({ id, label }) => ({ label, page: id })),
 ];
 
 const FOOTER_COLUMNS: ReadonlyArray<{ heading: string; links: ReadonlyArray<FooterLink> }> = [
@@ -34,8 +32,8 @@ export function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="border-t border-[var(--border-hairline)] bg-[var(--canvas)] pb-24 pt-12 text-[var(--ink-primary)] sm:pb-6">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+    <footer className="border-t border-[var(--line-strong)] bg-[#eef2f7] pb-10 pt-12 text-[var(--ink-primary)] sm:pb-6">
+      <div className="page-container">
         <div className="flex flex-col gap-8 md:flex-row md:gap-12">
           {/* Column 1: Brand & Charter */}
           <div className="md:w-1/3 md:shrink-0">
@@ -54,8 +52,11 @@ export function Footer({ onNavigate }: FooterProps) {
             <p className="mt-2 text-xs text-[var(--ink-muted)]">
               Monday – Friday, 09:00 AM – 05:00 PM IST
             </p>
-            <p className="mt-3 text-[11px] font-medium text-[var(--ink-muted)]">
-              Section&nbsp;8 Non-Profit SPV · MeitY EMC Scheme
+            <p className="mt-3 text-xs font-medium text-[var(--ink-muted)]">
+              Non-Profit SPV · MeitY EMC Scheme
+            </p>
+            <p className="mt-2 inline-flex min-h-8 items-center rounded-md border border-[var(--mecf-accent-line)] bg-[var(--mecf-accent-tint)] px-3 text-xs font-semibold text-[var(--ink-primary)]">
+              NABL ISO/IEC 17025 accredited scope
             </p>
           </div>
 
@@ -63,14 +64,14 @@ export function Footer({ onNavigate }: FooterProps) {
           <div className="flex flex-wrap gap-x-8 gap-y-8 md:flex-1">
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.heading} className="min-w-[8rem] flex-1">
-                <h2 className="text-xs font-semibold text-[var(--ink-primary)]">{column.heading}</h2>
+                <p className="m-0 text-xs font-semibold text-[var(--ink-primary)]">{column.heading}</p>
                 <ul className="mt-3 space-y-1.5 text-sm text-[var(--ink-muted)]">
                   {column.links.map((item) => (
                     <li key={item.label}>
                       <a
                         href={PAGE_PATH[item.page]}
                         onClick={(event) => handleLinkClick(event, item.page)}
-                        className="transition-colors hover:text-[var(--accent-copper-ink)]"
+                        className="link-underline transition-colors hover:text-[var(--accent-copper-ink)]"
                       >
                         {item.label}
                       </a>
@@ -81,20 +82,20 @@ export function Footer({ onNavigate }: FooterProps) {
             ))}
 
             <div className="basis-full sm:min-w-[10rem] sm:flex-1 sm:basis-0">
-              <h2 className="text-xs font-semibold text-[var(--ink-primary)]">
+              <p className="m-0 text-xs font-semibold text-[var(--ink-primary)]">
                 Talk to the lab desk
-              </h2>
+              </p>
               <ul className="mt-3 space-y-1.5 text-xs text-[var(--ink-muted)]">
                 <li>
                   <a
                     href="tel:+919975606686"
-                    className="font-mono text-[var(--ink-primary)] hover:text-[var(--accent-copper-ink)] font-bold"
+                    className="link-underline font-mono text-[var(--ink-primary)] hover:text-[var(--accent-copper-ink)] font-bold"
                   >
                     +91 99756 06686
                   </a>
                 </li>
                 <li>
-                  <a href="tel:+912029970416" className="font-mono hover:text-[var(--accent-copper-ink)]">
+                  <a href="tel:+912029970416" className="link-underline font-mono hover:text-[var(--accent-copper-ink)]">
                     +91 20 2997 0416
                   </a>
                 </li>
@@ -113,8 +114,8 @@ export function Footer({ onNavigate }: FooterProps) {
                     gm@mecf.in
                   </a>
                 </li>
-                <li className="pt-1 text-[11px] leading-relaxed text-[var(--ink-muted)]">
-                  MECF, J/P-8, MIDC Bhosari, Telco Road, Ganesh Nagar, Pune 411026, Maharashtra, India
+                <li className="pt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+                  MECF, J/P-8, MIDC Bhosari, Telco Road, Ganesh Nagar, Pune 411026, Maharashtra, India. Industrial plot of 2,500&nbsp;sq.&nbsp;m.
                 </li>
               </ul>
             </div>
@@ -126,7 +127,7 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--ink-muted)]">
           <p className="text-[var(--ink-muted)]">Copyright &copy; 2026 MCCIA Electronic Cluster Foundation. All Rights Reserved.</p>
           <ul className="flex flex-wrap items-center gap-y-1">
-            {['Section 8 SPV', 'MeitY EMC Scheme & Govt. of Maharashtra', 'NABL ISO/IEC 17025 Accredited'].map((item, idx) => (
+            {['MeitY EMC Scheme & Govt. of Maharashtra', 'NABL ISO/IEC 17025 Accredited'].map((item, idx) => (
               <li key={item} className={idx > 0 ? 'ml-2 border-l border-[var(--border-hairline)] pl-2' : ''}>
                 {item}
               </li>

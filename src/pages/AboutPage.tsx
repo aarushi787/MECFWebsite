@@ -1,105 +1,90 @@
-import { ArrowRight } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, Building2, DoorOpen, Landmark, type LucideIcon } from 'lucide-react';
+import { SectionHeading } from '../components/SectionHeading';
 import { ASSETS, MECF_ACRONYM } from '../data/konkData';
 import { OriginStory } from '../components/about/OriginStory';
 import { GovernanceLedger } from '../components/about/GovernanceLedger';
+import { GovernanceDiagram } from '../components/about/GovernanceDiagram';
 import { ResilientImage } from '../components/ResilientImage';
-import { PageHero } from '../components/PageHero';
-import { DURATION, EASE, VIEWPORT } from '../motion/tokens';
+import { EditorialHero } from '../components/EditorialHero';
+import { EASE } from '../motion/tokens';
 
 interface AboutPageProps {
   onNavigate: (pageId: string) => void;
   onEnquireWithNote?: (note: string) => void;
 }
 
-const REVEAL = {
-  initial: { opacity: 0, y: 12 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: VIEWPORT,
-  transition: { duration: DURATION.base, ease: EASE },
-} as const;
+const FACILITY_VISIT_NOTE = 'Enquiry about a facility visit to MECF, Bhosari, Pune.';
+const SECTION = 'section-y';
+const CONTAINER = 'page-container';
+const LETTER_STEP_S = 0.12;
 
-const SECTION = 'py-20 lg:py-28';
-const CONTAINER = 'mx-auto max-w-7xl px-6 md:px-12';
-const EYEBROW = 'font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]';
-const H2 = 'mt-3 font-sans text-3xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] text-balance md:text-4xl';
-const BTN_QUIET =
-  'inline-flex cursor-pointer items-center gap-2 rounded-md border border-[var(--border-hairline)] bg-white px-6 py-3 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--canvas-inset)]';
+const PILLARS: readonly { icon: LucideIcon; title: string; body: string }[] = [
+  {
+    icon: Landmark,
+    title: 'Governance',
+    body: 'Created by MCCIA as a non-profit company that reinvests all of its surplus into lab upgrades, under the Electronics Manufacturing Cluster (EMC) Scheme of the Ministry of Electronics and Information Technology (MeitY).',
+  },
+  {
+    icon: Building2,
+    title: 'Infrastructure',
+    body: 'Four floors on a 2,500 sq. m. plot at Bhosari: design simulation, surface-mount (SMT) prototyping, environmental and vibration testing, and a 10 m chamber for electromagnetic interference and compatibility (EMI/EMC).',
+  },
+  {
+    icon: DoorOpen,
+    title: 'Open access',
+    body: 'Pay-per-use, with no membership required. Micro, small and medium enterprises (MSMEs), startups, institutions and larger manufacturers book the same labs on the same uniform basis.',
+  },
+];
 
-export function AboutPage({ onNavigate }: AboutPageProps) {
-  const scrollToFacts = () => {
-    document.getElementById('about-facts')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
+export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
+  const reduceMotion = useReducedMotion();
   return (
     <div>
-      <PageHero
-        eyebrow="About MECF"
+      <EditorialHero
         title="Building India’s electronics testing infrastructure."
-        subtext="Created by MCCIA as a Section 8 Organisation, MECF gives startups, MSMEs, defence innovators and multinationals pay-per-use access to compliance-grade testing."
-        actions={
-          <>
-            <button type="button" onClick={() => onNavigate('about#origin')} className="btn-primary">
-              <span>Read our origin story</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <button type="button" onClick={scrollToFacts} className={BTN_QUIET}>
-              Know more
-            </button>
-          </>
-        }
-        image={{
-          src: ASSETS.facilityExterior,
-          alt: 'MECF Common Facility Centre at MIDC Bhosari, Pune',
-          caption: 'MECF Common Facility Centre, Plot J/P-8, MIDC Bhosari, Telco Road, Pune',
-        }}
+        subtext="The MCCIA Electronic Cluster Foundation (MECF) was created by the Mahratta Chamber of Commerce, Industries and Agriculture (MCCIA) as a non-profit. It gives startups, small and medium businesses, defence innovators and multinationals pay-per-use access to compliance-grade testing."
+        image={{ src: '/assets/images/facility/mecf-building-hero.jpg', alt: 'MECF Common Facility Centre at MIDC Bhosari, Pune', positionClass: 'object-[45%_50%]' }}
       />
 
-      {/* Institutional facts */}
-      <section id="about-facts" className={`scroll-mt-[90px] border-b border-[var(--border-hairline)] bg-[var(--canvas-inset)] ${SECTION}`}>
-        <div className={CONTAINER}>
-          <motion.dl {...REVEAL} className="m-0 flex flex-col gap-10 md:flex-row md:divide-x md:divide-[var(--border-hairline)]">
-            <div className="md:flex-1 md:pr-10">
-              <dt className={EYEBROW}>Legal status</dt>
-              <dd className="mt-3 text-xl font-semibold text-[var(--ink-primary)]">Section 8 Organisation</dd>
-              <dd className="mt-1 text-sm text-[var(--ink-muted)]">Surplus reinvested into lab upgrades.</dd>
-            </div>
-            <div className="md:flex-1 md:pl-10">
-              <dt className={EYEBROW}>Land grant</dt>
-              <dd className="mt-3 text-xl font-semibold text-[var(--ink-primary)]">2,500&nbsp;sq.&nbsp;m. industrial plot</dd>
-              <dd className="mt-1 text-sm text-[var(--ink-muted)]">Plot J/P-8, MIDC Bhosari, Telco Road, Pune.</dd>
-            </div>
-          </motion.dl>
+      {/* Governance, infrastructure, open access */}
+      <section aria-label="MECF in three parts" className="border-b border-[var(--border-hairline)] bg-[var(--canvas)] section-y">
+        <div className="page-container">
+        <ul className="m-0 grid list-none grid-cols-1 divide-y divide-[var(--border-hairline)] p-0 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {PILLARS.map(({ icon: Icon, ...pillar }) => (
+            <li key={pillar.title} className="py-6 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
+              <Icon aria-hidden="true" strokeWidth={1.25} className="h-5 w-5 text-[var(--accent-copper-ink)]" />
+              <h2 className="m-0 mt-4 font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-copper-ink)]">{pillar.title}</h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)]">{pillar.body}</p>
+            </li>
+          ))}
+        </ul>
         </div>
       </section>
 
-      {/* Stakeholder engagement */}
-      <section className={`border-b border-[var(--border-hairline)] bg-white ${SECTION}`}>
+      {/* Testing floor and equipment */}
+      <section className={`border-b border-[var(--border-hairline)] bg-[var(--canvas)] ${SECTION}`}>
         <div className={CONTAINER}>
           <div className="flex flex-col gap-12">
-            <motion.div {...REVEAL} className="max-w-3xl">
-              <p className={EYEBROW}>Industry &amp; stakeholder engagement</p>
-              <h2 className={H2}>Connecting industry, institutions &amp; innovation.</h2>
-              <p className="mt-4 text-base leading-relaxed text-[var(--ink-muted)]">
-                Industry leaders, chamber members and technology partners regularly visit the facility
-                to review capabilities and plan testing programmes with the MECF team.
-              </p>
-            </motion.div>
+            <SectionHeading
+              title="Testing floor and equipment."
+              intro="Some of the equipment used on site. Visit the facility to review capabilities and plan a testing programme with the MECF team."
+            />
 
             <div className="flex flex-col gap-8 sm:flex-row">
               {[
                 {
-                  src: ASSETS.teamMeet,
-                  title: 'Welcoming Industry Leaders',
-                  text: 'Senior executives and engineering heads visiting the Bhosari testing floor.',
+                  src: '/assets/images/facility/vibration-test-rig-pcb.jpg',
+                  title: 'Vibration testing',
+                  text: 'Circuit boards mounted on a test rig on the vibration shaker.',
                 },
                 {
-                  src: ASSETS.teamDiscussion,
-                  title: 'Collaboration in Conversation',
-                  text: 'Planning custom multi-chamber testing sequences with MECF & partner engineers.',
+                  src: '/assets/images/facility/espec-environmental-chambers-row.jpg',
+                  title: 'Environmental chambers',
+                  text: 'The chambers used for temperature and humidity testing.',
                 },
               ].map((item) => (
-                <motion.figure key={item.title} {...REVEAL} className="m-0 sm:flex-1">
+                <figure key={item.title} className="m-0 sm:flex-1">
                   <div className="aspect-[4/3] w-full overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
                     <ResilientImage src={item.src} alt={item.title} className="h-full w-full object-cover object-center" />
                   </div>
@@ -107,7 +92,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                     <h3 className="text-base font-semibold text-[var(--ink-primary)]">{item.title}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-[var(--ink-muted)]">{item.text}</p>
                   </figcaption>
-                </motion.figure>
+                </figure>
               ))}
             </div>
           </div>
@@ -119,26 +104,58 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       {/* Guiding principles */}
       <section className={`border-b border-[var(--border-hairline)] bg-[var(--canvas-inset)] ${SECTION}`}>
         <div className={CONTAINER}>
-          <motion.div {...REVEAL} className="max-w-3xl">
-            <p className={EYEBROW}>MECF · MCCIA Electronic Cluster Foundation</p>
-            <h2 className={H2}>Our guiding principles.</h2>
-          </motion.div>
-          <ol className="m-0 mt-12 flex list-none flex-col border-b border-[var(--border-hairline)] p-0">
+          <SectionHeading title="Our guiding principles." />
+          <ol className="m-0 mt-12 grid list-none grid-cols-1 gap-y-8 p-0 md:grid-cols-4 md:gap-x-8">
             {MECF_ACRONYM.map((item, idx) => (
-              <motion.li key={item.letter} {...REVEAL} className="flex flex-col gap-3 border-t border-[var(--border-hairline)] py-6 md:flex-row md:items-baseline md:gap-10">
-                <div className="flex items-baseline gap-4 md:w-1/4">
-                  <span className="font-mono text-xs text-[var(--ink-faint)]">0{idx + 1}</span>
-                  <span className="text-5xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)]">{item.letter}</span>
+              <motion.li
+                key={item.letter}
+                className="group flex gap-5 md:flex-col md:gap-0"
+                initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.5, ease: EASE, delay: idx * LETTER_STEP_S }}
+              >
+                <span aria-hidden="true" className="w-14 flex-none text-6xl font-black leading-none text-[var(--ink-primary)] transition-colors duration-200 group-hover:text-[var(--accent-copper-ink)] md:w-auto md:border-b md:border-[var(--border-hairline)] md:pb-5 md:text-8xl">
+                  {item.letter}
+                </span>
+                <div className="md:pt-5">
+                  <h3 className="text-lg font-semibold text-[var(--ink-primary)]">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">{item.desc}</p>
                 </div>
-                <h3 className="text-lg font-semibold text-[var(--ink-primary)] md:w-1/4">{item.title}</h3>
-                <p className="text-sm leading-relaxed text-[var(--ink-muted)] md:flex-1">{item.desc}</p>
               </motion.li>
             ))}
           </ol>
         </div>
       </section>
 
+      <GovernanceDiagram onNavigate={onNavigate} />
+
       <GovernanceLedger />
+
+      <section aria-labelledby="about-next-heading" className={`bg-[var(--canvas)] ${SECTION}`}>
+        <div className={`${CONTAINER} flex flex-col gap-8 md:flex-row md:items-center md:justify-between`}>
+          <SectionHeading
+            className="max-w-2xl"
+            id="about-next-heading"
+            title="See what MECF can test, or plan a visit."
+            intro="Review the testing capabilities on each floor, or send the lab desk a note about visiting the facility."
+          />
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+            <button type="button" onClick={() => onNavigate('services')} className="btn-primary">
+              Explore testing capabilities <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+            {onEnquireWithNote && (
+              <button
+                type="button"
+                onClick={() => onEnquireWithNote(FACILITY_VISIT_NOTE)}
+                className="inline-flex min-h-[44px] cursor-pointer items-center text-sm font-medium text-[var(--accent-copper-ink)] underline decoration-[var(--border-hairline)] underline-offset-[6px] hover:decoration-[var(--accent-copper)]"
+              >
+                Enquire about a facility visit
+              </button>
+            )}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

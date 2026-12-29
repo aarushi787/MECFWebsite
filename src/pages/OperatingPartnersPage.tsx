@@ -1,139 +1,96 @@
+import { ArrowRight } from 'lucide-react';
 import { ASSETS } from '../data/konkData';
-import { prefersReducedMotion } from '../engine/env';
-import { EngineeringJourney } from '../components/partners/EngineeringJourney';
 import { ConsortiumLedger } from '../components/partners/ConsortiumLedger';
-import { PageHero } from '../components/PageHero';
+import { ConsortiumEcosystemDiagram } from '../components/partners/ConsortiumEcosystemDiagram';
+import { EditorialHero } from '../components/EditorialHero';
 import { ResilientImage } from '../components/ResilientImage';
+import { SectionHeading } from '../components/SectionHeading';
 
 interface OperatingPartnersPageProps {
   onNavigate: (pageId: string) => void;
   onEnquireWithNote?: (note: string) => void;
 }
 
-function jumpToSection(sectionId: string): void {
-  const el = document.getElementById(sectionId);
-  if (!el) return;
-  el.scrollIntoView({
-    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-    block: 'start',
-  });
-  // Move focus with the scroll so keyboard and screen-reader users land in the section.
-  if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
-  el.focus({ preventScroll: true });
-}
+/** One photo per laboratory, in stage order. */
+const LAB_PHOTOS = [
+  { src: ASSETS.designPrototype, alt: 'Workstations and instruments at the Design Centre', lab: 'Design Centre', operator: '3D Engineering Automation', position: 'object-[55%_50%]' },
+  { src: ASSETS.rfInstrumentation, alt: 'Circuit board and instruments on a test bench', lab: 'Test & Measurement Lab', operator: 'Cyronics Instruments', position: 'object-center' },
+  { src: ASSETS.vibrationShaker, alt: 'Electrodynamic shaker in the Shock and Vibration Lab', lab: 'Environmental Labs', operator: 'TÜV Rheinland India', position: 'object-[50%_62%]' },
+  { src: '/assets/images/facility/emc-chamber-antenna-rf.jpg', alt: 'Antenna and equipment inside an anechoic chamber', lab: 'EMI/EMC Chamber', operator: 'TÜV Rheinland India', position: 'object-center' },
+] as const;
 
-const SECONDARY_BUTTON =
-  'inline-flex min-h-[48px] cursor-pointer items-center rounded-md border border-[var(--border-hairline)] bg-white px-6 text-[15px] font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--canvas-inset)]';
-
-function PartnersHero() {
+function InfrastructureShowcase() {
   return (
-    <PageHero
-      eyebrow="Our consortium"
-      title="Five partners, one engineering ecosystem."
-      subtext="Organisations with complementary institutional and technical expertise, working together to support an integrated electronics engineering and testing ecosystem."
-      actions={
-        <>
-          <button type="button" onClick={() => jumpToSection('directory')} className="btn-primary">
-            Explore the consortium <span aria-hidden="true">&rarr;</span>
-          </button>
-          <button type="button" onClick={() => jumpToSection('journey')} className={SECONDARY_BUTTON}>
-            Explore our capabilities
-          </button>
-        </>
-      }
-      image={{
-        src: ASSETS.vibrationShaker,
-        alt: 'The 3.5-Ton electrodynamic shaker and environmental chamber in MECF\u2019s Shock and Vibration Lab',
-        caption: 'Shock and Vibration Lab \u00B7 Lower Ground \u00B7 MECF Pune',
-        positionClass: 'object-[50%_58%]',
-      }}
-    />
-  );
-}
-
-function ShowcaseFigure({
-  src,
-  alt,
-  caption,
-  className,
-}: {
-  src: string;
-  alt: string;
-  caption: string;
-  className: string;
-}) {
-  return (
-    <figure className="m-0">
-      <div className="overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
-        <ResilientImage src={src} alt={alt} className={`block w-full object-cover ${className}`} />
-      </div>
-      <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-faint)]">
-        {caption}
-      </figcaption>
-    </figure>
-  );
-}
-
-function InfrastructureShowcase({ onNavigate }: { onNavigate: (pageId: string) => void }) {
-  return (
-    <section aria-labelledby="showcase-heading" className="border-t border-[var(--border-hairline)] bg-white">
-      <div className="mx-auto max-w-7xl py-20 lg:py-28 px-6 md:px-12">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">Unified infrastructure</p>
-        <h2
+    <section aria-labelledby="showcase-heading" className="border-t border-[var(--border-hairline)] bg-[var(--canvas)]">
+      <div className="page-container section-y">
+        <SectionHeading
           id="showcase-heading"
-          className="mt-4 max-w-[900px] font-sans text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-[var(--ink-primary)] md:text-4xl lg:text-5xl"
-        >
-          An integrated environment for engineering progress.
-        </h2>
-        <p className="mt-5 max-w-[640px] text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
-          The directory at the entrance lists the laboratories on each floor. Each is run by the operator named in its
-          profile; one building does not mean every partner performs every test.
-        </p>
-        <div className="mt-10 flex flex-col gap-8 md:mt-12 lg:mt-14 lg:flex-row lg:gap-10">
-          <div className="lg:w-7/12">
-          <ShowcaseFigure
-            src={ASSETS.climaticChambers}
-            alt="Walk-in climatic chambers at MECF"
-            caption="Walk-in climatic chambers"
-            className="h-[240px] object-[40%_50%] md:h-[400px] lg:h-[520px]"
-          />
-          </div>
-          <div className="flex gap-5 lg:w-5/12 lg:flex-col lg:gap-8">
-            <div className="min-w-0 flex-1">
-            <ShowcaseFigure
-              src={ASSETS.vibrationShaker}
-              alt="Shock and Vibration Lab"
-              caption="Shock and Vibration Lab"
-              className="h-[150px] object-[50%_62%] md:h-[240px] lg:h-[210px]"
-            />
-            </div>
-            <div className="min-w-0 flex-1">
-            <ShowcaseFigure
-              src={ASSETS.designPrototype}
-              alt="Design and Prototype Centre"
-              caption="Design Centre"
-              className="h-[150px] object-[50%_25%] md:h-[240px] lg:h-[210px]"
-            />
-            </div>
-          </div>
-        </div>
-        <div className="mt-10">
-          <button type="button" onClick={() => onNavigate('services')} className={SECONDARY_BUTTON}>
-            Explore the Services page
-          </button>
+          title="An integrated environment for engineering progress."
+          intro="The directory at the entrance lists the laboratories on each floor. Each is run by the operator named in its profile; one building does not mean every partner performs every test."
+        />
+        <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {LAB_PHOTOS.map((photo) => (
+            <figure key={photo.lab} className="m-0">
+              <div className="overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--brand-green)_16%,transparent)] bg-[var(--canvas-inset)]">
+                <ResilientImage src={photo.src} alt={photo.alt} className={`block aspect-[4/3] w-full object-cover ${photo.position}`} />
+              </div>
+              <figcaption className="mt-3">
+                <span className="block text-sm font-semibold text-[var(--ink-primary)]">{photo.lab}</span>
+                <span className="block text-[13px] text-[var(--ink-muted)]">{photo.operator}</span>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
-export function OperatingPartnersPage({ onNavigate }: OperatingPartnersPageProps) {
+function ClosingStrip({ onNavigate }: { onNavigate: (pageId: string) => void }) {
+  return (
+    <section aria-labelledby="partners-next-heading" className="border-t border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
+      <div className="page-container section-y flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+        <SectionHeading
+          id="partners-next-heading"
+          className="max-w-2xl"
+          title="Put the consortium to work on your product."
+          intro="See what each laboratory offers, or send the lab desk your test requirements."
+        />
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+          <button type="button" onClick={() => onNavigate('services')} className="btn-primary">
+            Explore testing capabilities <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+          {[
+            { label: 'Contact the lab desk', target: 'contact' },
+            { label: 'Governance & non-profit framework', target: 'about' },
+          ].map((link) => (
+            <button
+              key={link.target}
+              type="button"
+              onClick={() => onNavigate(link.target)}
+              className="inline-flex min-h-[44px] cursor-pointer items-center text-sm font-medium text-[var(--accent-copper-ink)] underline-offset-4 hover:underline"
+            >
+              {link.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: OperatingPartnersPageProps) {
   return (
     <div>
-      <PartnersHero />
-      <ConsortiumLedger onNavigate={onNavigate} />
-      <EngineeringJourney onNavigate={onNavigate} />
-      <InfrastructureShowcase onNavigate={onNavigate} />
+      <EditorialHero
+        title="Five partners, one engineering ecosystem."
+        subtext="Organisations with complementary institutional and technical expertise, working together to support an integrated electronics engineering and testing ecosystem."
+        image={{ src: '/assets/images/clients/team-meet-hero.jpg', alt: 'Representatives in discussion at the entrance of the MECF facility', positionClass: 'object-[45%_30%]', hasShortFade: true }}
+      />
+      <ConsortiumEcosystemDiagram />
+      <ConsortiumLedger onNavigate={onNavigate} onEnquire={onEnquireWithNote} />
+      <InfrastructureShowcase />
+      <ClosingStrip onNavigate={onNavigate} />
     </div>
   );
 }

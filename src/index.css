@@ -14,18 +14,26 @@
  * Every colour in the app resolves to a token below. */
 :root {
   /* Semantic design tokens: Swiss Precision Navy + Copper. Every component resolves colour through these. */
-  --canvas: #ffffff; /* page, header, hero, sticky visual frames */
-  --canvas-inset: #fafaf9; /* alternating bands and quiet inset panels */
+  --canvas: #f8fafc; /* page, header, hero, sticky visual frames: one background colour site-wide (cards stay white) */
+  --canvas-inset: var(--mecf-mist); /* alternating bands and quiet inset panels share the same colour; hairlines separate them */
+  /* Tints from the palette grown out of the brand green (accent = hue − 137.5°). Coral is a border, marker or
+   * soft fill on light ground, never text: it is too faint there. */
+  --mecf-mist: #e6f5ed; /* alternating bands and the Lab 04 surface */
+  --mecf-sage-line: #c4e0d2; /* 1px hairlines and card frames */
+  --mecf-sage-chip: #adcfbd; /* tag fills and secondary buttons */
+  --mecf-accent-tint: #f7e2dd; /* soft notice and ISO chip fill */
+  --mecf-accent-line: #f29f8c; /* accent border and marker dot */
+
   --ink-primary: #0b162c; /* headings, nav, strong outlines, button text on copper */
-  --ink-muted: #52525b; /* body copy, captions, inactive labels */
-  --border-hairline: #e5e5e0; /* every 1px divider and subtle border */
-  --accent-copper: #d88a45; /* primary CTA fill (with ink text), active underline, traces, spine */
-  --accent-copper-ink: #8a4f16; /* small mono numbers, eyebrows, links on white */
-  --status-pass: #2f6f52; /* strictly NABL PASS, ISO/IEC 17025 and verified indicators */
+  --ink-muted: #475569; /* body copy, captions, inactive labels */
+  --border-hairline: var(--mecf-sage-line); /* every 1px divider and subtle border */
+  --accent-copper: #477b60; /* site accent: brand green (CTA fill, active underline, traces). Journey of a Board keeps its own copper below. */
+  --accent-copper-ink: #457759; /* small mono numbers, eyebrows, links on white */
+  --status-pass: #477b60; /* strictly NABL PASS, ISO/IEC 17025 and verified indicators */
 
   /* Supporting neutrals */
   --ink-raised: #121b30;
-  --ink-faint: #71717a;
+  --ink-faint: #64748b;
   --line-strong: #a1a1aa;
   --status-pass-tint: #ecfdf3;
 
@@ -142,6 +150,9 @@
   left: 1rem;
   top: 1rem;
   z-index: 200;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   padding: 0.6em 1em;
   background: var(--ink-primary);
   color: var(--canvas);
@@ -267,10 +278,26 @@
 }
 
 /* The one primary action: copper fill with ink text (AA). Used by every "Book a test slot" button. */
+/* Inner pages: sections alternate slate and white (set by SubPageReveal). */
+[data-band='slate'] {
+  background-color: var(--canvas);
+}
+
+[data-band='white'] {
+  background-color: var(--canvas-inset);
+}
+
+/* Journey of a Board keeps its original copper-to-green palette. */
+section[aria-label^='Journey of a Board'] {
+  --accent-copper: #d88a45;
+  --accent-copper-ink: #8a4f16;
+  --status-pass: #2f6f52;
+}
+
 @layer components {
   .btn-primary {
     display: inline-flex;
-    min-height: 44px;
+    min-height: 48px;
     cursor: pointer;
     align-items: center;
     justify-content: center;
@@ -280,17 +307,282 @@
     padding: 0.75rem 1.5rem;
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--ink-primary);
+    color: #fff;
     white-space: nowrap;
-    transition: filter 150ms ease-out;
+    transition: filter 150ms ease-out, transform 150ms ease-out;
   }
 
   .btn-primary:hover {
     filter: brightness(1.08);
+    transform: translateY(-2px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(1px) scale(0.985);
+    filter: brightness(0.96);
   }
 
   .btn-primary:focus-visible {
     outline: 2px solid var(--ink-primary);
     outline-offset: 2px;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: left bottom;
+    background-repeat: no-repeat;
+    background-size: 0 1px;
+    transition: background-size 180ms ease-out, color 180ms ease-out;
+  }
+
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  button:not(:disabled) {
+    transition-property: color, background-color, border-color, opacity, transform, filter;
+    transition-duration: 160ms;
+    transition-timing-function: ease-out;
+  }
+
+  button:not(:disabled):active {
+    transform: translateY(1px) scale(0.985);
+  }
+
+  @media (max-width: 40rem) {
+    main section[class*="py-20"] {
+      padding-block: 3.25rem;
+    }
+
+    .page-hero-actions > * {
+      width: 100%;
+      min-height: 48px;
+      justify-content: center;
+    }
+  }
+}
+
+/* Layout system: one page container (1440px max, 24 / 48 / 64px gutters) and two vertical-rhythm
+ * scales. Column splits use Tailwind's 12-col grid (grid grid-cols-12 gap-x-6 lg:gap-x-8). */
+@layer components {
+  .page-container {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  .hero-y {
+    padding-block: 3.5rem;
+  }
+
+  .section-y {
+    padding-block: 5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .page-container {
+      padding-inline: 3rem;
+    }
+    .hero-y {
+      padding-block: 5rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .page-container {
+      padding-inline: 4rem;
+    }
+    .hero-y {
+      padding-block: 6rem;
+    }
+    .section-y {
+      padding-block: 7rem;
+    }
+  }
+}
+
+/* Home hero palette additions (the only literals; components reference these tokens). */
+:root {
+  --canvas-hero: var(--canvas); /* hero canvas and the transparent header over it (matches the hero photo's fade) */
+  --ink-secondary: #475569; /* hero description and panel captions */
+  --brand-green: #477b60; /* MECF green: hero eyebrow, primary button, circuit linework */
+  --metal-gold: #b8964f; /* muted gold connector pins */
+  --glow-cyan: #bfe6ee; /* faint illumination under the processor */
+}
+
+/* Blueprint tokens: hairline corners, and the matte chamber surface with its text colours (all 7:1 or better on it). */
+:root {
+  --mecf-blueprint-radius: 2px;
+  --mecf-blueprint-surface: #1b2f24; /* palette dark: the home hero */
+  --mecf-blueprint-ink: #f1f5f9;
+  --mecf-blueprint-muted: var(--mecf-sage-chip);
+  --mecf-blueprint-accent: var(--mecf-accent-line);
+  --mecf-blueprint-line: color-mix(in srgb, var(--mecf-sage-chip) 24%, transparent);
+}
+
+/* Outranks the [data-band] rule that SubPageReveal adds to every section. */
+section[data-surface='chamber'] {
+  background-color: var(--mecf-mist);
+}
+
+/* Home hero backdrop. The light falls from above the device: centred on narrow screens, to the right beside the copy. */
+.hero-gradient {
+  --hero-light-x: 50%;
+  background: radial-gradient(ellipse 75% 80% at var(--hero-light-x) 30%, color-mix(in srgb, var(--brand-green) 34%, var(--mecf-blueprint-surface)), var(--mecf-blueprint-surface) 72%);
+}
+
+.hero-rays {
+  --hero-light-x: 50%;
+  --hero-ray: color-mix(in srgb, var(--mecf-sage-chip) 16%, transparent);
+  background: repeating-conic-gradient(from -18deg at var(--hero-light-x) 0%, transparent 0deg 5deg, var(--hero-ray) 7deg, transparent 9deg 15deg);
+  filter: blur(9px);
+  mask-image: radial-gradient(ellipse 45% 95% at var(--hero-light-x) 0%, #000 10%, transparent 75%);
+}
+
+.hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.16;
+  mix-blend-mode: soft-light;
+}
+
+@media (min-width: 768px) {
+  .hero-gradient,
+  .hero-rays {
+    --hero-light-x: 70%;
+  }
+}
+
+/* Section and card headings sit tighter than body text (page headlines set their own). */
+main :is(h2, h3, h4):not([class*='leading-['], .leading-none) {
+  line-height: 1.25;
+}
+
+/* One shadow for every raised surface: an edge ring, contact and lift. */
+:root {
+  --shadow-layered:
+    0 0 0 1px rgb(11 22 44 / 0.06),
+    0 2px 4px rgb(11 22 44 / 0.06),
+    0 12px 28px -6px rgb(11 22 44 / 0.16);
+}
+
+/* A page with a spec sheet prints only that: monochrome, on A4, without navigation or controls. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html:has([data-spec-sheet]) {
+    background: #fff !important;
+  }
+
+  body:has([data-spec-sheet]) {
+    background: #fff !important;
+    --canvas: #fff;
+    --ink-primary: #000;
+    --ink-muted: #333;
+    --accent-copper-ink: #000;
+    --border-hairline: #999;
+  }
+
+  body:has([data-spec-sheet]) :is(header, footer, nav, .skip-link, .scroll-progress-bar) {
+    display: none !important;
+  }
+
+  body:has([data-spec-sheet]) :is(#root > div, main) {
+    display: block;
+    min-height: 0;
+    background: #fff;
+  }
+
+  body:has([data-spec-sheet]) main * {
+    opacity: 1 !important;
+    transform: none !important;
+    background-color: transparent !important;
+  }
+}
+
+/* Shared typography and hierarchy for inner sections. */
+@layer components {
+  main h1,
+  main h2 {
+    text-wrap: balance;
+  }
+
+  main h2 {
+    letter-spacing: -0.035em;
+  }
+
+  main section:not(.hero-y) {
+    position: relative;
+  }
+
+  .page-container.hero-y {
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+  }
+}
+
+/* Touch comfort: on phones, tablets and touch screens every button and standalone link gets a 44px-tall target.
+   Zero-specificity selectors, so any component class can still override it. Desktop pointers are unaffected. */
+@layer components {
+  @media (max-width: 1023px), (pointer: coarse) {
+    :where(main, footer) :where(button, [role='button']):not(:disabled) {
+      min-height: 44px;
+    }
+
+    :where(main, footer) a:where(.flex, .inline-flex, .block) {
+      min-height: 44px;
+    }
+
+    footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+}
+
+/* Industries marquee: two rows scroll in opposite directions, pause on hover/focus, and fall back to a manual scroller for reduced motion. */
+.mecf-marquee {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.mecf-marquee::-webkit-scrollbar {
+  display: none;
+}
+.mecf-marquee-track {
+  display: flex;
+  width: max-content;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mecf-marquee {
+    overflow: hidden;
+  }
+  .mecf-marquee-track {
+    animation: mecf-marquee-scroll 70s linear infinite;
+  }
+  .mecf-marquee-reverse {
+    animation-direction: reverse;
+  }
+  .mecf-marquee:hover .mecf-marquee-track,
+  .mecf-marquee:focus-within .mecf-marquee-track {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mecf-marquee-track > ul[aria-hidden='true'] {
+    display: none;
+  }
+}
+@keyframes mecf-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
   }
 }

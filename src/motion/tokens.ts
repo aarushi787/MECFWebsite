@@ -16,5 +16,14 @@ export const DURATION = {
 /** Scroll-triggered animations play once, as soon as any part is on screen. */
 export const VIEWPORT = { once: true, amount: 'some' } as const;
 
+/** The one scroll-reveal preset: every page's sections and cards rise by the same amount at the same speed. */
+export const REVEAL = { y: 14, duration: DURATION.base, gsapEase: 'power3.out' } as const;
+
+/** Offset of the incoming page during a route change. */
+export const PAGE_SHIFT_Y = 8;
+
+export const HOVER_LIFT = { y: -2 } as const;
+export const TAP = { scale: 0.98 } as const;
+
 export const FADE = { duration: DURATION.fast, ease: EASE } as const;
 export const LAYOUT = { duration: DURATION.base, ease: EASE } as const;

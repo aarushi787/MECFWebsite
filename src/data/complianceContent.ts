@@ -85,7 +85,7 @@ export interface LabStage {
 export const LAB_STAGES: Readonly<Record<StageId, LabStage>> = {
   '03': {
     id: '03',
-    title: 'Environmental & Mechanical Testing',
+    title: 'Environmental & mechanical testing',
     where: 'Shock and Vibration Lab · Lower Ground; Test & Certification · First floor',
     capabilities: [
       'Climatic chambers, -70°C to +180°C',
@@ -96,7 +96,7 @@ export const LAB_STAGES: Readonly<Record<StageId, LabStage>> = {
   },
   '04': {
     id: '04',
-    title: 'EMI/EMC Testing & Validation',
+    title: 'EMI/EMC testing & validation',
     where: 'EMI EMC Lab · Second floor',
     capabilities: [
       '10m semi-anechoic chamber, 9 kHz – 40 GHz',
@@ -119,6 +119,29 @@ export const STAGE_OF: Readonly<Record<string, StageId>> = {
   [CODES.fcc]: '04',
 };
 
+/** Kind of testing each standard calls for, as described in its entry in konkData.ts. */
+export const TEST_TYPES: Readonly<Record<string, readonly string[]>> = {
+  [CODES.bis]: ['Safety'],
+  [CODES.cispr]: ['Emissions', 'Immunity'],
+  [CODES.iso]: ['Environmental'],
+  [CODES.medical]: ['Safety', 'Immunity'],
+  [CODES.mil810]: ['Environmental'],
+  [CODES.mil461]: ['Emissions', 'Immunity'],
+  [CODES.it]: ['Safety'],
+  [CODES.household]: ['Safety'],
+  [CODES.ip]: ['Ingress'],
+  [CODES.ce]: ['Emissions', 'Immunity', 'Safety'],
+  [CODES.fcc]: ['Emissions'],
+};
+
+export const SHORT_LAB: Readonly<Record<StageId, string>> = { '03': 'Environmental lab', '04': 'EMI/EMC lab' };
+
+/**
+ * Standards confirmed as inside MECF's accredited scope. Empty until the NABL scope document is on file;
+ * add a code here only after checking it against that document.
+ */
+export const ACCREDITED_CODES: ReadonlySet<string> = new Set<string>();
+
 export interface ProductFamily {
   readonly name: string;
   readonly codes: readonly string[];
@@ -127,12 +150,12 @@ export interface ProductFamily {
 
 export const PRODUCT_FAMILIES: readonly ProductFamily[] = [
   { name: 'Consumer Electronics', codes: [CODES.bis, CODES.it, CODES.fcc, CODES.ce] },
-  { name: 'IT and Audio-Visual Equipment', codes: [CODES.it, CODES.bis, CODES.fcc, CODES.ce] },
+  { name: 'IT and audio-visual equipment', codes: [CODES.it, CODES.bis, CODES.fcc, CODES.ce] },
   { name: 'Automotive and EV Electronics', codes: [CODES.cispr, CODES.iso] },
-  { name: 'Medical and Healthcare Electronics', codes: [CODES.medical] },
-  { name: 'Military and Aerospace Equipment', codes: [CODES.mil810, CODES.mil461] },
-  { name: 'Household and Industrial Appliances', codes: [CODES.household, CODES.ip] },
-  { name: 'Electronic Components and Subassemblies', codes: [CODES.cispr], limitedMapping: true },
+  { name: 'Medical and healthcare electronics', codes: [CODES.medical] },
+  { name: 'Military and aerospace equipment', codes: [CODES.mil810, CODES.mil461] },
+  { name: 'Household and industrial appliances', codes: [CODES.household, CODES.ip] },
+  { name: 'Electronic components and subassemblies', codes: [CODES.cispr], limitedMapping: true },
 ];
 
 export const DEFAULT_FAMILY = 2;
@@ -162,7 +185,7 @@ export interface JourneyStage {
 export const JOURNEY: readonly JourneyStage[] = [
   {
     num: '01',
-    title: 'Virtual Prototyping & Design',
+    title: 'Virtual prototyping & design',
     description:
       'Simulation and design tools resolve electromagnetic, thermal and signal-integrity risk before copper is etched.',
     capabilities: [
@@ -239,7 +262,7 @@ export const DOCUMENTS: readonly InstitutionalDocument[] = [
     description: 'Incorporation of MCCIA Electronic Cluster Foundation as a non-profit company.',
     issuer: 'Ministry of Corporate Affairs',
     type: 'Incorporation certificate · PDF',
-    dateOrVersion: 'Section 8 SPV · Oct 2017',
+    dateOrVersion: 'SPV · Oct 2017',
     href: '/assets/docs/section-8-incorporation.pdf',
     isAvailable: false,
   },
@@ -259,6 +282,19 @@ export const HERO_STATS = {
   categories: CATEGORIES.length,
   industries: INDUSTRY_SECTORS.length,
 } as const;
+
+/** Other standards in the same sector, then those used by the same product family. */
+export function relatedStandards(code: string): readonly ComplianceStandard[] {
+  const own = standardByCode(code);
+  const sameSector = COMPLIANCE_STANDARDS.filter((s) => s.category === own?.category);
+  const sameFamily = PRODUCT_FAMILIES.filter((f) => f.codes.includes(code))
+    .flatMap((f) => f.codes)
+    .map(standardByCode)
+    .filter((s): s is ComplianceStandard => s !== undefined);
+  return Array.from(new Set([...sameSector, ...sameFamily]))
+    .filter((s) => s.code !== code)
+    .slice(0, 4);
+}
 
 export interface Applicability {
   readonly families: readonly string[];

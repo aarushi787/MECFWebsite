@@ -1,27 +1,28 @@
-import { CinematicHero } from '../components/CinematicHero';
+import { ExplodedHero } from '../components/exploded-hero/ExplodedHero';
 import { InstitutionalIntroSection } from '../components/InstitutionalIntroSection';
 import { JourneyOfBoardSection } from '../components/JourneyOfBoardSection';
-import { ProductFinder } from '../components/ProductFinder';
+import { IndustriesMarquee } from '../components/IndustriesMarquee';
 import { ConsortiumSection } from '../components/ConsortiumSection';
 import { ProofBand } from '../components/ProofBand';
+import { ClosingBand } from '../components/ClosingBand';
 
 interface HomePageProps {
   onNavigate: (pageId: string) => void;
-  onEnquireWithNote: (note: string) => void;
 }
 
-/** Six calm chapters: overview, one roof, journey, finder, consortium, proof. */
-export function HomePage({ onNavigate, onEnquireWithNote }: HomePageProps) {
+/** Overview, one roof, journey, consortium, proof and industries, closing on a quote prompt. */
+export function HomePage({ onNavigate }: HomePageProps) {
   return (
     <>
-      <CinematicHero onNavigate={onNavigate} />
+      <ExplodedHero onNavigate={onNavigate} />
       <div id="glance">
-        <InstitutionalIntroSection onNavigate={onNavigate} />
+        <InstitutionalIntroSection />
       </div>
-      <JourneyOfBoardSection onBookStage={onEnquireWithNote} />
-      <ProductFinder onNavigate={onNavigate} onEnquire={onEnquireWithNote} />
+      <JourneyOfBoardSection />
       <ConsortiumSection />
       <ProofBand />
+      <IndustriesMarquee />
+      <ClosingBand onBook={() => onNavigate('contact')} />
     </>
   );
 }

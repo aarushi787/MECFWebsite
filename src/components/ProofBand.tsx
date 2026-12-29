@@ -1,75 +1,93 @@
+import { useEffect, useRef } from 'react';
+import { FileCheck, Landmark, ShieldCheck, type LucideIcon } from 'lucide-react';
+import { revealOnScroll } from '../engine/reveal';
+import { CircuitTraceDecor } from './CircuitTraceDecor';
 
-interface Fact {
-  readonly value: string;
-  readonly label: string;
-  readonly isPass?: boolean;
+interface Pillar {
+  readonly icon: LucideIcon;
+  readonly title: string;
+  readonly body: string;
 }
 
-/** Every figure below is read from the project data: complianceContent LAB_STAGES (chamber, turntable),
- *  konkData funding table (2,500 sq. m. plot) and konkData accreditation list (ISO/IEC 17025:2017). */
-const FACTS: readonly Fact[] = [
-  { value: '10\u00A0m', label: 'Semi-anechoic chamber, 9\u00A0kHz – 40\u00A0GHz' },
-  { value: '3,000\u00A0kg', label: 'Turntable load capacity, 3\u00A0m turntable' },
-  { value: '2,500\u00A0sq.\u00A0m.', label: 'Industrial plot, MIDC Bhosari' },
-  { value: 'ISO/IEC\u00A017025', label: 'NABL accreditation', isPass: true },
-];
+interface Seal {
+  readonly label: string;
+  readonly caption: string;
+}
 
-const CONTACT_ROWS: readonly { label: string; lines: readonly { text: string; href?: string }[] }[] = [
-  { label: 'Address', lines: [{ text: 'J/P-8, MIDC Bhosari, Telco Road, Ganesh Nagar, Pune 411026' }] },
-  { label: 'Hours', lines: [{ text: 'Monday – Friday, 09:00\u00A0AM – 05:00\u00A0PM IST' }] },
+const PILLARS: readonly Pillar[] = [
   {
-    label: 'Lab desk',
-    lines: [
-      { text: '+91 99756 06686', href: 'tel:+919975606686' },
-      { text: 'gm@mecf.in', href: 'mailto:gm@mecf.in' },
-    ],
+    icon: ShieldCheck,
+    title: 'NABL ISO/IEC 17025 Accredited',
+    body: 'Testing conducted within an accredited ISO/IEC 17025 scope, ensuring repeatable methods and recognised technical competence.',
+  },
+  {
+    icon: Landmark,
+    title: 'MeitY-Approved CFC',
+    body: 'Established as a non-profit under MCCIA for neutral, pay-per-use industry access with no membership required.',
+  },
+  {
+    icon: FileCheck,
+    title: 'Export-ready documentation',
+    body: 'Every completed test run includes calibrated instrument traceability, structured lab data, and formal compliance reports.',
   },
 ];
 
-/** Restrained single-row summary of verified facts, with the facility's contact details beneath. */
+const SEALS: readonly Seal[] = [
+  { label: '10 m semi-anechoic chamber', caption: '9 kHz – 40 GHz' },
+  { label: '3 m turntable', caption: 'Loads up to 3,000 kg' },
+  { label: 'Walk-in climatic chambers', caption: '−70 °C to +180 °C' },
+  { label: '3.5-ton shaker', caption: 'Vibration and mechanical shock' },
+];
+
+/** Trust & compliance showcase: flat, no calls to action. Address, hours and lab desk live in the footer. */
 export function ProofBand() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Columns rise 12px and fade in, staggered.
+  useEffect(() => {
+    if (!sectionRef.current) return;
+    return revealOnScroll(sectionRef.current, '[data-column]');
+  }, []);
+
   return (
     <section
-      aria-label="MECF facility at a glance"
-      className="border-t border-[var(--border-hairline)] bg-[var(--canvas)] py-20 lg:py-28"
+      ref={sectionRef}
+      aria-labelledby="proof-heading"
+      className="relative overflow-hidden border-t border-[var(--border-hairline)] bg-white py-16 lg:py-24"
     >
-      <div className="mx-auto max-w-7xl px-6 md:px-12">
+      <CircuitTraceDecor />
+      <div className="page-container relative">
+        <header className="mx-auto max-w-[640px] text-center">
+          <h2
+            id="proof-heading"
+            className="text-balance text-3xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)] md:text-4xl"
+          >
+            Test reports built to hold up.
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-[var(--ink-muted)]">
+            Independent, traceable testing governed under national accreditation and public-industry
+            oversight at MIDC Bhosari, Pune.
+          </p>
+        </header>
 
-        <dl className="m-0 flex flex-col border-y border-[var(--border-hairline)] lg:flex-row">
-          {FACTS.map((fact, i) => (
-            <div
-              key={fact.label}
-              className={`py-6 lg:flex-1 lg:px-6 ${i > 0 ? 'border-t border-[var(--border-hairline)] lg:border-l lg:border-t-0' : 'lg:pl-0'}`}
-            >
-              <dd className="m-0 flex items-center gap-2.5 text-2xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] md:text-3xl">
-                {fact.isPass && (
-                  <span aria-hidden="true" className="h-2 w-2 flex-none rounded-full bg-[var(--status-pass)]" />
-                )}
-                {fact.value}
-              </dd>
-              <dt className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">{fact.label}</dt>
-            </div>
+        <ul className="m-0 mt-12 grid list-none grid-cols-1 divide-y divide-[var(--border-hairline)] p-0 md:grid-cols-3 md:divide-x md:divide-y-0 lg:mt-14">
+          {PILLARS.map(({ icon: Icon, title, body }) => (
+            <li key={title} data-column className="px-0 py-8 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
+              <Icon aria-hidden="true" strokeWidth={1.25} className="h-5 w-5 text-[var(--accent-copper-ink)]" />
+              <h3 className="mt-4 text-base font-semibold text-[var(--ink-primary)] lg:whitespace-nowrap">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">{body}</p>
+            </li>
           ))}
-        </dl>
+        </ul>
 
-        <dl className="m-0 mt-10 flex flex-col gap-8 md:flex-row md:gap-12">
-          {CONTACT_ROWS.map((row) => (
-            <div key={row.label} className="md:flex-1">
-              <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent-copper-ink)]">{row.label}</dt>
-              {row.lines.map((line) => (
-                <dd key={line.text} className="m-0 mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
-                  {line.href ? (
-                    <a href={line.href} className="font-mono text-[var(--ink-primary)] hover:text-[var(--accent-copper-ink)]">
-                      {line.text}
-                    </a>
-                  ) : (
-                    line.text
-                  )}
-                </dd>
-              ))}
-            </div>
+        <ul className="m-0 mt-12 grid list-none grid-cols-2 gap-x-6 gap-y-8 border-t border-[var(--border-hairline)] p-0 pt-10 lg:grid-cols-4">
+          {SEALS.map((seal) => (
+            <li key={seal.label}>
+              <p className="m-0 text-sm font-bold text-[var(--ink-primary)]">{seal.label}</p>
+              <p className="m-0 mt-1 text-xs text-[var(--ink-muted)]">{seal.caption}</p>
+            </li>
           ))}
-        </dl>
+        </ul>
       </div>
     </section>
   );

@@ -1,53 +1,47 @@
 import { useEffect, useRef } from 'react';
-import { ASSETS } from '../data/konkData';
 import { ResilientImage } from './ResilientImage';
 import { revealOnScroll } from '../engine/reveal';
 
-interface InstitutionalIntroSectionProps {
-  onNavigate: (pageId: string) => void;
-}
-
-/** Split section introducing MECF right after the hero: facility photograph, claim and link to About. */
-export function InstitutionalIntroSection({ onNavigate }: InstitutionalIntroSectionProps) {
+/** Split section introducing MECF right after the hero: facility photograph and the claim. */
+export function InstitutionalIntroSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!sectionRef.current) return;
-    return revealOnScroll(sectionRef.current, '[data-reveal]', { y: 20, stagger: 0.08 });
+    return revealOnScroll(sectionRef.current, '[data-reveal]');
   }, []);
 
   return (
-    <section ref={sectionRef} aria-label="Our infrastructure" className="border-t border-[var(--border-hairline)] bg-[var(--canvas)] py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-6 md:px-12">
-      <div className="flex flex-col gap-12 lg:flex-row lg:items-center lg:gap-16">
-        <div data-reveal className="order-2 lg:order-1 lg:w-1/2">
-          <figure>
+    <section ref={sectionRef} aria-label="Our infrastructure" className="border-t border-[var(--border-hairline)] bg-white py-16 lg:py-24">
+      <div className="page-container">
+      <div className="grid grid-cols-12 gap-x-6 gap-y-12 lg:items-center lg:gap-x-8">
+        <div data-reveal className="order-2 col-span-12 lg:order-1 lg:col-span-6">
+          <figure className="relative m-0 aspect-[4/3] overflow-hidden rounded-lg bg-[var(--canvas-inset)]">
             <ResilientImage
-              src={ASSETS.facilityExterior}
-              alt="The MECF Common Facility Centre building at MIDC Bhosari, Pune"
-              className="aspect-[4/3] w-full rounded-lg object-cover"
+              src="/assets/images/facility/mecf-entrance.jpg"
+              alt="The entrance and floor directory of the MECF Common Facility Centre at MIDC Bhosari, Pune"
+              className="aspect-[4/3] w-full object-cover saturate-[0.55]"
               fallbackTitle="MECF Common Facility Centre"
             />
+            {/* Cool slate grade so the warm daylight photo sits with the hero's cool laboratory tones. */}
+            <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[var(--ink-primary)] opacity-[0.12] mix-blend-multiply" />
           </figure>
         </div>
 
-        <div className="order-1 lg:order-2 lg:w-1/2">
-          <p data-reveal className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">Our infrastructure</p>
-          <h2 data-reveal className="mt-4 text-3xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">
+        <div className="order-1 col-span-12 lg:order-2 lg:col-span-6">
+          <h2 data-reveal className="text-3xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">
             Building the infrastructure for tomorrow&rsquo;s electronics.
           </h2>
           <p data-reveal className="mt-5 max-w-xl text-base leading-relaxed text-[var(--ink-muted)]">
-            MECF is a MeitY-approved Common Facility Centre, incorporated as a Section&nbsp;8 non-profit
+            MECF is a MeitY-approved Common Facility Centre, incorporated as a non-profit
             by the Mahratta Chamber of Commerce, Industries and Agriculture. Four floors at MIDC
             Bhosari bring design simulation, SMT prototyping, environmental and vibration testing,
             and a 10&nbsp;m semi-anechoic EMI/EMC chamber under one roof &mdash; open to every industry,
             MSME, startup and institution on a pay-per-use basis, with no membership required.
           </p>
-          <button data-reveal type="button" onClick={() => onNavigate('about')} className="group inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 text-sm font-semibold text-[var(--accent-copper-ink)] underline decoration-[var(--border-hairline)] underline-offset-[6px] transition-colors hover:text-[var(--ink-primary)] hover:decoration-[var(--accent-copper)] mt-8">
-            About MECF <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">&rarr;</span>
-          </button>
         </div>
       </div>
+
       </div>
     </section>
   );

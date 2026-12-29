@@ -22,10 +22,9 @@ export function initScroll() {
   gsap.ticker.lagSmoothing(0);
 }
 
-/** `offset` (px, negative = stop above the target) only applies to Lenis; native scrolling uses CSS scroll-margin. */
-export const scrollToTarget = (target: string | HTMLElement | number, offset = 0) => {
+export const scrollToTarget = (target: string | HTMLElement | number) => {
   if (lenis) {
-    lenis.scrollTo(target, { offset, duration: 1.2, easing: (t) => 1 - Math.pow(1 - t, 4) });
+    lenis.scrollTo(target, { duration: 1.2, easing: (t) => 1 - Math.pow(1 - t, 4) });
     return;
   }
   if (typeof target === 'number') {
@@ -63,12 +62,9 @@ export function jumpWhenReady(id: string): void {
     if (!found) return;
     window.dispatchEvent(new CustomEvent(JUMP_EVENT, { detail: id }));
     window.setTimeout(() => {
+      // Lenis and native scrolling both honour the target's scroll-margin and the root's scroll-padding.
       const el = document.getElementById(id);
-      if (!el) return;
-      const clearance =
-        parseFloat(getComputedStyle(el).scrollMarginTop) +
-        parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
-      scrollToTarget(el, -(Number.isFinite(clearance) ? clearance : 0));
+      if (el) scrollToTarget(el);
     }, JUMP_SETTLE_MS);
   }, JUMP_POLL_MS);
 }

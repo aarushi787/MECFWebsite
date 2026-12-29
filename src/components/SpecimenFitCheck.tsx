@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
-import { navigate } from '../router';
+import { setSpecimen, useBasket } from '../engine/enquiryBasket';
+import { SectionHeading } from './SectionHeading';
 
 /**
  * Verified 10 m Semi-Anechoic Chamber turntable limits (from servicesContent.ts STAGE_FOUR_SPECS):
@@ -26,24 +26,23 @@ interface SpecimenPreset {
 }
 
 const PRESETS: readonly SpecimenPreset[] = [
-  { label: 'Desktop Unit', widthMm: 450, depthMm: 350, heightMm: 200, weightKg: 12 },
+  { label: 'Desktop unit', widthMm: 450, depthMm: 350, heightMm: 200, weightKg: 12 },
   { label: '19" Rack', widthMm: 600, depthMm: 800, heightMm: 2000, weightKg: 420 },
   { label: 'EV Charger', widthMm: 780, depthMm: 620, heightMm: 1850, weightKg: 260 },
 ];
 
-export interface SpecimenFitResult {
-  widthMm: number;
-  depthMm: number;
-  heightMm: number | null;
-  weightKg: number;
-  diagonalM: number;
-  loadPct: number;
-  fit: Exclude<FitStatus, 'empty'>;
-}
-
-interface SpecimenFitCheckProps {
-  onBookSlot?: (queryString: string, summaryNote: string, result: SpecimenFitResult) => void;
-}
+const STATUS_LABEL: Readonly<Record<FitStatus, string>> = {
+  empty: 'Enter dimensions and weight',
+  fits: 'Fits turntable',
+  verify: 'Check rigging',
+  custom: 'Exceeds limit',
+};
+const STATUS_STYLE: Readonly<Record<FitStatus, string>> = {
+  empty: 'border-[var(--border-hairline)] text-[var(--ink-muted)]',
+  fits: 'border-[var(--brand-green)] bg-[var(--brand-green)] text-white',
+  verify: 'border-amber-700 bg-amber-50 text-amber-900',
+  custom: 'border-red-700 bg-red-50 text-red-800',
+};
 
 function parsePositive(value: string): number | null {
   const n = Number(value.trim());
@@ -55,7 +54,7 @@ function toDisplay(mm: number, unit: Unit): string {
   return unit === 'mm' ? String(Math.round(mm)) : (mm / 1000).toFixed(2);
 }
 
-export function SpecimenFitCheck({ onBookSlot }: SpecimenFitCheckProps) {
+export function SpecimenFitCheck() {
   const [unit, setUnit] = useState<Unit>('mm');
   const [widthInput, setWidthInput] = useState<string>('600');
   const [depthInput, setDepthInput] = useState<string>('800');
@@ -154,67 +153,34 @@ export function SpecimenFitCheck({ onBookSlot }: SpecimenFitCheckProps) {
   const rectX = cx - rectW / 2;
   const rectY = cy - rectH / 2;
 
+  /** Radial gap between the specimen's corner and the turntable edge; negative when it overhangs. */
+  const marginM = computed.diagonalM > 0 ? (TURNTABLE_CONFIG.diameterM - computed.diagonalM) / 2 : null;
+
+  const specimenLine = [
+    'Specimen:',
+    [computed.widthMm, computed.depthMm, computed.heightMm].filter(Boolean).join(' × ') + ' mm.',
+    computed.weightKg ? `Weight: ${computed.weightKg} kg.` : '',
+    `Fit check: ${STATUS_LABEL[computed.status]}.`,
+  ]
+    .filter(Boolean)
+    .join(' ');
+  const { specimen } = useBasket();
+  const isAdded = specimen === specimenLine;
+
   const isOversized = computed.status === 'custom';
   const isVerify = computed.status === 'verify';
-  const strokeColor =
-    isVerify ? 'var(--accent-copper)' : 'var(--ink-primary)';
-
-  const handleBookClick = () => {
-    const fitParam: Exclude<FitStatus, 'empty'> =
-      computed.status === 'empty' ? 'verify' : computed.status;
-    const params = new URLSearchParams({
-      lab: TURNTABLE_CONFIG.labSlug,
-      w: String(computed.widthMm || ''),
-      d: String(computed.depthMm || ''),
-      h: computed.heightMm ? String(computed.heightMm) : '',
-      kg: computed.weightKg ? String(computed.weightKg) : '',
-      fit: fitParam,
-    });
-
-    const parts = [
-      `EMI/EMC Chamber (${TURNTABLE_CONFIG.diameterM.toFixed(1)} m turntable)`,
-      computed.widthMm && computed.depthMm
-        ? `Footprint: ${computed.widthMm} × ${computed.depthMm} mm (diagonal ${computed.diagonalM.toFixed(2)} m)`
-        : null,
-      computed.heightMm ? `Height: ${computed.heightMm} mm (confirm clearance with lab)` : null,
-      computed.weightKg ? `Weight: ${computed.weightKg} kg (${computed.loadPct.toFixed(0)}% load)` : null,
-      `Fit check: ${
-        fitParam === 'fits'
-          ? 'Fits 3 m turntable'
-          : fitParam === 'verify'
-            ? 'Verify clearance'
-            : 'Custom setup needed'
-      }`,
-    ].filter(Boolean);
-
-    const summaryNote = parts.join(' | ');
-    const queryString = params.toString();
-
-    if (onBookSlot) {
-      onBookSlot(queryString, summaryNote, {
-        widthMm: computed.widthMm,
-        depthMm: computed.depthMm,
-        heightMm: computed.heightMm,
-        weightKg: computed.weightKg,
-        diagonalM: computed.diagonalM,
-        loadPct: computed.loadPct,
-        fit: fitParam,
-      });
-    } else {
-      navigate(`contact?${queryString}`);
-    }
-  };
+  const strokeColor = isOversized ? '#b91c1c' : isVerify ? '#b45309' : 'var(--brand-green)';
 
   return (
     <section
       id="specimen-fit-check"
       aria-label="Specimen size and load fit check for the 3 m turntable"
-      className="border-t border-[var(--border-hairline)] bg-[var(--canvas)] py-20 lg:py-24"
+      className="border-t border-[var(--border-hairline)] bg-[var(--canvas)] section-y"
     >
-      <div className="mx-auto max-w-7xl px-6 md:px-12">
-        <div className="flex flex-col gap-12 lg:flex-row lg:items-center lg:gap-20">
+      <div className="page-container">
+        <div className="grid grid-cols-12 gap-x-6 gap-y-12 lg:items-center lg:gap-x-8">
           {/* Left: Live 1px vector turntable schematic */}
-          <div className="flex flex-col items-center justify-center bg-[var(--canvas-inset)] p-8 lg:w-[46%] lg:p-10">
+          <div className="col-span-12 flex flex-col items-center justify-center bg-[var(--canvas-inset)] p-8 lg:col-span-5 lg:p-10">
             <svg
               viewBox="0 0 360 360"
               className="aspect-square w-full max-w-[340px]"
@@ -246,7 +212,7 @@ export function SpecimenFitCheck({ onBookSlot }: SpecimenFitCheckProps) {
                 cy={cy}
                 r={radiusPx}
                 fill="#FFFFFF"
-                stroke="#0B162C"
+                stroke="var(--ink-primary)"
                 strokeWidth="1.25"
               />
 
@@ -258,16 +224,12 @@ export function SpecimenFitCheck({ onBookSlot }: SpecimenFitCheckProps) {
                     y={rectY}
                     width={rectW}
                     height={rectH}
-                    fill={
-                      computed.status === 'fits'
-                        ? 'rgba(47, 111, 82, 0.08)'
-                        : isVerify
-                          ? 'rgba(216, 138, 69, 0.10)'
-                          : 'rgba(11, 22, 44, 0.06)'
-                    }
+                    fill={strokeColor}
+                    fillOpacity={0.1}
                     stroke={strokeColor}
                     strokeWidth="1.5"
                     strokeDasharray={isOversized ? '5 4' : undefined}
+                    className="transition-all duration-300 motion-reduce:transition-none"
                   />
                   {/* Rotating corner diagonal line */}
                   <line
@@ -288,9 +250,9 @@ export function SpecimenFitCheck({ onBookSlot }: SpecimenFitCheckProps) {
                 x={cx}
                 y={cy - radiusPx - 20}
                 textAnchor="middle"
-                fill="#0B162C"
+                fill="var(--ink-primary)"
                 fontFamily="monospace"
-                fontSize="11"
+                fontSize="12"
                 letterSpacing="1.2"
               >
                 Ø 3.0 m TURNTABLE · 3,000 kg MAX
@@ -314,13 +276,8 @@ export function SpecimenFitCheck({ onBookSlot }: SpecimenFitCheckProps) {
           </div>
 
           {/* Right: Controls, readouts & booking handoff */}
-          <div className="lg:w-[54%]">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-copper-ink)]">
-              Specimen fit check
-            </p>
-            <h2 className="mt-3 font-sans text-3xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] md:text-4xl">
-              Will your hardware fit the chamber?
-            </h2>
+          <div className="col-span-12 lg:col-span-7">
+            <SectionHeading title="Will your hardware fit the chamber?" />
 
             {/* Preset links + unit toggle */}
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-hairline)] pb-4">
@@ -369,7 +326,7 @@ export function SpecimenFitCheck({ onBookSlot }: SpecimenFitCheckProps) {
               <div className="sm:w-[calc(50%-1.25rem)]">
                 <label
                   htmlFor="fit-width"
-                  className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]"
+                  className="block font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]"
                 >
                   Width ({unit})
                 </label>
@@ -389,7 +346,7 @@ export function SpecimenFitCheck({ onBookSlot }: SpecimenFitCheckProps) {
               <div className="sm:w-[calc(50%-1.25rem)]">
                 <label
                   htmlFor="fit-depth"
-                  className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]"
+                  className="block font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]"
                 >
                   Depth ({unit})
                 </label>
@@ -409,7 +366,7 @@ export function SpecimenFitCheck({ onBookSlot }: SpecimenFitCheckProps) {
               <div className="sm:w-[calc(50%-1.25rem)]">
                 <label
                   htmlFor="fit-height"
-                  className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]"
+                  className="block font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]"
                 >
                   Height ({unit}) · <span className="normal-case tracking-normal">confirm clearance with lab</span>
                 </label>
@@ -429,7 +386,7 @@ export function SpecimenFitCheck({ onBookSlot }: SpecimenFitCheckProps) {
               <div className="sm:w-[calc(50%-1.25rem)]">
                 <label
                   htmlFor="fit-weight"
-                  className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]"
+                  className="block font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]"
                 >
                   Weight (kg)
                 </label>
@@ -465,42 +422,30 @@ export function SpecimenFitCheck({ onBookSlot }: SpecimenFitCheckProps) {
               </span>
             </div>
 
-            {/* Calm status pill readout */}
-            <div className="mt-6 flex flex-wrap items-center gap-6" aria-live="polite">
-              {computed.status === 'empty' && (
-                <span className="inline-flex items-center gap-2 border border-[var(--border-hairline)] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink-muted)]" aria-hidden="true" />
-                  Enter dimensions &amp; weight
-                </span>
-              )}
-              {computed.status === 'fits' && (
-                <span className="inline-flex items-center gap-2 border border-[var(--ink-primary)] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ink-primary)]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink-primary)]" aria-hidden="true" />
-                  Fits 3 m turntable
-                </span>
-              )}
-              {computed.status === 'verify' && (
-                <span className="inline-flex items-center gap-2 bg-[var(--canvas-inset)] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--accent-copper-ink)] border border-[var(--accent-copper)]/40">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-copper-ink)]" aria-hidden="true" />
-                  Verify clearance
-                </span>
-              )}
-              {computed.status === 'custom' && (
-                <span className="inline-flex items-center gap-2 border border-[var(--ink-primary)] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ink-primary)]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink-primary)]" aria-hidden="true" />
-                  Custom setup needed
-                </span>
-              )}
-
-              <button
-                type="button"
-                onClick={handleBookClick}
-                className="inline-flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-md bg-[var(--accent-copper)] px-6 text-sm font-semibold text-[var(--ink-primary)] transition-[filter] hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-primary)]"
-              >
-                Book a test slot
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+            {/* Load bar */}
+            <div className="mt-4 h-2 overflow-hidden rounded-full bg-[var(--border-hairline)]" role="img" aria-label={`Turntable load ${computed.loadPct.toFixed(0)} percent`}>
+              <div
+                className={`h-full origin-left transition-transform duration-300 motion-reduce:transition-none ${computed.weightKg > TURNTABLE_CONFIG.maxLoadKg ? 'bg-red-700' : computed.weightKg > TURNTABLE_CONFIG.fitLoadLimitKg ? 'bg-amber-600' : 'bg-[var(--brand-green)]'}`}
+                style={{ transform: `scaleX(${Math.min(computed.loadPct, 100) / 100})` }}
+              />
             </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3" aria-live="polite">
+              <span className={`inline-flex items-center rounded-md border px-3 py-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] ${STATUS_STYLE[computed.status]}`}>
+                {STATUS_LABEL[computed.status]}
+              </span>
+              {marginM !== null && (
+                <span className="font-mono text-xs text-[var(--ink-muted)]">
+                  {marginM >= 0 ? `Edge margin ${marginM.toFixed(2)} m` : `Overhangs by ${Math.abs(marginM).toFixed(2)} m`}
+                </span>
+              )}
+            </div>
+
+            {computed.status !== 'empty' && (
+              <button type="button" onClick={() => setSpecimen(isAdded ? '' : specimenLine)} aria-pressed={isAdded} className="btn-primary mt-6">
+                {isAdded ? 'Added · remove' : specimen ? 'Update dimensions in enquiry' : 'Add dimensions to enquiry'}
+              </button>
+            )}
 
             <p className="mt-5 text-xs leading-relaxed text-[var(--ink-muted)]">
               Turntable check only — confirm chamber door clearance, cable routing, and test-rig height with the lab desk.

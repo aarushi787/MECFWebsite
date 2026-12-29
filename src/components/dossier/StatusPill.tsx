@@ -8,7 +8,7 @@ interface StatusPillProps {
  */
 export function StatusPill({ label }: StatusPillProps) {
   return (
-    <span className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--status-pass)]">
+    <span className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[var(--status-pass)]">
       <span className="h-1.5 w-1.5 rounded-full bg-[var(--status-pass)]" aria-hidden="true" />
       <span>{label}</span>
     </span>

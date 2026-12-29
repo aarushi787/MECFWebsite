@@ -123,7 +123,7 @@ export function TunnelStage({ scroll, isReduced }: TunnelStageProps) {
           ))}
         </div>
       </motion.div>
-      <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+      <p className="mt-3 font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">
         {LAB_DOSSIERS.map((d) => `${d.n} ${d.pill}`).join(' → ')}
       </p>
     </div>

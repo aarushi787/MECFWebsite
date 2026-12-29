@@ -47,7 +47,7 @@ export function GoalStrip({ onNavigate }: GoalStripProps) {
                 className="group flex w-full cursor-pointer items-center justify-between gap-4 px-0 py-5 text-left transition-colors hover:bg-[var(--canvas-inset)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--ink-primary)] lg:px-6 lg:first:pl-0"
               >
                 <span className="flex flex-col gap-1.5">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent-copper-ink)]">
+                  <span className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-copper-ink)]">
                     {lab ? `${lab.n} · ${lab.floor}` : 'Standards search'}
                   </span>
                   <span className="text-sm font-semibold text-[var(--ink-primary)]">{goal.label}</span>

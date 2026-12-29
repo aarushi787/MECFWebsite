@@ -1,9 +1,12 @@
-import { ArrowRight } from 'lucide-react';
+import { LAB_DOSSIERS } from '../data/labDossiers';
+import { ChamberDossier } from '../components/dossier/ChamberDossier';
+import { SpecSheet } from '../components/dossier/SpecSheet';
+import { navigate, useAppLocation } from '../router';
+import { LabDossierSection } from '../components/dossier/LabDossierSection';
+import { LabJumpBar } from '../components/dossier/LabJumpBar';
+import { LabComparison } from '../components/dossier/LabComparison';
+import { EditorialHero } from '../components/EditorialHero';
 import { ASSETS } from '../data/konkData';
-import { LAB_DOSSIERS, nb } from '../data/labDossiers';
-import { PageIndexHeader } from '../components/dossier/PageIndexHeader';
-import { HairlineDossierRow } from '../components/dossier/HairlineDossierRow';
-import { SpecPairList } from '../components/dossier/SpecPairList';
 import { SpecimenFitCheck } from '../components/SpecimenFitCheck';
 
 interface ServicesPageProps {
@@ -11,175 +14,69 @@ interface ServicesPageProps {
   onEnquireWithNote: (note: string) => void;
 }
 
-function jumpToSection(sectionId: string): void {
-  const el = document.getElementById(sectionId);
-  if (!el) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-}
+const VIEWS = [
+  { id: 'showcase', label: 'Showcase', path: '/services' },
+  { id: 'spec', label: 'Spec sheet', path: '/services?view=spec' },
+] as const;
 
-export function ServicesPage({ onNavigate, onEnquireWithNote }: ServicesPageProps) {
+export function ServicesPage({ onEnquireWithNote }: ServicesPageProps) {
+  const view = useAppLocation().search.get('view') === 'spec' ? 'spec' : 'showcase';
+  const isShowcase = view === 'showcase';
+
   return (
     <div className="bg-[var(--canvas)]">
-      <PageIndexHeader
-        eyebrow="Engineering infrastructure"
-        status="ISO/IEC 17025"
-        title="From first design to final validation."
-        subtext="Design, diagnostics, environmental stress and EMI/EMC chamber testing on one campus in MIDC Bhosari, Pune, open to industry, MSMEs, startups and institutions."
-        actions={
-          <>
-            <button type="button" onClick={() => jumpToSection('services-labs')} className="btn-primary">
-              Explore the labs
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onEnquireWithNote('General testing requirement enquiry')}
-              className="cursor-pointer text-sm font-medium text-[var(--accent-copper-ink)] underline decoration-[var(--border-hairline)] underline-offset-[6px] transition-colors hover:decoration-[var(--accent-copper)]"
-            >
-              Discuss your requirements
-            </button>
-          </>
-        }
-        image={{
-          src: ASSETS.vibrationShaker,
-          alt: 'The 3.5-Ton electrodynamic shaker and environmental chamber in MECF’s Shock and Vibration Lab',
-          caption: 'Shock and Vibration Lab · Lower Ground · MECF Pune',
-          positionClass: 'object-[60%_50%]',
-        }}
-      />
-
-      <section
-        id="services-labs"
-        aria-label="MECF testing laboratories"
-        className="bg-[var(--canvas-inset)] py-20 lg:py-24"
-      >
-        <div className="mx-auto max-w-7xl px-6 md:px-12">
-          <div className="flex flex-col gap-3 border-b border-[var(--border-hairline)] pb-6 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-copper-ink)]">
-                Four laboratories
-              </p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] md:text-3xl">
-                Select a floor to inspect equipment and standards.
-              </h2>
-            </div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-              MIDC Bhosari, Pune
-            </p>
+      <div className="print:hidden">
+        <EditorialHero
+          title="From first design to final validation."
+          subtext="Design, diagnostics, environmental stress and electromagnetic interference and compatibility (EMI/EMC) chamber testing on one campus in the Maharashtra Industrial Development Corporation (MIDC) estate at Bhosari, Pune. Open to industry, micro, small and medium enterprises (MSMEs), startups and institutions."
+          image={{ src: ASSETS.anechoicChamber, alt: 'The 10 m semi-anechoic chamber at MECF Pune', positionClass: 'object-[70%_50%]' }}
+          hasOverlap={isShowcase}
+        >
+          <p className="mt-6 rounded-md border border-[var(--mecf-accent-line)] bg-[var(--mecf-accent-tint)] px-3 py-2 text-sm leading-relaxed text-[var(--ink-primary)]">
+            ISO/IEC 17025 is the international standard for testing-laboratory competence.
+          </p>
+          <div role="group" aria-label="Page view" className="mt-6 inline-flex rounded-[var(--mecf-blueprint-radius)] border border-[var(--line-strong)] bg-white">
+            {VIEWS.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                aria-pressed={view === option.id}
+                onClick={() => navigate(option.path, { replace: true })}
+                className={`min-h-[44px] cursor-pointer px-4 font-mono text-xs uppercase tracking-[0.12em] ${
+                  view === option.id ? 'bg-[var(--mecf-blueprint-surface)] text-[var(--mecf-blueprint-ink)]' : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+                }`}
+              >
+                {option.label}
+              </button>
+            ))}
           </div>
+        </EditorialHero>
+      </div>
 
-          <div className="border-t border-[var(--border-hairline)]">
-            {LAB_DOSSIERS.map((dossier) => {
-              const metaPairs = [
-                { label: 'Floor', value: `${dossier.floor} (${dossier.floorCode})` },
-                { label: 'Operating partner', value: dossier.operator },
-              ];
+      {isShowcase ? (
+        <div className="print:hidden">
+          <LabJumpBar />
 
-              return (
-                <HairlineDossierRow
-                  key={dossier.slug}
-                  id={dossier.sectionId}
-                  index={dossier.n}
-                  title={dossier.lab}
-                  meta={`${dossier.floorCode} · ${dossier.floor}`}
-                >
-                  <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-14">
-                    <figure className="m-0 lg:w-[42%]">
-                      <div className="overflow-hidden border border-[var(--border-hairline)] bg-[var(--canvas)]">
-                        <img
-                          src={dossier.photo}
-                          alt={dossier.photoAlt}
-                          loading="lazy"
-                          decoding="async"
-                          className={`aspect-[16/10] w-full object-cover ${dossier.photoPosition}`}
-                        />
-                      </div>
-                      <figcaption className="mt-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-                        {dossier.lab} · {dossier.floor} · MECF Pune
-                      </figcaption>
-                    </figure>
+          <h2 className="sr-only">The four laboratories</h2>
 
-                    <div className="flex-1">
-                      <div className="flex flex-wrap items-center justify-between gap-3">
-                        <h3 className="text-xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">
-                          {dossier.title}
-                        </h3>
-                        {dossier.standards.length > 0 && (
-                          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-                            {dossier.standards.length} standards mapped
-                          </span>
-                        )}
-                      </div>
+          {LAB_DOSSIERS.map((dossier, index) =>
+            dossier.slug === 'emi-emc' ? (
+              <ChamberDossier key={dossier.slug} dossier={dossier} onEnquire={onEnquireWithNote} />
+            ) : (
+              <LabDossierSection key={dossier.slug} dossier={dossier} index={index} onEnquire={onEnquireWithNote} />
+            ),
+          )}
 
-                      <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)] md:text-[15px]">
-                        {nb(dossier.summary)}
-                      </p>
+          <LabComparison />
 
-                      <SpecPairList items={metaPairs} className="mt-6" />
-
-                      <div className="mt-8">
-                        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent-copper-ink)]">
-                          Key equipment &amp; specifications
-                        </p>
-                        <ul className="m-0 mt-3 list-none border-t border-[var(--border-hairline)] p-0">
-                          {dossier.equipment.map((item) => (
-                            <li
-                              key={item}
-                              className="border-b border-[var(--border-hairline)] py-2.5 text-sm text-[var(--ink-primary)]"
-                            >
-                              {nb(item)}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {dossier.standards.length > 0 && (
-                        <div className="mt-8">
-                          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent-copper-ink)]">
-                            Standards covered
-                          </p>
-                          <ul className="m-0 mt-3 flex list-none flex-wrap gap-2 p-0">
-                            {dossier.standards.map((std) => (
-                              <li
-                                key={std}
-                                className="border border-[var(--border-hairline)] bg-[var(--canvas)] px-3 py-1.5 font-mono text-xs text-[var(--ink-primary)]"
-                              >
-                                {nb(std)}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
-
-                      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                        <button type="button" onClick={() => onEnquireWithNote(dossier.enquiryNote)} className="btn-primary">
-                          Book a test slot
-                          <span aria-hidden="true">→</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => onNavigate(`compliance?lab=${dossier.slug}`)}
-                          className="cursor-pointer text-sm font-medium text-[var(--accent-copper-ink)] underline decoration-[var(--border-hairline)] underline-offset-[6px] hover:decoration-[var(--accent-copper)]"
-                        >
-                          View standards
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </HairlineDossierRow>
-              );
-            })}
-          </div>
+          <SpecimenFitCheck />
         </div>
-      </section>
+      ) : null}
 
-      <SpecimenFitCheck
-        onBookSlot={(_queryString, summaryNote) => {
-          onEnquireWithNote(summaryNote);
-        }}
-      />
-
+      {/* Printing always gives the ledger, whichever view is on screen. */}
+      <div className={isShowcase ? 'hidden print:block' : undefined}>
+        <SpecSheet onEnquire={onEnquireWithNote} />
+      </div>
     </div>
   );
 }

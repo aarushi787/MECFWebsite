@@ -91,8 +91,8 @@ export const ASSETS = {
   emiEmcLab: '/assets/images/facility/emi-emc-lab.jpg',
   vibrationShaker: '/assets/images/facility/shock-vibration-lab.jpg',
   climaticChambers: '/assets/images/facility/environmental-chambers.jpg',
-  rfInstrumentation: '/assets/images/facility/smt-line.jpg',
-  designPrototype: '/assets/images/facility/design-prototype-center.jpg',
+  rfInstrumentation: '/assets/images/facility/cyronics-bench.jpg',
+  designPrototype: '/assets/images/facility/design-centre-bright.jpg',
   facilityExterior: '/assets/images/facility/mecf-building-exterior.jpg',
   facilityEntrance: '/assets/images/facility/mecf-entrance.jpg',
   tuvRheinland: '/assets/images/facility/TUV-Rheinland.jpg',
@@ -106,6 +106,7 @@ export const ASSETS = {
   institutionalMeity: '/assets/images/institutional/meity-emblem.png',
   institutionalMaharashtra: '/assets/images/institutional/maharashtra-emblem.png',
   institutionalMccia: '/assets/images/institutional/mccia-logo.png',
+  complianceBench: '/assets/images/facility/compliance-hero-bench.jpg',
 };
 
 export const TUNNEL_PLANES: TunnelPlane[] = [
@@ -151,7 +152,7 @@ export const TUNNEL_PLANES: TunnelPlane[] = [
   {
     id: 'p4',
     image: ASSETS.rfInstrumentation,
-    caption: 'High-frequency spectrum analyzers and pre-compliance RF debugging',
+    caption: 'High-frequency spectrum analysers and pre-compliance RF debugging',
     xVw: 34,
     yVh: -12,
     zStart: -4600,
@@ -295,7 +296,7 @@ export const TUNNEL_VALUES: TunnelValue[] = [
   {
     num: '04',
     title: 'Pay-Per-Use',
-    body: 'Non-profit Section 8 pricing, open to every industry on a pay-per-use basis. No membership required.',
+    body: 'Non-profit pricing, open to every industry on a pay-per-use basis. No membership required.',
     side: 'right',
     fromPct: 73,
     toPct: 85,
@@ -306,7 +307,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
   {
     id: 'electronic-manufacturers',
     index: '01 / 10',
-    title: 'Electronic Manufacturers',
+    title: 'Electronic manufacturers',
     standards: 'BIS CRS · CE · FCC',
     category: 'OEMs & ODMs',
     image: ASSETS.anechoicChamber,
@@ -318,7 +319,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
   {
     id: 'rd-teams',
     index: '02 / 10',
-    title: 'R&D Teams & Labs',
+    title: 'R&D teams & labs',
     standards: 'Pre-Compliance · Thermal',
     category: 'Engineering Verification',
     image: ASSETS.rfInstrumentation,
@@ -342,7 +343,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
   {
     id: 'medical-healthcare',
     index: '04 / 10',
-    title: 'Medical & Healthcare',
+    title: 'Medical & healthcare',
     standards: 'IEC 60601-1',
     category: 'Clinical & Diagnostic',
     image: ASSETS.climaticChambers,
@@ -354,7 +355,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
   {
     id: 'military-aerospace',
     index: '05 / 10',
-    title: 'Military & Aerospace',
+    title: 'Military & aerospace',
     standards: 'MIL-STD-810G · 461 · JSS 55555',
     category: 'Defence Ruggedization',
     image: ASSETS.vibrationShaker,
@@ -366,7 +367,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
   {
     id: 'startups-incubators',
     index: '06 / 10',
-    title: 'Startups & Incubators',
+    title: 'Startups & incubators',
     standards: 'Pay-Per-Use · Zero Capex',
     category: 'Hardware Founders',
     image: ASSETS.facilityExterior,
@@ -378,7 +379,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
   {
     id: 'academic-research',
     index: '07 / 10',
-    title: 'Academic & Research Institutes',
+    title: 'Academic & research institutes',
     standards: 'Applied R&D · PhD',
     category: 'Indigenous Innovation',
     image: ASSETS.rfInstrumentation,
@@ -402,7 +403,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
   {
     id: 'household-appliances',
     index: '09 / 10',
-    title: 'Household Appliances',
+    title: 'Household appliances',
     standards: 'IEC 60335 · IP68',
     category: 'Consumer White Goods',
     image: ASSETS.climaticChambers,
@@ -414,7 +415,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
   {
     id: 'lab-test-measurement',
     index: '10 / 10',
-    title: 'Lab Test & Measurement',
+    title: 'Lab test & measurement',
     standards: 'Calibration · Rental',
     category: 'Cyronics Partner',
     image: ASSETS.rfInstrumentation,
@@ -472,7 +473,7 @@ export const TESTING_VERTICALS: TestingVertical[] = [
     id: 'measurement',
     index: '03',
     title: 'Test & Measurement Vertical',
-    partner: 'Partner: Cyronics Instruments Pvt. Ltd.',
+    partner: 'Partner: Cyronics Instruments Private Limited',
     blurb:
       'High-performance RF instrument access, pre-compliance EMI testing, customized test solutions, solar simulation & monitoring, and PCB, SMT & BGA soldering.',
     image: ASSETS.rfInstrumentation,
@@ -578,7 +579,7 @@ export const CORE_ADVANTAGES: AdvantageCard[] = [
   {
     id: 'adv-3',
     title: 'Market-Competitive Rates',
-    tag: 'Section 8 Non-Profit',
+    tag: 'Non-Profit',
     caption: 'Not-for-profit pricing on hardware R&D testing, open to every MSME, startup and industry user on a pay-per-use basis.',
     image: ASSETS.climaticChambers,
   },
@@ -608,7 +609,7 @@ export const CORE_ADVANTAGES: AdvantageCard[] = [
 export const GOVERNANCE_TIMELINE = [
   {
     yr: 'SPV',
-    note: 'Incorporated as a Section 8 Organisation by the Mahratta Chamber of Commerce, Industries and Agriculture (MCCIA).',
+    note: 'Incorporated as a non-profit organisation by the Mahratta Chamber of Commerce, Industries and Agriculture (MCCIA).',
   },
   {
     yr: 'MeitY',
@@ -616,7 +617,7 @@ export const GOVERNANCE_TIMELINE = [
   },
   {
     yr: 'Partners',
-    note: 'Operated with global TIC leader TÜV Rheinland India, Cyronics Instruments Pvt. Ltd., and 3D Engineering Automation LLP.',
+    note: 'Operated with global TIC leader TÜV Rheinland India, Cyronics Instruments Private Limited, and 3D Engineering Automation LLP.',
   },
   {
     yr: 'Access',
@@ -676,8 +677,6 @@ export interface BoardMember {
   role: string;
   organization: string;
   image?: string;
-  /** Portrait is pre-cropped on a white matte; blend it into the card background. */
-  hasWhiteMatte?: boolean;
 }
 
 export interface CommitteeMember {
@@ -697,43 +696,36 @@ export interface TeamContact {
   image?: string;
 }
 
-export interface FundingRow {
-  source: string;
-  amount: string;
-  share: string;
-  allocation: string;
-}
-
 export const EXECUTIVE_BOARD: BoardMember[] = [
   {
     name: 'Shri D. G. Karandikar',
     role: 'President',
     organization: 'MCCIA',
-    image: '/assets/images/team/karandikar.jpg',
+    image: '/assets/images/team/portrait/karandikar.jpg',
   },
   {
     name: 'Shri Prashant Girbane',
     role: 'Director General',
     organization: 'MCCIA',
-    image: '/assets/images/team/girbane.jpg',
+    image: '/assets/images/team/portrait/girbane.jpg',
   },
   {
     name: 'Shri Pradeep Bhargava',
     role: 'Director & Chairman',
     organization: 'MECF',
-    image: '/assets/images/team/bhargava.jpg',
+    image: '/assets/images/team/portrait/bhargava.jpg',
   },
   {
     name: 'Shri Anup Sable',
     role: 'Director',
     organization: 'KPIT Technologies Ltd.',
-    image: '/assets/images/team/sable.jpg',
+    image: '/assets/images/team/portrait/sable.jpg',
   },
   {
     name: 'Shri Aditya Paranjpe',
     role: 'Director',
     organization: 'Kloudq Technologies',
-    image: '/assets/images/team/paranjpe.jpg',
+    image: '/assets/images/team/portrait/paranjpe.jpg',
   },
   {
     name: 'Shri Narayan Bedarkar',
@@ -744,13 +736,13 @@ export const EXECUTIVE_BOARD: BoardMember[] = [
     name: 'Shri Girish Ranade',
     role: 'Director',
     organization: 'Futuras Apsol Pvt. Ltd.',
-    image: '/assets/images/team/ranade.jpg',
+    image: '/assets/images/team/portrait/ranade.jpg',
   },
   {
     name: 'Shri Sunil Sapre',
     role: 'Director',
     organization: 'Persistent Systems',
-    image: '/assets/images/team/sapre.jpg',
+    image: '/assets/images/team/portrait/sapre.jpg',
   },
   {
     name: 'Ms. Manasi Bidkar',
@@ -761,20 +753,19 @@ export const EXECUTIVE_BOARD: BoardMember[] = [
     name: 'Shri Ajay Bhagwat',
     role: 'Director',
     organization: 'Renu Electronics Pvt. Ltd.',
-    image: '/assets/images/team/bhagwat.jpg',
-    hasWhiteMatte: true,
+    image: '/assets/images/team/portrait/bhagwat.jpg',
   },
   {
-    name: 'Nikhil Jain',
+    name: 'Shri Nikhil Jain',
     role: 'Chief Executive Officer (CEO)',
     organization: 'MECF',
-    image: '/assets/images/team/nikhil-jain.jpg',
+    image: '/assets/images/team/portrait/nikhil-jain.jpg',
   },
   {
     name: 'Shri Sadashiv Survase',
     role: 'Joint Director of Industries',
     organization: 'DIC, Government of Maharashtra',
-    image: '/assets/images/team/survase.jpg',
+    image: '/assets/images/team/portrait/survase.jpg',
   },
 ];
 
@@ -782,7 +773,7 @@ export const EXECUTIVE_COMMITTEE: CommitteeMember[] = [
   { sr: 1, name: 'Shri Prashant Girbane', role: 'Director General', organization: 'MCCIA' },
   { sr: 2, name: 'Shri Sunil Sapre', role: 'Director', organization: 'Persistent Systems' },
   { sr: 3, name: 'Shri Narayan Bedarkar', role: 'Director', organization: 'SBEM Pvt. Ltd.' },
-  { sr: 4, name: 'Nikhil Jain', role: 'Chief Executive Officer (CEO)', organization: 'MECF' },
+  { sr: 4, name: 'Shri Nikhil Jain', role: 'Chief Executive Officer (CEO)', organization: 'MECF' },
 ];
 
 export const OPERATIONS_TEAM: TeamContact[] = [
@@ -793,7 +784,7 @@ export const OPERATIONS_TEAM: TeamContact[] = [
     department: 'Executive Leadership & General Administration',
     email: 'ceo@mecf.in',
     phone: '+91 90211 95528',
-    image: '/assets/images/team/nikhil-jain.jpg',
+    image: '/assets/images/team/portrait/nikhil-jain.jpg',
   },
   {
     initial: 'V',
@@ -813,53 +804,27 @@ export const OPERATIONS_TEAM: TeamContact[] = [
   },
 ];
 
-export const PROJECT_FUNDING_BREAKDOWN: FundingRow[] = [
-  {
-    source: 'MeitY Grant-in-Aid (Govt. of India)',
-    amount: '₹50.00 Cr',
-    share: '74.6%',
-    allocation: 'Approved under EMC Scheme for capital equipment & anechoic chamber',
-  },
-  {
-    source: 'Government of Maharashtra Assistance',
-    amount: '₹6.70 Cr',
-    share: '10.0%',
-    allocation: 'State Electronics Policy 2016 incentive support',
-  },
-  {
-    source: 'Industry Contributing Members & MCCIA SPV',
-    amount: '₹10.30 Cr',
-    share: '15.4%',
-    allocation: 'Direct private sector equity & user-industry participation',
-  },
-  {
-    source: 'MCCIA Land Grant',
-    amount: '2,500 sq. m.',
-    share: 'In-Kind',
-    allocation: 'Prime industrial plot J/P-8, MIDC Bhosari, Pune',
-  },
-];
 
 export const MECF_ACRONYM = [
   {
     letter: 'M',
-    title: 'Maximising Potential',
-    desc: 'Maximising the growth potential of the regional electronics ecosystem.',
+    title: 'Maximising potential',
+    desc: 'Growth for the region’s electronics ecosystem.',
   },
   {
     letter: 'E',
-    title: 'Enabling Innovations',
-    desc: 'Enabling innovations through comprehensive, high-precision technical services.',
+    title: 'Enabling innovation',
+    desc: 'Comprehensive, high-precision technical services.',
   },
   {
     letter: 'C',
-    title: 'Competitive & Faster',
-    desc: 'Competitive and faster testing & certification services under one roof.',
+    title: 'Competitive & faster',
+    desc: 'Testing and certification under one roof.',
   },
   {
     letter: 'F',
-    title: 'Facilitating Industry',
-    desc: 'Helping MSMEs, startups and OEMs reduce product development cost and time.',
+    title: 'Facilitating industry',
+    desc: 'Lower development cost and time for MSMEs, startups and original equipment manufacturers (OEMs).',
   },
 ];
 
@@ -901,11 +866,11 @@ export const PARTNER_PROFILES: DetailedPartner[] = [
   },
   {
     id: 'cyronics',
-    name: 'Cyronics Instruments Pvt. Ltd.',
+    name: 'Cyronics Instruments Private Limited',
     role: 'Test & Measurement Equipment, Debugging & Rental Partner',
     badge: 'Precision Instrumentation',
     description:
-      'Cyronics Instruments powers MECF’s pre-compliance and precision diagnostic bench. Providing hardware innovators with direct access to high-end spectrum analyzers, oscilloscopes, signal generators, and rental measurement fixtures, Cyronics eliminates early-stage capex barriers.',
+      'Cyronics Instruments powers MECF’s pre-compliance and precision diagnostic bench. Providing hardware innovators with direct access to high-end spectrum analysers, oscilloscopes, signal generators, and rental measurement fixtures, Cyronics eliminates early-stage capex barriers.',
     scope: [
       'Pre-Compliance EMI/RF Troubleshooting & Sniffing',
       'Near-Field Probe Diagnostic Workstations',
@@ -941,15 +906,15 @@ export const PARTNER_PROFILES: DetailedPartner[] = [
       'Rapid Prototype Iteration Consultation',
       'Digital Twin & Manufacturing Process Modeling',
     ],
-    image: '/assets/images/facility/design-prototype-center.jpg',
+    image: '/assets/images/facility/design-centre-bright.jpg',
   },
   {
     id: 'mccia',
     name: 'MCCIA (Mahratta Chamber of Commerce, Industries and Agriculture)',
-    role: 'Founding Promoter, Industry Custodian & Section 8 SPV',
+    role: 'Founding Promoter, Industry Custodian & SPV',
     badge: 'Founding Chamber · 1934',
     description:
-      'One of India’s most influential industrial chambers, MCCIA established MECF as an independent Section 8 Special Purpose Vehicle (SPV) to furnish Pune and Western India’s burgeoning automotive, defence, and electronics manufacturing ecosystem with world-standard testing infrastructure.',
+      'One of India’s most influential industrial chambers, MCCIA established MECF as an independent non-profit Special Purpose Vehicle (SPV) to furnish Pune and Western India’s burgeoning automotive, defence, and electronics manufacturing ecosystem with world-standard testing infrastructure.',
     scope: [
       'Promoter & Strategic Governance of MECF SPV',
       'Land Grant & Founding Capital Contribution',
@@ -996,28 +961,28 @@ export const ORIGIN_MILESTONES: OriginMilestone[] = [
   {
     year: 'December 2013',
     stage: 'Cluster Identification',
-    title: 'Brownfield Cluster Identification',
+    title: 'Brownfield cluster identification',
     details:
       'Pune identified as a high-potential Brownfield Electronics Manufacturing Cluster under the National Policy on Electronics.',
   },
   {
     year: 'October 2017',
-    stage: 'Section 8 SPV',
-    title: 'Section 8 Organisation Incorporation',
+    stage: 'SPV',
+    title: 'Non-profit organisation incorporation',
     details:
-      'MCCIA leads the incorporation of MCCIA Electronic Cluster Foundation as a dedicated non-profit Section 8 Organisation.',
+      'MCCIA leads the incorporation of MCCIA Electronic Cluster Foundation as a dedicated non-profit organisation.',
   },
   {
     year: 'December 2017',
     stage: 'Sanction & Funding',
-    title: 'Formal MeitY & State Approval',
+    title: 'Formal MeitY & state approval',
     details:
-      'Ministry of Electronics & IT (MeitY), Government of India formally sanctions the CFC with ₹50.00 Cr grant-in-aid alongside Maharashtra Government support.',
+      'Ministry of Electronics & IT (MeitY), Government of India formally sanctions the CFC alongside Maharashtra Government support.',
   },
   {
-    year: 'Operational Phase',
+    year: 'Today',
     stage: 'Active Testing Hub',
-    title: '₹71.00 Cr World-Class Testing CFC',
+    title: 'World-class testing CFC',
     details:
       'Installation of the 10 m Semi-Anechoic Chamber, 3.5-Ton vibration shaker and climatic chambers, with partner integration across TÜV Rheinland India, Cyronics Instruments and 3D Engineering Automation LLP.',
   },
@@ -1098,6 +1063,9 @@ export interface BoardStage {
   metrics: { label: string; value: string }[];
   accentColor: string;
   badgeText: string;
+  /** Real facility photograph for the stage, when one exists. */
+  photo?: string;
+  photoAlt?: string;
 }
 
 export const BOARD_JOURNEY: BoardStage[] = [
@@ -1106,7 +1074,7 @@ export const BOARD_JOURNEY: BoardStage[] = [
     step: '01',
     partner: '3D Engineering Automation LLP',
     floorTag: 'Design & Virtual Validation',
-    title: '3D Electromagnetic & Thermal Simulation',
+    title: '3D electromagnetic & thermal simulation',
     invisibleReveal: 'Reveals current-loop bottlenecks & thermal hotspots before copper is etched.',
     description:
       'Before cutting a single prototype board, validate high-speed trace impedance, return-path discontinuities, and enclosure shielding effectiveness using the Ansys Electronics Enterprise suite and 3D EM modeling.',
@@ -1116,22 +1084,26 @@ export const BOARD_JOURNEY: BoardStage[] = [
     ],
     accentColor: 'var(--accent-copper)',
     badgeText: 'EM Field Mapping',
+    photo: ASSETS.designPrototype,
+    photoAlt: 'Simulation workstation at 3D Engineering Automation with Ansys software on screen and bench instruments beside it',
   },
   {
     id: 'pre-compliance',
     step: '02',
-    partner: 'Cyronics Instruments Pvt. Ltd.',
+    partner: 'Cyronics Instruments Private Limited',
     floorTag: 'Pre-Compliance & Rework Bench',
-    title: 'Near-Field Diagnostics & SMT / BGA Rework',
+    title: 'Near-field diagnostics & SMT / BGA rework',
     invisibleReveal: 'Pinpoints radiating IC pins & filter gaps early — before formal chamber time is booked.',
     description:
-      'Probe the populated PCB with RF spectrum analyzers and near-field scanners. Swap chokes, add shielding, or rework BGA/SMT components on-site at MIDC Bhosari the same day.',
+      'Probe the populated PCB with RF spectrum analysers and near-field scanners. Swap chokes, add shielding, or rework BGA/SMT components on-site at MIDC Bhosari the same day.',
     metrics: [
       { label: 'Capabilities', value: 'Pre-Compliance EMI · RF' },
       { label: 'Focus', value: 'Find problems early' },
     ],
     accentColor: 'var(--accent-copper)',
     badgeText: 'Probe Diagnostics',
+    photo: ASSETS.rfInstrumentation,
+    photoAlt: 'Cyronics pre-compliance bench with a spectrum analyser, oscilloscope and a populated circuit board under test',
   },
   {
     id: 'emc-chamber',
@@ -1148,13 +1120,15 @@ export const BOARD_JOURNEY: BoardStage[] = [
     ],
     accentColor: 'var(--accent-copper)',
     badgeText: '10m Chamber Active',
+    photo: ASSETS.anechoicChamber,
+    photoAlt: 'Inside the 10 m semi-anechoic chamber: absorber-lined walls, a biconical antenna on its mast and the turntable',
   },
   {
     id: 'environmental',
     step: '04',
     partner: 'MECF Environmental Labs',
     floorTag: 'Climatic, IP & Vibration Floors',
-    title: 'Extreme Thermal, Ingress & 3.5T Shaker Stress',
+    title: 'Extreme thermal, ingress & 3.5T shaker stress',
     invisibleReveal: 'Exposes solder fatigue, seal leaks & mechanical resonance under real field loads.',
     description:
       'Subject hardware to rapid thermal cycling (-70°C to +180°C), IPX1–IPX8 water & IP5X–IP6X dust ingress, and 3.5-Ton electrodynamic vibration from 5 Hz to 3000 Hz.',
@@ -1164,16 +1138,18 @@ export const BOARD_JOURNEY: BoardStage[] = [
     ],
     accentColor: 'var(--color-accent)',
     badgeText: 'Stress Envelope',
+    photo: ASSETS.vibrationShaker,
+    photoAlt: 'The electrodynamic vibration shaker table beside a climatic chamber in the shock and vibration lab',
   },
   {
     id: 'certification',
     step: '05',
     partner: 'NABL ISO/IEC 17025 Accredited Output',
     floorTag: 'Global Market Access',
-    title: 'Export-Ready Compliance Documentation',
+    title: 'Export-ready compliance documentation',
     invisibleReveal: 'Turns validated test telemetry into globally accepted certification reports.',
     description:
-      'Leave MIDC Bhosari with NABL-accredited test reports recognized for BIS CRS, CE marking, FCC, CISPR, IEC, and MIL-STD approvals — without shipping prototypes overseas.',
+      'Leave MIDC Bhosari with NABL-accredited test reports recognised for BIS CRS, CE marking, FCC, CISPR, IEC, and MIL-STD approvals — without shipping prototypes overseas.',
     metrics: [
       { label: 'Accreditation', value: 'NABL ISO/IEC 17025' },
       { label: 'Marks supported', value: 'BIS · CE · FCC · MIL-STD' },
@@ -1273,7 +1249,7 @@ export interface ComplianceStandard {
 export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
   {
     code: 'BIS CRS (IS 13252 / IS 616)',
-    category: 'Consumer & IT Safety',
+    category: 'Consumer & IT safety',
     scope: 'Mandatory Indian Market Access',
     description: 'Electrical safety testing for laptops, servers, power supplies, LED drivers, monitors, and consumer electronics under the BIS Compulsory Registration Scheme.',
     turnaround: '5–10 Business Days',
@@ -1297,7 +1273,7 @@ export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
   },
   {
     code: 'IEC 60601-1 / 60601-1-2',
-    category: 'Medical Electronics',
+    category: 'Medical electronics',
     scope: 'Medical Electrical Equipment Safety & EMC',
     description: 'General requirements for basic safety and essential performance, collateral standard for electromagnetic disturbances covering diagnostic, therapeutic, and monitoring devices.',
     turnaround: '7–12 Business Days',
@@ -1305,7 +1281,7 @@ export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
   },
   {
     code: 'MIL-STD-810G / 810H',
-    category: 'Defence & Aerospace',
+    category: 'Defence & aerospace',
     scope: 'Environmental Engineering & Lab Tests',
     description: 'Challenging environmental tests including vibration (random/sine), mechanical shock, extreme operating temperatures, humidity, low pressure, and rapid decompression.',
     turnaround: '5–15 Business Days',
@@ -1313,7 +1289,7 @@ export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
   },
   {
     code: 'MIL-STD-461G / JSS 55555',
-    category: 'Defence & Aerospace',
+    category: 'Defence & aerospace',
     scope: 'Subsystem & Equipment EMI/EMC',
     description: 'Control of electromagnetic interference characteristics of subsystems and equipment for defence, aerospace, tactical radios, radar, and naval installations.',
     turnaround: '5–10 Business Days',
@@ -1321,7 +1297,7 @@ export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
   },
   {
     code: 'IEC 62368-1',
-    category: 'IT & Audio-Visual',
+    category: 'IT & audio-visual',
     scope: 'Hazard-Based Safety Engineering',
     description: 'Audio/video, information and communication technology equipment safety verification replacing older IEC 60950-1 and IEC 60065 standards with energy-hazard classifications.',
     turnaround: '5–8 Business Days',
@@ -1329,7 +1305,7 @@ export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
   },
   {
     code: 'IEC 60335-1 & 2',
-    category: 'Household & Industrial Appliances',
+    category: 'Household & industrial appliances',
     scope: 'Appliance Electrical Safety',
     description: 'Household and similar electrical appliances safety testing covering heating appliances, motor-operated appliances, smart home hardware, and white goods.',
     turnaround: '5–8 Business Days',
@@ -1337,7 +1313,7 @@ export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
   },
   {
     code: 'IEC 60529 (IP54 to IP68)',
-    category: 'Enclosure Ingress Protection',
+    category: 'Enclosure ingress protection',
     scope: 'Dust & Water Penetration',
     description: 'Degrees of protection provided by enclosures against ingress of solid foreign objects (dust chamber) and continuous immersion in water up to IP68.',
     turnaround: '2–4 Business Days',
@@ -1345,7 +1321,7 @@ export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
   },
   {
     code: 'CE Marking (EMC 2014/30/EU & LVD 2014/35/EU)',
-    category: 'European Export',
+    category: 'European export',
     scope: 'Conformity Declaration Evidence',
     description: 'European union conformity assessment ensuring products do not emit excessive electromagnetic interference and operate safely across specified voltage ranges.',
     turnaround: '5–10 Business Days',
@@ -1377,7 +1353,7 @@ export const OPERATED_AND_SUPPORTED_BY: PartnerCard[] = [
   },
   {
     id: 'cyronics',
-    name: 'Cyronics Instruments Pvt. Ltd.',
+    name: 'Cyronics Instruments Private Limited',
     tagline: 'Precision Instrumentation',
     logo: ASSETS.partnerCyronics,
   },

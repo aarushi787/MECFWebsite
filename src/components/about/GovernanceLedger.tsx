@@ -1,55 +1,34 @@
 import type { ReactNode } from 'react';
-import { Mail, Phone } from 'lucide-react';
-import { EXECUTIVE_BOARD, EXECUTIVE_COMMITTEE, OPERATIONS_TEAM } from '../../data/konkData';
+import { EXECUTIVE_BOARD, EXECUTIVE_COMMITTEE, OPERATIONS_TEAM, type BoardMember } from '../../data/konkData';
+import { ResilientImage } from '../ResilientImage';
+import { SectionHeading } from '../SectionHeading';
+import { TeamCard } from './TeamCard';
+import { Monogram } from './Monogram';
 
-const EYEBROW = 'font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]';
 const GROUP_LABEL = 'font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-copper-ink)]';
+/** President, Director General and Chairman lead the board, in data order. */
+const LEAD_COUNT = 3;
 
-/** First letter of a name, ignoring honorifics ("Shri D. G. Karandikar" -> "D"). */
-function monogramOf(name: string): string {
-  return name.replace(/^(Shri|Ms\.|Mr\.|Dr\.)\s+/, '').charAt(0).toUpperCase();
-}
+const ON_COMMITTEE: ReadonlySet<string> = new Set(EXECUTIVE_COMMITTEE.map((m) => m.name));
 
-function Monogram({ name }: { name: string }) {
+/** Square portrait, or an initial tile of the same size when there is no photo. */
+function Portrait({ member, isLead }: { member: BoardMember; isLead?: boolean }) {
   return (
-    <span
-      aria-hidden="true"
-      className="flex h-11 w-11 flex-none items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--canvas)] text-base font-semibold text-[var(--ink-primary)]"
-    >
-      {monogramOf(name)}
-    </span>
-  );
-}
-
-interface LedgerRowProps {
-  index: number;
-  name: string;
-  role: string;
-  detail: string;
-  contact?: { email: string; phone: string };
-}
-
-function LedgerRow({ index, name, role, detail, contact }: LedgerRowProps) {
-  return (
-    <li className="flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-[var(--border-hairline)] py-5">
-      <span className="w-6 flex-none font-mono text-xs text-[var(--ink-muted)] tabular-nums">{String(index).padStart(2, '0')}</span>
-      <Monogram name={name} />
-      <div className="min-w-0 flex-1 md:flex md:items-baseline md:gap-8">
-        <h4 className="text-base font-semibold leading-snug text-[var(--ink-primary)] md:w-5/12">{name}</h4>
-        <p className="mt-0.5 text-sm text-[var(--accent-copper-ink)] md:mt-0 md:w-3/12">{role}</p>
-        <p className="mt-0.5 text-sm leading-snug text-[var(--ink-muted)] md:mt-0 md:flex-1">{detail}</p>
+    <li className="min-w-0">
+      <div className="aspect-square w-full overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-white">
+        {member.image ? (
+          <ResilientImage src={member.image} alt="" className="h-full w-full object-cover object-top contrast-[1.05] grayscale" />
+        ) : (
+          <Monogram name={member.name} className="h-full w-full text-2xl" />
+        )}
       </div>
-      {contact && (
-        <div className="flex flex-none items-center gap-4 text-sm">
-          <a href={`mailto:${contact.email}`} aria-label={`Email ${name}`} className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs text-[var(--ink-primary)] hover:underline">
-            <Mail className="h-3.5 w-3.5 text-[var(--ink-muted)]" aria-hidden="true" />
-            <span className="hidden lg:inline">{contact.email}</span>
-          </a>
-          <a href={`tel:${contact.phone.replace(/[^0-9+]/g, '')}`} aria-label={`Call ${name}`} className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs text-[var(--ink-primary)] hover:underline">
-            <Phone className="h-3.5 w-3.5 text-[var(--ink-muted)]" aria-hidden="true" />
-            <span className="hidden lg:inline">{contact.phone}</span>
-          </a>
-        </div>
+      <h4 className={`m-0 mt-3 font-semibold leading-snug text-[var(--ink-primary)] ${isLead ? 'text-lg' : 'text-sm'}`}>{member.name}</h4>
+      <p className="mt-1 text-sm text-[var(--accent-copper-ink)]">{member.role}</p>
+      <p className="mt-0.5 text-sm leading-snug text-[var(--ink-muted)]">{member.organization}</p>
+      {ON_COMMITTEE.has(member.name) && (
+        <p className="m-0 mt-2 inline-block rounded-sm border border-[var(--brand-green)] px-1.5 py-0.5 font-mono text-xs uppercase tracking-[0.1em] text-[var(--accent-copper-ink)]">
+          Exec. Committee
+        </p>
       )}
     </li>
   );
@@ -57,45 +36,41 @@ function LedgerRow({ index, name, role, detail, contact }: LedgerRowProps) {
 
 function Group({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="mt-14 first:mt-12">
+    <div className="mt-14 first-of-type:mt-12">
       <h3 className={GROUP_LABEL}>{label}</h3>
-      <ul className="m-0 mt-4 list-none border-t border-[var(--border-hairline)] p-0">{children}</ul>
+      {children}
     </div>
   );
 }
 
-/** Governance & leadership as one hairline ledger: board, executive committee and operations team. */
+/** Governance & leadership: the contactable team first, then the board as portraits, with committee members tagged. */
 export function GovernanceLedger() {
   return (
-    <section id="governance" aria-labelledby="governance-heading" className="scroll-mt-24 bg-[var(--canvas)] py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-6 md:px-12">
-        <p className={EYEBROW}>Governance &amp; leadership</p>
-        <h2 id="governance-heading" className="mt-3 max-w-3xl font-sans text-3xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] text-balance md:text-4xl">
-          The people who govern and run MECF.
-        </h2>
+    <section id="governance" aria-labelledby="governance-heading" className="scroll-mt-24 bg-[var(--canvas)] section-y">
+      <div className="page-container">
+        <SectionHeading id="governance-heading" title="The people who govern and run MECF." />
 
-        <Group label="Executive Board">
-          {EXECUTIVE_BOARD.map((m, i) => (
-            <LedgerRow key={m.name} index={i + 1} name={m.name} role={m.role} detail={m.organization} />
-          ))}
+        <Group label="Talk to our team">
+          <ul className="m-0 mt-4 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+            {OPERATIONS_TEAM.map((m) => (
+              <TeamCard key={m.name} member={m} />
+            ))}
+          </ul>
         </Group>
-        <Group label="Executive Committee">
-          {EXECUTIVE_COMMITTEE.map((m) => (
-            <LedgerRow key={m.sr} index={m.sr} name={m.name} role={m.role} detail={m.organization} />
-          ))}
+
+        <Group label="Executive board">
+          <ul className="mx-auto mb-0 mt-4 grid max-w-4xl list-none grid-cols-3 gap-x-3 gap-y-8 p-0 sm:gap-x-6">
+            {EXECUTIVE_BOARD.slice(0, LEAD_COUNT).map((m) => (
+              <Portrait key={m.name} member={m} isLead />
+            ))}
+          </ul>
+          <ul className="mx-auto mb-0 mt-10 grid max-w-4xl list-none grid-cols-3 gap-x-3 gap-y-8 border-t border-[var(--border-hairline)] p-0 pt-10 sm:gap-x-6">
+            {EXECUTIVE_BOARD.slice(LEAD_COUNT).map((m) => (
+              <Portrait key={m.name} member={m} />
+            ))}
+          </ul>
         </Group>
-        <Group label="Operations & technical team">
-          {OPERATIONS_TEAM.map((m, i) => (
-            <LedgerRow
-              key={m.name}
-              index={i + 1}
-              name={m.name}
-              role={m.role}
-              detail={m.department}
-              contact={{ email: m.email, phone: m.phone }}
-            />
-          ))}
-        </Group>
+
       </div>
     </section>
   );

@@ -28,50 +28,8 @@ export interface ConsortiumPartner {
 
 export const PARTNERS: readonly ConsortiumPartner[] = [
   {
-    id: 'tuv',
-    number: '01',
-    name: 'TÜV Rheinland India',
-    fullName: 'TÜV Rheinland (India) Pvt. Ltd.',
-    role: 'Primary TIC Operating Partner · Testing & Certification',
-    logo: ASSETS.partnerTuv,
-    logoScale: 1.5,
-    photo: ASSETS.climaticChambers,
-    photoPosition: '40% 50%',
-    photoCaption: 'Walk-in climatic chambers, MECF Pune',
-    description:
-      'Global testing, inspection and certification organisation. Operates MECF’s 10m Semi-Anechoic Chamber and the Electrical Safety & Environmental Testing Laboratories.',
-    contributions: [
-      '10m Semi-Anechoic EMI/EMC Chamber (9 kHz – 40 GHz)',
-      'Walk-in climatic chambers (-70°C to +180°C) & IP68 ingress tanks',
-      '3.5-Ton electrodynamic vibration & mechanical shock testing',
-      'Product safety testing (IEC 60601, 62368, 60335)',
-    ],
-    stages: ['03', '04'],
-  },
-  {
-    id: 'cyronics',
-    number: '02',
-    name: 'Cyronics Instruments',
-    fullName: 'Cyronics Instruments Pvt. Ltd.',
-    role: 'Test & Measurement Equipment, Debugging & Rental Partner',
-    logo: ASSETS.partnerCyronics,
-    logoScale: 1.35,
-    photo: ASSETS.rfInstrumentation,
-    photoPosition: '60% 50%',
-    photoCaption: 'Test & measurement bench, MECF Pune',
-    description:
-      'Powers MECF’s pre-compliance and diagnostic bench, giving hardware teams access to measurement instruments and rental fixtures.',
-    contributions: [
-      'Pre-compliance EMI/RF troubleshooting',
-      'Near-field probe diagnostic workstations',
-      'Precision test & measurement bench rentals',
-      'PCB, SMT and BGA soldering & rework',
-    ],
-    stages: ['02'],
-  },
-  {
     id: 'd3',
-    number: '03',
+    number: '01',
     name: '3D Engineering Automation',
     fullName: '3D Engineering Automation LLP',
     role: 'Design, CAE Simulation, CAD/CAM & PLM Operating Partner',
@@ -91,18 +49,60 @@ export const PARTNERS: readonly ConsortiumPartner[] = [
     stages: ['01'],
   },
   {
+    id: 'cyronics',
+    number: '02',
+    name: 'Cyronics Instruments',
+    fullName: 'Cyronics Instruments Private Limited',
+    role: 'Test & Measurement Equipment, Debugging & Rental Partner',
+    logo: ASSETS.partnerCyronics,
+    logoScale: 1.35,
+    photo: ASSETS.rfInstrumentation,
+    photoPosition: '60% 50%',
+    photoCaption: 'Test & measurement bench, MECF Pune',
+    description:
+      'Powers MECF’s pre-compliance and diagnostic bench, giving hardware teams access to measurement instruments and rental fixtures.',
+    contributions: [
+      'Pre-compliance EMI/RF troubleshooting',
+      'Near-field probe diagnostic workstations',
+      'Precision test & measurement bench rentals',
+      'PCB, SMT and BGA soldering & rework',
+    ],
+    stages: ['02'],
+  },
+  {
+    id: 'tuv',
+    number: '03',
+    name: 'TÜV Rheinland India',
+    fullName: 'TÜV Rheinland (India) Pvt. Ltd.',
+    role: 'Primary TIC Operating Partner · Testing & Certification',
+    logo: ASSETS.partnerTuv,
+    logoScale: 1.5,
+    photo: ASSETS.climaticChambers,
+    photoPosition: '40% 50%',
+    photoCaption: 'Walk-in climatic chambers, MECF Pune',
+    description:
+      'Global testing, inspection and certification organisation. Operates MECF’s 10m Semi-Anechoic Chamber and the Electrical Safety & Environmental Testing Laboratories.',
+    contributions: [
+      '10m Semi-Anechoic EMI/EMC Chamber (9 kHz – 40 GHz)',
+      'Walk-in climatic chambers (-70°C to +180°C) & IP68 ingress tanks',
+      '3.5-Ton electrodynamic vibration & mechanical shock testing',
+      'Product safety testing (IEC 60601, 62368, 60335)',
+    ],
+    stages: ['03', '04'],
+  },
+  {
     id: 'mccia',
     number: '04',
     name: 'MCCIA',
     fullName: 'Mahratta Chamber of Commerce, Industries and Agriculture',
-    role: 'Founding Promoter, Industry Custodian & Section 8 SPV',
+    role: 'Founding Promoter, Industry Custodian & SPV',
     logo: ASSETS.institutionalMccia,
     logoScale: 1.3,
-    photo: ASSETS.facilityEntrance,
+    photo: ASSETS.signboard,
     photoPosition: '30% 30%',
-    photoCaption: 'MECF entrance signage',
+    photoCaption: 'MECF signboard, MIDC Bhosari',
     description:
-      'MCCIA incorporated MECF as a Section 8 organisation. It is the promoter and provides strategic governance of the SPV.',
+      'MCCIA incorporated MECF as a non-profit organisation. It is the promoter and provides strategic governance of the SPV.',
     contributions: [
       'Promoter & strategic governance of the MECF SPV',
       'Land grant & founding capital contribution',
@@ -118,9 +118,9 @@ export const PARTNERS: readonly ConsortiumPartner[] = [
     role: 'Government Sponsor & National Cluster Scheme Authority',
     logo: ASSETS.institutionalMeity,
     logoScale: 1,
-    photo: ASSETS.facilityExterior,
+    photo: ASSETS.floorDirectory,
     photoPosition: '12% 35%',
-    photoCaption: 'MECF building, MIDC Bhosari, Pune',
+    photoCaption: 'Entrance directory naming MECF’s supporters',
     description:
       'MECF is a designated Common Facility Centre supported under the Electronics Manufacturing Cluster (EMC) Scheme by the Ministry of Electronics & IT, along with the Directorate of Industries, Government of Maharashtra.',
     contributions: [
@@ -148,7 +148,7 @@ export interface JourneyStage {
 export const JOURNEY_STAGES: readonly JourneyStage[] = [
   {
     n: '01',
-    title: 'Virtual Prototyping & Design',
+    title: 'Design & CAE simulation',
     description:
       'Simulation and design tools resolve electromagnetic, thermal and signal-integrity risk before copper is etched.',
     capabilities: [
@@ -161,7 +161,7 @@ export const JOURNEY_STAGES: readonly JourneyStage[] = [
   },
   {
     n: '02',
-    title: 'Pre-Compliance & RF Testing',
+    title: 'Pre-compliance & debugging',
     description: 'Find and fix the EMI peak on the bench first, so the paid chamber slot confirms rather than debugs.',
     capabilities: ['Pre-compliance EMI testing', 'On-demand equipment rental', 'PCB, SMT and BGA soldering'],
     partnerIds: ['cyronics'],
@@ -169,7 +169,7 @@ export const JOURNEY_STAGES: readonly JourneyStage[] = [
   },
   {
     n: '03',
-    title: 'Environmental & Mechanical Testing',
+    title: 'Safety & environmental testing',
     description: 'Thermal, ingress and vibration screening shows failures that only surface under real-world stress.',
     capabilities: [
       'Climatic chambers, -70°C to +180°C',
@@ -181,7 +181,7 @@ export const JOURNEY_STAGES: readonly JourneyStage[] = [
   },
   {
     n: '04',
-    title: 'EMI/EMC Testing & Validation',
+    title: 'EMI/EMC testing & validation',
     description: 'A 10-metre semi-anechoic chamber for radiated and conducted emissions and immunity.',
     capabilities: ['9 kHz – 40 GHz', '3 m turntable, 3,000 kg load', 'Emissions and immunity testing'],
     partnerIds: ['tuv'],
@@ -189,8 +189,3 @@ export const JOURNEY_STAGES: readonly JourneyStage[] = [
   },
 ];
 
-/** "03 Environmental & Mechanical Testing" style label for a service stage number. */
-export function stageLabel(stageNumber: StageNumber): string {
-  const stage = JOURNEY_STAGES.find((s) => s.n === stageNumber);
-  return stage ? `${stage.n} ${stage.title}` : stageNumber;
-}

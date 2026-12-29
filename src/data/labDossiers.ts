@@ -36,6 +36,10 @@ export interface LabDossier {
   /** Short standard names mapped to this lab in complianceContent. Empty when none are mapped. */
   readonly standards: readonly string[];
   readonly enquiryNote: string;
+  /** Aspect ratio of the photo file, so the walkthrough shows it uncropped. */
+  readonly photoRatio: string;
+  /** The few figures that fit on one line of the spec sheet; all restated from the lists above and konkData. */
+  readonly keySpecs: readonly string[];
 }
 
 const NBSP = '\u00A0';
@@ -47,7 +51,7 @@ export function nb(text: string): string {
 
 type LabFacts = Pick<
   LabDossier,
-  'slug' | 'pill' | 'lab' | 'floor' | 'floorCode' | 'photo' | 'photoAlt' | 'photoPosition'
+  'slug' | 'pill' | 'lab' | 'floor' | 'floorCode' | 'photo' | 'photoAlt' | 'photoPosition' | 'photoRatio' | 'keySpecs'
 >;
 
 const LAB_FACTS: Readonly<Record<StageNumber, LabFacts>> = {
@@ -60,6 +64,8 @@ const LAB_FACTS: Readonly<Record<StageNumber, LabFacts>> = {
     photo: ASSETS.designPrototype,
     photoAlt: 'Workstations running 3D electromagnetic and PCB layout tools in the Design Centre at MECF Pune',
     photoPosition: 'object-[50%_40%]',
+    photoRatio: 'aspect-[1492/860]',
+    keySpecs: ['Ansys Electronics Enterprise suite', '3D EM simulation', 'Signal integrity verification', 'PCB and FPGA design tools'],
   },
   '02': {
     slug: 'diagnostics',
@@ -70,6 +76,8 @@ const LAB_FACTS: Readonly<Record<StageNumber, LabFacts>> = {
     photo: ASSETS.rfInstrumentation,
     photoAlt: 'The Test and Measurement Lab at MECF Pune',
     photoPosition: 'object-[60%_50%]',
+    photoRatio: 'aspect-[1280/706]',
+    keySpecs: ['Pre-compliance EMI testing', 'Diagnostic probing', 'PCB, SMT and BGA soldering'],
   },
   '03': {
     slug: 'environmental',
@@ -80,6 +88,8 @@ const LAB_FACTS: Readonly<Record<StageNumber, LabFacts>> = {
     photo: ASSETS.climaticChambers,
     photoAlt: 'Walk-in climatic chambers at MECF Pune',
     photoPosition: 'object-[40%_50%]',
+    photoRatio: 'aspect-[4/3]',
+    keySpecs: ['Climatic -70°C to +180°C, 10–98% RH', '3.5-Ton shaker, 5–3000 Hz', 'IPX1–IPX8, IP5X–IP6X'],
   },
   '04': {
     slug: 'emi-emc',
@@ -90,6 +100,8 @@ const LAB_FACTS: Readonly<Record<StageNumber, LabFacts>> = {
     photo: ASSETS.anechoicChamber,
     photoAlt: 'The 10 m semi-anechoic chamber at MECF Pune',
     photoPosition: 'object-[95%_50%]',
+    photoRatio: 'aspect-[3/2]',
+    keySpecs: ['9 kHz – 40 GHz', 'Ø 3 m turntable, 3,000 kg', 'Antenna mast 1–4 m', 'Ferrite tiles and hybrid absorbers'],
   },
 };
 
@@ -116,3 +128,9 @@ export const LAB_DOSSIERS: readonly LabDossier[] = STAGES.map((stage) => ({
   standards: standardsFor(stage.n),
   enquiryNote: stage.enquiryNote,
 }));
+
+/** The lab dossier that covers a standard, or undefined when no facility mapping is documented. */
+export function labFor(code: string): LabDossier | undefined {
+  const stageId = STAGE_OF[code];
+  return stageId ? LAB_DOSSIERS.find((d) => d.n === stageId) : undefined;
+}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
+import { CheckCircle2 } from 'lucide-react';
 import { BOARD_JOURNEY } from '../data/konkData';
 import { prefersReducedMotion } from '../engine/env';
 import { DURATION, EASE, LAYOUT } from '../motion/tokens';
@@ -18,14 +19,13 @@ const TRACE_PATHS = [
   'M 180 142 L 180 172 L 225 172',
 ] as const;
 const TRACE_STAGGER_S = 0.06;
+/** What leaves the building after the last stage. */
+const REPORT_PACK = ['NABL ISO/IEC 17025 test report', 'Calibrated instrument traceability', 'Formal compliance report'] as const;
+const REPORT_MARKS = ['BIS', 'CE', 'FCC', 'MIL-STD'] as const;
 /** Fraction of the viewport height where the active stage is read. */
 const READING_LINE = 0.5;
 
-interface JourneyOfBoardSectionProps {
-  onBookStage?: (stageTitle: string) => void;
-}
-
-export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProps) {
+export function JourneyOfBoardSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
   const currentStage = BOARD_JOURNEY[activeIndex] ?? BOARD_JOURNEY[0];
@@ -68,12 +68,11 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
   return (
     <section
       aria-label="Journey of a Board — four services and a certified pass under one roof"
-      className="relative w-full bg-[var(--canvas-inset)] py-20 text-[var(--ink-primary)] lg:py-28"
+      className="relative w-full bg-[var(--canvas-inset)] py-16 text-[var(--ink-primary)] lg:py-24"
     >
-      <div className="mx-auto max-w-7xl px-6 md:px-12">
+      <div className="page-container">
         <div className="max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">Journey of a board</p>
-          <h2 className="mt-4 text-3xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">
+          <h2 className="text-3xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">
             One board, four floors, one certified pass.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[var(--ink-muted)]">
@@ -83,9 +82,9 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
           </p>
         </div>
 
-        <div className="mt-14 flex flex-col gap-12 lg:flex-row lg:items-start">
+        <div className="mt-14 grid grid-cols-12 gap-x-6 gap-y-12 lg:items-start lg:gap-x-8">
           {/* Sticky PCB visualiser: pure CSS sticky, so mobile falls back to normal flow */}
-          <div className="lg:sticky lg:top-24 lg:w-5/12 lg:shrink-0">
+          <div className="col-span-12 lg:sticky lg:top-28 lg:col-span-5">
             <div className="rounded-lg border border-[var(--border-hairline)] bg-white p-6">
               <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-4">
                 <span className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-primary)]">
@@ -198,7 +197,7 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                           type="button"
                           aria-label={`Jump to stage ${stage.step}: ${stage.title}`}
                           onClick={() => cardRefs.current[idx]?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
-                          className="absolute top-0 flex h-full w-8 -translate-x-1/2 cursor-pointer flex-col items-center gap-3 pt-[6px]"
+                          className="absolute top-0 flex h-full w-11 -translate-x-1/2 cursor-pointer flex-col items-center gap-3 pt-[6px]"
                           style={{ left: `${leftPct}%` }}
                         >
                           {idx === activeIndex && (
@@ -211,7 +210,7 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                             </span>
                           )}
                           <span className={`h-2 w-px ${idx <= activeIndex ? 'bg-[var(--ink-primary)]' : 'bg-[var(--border-hairline)]'}`} />
-                          <span className={`font-mono text-[10px] ${idx === activeIndex ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-muted)]'}`}>
+                          <span className={`font-mono text-xs ${idx === activeIndex ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-muted)]'}`}>
                             {stage.step}
                           </span>
                         </button>
@@ -223,7 +222,7 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
             </div>
           </div>
 
-          <div className="space-y-6 lg:min-w-0 lg:flex-1">
+          <div className="col-span-12 space-y-6 lg:col-span-7 lg:min-w-0">
             {BOARD_JOURNEY.map((stage, index) => {
               const isActive = index === activeIndex;
               return (
@@ -234,7 +233,7 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                   }}
                   data-stage-index={index}
                   aria-current={isActive ? 'step' : undefined}
-                  className={`border-l py-2 pl-6 transition-[border-color,opacity] duration-300 sm:pl-8 ${
+                  className={`scroll-mt-28 border-l py-2 pl-6 transition-[border-color,opacity] duration-300 sm:pl-8 ${
                     isActive ? 'border-l-[var(--accent-copper)]' : 'border-l-[var(--border-hairline)] opacity-60'
                   }`}
                 >
@@ -246,6 +245,39 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                   </h3>
                   <p className="mt-3 text-base leading-relaxed text-[var(--ink-muted)]">{stage.description}</p>
 
+                  {stage.photo && (
+                    <figure className="m-0 mt-5 aspect-[16/9] overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
+                      <img
+                        src={stage.photo}
+                        alt={stage.photoAlt ?? ''}
+                        loading="eager"
+                        decoding="async"
+                        className="h-full w-full object-cover"
+                      />
+                    </figure>
+                  )}
+
+                  {!stage.photo && index === BOARD_JOURNEY.length - 1 && (
+                    <figure aria-label="What you leave with" className="m-0 mt-5 rounded-lg border border-[var(--border-hairline)] bg-white p-6">
+                      <figcaption className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">What you leave with</figcaption>
+                      <ul className="m-0 mt-4 list-none p-0">
+                        {REPORT_PACK.map((item) => (
+                          <li key={item} className="flex items-center gap-3 border-t border-[var(--border-hairline)] py-3 text-sm font-medium text-[var(--ink-primary)]">
+                            <CheckCircle2 className="h-4 w-4 flex-none text-[var(--brand-green)]" aria-hidden="true" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                      <ul aria-label="Approvals supported" className="m-0 flex list-none flex-wrap gap-2 border-t border-[var(--border-hairline)] p-0 pt-4">
+                        {REPORT_MARKS.map((mark) => (
+                          <li key={mark} className="rounded-md border border-[var(--brand-green)] px-3 py-1 font-mono text-xs font-medium text-[var(--brand-green)]">
+                            {mark}
+                          </li>
+                        ))}
+                      </ul>
+                    </figure>
+                  )}
+
                   <dl className="m-0 mt-5 flex flex-col border-t border-[var(--border-hairline)] sm:flex-row">
                     {stage.metrics.map((m, mi) => (
                       <div key={m.label} className={`py-3 sm:flex-1 ${mi > 0 ? 'sm:border-l sm:border-[var(--border-hairline)] sm:pl-5' : ''}`}>
@@ -254,16 +286,6 @@ export function JourneyOfBoardSection({ onBookStage }: JourneyOfBoardSectionProp
                       </div>
                     ))}
                   </dl>
-
-                  {onBookStage && (
-                    <button
-                      type="button"
-                      onClick={() => onBookStage(stage.title)}
-                      className="mt-1 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 text-sm font-semibold text-[var(--accent-copper-ink)] underline-offset-4 hover:text-[var(--ink-primary)] hover:underline"
-                    >
-                      Book a test slot for this stage
-                    </button>
-                  )}
                 </div>
               );
             })}

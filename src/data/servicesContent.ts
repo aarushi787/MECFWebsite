@@ -26,7 +26,7 @@ export const STAGES: readonly StageMeta[] = [
   {
     n: '01',
     sectionId: 'stage-design',
-    title: 'Virtual Prototyping & Design',
+    title: 'Virtual prototyping & design',
     operator: '3D Engineering Automation LLP',
     location: 'Design Centre · Ground floor',
     lead: 'Resolve electromagnetic, thermal and signal-integrity risk in simulation, before a layer of copper is etched.',
@@ -37,7 +37,7 @@ export const STAGES: readonly StageMeta[] = [
     n: '02',
     sectionId: 'stage-measurement',
     title: 'Pre-Compliance & RF Testing',
-    operator: 'Cyronics Instruments Pvt. Ltd.',
+    operator: 'Cyronics Instruments Private Limited',
     location: 'Test & Measurement Lab · Ground floor',
     lead: 'Find and fix the EMI peak on the bench first, so the paid chamber slot is spent on confirmation, not debugging.',
     enquiryLabel: 'Enquire about pre-compliance',
@@ -46,7 +46,7 @@ export const STAGES: readonly StageMeta[] = [
   {
     n: '03',
     sectionId: 'stage-environmental',
-    title: 'Environmental & Mechanical Testing',
+    title: 'Environmental & mechanical testing',
     operator: 'TÜV Rheinland India',
     location: 'Shock & Vibration Lab · Lower Ground; Test & Certification · First floor',
     lead: 'Thermal, ingress and vibration screening shows the failures that only surface under real-world stress, while a bench fix is still cheap.',
@@ -56,8 +56,8 @@ export const STAGES: readonly StageMeta[] = [
   {
     n: '04',
     sectionId: 'stage-emc',
-    title: 'EMI/EMC Testing & Validation',
-    operator: 'EMI/EMC Facility (TÜV Rheinland)',
+    title: 'EMI/EMC testing & validation',
+    operator: 'TÜV Rheinland India',
     location: 'EMI/EMC Lab · Anechoic Chamber · Second floor',
     lead: 'A 10 m semi-anechoic chamber for radiated and conducted emissions and immunity, close to where the product was designed.',
     enquiryLabel: 'Enquire about EMI/EMC testing',

@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap, ScrollTrigger } from './scroll';
 import { ease, prefersReducedMotion } from './env';
+import { REVEAL } from '../motion/tokens';
 
 interface RevealOptions {
   y?: number;
@@ -53,7 +54,7 @@ function scheduleFailsafe(trigger: Element, targets: Element | Element[] | NodeL
 
 export function useReveal<T extends HTMLElement>(options: RevealOptions = {}) {
   const ref = useRef<T | null>(null);
-  const { y = 28, duration = 0.7, delay = 0, start = 'top 85%' } = options;
+  const { y = REVEAL.y, duration = REVEAL.duration, delay = 0, start = 'top 85%' } = options;
 
   useEffect(() => {
     const el = ref.current;
@@ -203,7 +204,7 @@ interface RevealOnScrollOptions {
 export function revealOnScroll(
   scope: HTMLElement,
   selector: string,
-  { y = 28, stagger = 0.08, duration = 0.7, start = 'top 85%' }: RevealOnScrollOptions = {},
+  { y = REVEAL.y, stagger = 0.08, duration = REVEAL.duration, start = 'top 85%' }: RevealOnScrollOptions = {},
 ): () => void {
   const targets = scope.querySelectorAll<HTMLElement>(selector);
   if (!targets.length) return () => {};
@@ -220,7 +221,7 @@ export function revealOnScroll(
       y: 0,
       duration,
       stagger,
-      ease: 'power3.out',
+      ease: REVEAL.gsapEase,
       scrollTrigger: { trigger: scope, start, once: true },
     });
   }, scope);
