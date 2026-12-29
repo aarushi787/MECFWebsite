@@ -105,7 +105,7 @@ export function ConsortiumEcosystemDiagram() {
                     type="button"
                     onClick={() => jumpToProfile(id)}
                     aria-label={`${partner.name}, ${partner.role}. View partner profile.`}
-                    className={`group flex h-full w-full cursor-pointer items-center justify-between gap-4 rounded-lg border border-[var(--border-hairline)] bg-white px-5 py-4 text-left transition-colors hover:border-[var(--brand-green)] ${FOCUS}`}
+                    className={`group flex h-full w-full cursor-pointer items-center justify-between gap-4 card card-link px-5 py-4 text-left ${FOCUS}`}
                   >
                     <span className="block min-w-0">
                       <span className="block text-base font-semibold text-[var(--ink-primary)]">{partner.name}</span>

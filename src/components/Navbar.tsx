@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import { LAB_DOSSIERS } from '../data/labDossiers';
-import { jumpWhenReady } from '../engine/scroll';
 import { MecfMonogram } from './MecfMonogram';
-import { PAGE_PATH, type PageId } from '../router';
+import { PAGE_PATH, isPlainClick, labPath, type PageId } from '../router';
 
 export type { PageId };
 
@@ -17,9 +16,7 @@ export const NAV_PAGES: { id: PageId; label: string }[] = [
 
 interface MenuItem {
   readonly label: string;
-  readonly page: PageId;
-  /** Section id to scroll to once the page has loaded. */
-  readonly jump?: string;
+  readonly path: string;
 }
 
 interface HeaderNavItem {
@@ -38,7 +35,7 @@ const HEADER_NAV: readonly HeaderNavItem[] = [
     id: 'services',
     label: 'Capabilities',
     menu: [
-      ...LAB_DOSSIERS.map((d) => ({ label: d.lab, page: 'services' as const, jump: d.sectionId })),
+      ...LAB_DOSSIERS.map((d) => ({ label: d.lab, path: labPath(d.slug) })),
     ],
   },
   { id: 'operating-partners', label: 'Partners' },
@@ -52,7 +49,7 @@ const NAV_LINK_BASE =
 interface DesktopNavItemProps {
   readonly item: HeaderNavItem;
   readonly isActive: boolean;
-  readonly onGo: (page: PageId, jump?: string) => void;
+  readonly onGo: (target: string) => void;
 }
 
 /** One header link. A menu has its own chevron button (tap, click or keyboard); a mouse can also hover to open it. */
@@ -110,18 +107,19 @@ function DesktopNavItem({ item, isActive, onGo }: DesktopNavItemProps) {
           <ul
             id={menuId}
             aria-label={item.label}
-            className="m-0 min-w-[230px] list-none rounded-md border border-[var(--border-hairline)] bg-[var(--canvas)] p-1.5 [box-shadow:var(--shadow-layered)]"
+            className="materialize m-0 min-w-[230px] origin-top-left list-none rounded-xl border border-[var(--border-hairline)] bg-[var(--canvas)] p-1.5 [box-shadow:var(--shadow-layered)]"
           >
             {item.menu.map((entry) => (
               <li key={entry.label}>
                 <a
-                  href={PAGE_PATH[entry.page]}
+                  href={entry.path}
                   onClick={(e) => {
+                    if (!isPlainClick(e)) return;
                     e.preventDefault();
                     setIsOpen(false);
-                    onGo(entry.page, entry.jump);
+                    onGo(entry.path);
                   }}
-                  className="block rounded px-3 py-2 text-sm font-medium text-[var(--ink-muted)] transition-colors hover:bg-[var(--canvas-inset)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)]"
+                  className="pressable block rounded-md px-3 py-2 text-sm font-medium text-[var(--ink-muted)] transition-colors hover:bg-[var(--canvas-inset)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)]"
                 >
                   {entry.label}
                 </a>
@@ -136,7 +134,7 @@ function DesktopNavItem({ item, isActive, onGo }: DesktopNavItemProps) {
 
 interface NavbarProps {
   currentPage: PageId;
-  onNavigate: (pageId: PageId) => void;
+  onNavigate: (target: string) => void;
 }
 
 export function Navbar({ currentPage, onNavigate }: NavbarProps) {
@@ -167,10 +165,9 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
     };
   }, [mobileOpen]);
 
-  const handleLinkClick = (id: PageId, jump?: string) => {
+  const handleLinkClick = (target: string) => {
     setMobileOpen(false);
-    onNavigate(id);
-    if (jump) jumpWhenReady(jump);
+    onNavigate(target);
   };
 
   // Over the home hero the header is transparent (it shares the hero canvas); it turns solid once scrolled.
@@ -178,7 +175,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
   return (
     <header
-      className={`sticky inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
+      className={`site-header sticky inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
         isTransparent
           ? 'border-[color-mix(in_srgb,var(--border-hairline)_70%,transparent)] bg-[var(--canvas-hero)]'
           : 'border-[var(--border-hairline)] bg-[color-mix(in_srgb,var(--canvas)_92%,transparent)] backdrop-blur-md'
@@ -236,7 +233,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[var(--border-hairline)] bg-white px-4 sm:px-6 lg:px-10 py-6 lg:hidden max-h-[85vh] overflow-y-auto">
+        <div className="materialize origin-top border-t border-[var(--border-hairline)] bg-white px-4 sm:px-6 lg:px-10 py-6 lg:hidden max-h-[85vh] overflow-y-auto">
           <div className="flex items-center gap-3 pb-4 mb-3 border-b border-[var(--border-hairline)]">
             <MecfMonogram variant="ink" className="h-10 w-auto" />
             <div>
@@ -253,8 +250,8 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             {HEADER_NAV.map((item, idx) => {
               const isActive = currentPage === item.id;
               return (
+                <div key={item.id} className="flex flex-col">
                 <a
-                  key={item.id}
                   href={PAGE_PATH[item.id]}
                   onClick={(e) => {
                     e.preventDefault();
@@ -267,6 +264,21 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                   <span className="font-mono text-xs text-[var(--accent-copper-ink)]">0{idx + 1}</span>
                   <span>{item.label}</span>
                 </a>
+                {item.menu?.map((entry) => (
+                  <a
+                    key={entry.path}
+                    href={entry.path}
+                    onClick={(e) => {
+                      if (!isPlainClick(e)) return;
+                      e.preventDefault();
+                      handleLinkClick(entry.path);
+                    }}
+                    className="pressable flex min-h-[44px] items-center border-b border-[var(--border-hairline)]/60 pl-9 text-sm font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                  >
+                    {entry.label}
+                  </a>
+                ))}
+                </div>
               );
             })}
             <button

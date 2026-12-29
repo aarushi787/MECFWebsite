@@ -48,7 +48,7 @@ function Device({ progress, onInvalidator, onFrame, onReady }: Omit<DeviceSceneP
     // Opened up, the device moves left and shrinks as needed to leave the labels their column.
     const openFit = Math.min(1, (size.width - LABEL_COLUMN_PX) / (OPEN_WIDTH * pxPerUnit));
     const fit = closedFit + (openFit - closedFit) * open;
-    group.scale.setScalar(fit * (1.04 - 0.2 * open));
+    group.scale.setScalar(fit * (1.25 - 0.41 * open));
     group.position.set((-LABEL_COLUMN_PX / 2 / pxPerUnit) * open, -0.1 - 0.3 * open, 0);
     group.rotation.set(0.06 + 0.1 * tilt, -0.35 - 0.2 * tilt, 0);
     layers.current.forEach((layer, i) => layer?.position.setY(LAYERS[i].lift * open));

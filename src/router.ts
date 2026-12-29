@@ -1,5 +1,5 @@
 // Path-based routing on the History API, with a legacy #hash fallback.
-// Clean URLs: /services, /standards, /standards/<slug>, /partners, /about, /contact, /emc-emi-environment.
+// Clean URLs: /services, /services/<lab>, /standards, /standards/<slug>, /partners, /about, /contact, /emc-emi-environment.
 // Legacy links keep working: #services, #compliance?lab=design, /#origin, /origin, /facilities/emc-emi-environment.
 import { useMemo, useSyncExternalStore } from 'react';
 
@@ -24,6 +24,10 @@ export const PAGE_PATH: Readonly<Record<PageId, string>> = {
 
 const PAGE_IDS = Object.keys(PAGE_PATH) as PageId[];
 
+/** Each lab's own page. The slugs match LabDossier['slug'] in data/labDossiers. */
+export const labPath = (slug: string): string => `${PAGE_PATH.services}/${slug}`;
+const LAB_ROUTE = /^\/services\/(design|diagnostics|environmental|emi-emc)$/;
+
 /** Old page ids and paths that now live elsewhere. */
 const REDIRECTS: Readonly<Record<string, string>> = {
   origin: '/about#origin',
@@ -39,11 +43,13 @@ export function isPageId(value: string): value is PageId {
   return (PAGE_IDS as readonly string[]).includes(value);
 }
 
-/** The page and optional /standards/<slug> a pathname belongs to, or undefined for an unknown path. */
+/** The page and optional /standards/<slug> or /services/<lab> a pathname belongs to, or undefined for an unknown path. */
 export function resolvePath(pathname: string): { page: PageId; slug: string } | undefined {
   const clean = pathname.replace(/\/+$/, '') || '/';
   const standard = /^\/standards\/([a-z0-9-]+)$/.exec(clean);
   if (standard) return { page: 'compliance', slug: standard[1] };
+  const lab = LAB_ROUTE.exec(clean);
+  if (lab) return { page: 'services', slug: lab[1] };
   const page = PAGE_IDS.find((id) => PAGE_PATH[id] === clean);
   return page ? { page, slug: '' } : undefined;
 }
@@ -68,6 +74,11 @@ export function hrefFor(target: string): string | undefined {
   }
   if (REDIRECTS[base]) return `${REDIRECTS[base]}${query}`;
   return isPageId(base) ? `${PAGE_PATH[base]}${query}${anchor}` : undefined;
+}
+
+/** A click the app should handle itself; anything else (new tab, new window) belongs to the browser. */
+export function isPlainClick(event: { button: number; metaKey: boolean; ctrlKey: boolean; shiftKey: boolean; altKey: boolean }): boolean {
+  return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 }
 
 function notify(): void {
@@ -119,7 +130,7 @@ const snapshot = (): string => `${window.location.pathname}${window.location.sea
 
 export interface AppLocation {
   readonly page: PageId;
-  /** Standard slug on /standards/<slug>, else empty. */
+  /** Standard slug on /standards/<slug> or lab slug on /services/<lab>, else empty. */
   readonly slug: string;
   readonly search: URLSearchParams;
   /** Anchor without the '#', else empty. */

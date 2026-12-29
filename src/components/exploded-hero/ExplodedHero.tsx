@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import { gsap, ScrollTrigger, scrollToTarget } from '../../engine/scroll';
 import { HeroBackdrop } from './HeroBackdrop';
 import { LayerCallouts, type CalloutsHandle } from './LayerCallouts';
@@ -11,6 +11,8 @@ const DeviceScene = lazy(() => import('./DeviceScene'));
 const MOTION_QUERY = '(min-width: 768px) and (prefers-reduced-motion: no-preference)';
 /** How far the page scrolls while the section is pinned, in screen heights. */
 const PIN_SCREENS = 3;
+/** Scroll progress after which the hint to scroll has done its job. */
+const HINT_UNTIL = 0.04;
 const STILL_ASSEMBLED = '/assets/images/hero/exploded-assembled.webp';
 const STILL_OPEN = '/assets/images/hero/exploded-open.webp';
 const ALT_OPEN = 'An electronic device drawn in layers: lid, metal shield, components, circuit board and base';
@@ -48,7 +50,7 @@ function Copy({ onEnquire }: { onEnquire: () => void }) {
         Every layer, tested.
       </h1>
       <p className="mt-6 max-w-[30rem] border-t border-[var(--mecf-blueprint-line)] pt-6 text-base leading-relaxed text-[var(--mecf-blueprint-muted)] md:text-lg">
-        Design, simulation, calibration and testing for electronic products, in Pune.
+        MECF handles design, simulation, calibration and testing for electronic products, in Pune.
       </p>
       <button type="button" onClick={onEnquire} className="btn-primary mt-8 px-[1.5em] py-[0.75em] text-[1.0625rem]">
         Enquire about testing <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -65,6 +67,7 @@ export function ExplodedHero({ onNavigate }: { onNavigate: (pageId: string) => v
   const pinned = useRef<HTMLDivElement>(null);
   const callouts = useRef<CalloutsHandle>(null);
   const progress = useRef(0);
+  const hint = useRef<HTMLParagraphElement>(null);
   const invalidate = useRef<() => void>(() => {});
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -99,6 +102,7 @@ export function ExplodedHero({ onNavigate }: { onNavigate: (pageId: string) => v
         invalidateOnRefresh: true,
         onUpdate: (self) => {
           progress.current = self.progress;
+          if (hint.current) hint.current.style.opacity = self.progress > HINT_UNTIL ? '0' : '1';
           invalidate.current();
         },
       });
@@ -160,6 +164,9 @@ export function ExplodedHero({ onNavigate }: { onNavigate: (pageId: string) => v
                   </SceneBoundary>
                 )}
                 <LayerCallouts ref={callouts} />
+                <p ref={hint} className="pointer-events-none absolute inset-x-0 bottom-8 m-0 flex items-center justify-center gap-2 text-sm text-[var(--mecf-blueprint-muted)] transition-opacity duration-300">
+                  Scroll to open <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                </p>
               </div>
             </div>
           </div>

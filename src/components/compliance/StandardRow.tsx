@@ -13,13 +13,12 @@ import {
   standardSlug,
 } from '../../data/complianceContent';
 import { labFor } from '../../data/labDossiers';
-import { jumpWhenReady } from '../../engine/scroll';
-import { navigate } from '../../router';
+import { navigate, labPath } from '../../router';
 import { LAYOUT } from '../../motion/tokens';
 
 const MUTED = 'text-[var(--ink-muted)]';
 const LABEL = `font-mono text-xs uppercase tracking-[0.14em] ${MUTED}`;
-const LINK = 'cursor-pointer text-sm font-medium text-[var(--accent-copper-ink)] underline-offset-4 hover:underline';
+const LINK = 'text-link';
 const BADGE = 'inline-flex items-center rounded-sm border px-2 py-1 font-mono text-xs uppercase leading-none tracking-[0.1em]';
 
 export type ScopeStatus = 'accredited' | 'mapped' | 'request';
@@ -139,8 +138,7 @@ function Drawer({ standard, isChecked, onToggle, onShow, previous, next }: Drawe
               <button
                 type="button"
                 onClick={() => {
-                  navigate('services');
-                  jumpWhenReady(lab.sectionId);
+                  navigate(labPath(lab.slug));
                 }}
                 className={`mt-1 inline-flex min-h-[44px] items-center gap-2 ${LINK}`}
               >

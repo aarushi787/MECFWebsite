@@ -2,6 +2,8 @@ import { ArrowRight } from 'lucide-react';
 import { ASSETS } from '../data/konkData';
 import { ConsortiumLedger } from '../components/partners/ConsortiumLedger';
 import { ConsortiumEcosystemDiagram } from '../components/partners/ConsortiumEcosystemDiagram';
+import { PARTNERS } from '../data/partnersContent';
+import { PartnerLogo } from '../components/partners/PartnerLogo';
 import { EditorialHero } from '../components/EditorialHero';
 import { ResilientImage } from '../components/ResilientImage';
 import { SectionHeading } from '../components/SectionHeading';
@@ -68,7 +70,7 @@ function ClosingStrip({ onNavigate }: { onNavigate: (pageId: string) => void }) 
               key={link.target}
               type="button"
               onClick={() => onNavigate(link.target)}
-              className="inline-flex min-h-[44px] cursor-pointer items-center text-sm font-medium text-[var(--accent-copper-ink)] underline-offset-4 hover:underline"
+              className="text-link"
             >
               {link.label}
             </button>
@@ -85,8 +87,16 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
       <EditorialHero
         title="Five partners, one engineering ecosystem."
         subtext="Organisations with complementary institutional and technical expertise, working together to support an integrated electronics engineering and testing ecosystem."
-        image={{ src: '/assets/images/clients/team-meet-hero.jpg', alt: 'Representatives in discussion at the entrance of the MECF facility', positionClass: 'object-[45%_30%]', hasShortFade: true }}
-      />
+        image={{ src: '/assets/images/clients/team-meet-hero.jpg', alt: 'Representatives in discussion at the entrance of the MECF facility', positionClass: 'object-[45%_30%]' }}
+      >
+        <ul aria-label="The five partners" className="m-0 mt-8 flex list-none flex-wrap gap-2.5 p-0">
+          {PARTNERS.map((partner) => (
+            <li key={partner.id} className="card flex h-16 w-24 items-center justify-center p-2">
+              <PartnerLogo partner={partner} className="h-12 w-20" />
+            </li>
+          ))}
+        </ul>
+      </EditorialHero>
       <ConsortiumEcosystemDiagram />
       <ConsortiumLedger onNavigate={onNavigate} onEnquire={onEnquireWithNote} />
       <InfrastructureShowcase />

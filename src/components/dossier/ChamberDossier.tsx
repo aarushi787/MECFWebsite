@@ -3,6 +3,8 @@ import { nb, type LabDossier } from '../../data/labDossiers';
 import { STAGE_GROUPS } from '../../data/servicesContent';
 import { ResilientImage } from '../ResilientImage';
 import { CopyButton, labUrl } from './CopyButton';
+import { labPath } from '../../router';
+import { SpaLink } from '../SpaLink';
 
 /** Verified chamber figures, one cell each. */
 const SPECS: readonly (readonly [string, string])[] = [
@@ -52,7 +54,7 @@ export function ChamberDossier({ dossier, onEnquire }: { dossier: LabDossier; on
 
             <ul className="m-0 mt-5 flex list-none flex-wrap gap-2 p-0" aria-label="Mapped test standards">
               {dossier.standards.map((std) => (
-                <li key={std} className="rounded-[var(--mecf-blueprint-radius)] bg-[var(--mecf-sage-chip)] px-3 py-1.5 font-mono text-xs tabular-nums text-[var(--ink-primary)]">
+                <li key={std} className="chip">
                   {nb(std)}
                 </li>
               ))}
@@ -61,10 +63,16 @@ export function ChamberDossier({ dossier, onEnquire }: { dossier: LabDossier; on
             <button
               type="button"
               onClick={() => onEnquire(`Enquiry about the ${dossier.lab} (${dossier.floor}), operated by ${dossier.operator}.`)}
-              className={`mt-6 inline-flex min-h-[44px] cursor-pointer items-center text-sm font-medium text-[var(--ink-primary)] underline decoration-[var(--mecf-accent-line)] decoration-2 underline-offset-[6px] ${FOCUS}`}
+              className="text-link mt-6"
             >
               Enquire about this lab
             </button>
+            <SpaLink
+              to={labPath(dossier.slug)}
+              className="text-link ml-6 mt-6"
+            >
+              Open the {dossier.lab} page
+            </SpaLink>
           </div>
 
           <div className="col-span-12 min-w-0 lg:col-span-6">

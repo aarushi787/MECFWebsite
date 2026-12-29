@@ -94,12 +94,13 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps = {}
     <div className="bg-[var(--canvas)] text-[var(--ink-primary)]">
       <EditorialHero
         title="EMC / EMI laboratory."
-        subtext="MECF’s EMC/EMI laboratory evaluates how products emit electromagnetic energy and how well they withstand it, so they can be verified against recognised industry standards before reaching the market. The lab measures conducted and radiated emissions and runs immunity tests in controlled conditions using semi-anechoic chambers and calibrated generators."
-        image={{ src: '/assets/images/facility/emc-hero-chamber.jpg', alt: 'A log-periodic antenna facing equipment on a turntable inside a semi-anechoic chamber', positionClass: 'object-[60%_55%]' }}
+        subtext="We measure what your product emits and test how well it withstands interference, before it reaches the market."
+        watermark="10 m"
+        image={{ src: '/assets/images/facility/anechoic-chamber.jpg', alt: 'A log-periodic antenna facing a turntable inside the semi-anechoic chamber', positionClass: 'object-[30%_60%]' }}
       >
         <ul className="m-0 mt-6 flex list-none flex-wrap gap-2.5 p-0">
           {['NABL accredited', 'Pre-compliance testing', 'Full compliance testing'].map((badge) => (
-            <li key={badge} className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)]">
+            <li key={badge} className="chip-outline">
               <CheckCircle2 className="h-3.5 w-3.5 text-[var(--accent-copper-ink)]" aria-hidden="true" />
               {badge}
             </li>
@@ -203,7 +204,7 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps = {}
                 type="button"
                 onMouseEnter={() => setHoveredStandard(std)}
                 onFocus={() => setHoveredStandard(std)}
-                className="rounded-md border border-[var(--border-hairline)] bg-[var(--canvas-inset)] px-3 py-1.5 font-mono text-xs text-[var(--ink-primary)] transition-colors hover:border-[var(--ink-primary)] hover:bg-white cursor-default"
+                className="chip-outline cursor-default font-mono hover:border-[var(--ink-primary)]"
               >
                 {std.code}
               </button>

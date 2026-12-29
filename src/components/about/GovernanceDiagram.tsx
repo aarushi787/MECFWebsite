@@ -49,7 +49,7 @@ export function GovernanceDiagram({ onNavigate }: { onNavigate: (pageId: string)
           <button
             type="button"
             onClick={() => onNavigate('partners')}
-            className="mt-6 inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-sm font-medium text-[var(--accent-copper-ink)] underline-offset-4 hover:underline"
+            className="text-link mt-6"
           >
             Meet the operating partners <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>

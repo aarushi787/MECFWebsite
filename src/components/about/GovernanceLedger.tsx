@@ -15,7 +15,7 @@ const ON_COMMITTEE: ReadonlySet<string> = new Set(EXECUTIVE_COMMITTEE.map((m) =>
 function Portrait({ member, isLead }: { member: BoardMember; isLead?: boolean }) {
   return (
     <li className="min-w-0">
-      <div className="aspect-square w-full overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-white">
+      <div className="aspect-square w-full card overflow-hidden">
         {member.image ? (
           <ResilientImage src={member.image} alt="" className="h-full w-full object-cover object-top contrast-[1.05] grayscale" />
         ) : (

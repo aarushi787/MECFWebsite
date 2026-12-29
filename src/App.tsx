@@ -7,6 +7,7 @@ import { useState, useEffect, useLayoutEffect, Suspense } from 'react';
 import { SubPageReveal } from './components/SubPageReveal';
 import { Navbar } from './components/Navbar';
 import { navigate, useAppLocation, type PageId } from './router';
+import { LAB_DOSSIERS } from './data/labDossiers';
 import { SHORT_CODE, standardBySlug } from './data/complianceContent';
 import { Footer } from './components/EnquiryAndFooter';
 import { ScrollWaveformIndicator } from './components/ScrollWaveformIndicator';
@@ -57,14 +58,21 @@ const PAGE_TITLES: Record<PageId, string> = {
 export default function App() {
   const { page: currentPage, slug, hash } = useAppLocation();
   const [enquiryNote, setEnquiryNote] = useState('');
+  // A lab page is its own view; a /standards/<slug> page is not, as it only opens a row.
+  const viewKey = currentPage === 'services' && slug ? `services/${slug}` : currentPage;
 
   // Per-page title and description; a /standards/<slug> page names its standard.
   useEffect(() => {
-    const standard = slug ? standardBySlug(slug) : undefined;
-    const title = standard
+    const standard = currentPage === 'compliance' && slug ? standardBySlug(slug) : undefined;
+    const lab = currentPage === 'services' ? LAB_DOSSIERS.find((d) => d.slug === slug) : undefined;
+    const title = lab
+      ? `${lab.lab} | ${SITE_TITLE}`
+      : standard
       ? `${SHORT_CODE[standard.code] ?? standard.code} | Compliance | ${SITE_TITLE}`
       : PAGE_TITLES[currentPage];
-    const description = standard
+    const description = lab
+      ? `${lab.lab} at MECF Pune, ${lab.floor}, operated by ${lab.operator}: equipment, specifications and test standards.`
+      : standard
       ? `${standard.code}: ${standard.scope}. See which MECF lab it maps to.`
       : PAGE_DESCRIPTIONS[currentPage];
     const url = `${SITE_ORIGIN}${window.location.pathname}`;
@@ -106,7 +114,7 @@ export default function App() {
     resetScrollInstant();
     const frame = requestAnimationFrame(refreshScroll);
     return () => cancelAnimationFrame(frame);
-  }, [currentPage]);
+  }, [viewKey]);
 
   const handleEnquireWithNote = (note: string) => {
     setEnquiryNote(note);
@@ -121,8 +129,8 @@ export default function App() {
       <Navbar currentPage={currentPage} onNavigate={navigateTo} />
 
       <main id="main" tabIndex={-1} className="flex-grow">
-          <div key={currentPage}>
-            <PageErrorBoundary resetKey={currentPage}>
+          <div key={viewKey}>
+            <PageErrorBoundary resetKey={viewKey}>
             <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
               {currentPage === 'home' && (
                 <HomePage onNavigate={navigateTo} />

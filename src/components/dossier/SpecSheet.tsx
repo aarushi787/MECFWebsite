@@ -65,7 +65,7 @@ export function SpecSheet({ onEnquire }: { onEnquire: (note: string) => void }) 
                     type="button"
                     onClick={() => onEnquire(`Enquiry about the ${lab.lab} (${lab.floor}), operated by ${lab.operator}.`)}
                     aria-label={`Enquire about ${lab.lab}`}
-                    className="inline-flex min-h-[44px] cursor-pointer items-center text-sm font-medium text-[var(--accent-copper-ink)] underline underline-offset-4"
+                    className="text-link underline"
                   >
                     Enquire
                   </button>

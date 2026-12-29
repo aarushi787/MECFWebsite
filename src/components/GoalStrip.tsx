@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { LAB_DOSSIERS, type LabDossier } from '../data/labDossiers';
-import { jumpWhenReady } from '../engine/scroll';
+import { labPath } from '../router';
 
 interface GoalStripProps {
   onNavigate: (pageId: string) => void;
@@ -27,8 +27,7 @@ export function GoalStrip({ onNavigate }: GoalStripProps) {
       onNavigate('compliance');
       return;
     }
-    onNavigate('services');
-    jumpWhenReady(lab.sectionId);
+    onNavigate(labPath(lab.slug));
   };
 
   return (
