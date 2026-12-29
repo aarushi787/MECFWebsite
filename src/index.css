@@ -521,8 +521,7 @@ section[data-surface='chamber'] {
     animation-direction: reverse;
   }
   .mecf-marquee:hover .mecf-marquee-track,
-  .mecf-marquee:focus-within .mecf-marquee-track,
-  .mecf-marquee-paused .mecf-marquee-track {
+  .mecf-marquee:focus-within .mecf-marquee-track {
     animation-play-state: paused;
   }
 }

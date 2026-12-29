@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { ArrowRight, Pause, Play, Car, Factory, FlaskConical, Gauge, GraduationCap, HeartPulse, Plane, Refrigerator, Rocket, Tv, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Car, Factory, FlaskConical, Gauge, GraduationCap, HeartPulse, Plane, Refrigerator, Rocket, Tv, type LucideIcon } from 'lucide-react';
 import { INDUSTRY_SECTORS } from '../data/konkData';
 import type { SectorItem } from '../data/konkData';
 import { SECTOR_STANDARDS, standardSlug } from '../data/complianceContent';
@@ -93,11 +92,10 @@ function MarqueeRow({ label, sectors, isReverse = false }: MarqueeRowProps) {
 
 /** "Who we serve": the ten industry sectors as two counter-scrolling rows. Informational only. */
 export function IndustriesMarquee() {
-  const [isPaused, setIsPaused] = useState(false);
   return (
     <section
       aria-labelledby="industries-heading"
-      className={`relative overflow-hidden border-t border-[var(--border-hairline)] bg-[var(--canvas)] py-16 lg:py-24 ${isPaused ? 'mecf-marquee-paused' : ''}`}
+      className="relative overflow-hidden border-t border-[var(--border-hairline)] bg-[var(--canvas)] py-16 lg:py-24"
     >
       <div className="page-container">
         <header className="mx-auto max-w-[640px] text-center">
@@ -110,14 +108,6 @@ export function IndustriesMarquee() {
           <p className="mt-4 text-base leading-relaxed text-[var(--ink-muted)]">
             Supporting critical hardware development across {INDUSTRY_SECTORS.length} vital industry segments.
           </p>
-          <button
-            type="button"
-            onClick={() => setIsPaused((paused) => !paused)}
-            className="mt-6 inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md border border-[var(--border-hairline)] bg-white px-4 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--brand-green)] motion-reduce:hidden"
-          >
-            {isPaused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
-            {isPaused ? 'Play scrolling' : 'Pause scrolling'}
-          </button>
         </header>
       </div>
 
