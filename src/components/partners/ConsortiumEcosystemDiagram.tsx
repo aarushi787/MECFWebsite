@@ -43,7 +43,7 @@ function StageNode({ stage, isLast }: StageNodeProps) {
         aria-label={`Stage ${stage.n}, ${stage.title}, operated by ${partner.fullName}. View partner profile.`}
         className={`group flex w-full cursor-pointer flex-1 items-start gap-3.5 rounded-md text-left md:flex-col md:gap-0 ${FOCUS}`}
       >
-        <span className="relative z-10 flex h-9 w-9 flex-none items-center justify-center rounded-full border-2 border-[var(--brand-green)] bg-[var(--canvas-inset)] font-mono text-xs font-medium text-[var(--brand-green)] transition-colors group-hover:bg-[var(--brand-green)] group-hover:text-white">
+        <span className="relative z-10 flex h-9 w-9 flex-none items-center justify-center rounded-full border-2 border-[var(--brand-green)] bg-[var(--canvas-inset)] font-mono text-xs font-medium text-[var(--accent-copper-ink)] transition-colors group-hover:bg-[var(--brand-green)] group-hover:text-white">
           {stage.n}
         </span>
         <span className="flex min-w-0 flex-col md:mt-4 md:flex-1">

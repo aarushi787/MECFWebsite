@@ -307,7 +307,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
   {
     id: 'electronic-manufacturers',
     index: '01 / 10',
-    title: 'Electronic Manufacturers',
+    title: 'Electronic manufacturers',
     standards: 'BIS CRS · CE · FCC',
     category: 'OEMs & ODMs',
     image: ASSETS.anechoicChamber,
@@ -319,7 +319,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
   {
     id: 'rd-teams',
     index: '02 / 10',
-    title: 'R&D Teams & Labs',
+    title: 'R&D teams & labs',
     standards: 'Pre-Compliance · Thermal',
     category: 'Engineering Verification',
     image: ASSETS.rfInstrumentation,
@@ -343,7 +343,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
   {
     id: 'medical-healthcare',
     index: '04 / 10',
-    title: 'Medical & Healthcare',
+    title: 'Medical & healthcare',
     standards: 'IEC 60601-1',
     category: 'Clinical & Diagnostic',
     image: ASSETS.climaticChambers,
@@ -355,7 +355,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
   {
     id: 'military-aerospace',
     index: '05 / 10',
-    title: 'Military & Aerospace',
+    title: 'Military & aerospace',
     standards: 'MIL-STD-810G · 461 · JSS 55555',
     category: 'Defence Ruggedization',
     image: ASSETS.vibrationShaker,
@@ -367,7 +367,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
   {
     id: 'startups-incubators',
     index: '06 / 10',
-    title: 'Startups & Incubators',
+    title: 'Startups & incubators',
     standards: 'Pay-Per-Use · Zero Capex',
     category: 'Hardware Founders',
     image: ASSETS.facilityExterior,
@@ -379,7 +379,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
   {
     id: 'academic-research',
     index: '07 / 10',
-    title: 'Academic & Research Institutes',
+    title: 'Academic & research institutes',
     standards: 'Applied R&D · PhD',
     category: 'Indigenous Innovation',
     image: ASSETS.rfInstrumentation,
@@ -403,7 +403,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
   {
     id: 'household-appliances',
     index: '09 / 10',
-    title: 'Household Appliances',
+    title: 'Household appliances',
     standards: 'IEC 60335 · IP68',
     category: 'Consumer White Goods',
     image: ASSETS.climaticChambers,
@@ -415,7 +415,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
   {
     id: 'lab-test-measurement',
     index: '10 / 10',
-    title: 'Lab Test & Measurement',
+    title: 'Lab test & measurement',
     standards: 'Calibration · Rental',
     category: 'Cyronics Partner',
     image: ASSETS.rfInstrumentation,
@@ -961,28 +961,28 @@ export const ORIGIN_MILESTONES: OriginMilestone[] = [
   {
     year: 'December 2013',
     stage: 'Cluster Identification',
-    title: 'Brownfield Cluster Identification',
+    title: 'Brownfield cluster identification',
     details:
       'Pune identified as a high-potential Brownfield Electronics Manufacturing Cluster under the National Policy on Electronics.',
   },
   {
     year: 'October 2017',
     stage: 'SPV',
-    title: 'Non-Profit Organisation Incorporation',
+    title: 'Non-profit organisation incorporation',
     details:
       'MCCIA leads the incorporation of MCCIA Electronic Cluster Foundation as a dedicated non-profit organisation.',
   },
   {
     year: 'December 2017',
     stage: 'Sanction & Funding',
-    title: 'Formal MeitY & State Approval',
+    title: 'Formal MeitY & state approval',
     details:
       'Ministry of Electronics & IT (MeitY), Government of India formally sanctions the CFC alongside Maharashtra Government support.',
   },
   {
     year: 'Today',
     stage: 'Active Testing Hub',
-    title: 'World-Class Testing CFC',
+    title: 'World-class testing CFC',
     details:
       'Installation of the 10 m Semi-Anechoic Chamber, 3.5-Ton vibration shaker and climatic chambers, with partner integration across TÜV Rheinland India, Cyronics Instruments and 3D Engineering Automation LLP.',
   },
@@ -1074,7 +1074,7 @@ export const BOARD_JOURNEY: BoardStage[] = [
     step: '01',
     partner: '3D Engineering Automation LLP',
     floorTag: 'Design & Virtual Validation',
-    title: '3D Electromagnetic & Thermal Simulation',
+    title: '3D electromagnetic & thermal simulation',
     invisibleReveal: 'Reveals current-loop bottlenecks & thermal hotspots before copper is etched.',
     description:
       'Before cutting a single prototype board, validate high-speed trace impedance, return-path discontinuities, and enclosure shielding effectiveness using the Ansys Electronics Enterprise suite and 3D EM modeling.',
@@ -1092,7 +1092,7 @@ export const BOARD_JOURNEY: BoardStage[] = [
     step: '02',
     partner: 'Cyronics Instruments Private Limited',
     floorTag: 'Pre-Compliance & Rework Bench',
-    title: 'Near-Field Diagnostics & SMT / BGA Rework',
+    title: 'Near-field diagnostics & SMT / BGA rework',
     invisibleReveal: 'Pinpoints radiating IC pins & filter gaps early — before formal chamber time is booked.',
     description:
       'Probe the populated PCB with RF spectrum analysers and near-field scanners. Swap chokes, add shielding, or rework BGA/SMT components on-site at MIDC Bhosari the same day.',
@@ -1128,7 +1128,7 @@ export const BOARD_JOURNEY: BoardStage[] = [
     step: '04',
     partner: 'MECF Environmental Labs',
     floorTag: 'Climatic, IP & Vibration Floors',
-    title: 'Extreme Thermal, Ingress & 3.5T Shaker Stress',
+    title: 'Extreme thermal, ingress & 3.5T shaker stress',
     invisibleReveal: 'Exposes solder fatigue, seal leaks & mechanical resonance under real field loads.',
     description:
       'Subject hardware to rapid thermal cycling (-70°C to +180°C), IPX1–IPX8 water & IP5X–IP6X dust ingress, and 3.5-Ton electrodynamic vibration from 5 Hz to 3000 Hz.',
@@ -1146,7 +1146,7 @@ export const BOARD_JOURNEY: BoardStage[] = [
     step: '05',
     partner: 'NABL ISO/IEC 17025 Accredited Output',
     floorTag: 'Global Market Access',
-    title: 'Export-Ready Compliance Documentation',
+    title: 'Export-ready compliance documentation',
     invisibleReveal: 'Turns validated test telemetry into globally accepted certification reports.',
     description:
       'Leave MIDC Bhosari with NABL-accredited test reports recognised for BIS CRS, CE marking, FCC, CISPR, IEC, and MIL-STD approvals — without shipping prototypes overseas.',
@@ -1249,7 +1249,7 @@ export interface ComplianceStandard {
 export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
   {
     code: 'BIS CRS (IS 13252 / IS 616)',
-    category: 'Consumer & IT Safety',
+    category: 'Consumer & IT safety',
     scope: 'Mandatory Indian Market Access',
     description: 'Electrical safety testing for laptops, servers, power supplies, LED drivers, monitors, and consumer electronics under the BIS Compulsory Registration Scheme.',
     turnaround: '5–10 Business Days',
@@ -1273,7 +1273,7 @@ export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
   },
   {
     code: 'IEC 60601-1 / 60601-1-2',
-    category: 'Medical Electronics',
+    category: 'Medical electronics',
     scope: 'Medical Electrical Equipment Safety & EMC',
     description: 'General requirements for basic safety and essential performance, collateral standard for electromagnetic disturbances covering diagnostic, therapeutic, and monitoring devices.',
     turnaround: '7–12 Business Days',
@@ -1281,7 +1281,7 @@ export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
   },
   {
     code: 'MIL-STD-810G / 810H',
-    category: 'Defence & Aerospace',
+    category: 'Defence & aerospace',
     scope: 'Environmental Engineering & Lab Tests',
     description: 'Challenging environmental tests including vibration (random/sine), mechanical shock, extreme operating temperatures, humidity, low pressure, and rapid decompression.',
     turnaround: '5–15 Business Days',
@@ -1289,7 +1289,7 @@ export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
   },
   {
     code: 'MIL-STD-461G / JSS 55555',
-    category: 'Defence & Aerospace',
+    category: 'Defence & aerospace',
     scope: 'Subsystem & Equipment EMI/EMC',
     description: 'Control of electromagnetic interference characteristics of subsystems and equipment for defence, aerospace, tactical radios, radar, and naval installations.',
     turnaround: '5–10 Business Days',
@@ -1297,7 +1297,7 @@ export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
   },
   {
     code: 'IEC 62368-1',
-    category: 'IT & Audio-Visual',
+    category: 'IT & audio-visual',
     scope: 'Hazard-Based Safety Engineering',
     description: 'Audio/video, information and communication technology equipment safety verification replacing older IEC 60950-1 and IEC 60065 standards with energy-hazard classifications.',
     turnaround: '5–8 Business Days',
@@ -1305,7 +1305,7 @@ export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
   },
   {
     code: 'IEC 60335-1 & 2',
-    category: 'Household & Industrial Appliances',
+    category: 'Household & industrial appliances',
     scope: 'Appliance Electrical Safety',
     description: 'Household and similar electrical appliances safety testing covering heating appliances, motor-operated appliances, smart home hardware, and white goods.',
     turnaround: '5–8 Business Days',
@@ -1313,7 +1313,7 @@ export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
   },
   {
     code: 'IEC 60529 (IP54 to IP68)',
-    category: 'Enclosure Ingress Protection',
+    category: 'Enclosure ingress protection',
     scope: 'Dust & Water Penetration',
     description: 'Degrees of protection provided by enclosures against ingress of solid foreign objects (dust chamber) and continuous immersion in water up to IP68.',
     turnaround: '2–4 Business Days',
@@ -1321,7 +1321,7 @@ export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
   },
   {
     code: 'CE Marking (EMC 2014/30/EU & LVD 2014/35/EU)',
-    category: 'European Export',
+    category: 'European export',
     scope: 'Conformity Declaration Evidence',
     description: 'European union conformity assessment ensuring products do not emit excessive electromagnetic interference and operate safely across specified voltage ranges.',
     turnaround: '5–10 Business Days',

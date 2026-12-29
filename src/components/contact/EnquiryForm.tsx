@@ -174,7 +174,7 @@ export function EnquiryForm({ prefill }: EnquiryFormProps) {
       <ol className="m-0 flex list-none justify-between border-b border-[var(--border-hairline)] p-0 sm:justify-start sm:gap-6" aria-label="Enquiry steps">
         {STEPS.map((label, i) => (
           <li key={label} aria-current={i === step ? 'step' : undefined} className="relative flex-1 pb-3 sm:flex-none">
-            <span className={`font-mono text-[11px] ${i === step ? 'font-semibold text-[var(--ink-primary)]' : i < step ? 'text-[var(--brand-green)]' : 'text-[var(--ink-muted)]'}`}>
+            <span className={`font-mono text-[11px] ${i === step ? 'font-semibold text-[var(--ink-primary)]' : i < step ? 'text-[var(--accent-copper-ink)]' : 'text-[var(--ink-muted)]'}`}>
               0{i + 1} · {label}
             </span>
             {i === step && <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-[var(--brand-green)]" />}
@@ -321,7 +321,7 @@ export function EnquiryForm({ prefill }: EnquiryFormProps) {
         )}
         {step < STEPS.length - 1 ? (
           <button key="continue" type="button" onClick={() => setStep(step + 1)} className="btn-primary w-full sm:w-auto">
-            Continue
+            {step === 0 ? 'Continue to product details' : 'Continue to contact details'}
           </button>
         ) : (
           <button key="submit" type="submit" disabled={send === 'sending'} className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">

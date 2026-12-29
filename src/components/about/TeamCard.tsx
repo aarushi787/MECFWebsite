@@ -6,7 +6,7 @@ import { ResilientImage } from '../ResilientImage';
 import { Monogram } from './Monogram';
 
 const ACTION =
-  'inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-md border border-[var(--border-hairline)] text-sm font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--brand-green)] hover:text-[var(--brand-green)]';
+  'inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-md border border-[var(--border-hairline)] text-sm font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--brand-green)] hover:text-[var(--accent-copper-ink)]';
 
 /** Member card for someone who can be contacted directly: photo (or initial), role and connect actions. */
 export function TeamCard({ member }: { member: TeamContact }) {

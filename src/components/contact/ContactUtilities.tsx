@@ -37,13 +37,13 @@ export function ContactUtilities({ directionsUrl }: { directionsUrl: string }) {
       </p>
       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3 [&>span]:w-full">
         <CopyButton getText={() => ADDRESS} label="Copy address" doneMessage="Address copied" className={TILE}>
-          <MapPin aria-hidden="true" className="h-4 w-4 text-[var(--brand-green)]" /> Copy address
+          <MapPin aria-hidden="true" className="h-4 w-4 text-[var(--accent-copper-ink)]" /> Copy address
         </CopyButton>
         <CopyButton getText={() => LAB_DESK} label={`Copy lab desk number ${LAB_DESK}`} doneMessage="Number copied" className={TILE}>
-          <Phone aria-hidden="true" className="h-4 w-4 text-[var(--brand-green)]" /> Copy lab desk no.
+          <Phone aria-hidden="true" className="h-4 w-4 text-[var(--accent-copper-ink)]" /> Copy lab desk no.
         </CopyButton>
         <a href={directionsUrl} target="_blank" rel="noreferrer" className={`flex min-h-[44px] items-center justify-center gap-2 ${TILE}`}>
-          <ExternalLink aria-hidden="true" className="h-4 w-4 text-[var(--brand-green)]" /> Directions ↗
+          <ExternalLink aria-hidden="true" className="h-4 w-4 text-[var(--accent-copper-ink)]" /> Directions ↗
         </a>
       </div>
     </div>

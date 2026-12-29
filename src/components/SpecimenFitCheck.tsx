@@ -26,7 +26,7 @@ interface SpecimenPreset {
 }
 
 const PRESETS: readonly SpecimenPreset[] = [
-  { label: 'Desktop Unit', widthMm: 450, depthMm: 350, heightMm: 200, weightKg: 12 },
+  { label: 'Desktop unit', widthMm: 450, depthMm: 350, heightMm: 200, weightKg: 12 },
   { label: '19" Rack', widthMm: 600, depthMm: 800, heightMm: 2000, weightKg: 420 },
   { label: 'EV Charger', widthMm: 780, depthMm: 620, heightMm: 1850, weightKg: 260 },
 ];

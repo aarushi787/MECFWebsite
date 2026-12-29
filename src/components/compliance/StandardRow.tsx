@@ -26,7 +26,7 @@ export type ScopeStatus = 'accredited' | 'mapped' | 'request';
 
 const STATUS: Readonly<Record<ScopeStatus, { label: string; style: string }>> = {
   accredited: { label: 'Accredited scope', style: 'border-[var(--brand-green)] bg-[var(--brand-green)] text-white' },
-  mapped: { label: 'Lab mapped', style: 'border-[var(--brand-green)] text-[var(--brand-green)]' },
+  mapped: { label: 'Lab mapped', style: 'border-[var(--brand-green)] text-[var(--accent-copper-ink)]' },
   request: { label: 'On request', style: `border-dashed border-[var(--line-strong)] ${MUTED}` },
 };
 

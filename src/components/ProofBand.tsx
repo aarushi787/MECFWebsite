@@ -27,7 +27,7 @@ const PILLARS: readonly Pillar[] = [
   },
   {
     icon: FileCheck,
-    title: 'Export-Ready Documentation',
+    title: 'Export-ready documentation',
     body: 'Every completed test run includes calibrated instrument traceability, structured lab data, and formal compliance reports.',
   },
 ];
@@ -73,7 +73,7 @@ export function ProofBand() {
         <ul className="m-0 mt-12 grid list-none grid-cols-1 divide-y divide-[var(--border-hairline)] p-0 md:grid-cols-3 md:divide-x md:divide-y-0 lg:mt-14">
           {PILLARS.map(({ icon: Icon, title, body }) => (
             <li key={title} data-column className="px-0 py-8 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
-              <Icon aria-hidden="true" strokeWidth={1.25} className="h-5 w-5 text-[var(--brand-green)]" />
+              <Icon aria-hidden="true" strokeWidth={1.25} className="h-5 w-5 text-[var(--accent-copper-ink)]" />
               <h3 className="mt-4 text-base font-semibold text-[var(--ink-primary)] lg:whitespace-nowrap">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">{body}</p>
             </li>

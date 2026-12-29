@@ -16,7 +16,7 @@ interface ServicesPageProps {
 
 const VIEWS = [
   { id: 'showcase', label: 'Showcase', path: '/services' },
-  { id: 'spec', label: 'Spec Sheet', path: '/services?view=spec' },
+  { id: 'spec', label: 'Spec sheet', path: '/services?view=spec' },
 ] as const;
 
 export function ServicesPage({ onEnquireWithNote }: ServicesPageProps) {

@@ -39,7 +39,7 @@ export function LabJumpBar() {
       className="sticky top-[64px] z-40 -mt-8 sm:top-[82px]"
     >
       <div className="page-container">
-        <ul className="m-0 flex list-none gap-x-8 overflow-x-auto rounded-lg border border-[var(--border-hairline)] bg-white px-4 py-0 shadow-sm [scrollbar-width:none] sm:px-6 lg:justify-between [&::-webkit-scrollbar]:hidden">
+        <ul className="m-0 flex list-none gap-x-8 overflow-x-auto rounded-lg border border-[var(--border-hairline)] bg-white px-4 py-0 [box-shadow:var(--shadow-layered)] [scrollbar-width:none] sm:px-6 lg:justify-between [&::-webkit-scrollbar]:hidden">
           {LAB_DOSSIERS.map((dossier) => {
             const isActive = activeId === dossier.sectionId;
             return (

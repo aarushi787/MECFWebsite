@@ -43,7 +43,7 @@ export function PartnerProfileCard({ partner, onNavigate, onEnquire }: PartnerPr
           <PartnerLogo partner={partner} className="h-12 w-24 flex-none" />
           <div className="min-w-0">
             <h3 className="m-0 text-lg font-semibold leading-snug tracking-[-0.01em] text-[var(--ink-primary)]">{partner.fullName}</h3>
-            <p className="m-0 mt-0.5 text-[13px] font-medium text-[var(--accent-copper-ink)]">{partner.role}</p>
+            <p className="m-0 mt-0.5 text-[13px] text-[var(--accent-copper-ink)]">{partner.role}</p>
           </div>
         </header>
         <p className="mt-4 text-sm leading-relaxed text-[var(--ink-muted)]">{partner.description}</p>
@@ -66,7 +66,7 @@ export function PartnerProfileCard({ partner, onNavigate, onEnquire }: PartnerPr
         <ul className="m-0 mt-4 flex list-none flex-col gap-3 p-0">
           {partner.contributions.map((item) => (
             <li key={item} className="flex gap-2.5 text-sm leading-snug text-[var(--ink-muted)]">
-              <CircleCheck aria-hidden="true" strokeWidth={1.5} className="mt-px h-4 w-4 flex-none text-[var(--brand-green)]" />
+              <CircleCheck aria-hidden="true" strokeWidth={1.5} className="mt-px h-4 w-4 flex-none text-[var(--accent-copper-ink)]" />
               <span className="min-w-0">{item}</span>
             </li>
           ))}

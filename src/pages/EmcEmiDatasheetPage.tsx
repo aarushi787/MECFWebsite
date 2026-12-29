@@ -100,7 +100,7 @@ export function EmcEmiDatasheetPage({ onEnquire }: EmcEmiDatasheetPageProps = {}
         <ul className="m-0 mt-6 flex list-none flex-wrap gap-2.5 p-0">
           {['NABL accredited', 'Pre-compliance testing', 'Full compliance testing'].map((badge) => (
             <li key={badge} className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)]">
-              <CheckCircle2 className="h-3.5 w-3.5 text-[var(--brand-green)]" aria-hidden="true" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-[var(--accent-copper-ink)]" aria-hidden="true" />
               {badge}
             </li>
           ))}

@@ -28,7 +28,7 @@
   --ink-muted: #475569; /* body copy, captions, inactive labels */
   --border-hairline: var(--mecf-sage-line); /* every 1px divider and subtle border */
   --accent-copper: #477b60; /* site accent: brand green (CTA fill, active underline, traces). Journey of a Board keeps its own copper below. */
-  --accent-copper-ink: #477b60; /* small mono numbers, eyebrows, links on white */
+  --accent-copper-ink: #457759; /* small mono numbers, eyebrows, links on white */
   --status-pass: #477b60; /* strictly NABL PASS, ISO/IEC 17025 and verified indicators */
 
   /* Supporting neutrals */
@@ -452,6 +452,19 @@ section[data-surface='chamber'] {
   .hero-rays {
     --hero-light-x: 70%;
   }
+}
+
+/* Section and card headings sit tighter than body text (page headlines set their own). */
+main :is(h2, h3, h4):not([class*='leading-['], .leading-none) {
+  line-height: 1.25;
+}
+
+/* One shadow for every raised surface: an edge ring, contact and lift. */
+:root {
+  --shadow-layered:
+    0 0 0 1px rgb(11 22 44 / 0.06),
+    0 2px 4px rgb(11 22 44 / 0.06),
+    0 12px 28px -6px rgb(11 22 44 / 0.16);
 }
 
 /* A page with a spec sheet prints only that: monochrome, on A4, without navigation or controls. */

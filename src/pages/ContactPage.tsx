@@ -86,7 +86,7 @@ export function ContactPage({ preselectedNote = '' }: ContactPageProps) {
 
             {/* Direct contacts and location */}
             <div className="col-span-12 min-w-0 lg:col-span-5">
-              <h3 className="text-lg font-semibold text-[var(--ink-primary)]">Our Operations &amp; Technical Team</h3>
+              <h3 className="text-lg font-semibold text-[var(--ink-primary)]">Our operations &amp; technical team</h3>
               <p className="mt-1 text-sm text-[var(--ink-muted)]">
                 Direct contacts for lab chamber scheduling, test quotes, facility maintenance, and accounts.
               </p>

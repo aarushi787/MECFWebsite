@@ -148,7 +148,7 @@ export interface JourneyStage {
 export const JOURNEY_STAGES: readonly JourneyStage[] = [
   {
     n: '01',
-    title: 'Design & CAE Simulation',
+    title: 'Design & CAE simulation',
     description:
       'Simulation and design tools resolve electromagnetic, thermal and signal-integrity risk before copper is etched.',
     capabilities: [
@@ -161,7 +161,7 @@ export const JOURNEY_STAGES: readonly JourneyStage[] = [
   },
   {
     n: '02',
-    title: 'Pre-Compliance & Debugging',
+    title: 'Pre-compliance & debugging',
     description: 'Find and fix the EMI peak on the bench first, so the paid chamber slot confirms rather than debugs.',
     capabilities: ['Pre-compliance EMI testing', 'On-demand equipment rental', 'PCB, SMT and BGA soldering'],
     partnerIds: ['cyronics'],
@@ -169,7 +169,7 @@ export const JOURNEY_STAGES: readonly JourneyStage[] = [
   },
   {
     n: '03',
-    title: 'Safety & Environmental Testing',
+    title: 'Safety & environmental testing',
     description: 'Thermal, ingress and vibration screening shows failures that only surface under real-world stress.',
     capabilities: [
       'Climatic chambers, -70°C to +180°C',
@@ -181,7 +181,7 @@ export const JOURNEY_STAGES: readonly JourneyStage[] = [
   },
   {
     n: '04',
-    title: 'EMI/EMC Testing & Validation',
+    title: 'EMI/EMC testing & validation',
     description: 'A 10-metre semi-anechoic chamber for radiated and conducted emissions and immunity.',
     capabilities: ['9 kHz – 40 GHz', '3 m turntable, 3,000 kg load', 'Emissions and immunity testing'],
     partnerIds: ['tuv'],

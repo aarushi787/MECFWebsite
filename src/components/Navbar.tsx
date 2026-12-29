@@ -110,7 +110,7 @@ function DesktopNavItem({ item, isActive, onGo }: DesktopNavItemProps) {
           <ul
             id={menuId}
             aria-label={item.label}
-            className="m-0 min-w-[230px] list-none rounded-md border border-[var(--border-hairline)] bg-[var(--canvas)] p-1.5 shadow-[0_12px_32px_-12px_color-mix(in_srgb,var(--ink-primary)_28%,transparent)]"
+            className="m-0 min-w-[230px] list-none rounded-md border border-[var(--border-hairline)] bg-[var(--canvas)] p-1.5 [box-shadow:var(--shadow-layered)]"
           >
             {item.menu.map((entry) => (
               <li key={entry.label}>

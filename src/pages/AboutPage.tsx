@@ -53,8 +53,8 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
         <ul className="m-0 grid list-none grid-cols-1 divide-y divide-[var(--border-hairline)] p-0 md:grid-cols-3 md:divide-x md:divide-y-0">
           {PILLARS.map(({ icon: Icon, ...pillar }) => (
             <li key={pillar.title} className="py-6 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
-              <Icon aria-hidden="true" strokeWidth={1.25} className="h-5 w-5 text-[var(--brand-green)]" />
-              <h2 className="m-0 mt-4 font-mono text-xs uppercase tracking-[0.14em] text-[var(--brand-green)]">{pillar.title}</h2>
+              <Icon aria-hidden="true" strokeWidth={1.25} className="h-5 w-5 text-[var(--accent-copper-ink)]" />
+              <h2 className="m-0 mt-4 font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-copper-ink)]">{pillar.title}</h2>
               <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)]">{pillar.body}</p>
             </li>
           ))}
@@ -115,7 +115,7 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.5, ease: EASE, delay: idx * LETTER_STEP_S }}
               >
-                <span aria-hidden="true" className="w-14 flex-none text-6xl font-black leading-none text-[var(--ink-primary)] transition-colors duration-200 group-hover:text-[var(--brand-green)] md:w-auto md:border-b md:border-[var(--border-hairline)] md:pb-5 md:text-8xl">
+                <span aria-hidden="true" className="w-14 flex-none text-6xl font-black leading-none text-[var(--ink-primary)] transition-colors duration-200 group-hover:text-[var(--accent-copper-ink)] md:w-auto md:border-b md:border-[var(--border-hairline)] md:pb-5 md:text-8xl">
                   {item.letter}
                 </span>
                 <div className="md:pt-5">

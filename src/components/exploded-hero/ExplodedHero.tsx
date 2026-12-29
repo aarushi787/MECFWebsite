@@ -50,7 +50,7 @@ function Copy({ onEnquire }: { onEnquire: () => void }) {
       <p className="mt-6 max-w-[30rem] border-t border-[var(--mecf-blueprint-line)] pt-6 text-base leading-relaxed text-[var(--mecf-blueprint-muted)] md:text-lg">
         Design, simulation, calibration and testing for electronic products, in Pune.
       </p>
-      <button type="button" onClick={onEnquire} className="btn-primary mt-8">
+      <button type="button" onClick={onEnquire} className="btn-primary mt-8 px-[1.5em] py-[0.75em] text-[1.0625rem]">
         Enquire about testing <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </button>
     </div>

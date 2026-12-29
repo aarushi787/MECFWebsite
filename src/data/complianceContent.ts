@@ -85,7 +85,7 @@ export interface LabStage {
 export const LAB_STAGES: Readonly<Record<StageId, LabStage>> = {
   '03': {
     id: '03',
-    title: 'Environmental & Mechanical Testing',
+    title: 'Environmental & mechanical testing',
     where: 'Shock and Vibration Lab · Lower Ground; Test & Certification · First floor',
     capabilities: [
       'Climatic chambers, -70°C to +180°C',
@@ -96,7 +96,7 @@ export const LAB_STAGES: Readonly<Record<StageId, LabStage>> = {
   },
   '04': {
     id: '04',
-    title: 'EMI/EMC Testing & Validation',
+    title: 'EMI/EMC testing & validation',
     where: 'EMI EMC Lab · Second floor',
     capabilities: [
       '10m semi-anechoic chamber, 9 kHz – 40 GHz',
@@ -150,12 +150,12 @@ export interface ProductFamily {
 
 export const PRODUCT_FAMILIES: readonly ProductFamily[] = [
   { name: 'Consumer Electronics', codes: [CODES.bis, CODES.it, CODES.fcc, CODES.ce] },
-  { name: 'IT and Audio-Visual Equipment', codes: [CODES.it, CODES.bis, CODES.fcc, CODES.ce] },
+  { name: 'IT and audio-visual equipment', codes: [CODES.it, CODES.bis, CODES.fcc, CODES.ce] },
   { name: 'Automotive and EV Electronics', codes: [CODES.cispr, CODES.iso] },
-  { name: 'Medical and Healthcare Electronics', codes: [CODES.medical] },
-  { name: 'Military and Aerospace Equipment', codes: [CODES.mil810, CODES.mil461] },
-  { name: 'Household and Industrial Appliances', codes: [CODES.household, CODES.ip] },
-  { name: 'Electronic Components and Subassemblies', codes: [CODES.cispr], limitedMapping: true },
+  { name: 'Medical and healthcare electronics', codes: [CODES.medical] },
+  { name: 'Military and aerospace equipment', codes: [CODES.mil810, CODES.mil461] },
+  { name: 'Household and industrial appliances', codes: [CODES.household, CODES.ip] },
+  { name: 'Electronic components and subassemblies', codes: [CODES.cispr], limitedMapping: true },
 ];
 
 export const DEFAULT_FAMILY = 2;
@@ -185,7 +185,7 @@ export interface JourneyStage {
 export const JOURNEY: readonly JourneyStage[] = [
   {
     num: '01',
-    title: 'Virtual Prototyping & Design',
+    title: 'Virtual prototyping & design',
     description:
       'Simulation and design tools resolve electromagnetic, thermal and signal-integrity risk before copper is etched.',
     capabilities: [

@@ -42,8 +42,8 @@ function SectorCard({ sector, isCopy }: SectorCardProps) {
   const to = path ?? '/contact';
   const body = (
     <>
-      <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
-        <Icon aria-hidden="true" strokeWidth={1.5} className="h-5 w-5 text-[var(--brand-green)]" />
+      <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
+        <Icon aria-hidden="true" strokeWidth={1.5} className="h-5 w-5 text-[var(--accent-copper-ink)]" />
       </span>
       <span className="mt-4 block text-[15px] font-semibold text-[var(--ink-primary)]">{sector.title}</span>
       <span className="mt-2 block text-[13px] leading-relaxed text-[var(--ink-muted)]">{sector.summary}</span>
@@ -54,10 +54,10 @@ function SectorCard({ sector, isCopy }: SectorCardProps) {
     </>
   );
   const shell =
-    'w-[260px] flex-none rounded-xl border border-[var(--border-hairline)] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] sm:w-[300px]';
+    'w-[260px] flex-none rounded-xl border border-[var(--border-hairline)] bg-white [box-shadow:var(--shadow-layered)] sm:w-[300px]';
   return (
     <li aria-hidden={isCopy || undefined} className={`${shell} transition-colors hover:border-[var(--accent-copper)]`}>
-      <SpaLink to={to} tabIndex={isCopy ? -1 : undefined} className="group block h-full px-5 py-6 text-center">
+      <SpaLink to={to} tabIndex={isCopy ? -1 : undefined} className="group block h-full px-5 py-6 text-left">
         {body}
       </SpaLink>
     </li>

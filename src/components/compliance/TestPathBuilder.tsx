@@ -102,7 +102,7 @@ export function TestPathBuilder({ onEnquire }: { onEnquire: (note: string) => vo
                 {i < nodes.length - 1 && (
                   <span aria-hidden="true" className="absolute left-[17px] top-9 h-full w-0.5 bg-[var(--line-strong)] md:left-9 md:top-[17px] md:h-0.5 md:w-[calc(100%-2.25rem)]" />
                 )}
-                <span className="relative z-10 flex h-9 w-9 flex-none items-center justify-center rounded-full border-2 border-[var(--brand-green)] bg-white font-mono text-xs font-medium text-[var(--brand-green)]">
+                <span className="relative z-10 flex h-9 w-9 flex-none items-center justify-center rounded-full border-2 border-[var(--brand-green)] bg-white font-mono text-xs font-medium text-[var(--accent-copper-ink)]">
                   {i + 1}
                 </span>
                 <span className="min-w-0">

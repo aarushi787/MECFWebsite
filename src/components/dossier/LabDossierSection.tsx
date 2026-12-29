@@ -12,7 +12,7 @@ interface LabDossierSectionProps {
   onEnquire: (note: string) => void;
 }
 
-const SUBHEAD = 'm-0 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--brand-green)]';
+const SUBHEAD = 'm-0 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent-copper-ink)]';
 
 function enquiryNote(dossier: LabDossier): string {
   return `Enquiry about the ${dossier.lab} (${dossier.floor}), operated by ${dossier.operator}.`;
@@ -51,7 +51,7 @@ export function LabDossierSection({ dossier, index, onEnquire }: LabDossierSecti
 
         <div className={`col-span-12 min-w-0 lg:col-span-6 ${isPhotoRight ? 'lg:order-1' : ''}`}>
           <div className="flex flex-wrap items-center gap-x-2">
-            <p className="m-0 font-mono text-xs uppercase tabular-nums tracking-[0.14em] text-[var(--brand-green)]">
+            <p className="m-0 font-mono text-xs uppercase tabular-nums tracking-[0.14em] text-[var(--accent-copper-ink)]">
               {dossier.n} · {dossier.floor}
             </p>
             <CopyButton getText={() => labUrl(dossier.slug)} label={`Copy link to ${dossier.lab}`} doneMessage="Link copied" className="text-[var(--ink-muted)] hover:text-[var(--ink-primary)]">
