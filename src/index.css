@@ -15,10 +15,18 @@
 :root {
   /* Semantic design tokens: Swiss Precision Navy + Copper. Every component resolves colour through these. */
   --canvas: #f8fafc; /* page, header, hero, sticky visual frames: one background colour site-wide (cards stay white) */
-  --canvas-inset: #f8fafc; /* alternating bands and quiet inset panels share the same colour; hairlines separate them */
+  --canvas-inset: var(--mecf-mist); /* alternating bands and quiet inset panels share the same colour; hairlines separate them */
+  /* Tints from the palette grown out of the brand green (accent = hue − 137.5°). Coral is a border, marker or
+   * soft fill on light ground, never text: it is too faint there. */
+  --mecf-mist: #e6f5ed; /* alternating bands and the Lab 04 surface */
+  --mecf-sage-line: #c4e0d2; /* 1px hairlines and card frames */
+  --mecf-sage-chip: #adcfbd; /* tag fills and secondary buttons */
+  --mecf-accent-tint: #f7e2dd; /* soft notice and ISO chip fill */
+  --mecf-accent-line: #f29f8c; /* accent border and marker dot */
+
   --ink-primary: #0b162c; /* headings, nav, strong outlines, button text on copper */
   --ink-muted: #475569; /* body copy, captions, inactive labels */
-  --border-hairline: #e2e8f0; /* every 1px divider and subtle border */
+  --border-hairline: var(--mecf-sage-line); /* every 1px divider and subtle border */
   --accent-copper: #477b60; /* site accent: brand green (CTA fill, active underline, traces). Journey of a Board keeps its own copper below. */
   --accent-copper-ink: #477b60; /* small mono numbers, eyebrows, links on white */
   --status-pass: #477b60; /* strictly NABL PASS, ISO/IEC 17025 and verified indicators */
@@ -407,16 +415,43 @@ section[aria-label^='Journey of a Board'] {
 /* Blueprint tokens: hairline corners, and the matte chamber surface with its text colours (all 7:1 or better on it). */
 :root {
   --mecf-blueprint-radius: 2px;
-  --mecf-blueprint-surface: #14181d;
+  --mecf-blueprint-surface: #1b2f24; /* palette dark: the home hero */
   --mecf-blueprint-ink: #f1f5f9;
-  --mecf-blueprint-muted: #aab6c5;
-  --mecf-blueprint-accent: #93ceae;
-  --mecf-blueprint-line: rgb(241 245 249 / 0.18);
+  --mecf-blueprint-muted: var(--mecf-sage-chip);
+  --mecf-blueprint-accent: var(--mecf-accent-line);
+  --mecf-blueprint-line: color-mix(in srgb, var(--mecf-sage-chip) 24%, transparent);
 }
 
 /* Outranks the [data-band] rule that SubPageReveal adds to every section. */
 section[data-surface='chamber'] {
-  background-color: var(--mecf-blueprint-surface);
+  background-color: var(--mecf-mist);
+}
+
+/* Home hero backdrop. The light falls from above the device: centred on narrow screens, to the right beside the copy. */
+.hero-gradient {
+  --hero-light-x: 50%;
+  background: radial-gradient(ellipse 75% 80% at var(--hero-light-x) 30%, color-mix(in srgb, var(--brand-green) 34%, var(--mecf-blueprint-surface)), var(--mecf-blueprint-surface) 72%);
+}
+
+.hero-rays {
+  --hero-light-x: 50%;
+  --hero-ray: color-mix(in srgb, var(--mecf-sage-chip) 16%, transparent);
+  background: repeating-conic-gradient(from -18deg at var(--hero-light-x) 0%, transparent 0deg 5deg, var(--hero-ray) 7deg, transparent 9deg 15deg);
+  filter: blur(9px);
+  mask-image: radial-gradient(ellipse 45% 95% at var(--hero-light-x) 0%, #000 10%, transparent 75%);
+}
+
+.hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.16;
+  mix-blend-mode: soft-light;
+}
+
+@media (min-width: 768px) {
+  .hero-gradient,
+  .hero-rays {
+    --hero-light-x: 70%;
+  }
 }
 
 /* A page with a spec sheet prints only that: monochrome, on A4, without navigation or controls. */

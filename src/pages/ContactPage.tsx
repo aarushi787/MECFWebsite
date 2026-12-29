@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { OPERATIONS_TEAM } from '../data/konkData';
+import { ContactUtilities } from '../components/contact/ContactUtilities';
 import { EditorialHero } from '../components/EditorialHero';
 import { SectionHeading } from '../components/SectionHeading';
 import { EnquiryForm, type EnquiryPrefill } from '../components/contact/EnquiryForm';
@@ -49,7 +50,9 @@ export function ContactPage({ preselectedNote = '' }: ContactPageProps) {
       />
 
       <section aria-label="Visit and lab desk" className="border-b border-[var(--border-hairline)] bg-[var(--canvas)] section-y">
-        <div className="page-container grid grid-cols-1 divide-y divide-[var(--border-hairline)] md:grid-cols-2 md:divide-x md:divide-y-0">
+        <div className="page-container">
+        <ContactUtilities directionsUrl={MAP_DIRECTIONS_URL} />
+        <div className="grid grid-cols-1 divide-y divide-[var(--border-hairline)] md:grid-cols-2 md:divide-x md:divide-y-0">
           <div className="pb-8 md:pb-0 md:pr-10">
             <address className="text-base not-italic leading-relaxed text-[var(--ink-primary)]">
               J/P-8, MIDC Bhosari, Telco Road, Ganesh Nagar, Pune 411026
@@ -65,6 +68,7 @@ export function ContactPage({ preselectedNote = '' }: ContactPageProps) {
               <li><a href="mailto:ceo@mecf.in" className="hover:underline">ceo@mecf.in</a></li>
             </ul>
           </div>
+        </div>
         </div>
       </section>
 

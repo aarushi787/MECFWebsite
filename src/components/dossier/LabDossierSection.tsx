@@ -81,7 +81,7 @@ export function LabDossierSection({ dossier, index, onEnquire }: LabDossierSecti
                 {dossier.standards.map((std) => (
                   <li
                     key={std}
-                    className="rounded-[var(--mecf-blueprint-radius)] border-[color-mix(in_srgb,var(--brand-green)_16%,transparent)] bg-white px-3 py-1.5 font-mono text-xs text-[var(--ink-primary)]"
+                    className="rounded-[var(--mecf-blueprint-radius)] border-transparent bg-[var(--mecf-sage-chip)] px-3 py-1.5 font-mono text-xs text-[var(--ink-primary)]"
                   >
                     {nb(std)}
                   </li>

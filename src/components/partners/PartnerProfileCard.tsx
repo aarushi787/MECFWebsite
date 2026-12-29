@@ -15,7 +15,7 @@ interface PartnerProfileCardProps {
 
 const CARD_LABEL = 'm-0 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-primary)]';
 const ACTION =
-  'mt-5 inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md border border-[var(--brand-green)] px-4 text-sm font-medium text-[var(--brand-green)] transition-colors hover:bg-[var(--brand-green)] hover:text-white';
+  'mt-5 inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md border border-[var(--mecf-sage-chip)] bg-[var(--mecf-sage-chip)] px-4 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--brand-green)] hover:text-white';
 
 /** Where an institutional partner's action leads: the matching part of the About page. */
 const INSTITUTIONAL_ACTION: Partial<Record<ConsortiumPartner['id'], { label: string; anchor: string }>> = {

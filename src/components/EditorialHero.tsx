@@ -1,21 +1,6 @@
 import { useId, type ReactNode } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { EASE } from '../motion/tokens';
 import { ResilientImage } from './ResilientImage';
 
-const RISE_PX = 18;
-const RISE_S = 0.6;
-const STEP_S = 0.09;
-
-/** Same entrance as the home hero. With reduced motion everything is simply present. */
-const rise = (isReduced: boolean, step: number) =>
-  isReduced
-    ? { initial: false as const }
-    : {
-        initial: { opacity: 0, y: RISE_PX },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: RISE_S, ease: EASE, delay: step * STEP_S },
-      };
 
 interface EditorialHeroProps {
 
@@ -30,7 +15,6 @@ interface EditorialHeroProps {
 
 /** Inner-page opener modelled on the home hero: copy on the left, a photograph fading in from the right. */
 export function EditorialHero({ title, subtext, image, children, hasOverlap = false }: EditorialHeroProps) {
-  const isReduced = useReducedMotion() ?? false;
   const headingId = useId();
 
   return (
@@ -41,17 +25,16 @@ export function EditorialHero({ title, subtext, image, children, hasOverlap = fa
             hasOverlap ? 'lg:pb-24' : ''
           }`}
         >
-          <motion.h1
-            {...rise(isReduced, 1)}
+          <h1
             id={headingId}
             className="text-balance text-[clamp(1.85rem,4.2vw,3.75rem)] font-black uppercase leading-[0.98] tracking-[-0.035em] text-[var(--ink-primary)] lg:max-w-[52%]"
           >
             {title}
-          </motion.h1>
-          <motion.div {...rise(isReduced, 2)} className="lg:max-w-[min(46%,40.6rem)]">
+          </h1>
+          <div className="lg:max-w-[min(46%,40.6rem)]">
             <p className="mt-6 max-w-[40.6rem] text-base leading-relaxed text-[var(--ink-secondary)] md:text-lg">{subtext}</p>
             {children}
-          </motion.div>
+          </div>
         </div>
 
         {/* Below the copy on phones and tablets; the right of the hero from 1024px up. */}

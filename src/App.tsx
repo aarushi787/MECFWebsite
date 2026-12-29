@@ -3,8 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect, useLayoutEffect, Suspense, lazy } from 'react';
-import { motion } from 'framer-motion';
+import { useState, useEffect, useLayoutEffect, Suspense } from 'react';
 import { SubPageReveal } from './components/SubPageReveal';
 import { Navbar } from './components/Navbar';
 import { navigate, useAppLocation, type PageId } from './router';
@@ -13,19 +12,9 @@ import { Footer } from './components/EnquiryAndFooter';
 import { ScrollWaveformIndicator } from './components/ScrollWaveformIndicator';
 import { PageErrorBoundary } from './components/PageErrorBoundary';
 import { HomePage } from './pages/HomePage';
-import { FADE } from './motion/tokens';
+import { AboutPage, CompliancePage, ContactPage, EmcEmiDatasheetPage, OperatingPartnersPage, ServicesPage, preloadAllPages } from './pages/lazyPages';
+import { EnquiryTray } from './components/EnquiryTray';
 import { jumpWhenReady, resetScrollInstant, refreshScroll } from './engine/scroll';
-
-const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
-const ServicesPage = lazy(() => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })));
-const OperatingPartnersPage = lazy(() =>
-  import('./pages/OperatingPartnersPage').then((m) => ({ default: m.OperatingPartnersPage }))
-);
-const CompliancePage = lazy(() => import('./pages/CompliancePage').then((m) => ({ default: m.CompliancePage })));
-const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
-const EmcEmiDatasheetPage = lazy(() =>
-  import('./pages/EmcEmiDatasheetPage').then((m) => ({ default: m.EmcEmiDatasheetPage }))
-);
 
 const SITE_ORIGIN = 'https://mecf.in';
 
@@ -106,6 +95,12 @@ export default function App() {
     if (currentPage !== 'contact') setEnquiryNote('');
   }, [currentPage]);
 
+  // Once the first page is up, fetch the rest so later navigation never shows an empty frame.
+  useEffect(() => {
+    const timer = window.setTimeout(preloadAllPages, 1500);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   // A new page starts at the top, before it is painted.
   useLayoutEffect(() => {
     resetScrollInstant();
@@ -126,12 +121,7 @@ export default function App() {
       <Navbar currentPage={currentPage} onNavigate={navigateTo} />
 
       <main id="main" tabIndex={-1} className="flex-grow">
-          <motion.div
-            key={currentPage}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={FADE}
-          >
+          <div key={currentPage}>
             <PageErrorBoundary resetKey={currentPage}>
             <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
               {currentPage === 'home' && (
@@ -170,8 +160,10 @@ export default function App() {
             </Suspense>
             </PageErrorBoundary>
 
-          </motion.div>
+          </div>
       </main>
+
+      {currentPage !== 'contact' && <EnquiryTray />}
 
       <Footer onNavigate={navigateTo} />
 

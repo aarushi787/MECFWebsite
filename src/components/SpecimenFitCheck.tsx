@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
-import { navigate } from '../router';
+import { setSpecimen, useBasket } from '../engine/enquiryBasket';
 import { SectionHeading } from './SectionHeading';
 
 /**
@@ -157,15 +156,16 @@ export function SpecimenFitCheck() {
   /** Radial gap between the specimen's corner and the turntable edge; negative when it overhangs. */
   const marginM = computed.diagonalM > 0 ? (TURNTABLE_CONFIG.diameterM - computed.diagonalM) / 2 : null;
 
-  const sendToEnquiry = () => {
-    const params = new URLSearchParams({ lab: TURNTABLE_CONFIG.labSlug });
-    if (computed.widthMm) params.set('w', String(computed.widthMm));
-    if (computed.depthMm) params.set('d', String(computed.depthMm));
-    if (computed.heightMm) params.set('h', String(computed.heightMm));
-    if (computed.weightKg) params.set('kg', String(computed.weightKg));
-    params.set('fit', STATUS_LABEL[computed.status]);
-    navigate(`/contact?${params.toString()}`);
-  };
+  const specimenLine = [
+    'Specimen:',
+    [computed.widthMm, computed.depthMm, computed.heightMm].filter(Boolean).join(' × ') + ' mm.',
+    computed.weightKg ? `Weight: ${computed.weightKg} kg.` : '',
+    `Fit check: ${STATUS_LABEL[computed.status]}.`,
+  ]
+    .filter(Boolean)
+    .join(' ');
+  const { specimen } = useBasket();
+  const isAdded = specimen === specimenLine;
 
   const isOversized = computed.status === 'custom';
   const isVerify = computed.status === 'verify';
@@ -212,7 +212,7 @@ export function SpecimenFitCheck() {
                 cy={cy}
                 r={radiusPx}
                 fill="#FFFFFF"
-                stroke="#0B162C"
+                stroke="var(--ink-primary)"
                 strokeWidth="1.25"
               />
 
@@ -250,7 +250,7 @@ export function SpecimenFitCheck() {
                 x={cx}
                 y={cy - radiusPx - 20}
                 textAnchor="middle"
-                fill="#0B162C"
+                fill="var(--ink-primary)"
                 fontFamily="monospace"
                 fontSize="11"
                 letterSpacing="1.2"
@@ -442,8 +442,8 @@ export function SpecimenFitCheck() {
             </div>
 
             {computed.status !== 'empty' && (
-              <button type="button" onClick={sendToEnquiry} className="btn-primary mt-6">
-                Send these dimensions with an enquiry <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <button type="button" onClick={() => setSpecimen(isAdded ? '' : specimenLine)} aria-pressed={isAdded} className="btn-primary mt-6">
+                {isAdded ? 'Added · remove' : specimen ? 'Update dimensions in enquiry' : 'Add dimensions to enquiry'}
               </button>
             )}
 

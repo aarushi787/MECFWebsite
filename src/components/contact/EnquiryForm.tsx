@@ -43,7 +43,7 @@ function labTitles(slugs: readonly string[]): string {
 export function EnquiryForm({ prefill }: EnquiryFormProps) {
   const [step, setStep] = useState(0);
   const [labs, setLabs] = useState<readonly string[]>(() =>
-    LAB_DOSSIERS.some((d) => d.slug === prefill.lab) ? [prefill.lab] : [],
+    prefill.lab.split(',').filter((slug) => LAB_DOSSIERS.some((d) => d.slug === slug)),
   );
   const [message, setMessage] = useState(prefill.note);
   const [specs, setSpecs] = useState({ standard: '', size: '', weight: '', date: '' });

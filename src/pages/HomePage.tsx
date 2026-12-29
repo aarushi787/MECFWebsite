@@ -1,4 +1,4 @@
-import { CinematicHero } from '../components/CinematicHero';
+import { ExplodedHero } from '../components/exploded-hero/ExplodedHero';
 import { InstitutionalIntroSection } from '../components/InstitutionalIntroSection';
 import { JourneyOfBoardSection } from '../components/JourneyOfBoardSection';
 import { IndustriesMarquee } from '../components/IndustriesMarquee';
@@ -14,7 +14,7 @@ interface HomePageProps {
 export function HomePage({ onNavigate }: HomePageProps) {
   return (
     <>
-      <CinematicHero onNavigate={onNavigate} />
+      <ExplodedHero onNavigate={onNavigate} />
       <div id="glance">
         <InstitutionalIntroSection />
       </div>

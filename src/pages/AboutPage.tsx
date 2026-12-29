@@ -44,7 +44,7 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
       <EditorialHero
         title="Building India’s electronics testing infrastructure."
         subtext="The MCCIA Electronic Cluster Foundation (MECF) was created by the Mahratta Chamber of Commerce, Industries and Agriculture (MCCIA) as a non-profit. It gives startups, small and medium businesses, defence innovators and multinationals pay-per-use access to compliance-grade testing."
-        image={{ src: ASSETS.facilityExterior, alt: 'MECF Common Facility Centre at MIDC Bhosari, Pune', positionClass: 'object-[35%_50%]' }}
+        image={{ src: '/assets/images/facility/mecf-building-hero.jpg', alt: 'MECF Common Facility Centre at MIDC Bhosari, Pune', positionClass: 'object-[45%_50%]' }}
       />
 
       {/* Governance, infrastructure, open access */}

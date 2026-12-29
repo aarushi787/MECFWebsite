@@ -20,7 +20,10 @@ export function SubPageReveal({ children }: { children: ReactNode }) {
         section.dataset.band = index % 2 === 0 ? 'slate' : 'white';
       });
 
-    const [, ...rest] = Array.from(root.querySelectorAll<HTMLElement>('section > .page-container'));
+    // Anything already on screen is left alone: hiding it now would blank content the visitor can see.
+    const rest = Array.from(root.querySelectorAll<HTMLElement>('section > .page-container'))
+      .slice(1)
+      .filter((el) => el.getBoundingClientRect().top > window.innerHeight);
     const ctx = gsap.context(() => {
       rest.forEach((el) => {
         gsap.set(el, { opacity: 0, y: REVEAL.y });

@@ -16,7 +16,7 @@ export function InstitutionalIntroSection() {
       <div className="page-container">
       <div className="grid grid-cols-12 gap-x-6 gap-y-12 lg:items-center lg:gap-x-8">
         <div data-reveal className="order-2 col-span-12 lg:order-1 lg:col-span-6">
-          <figure className="relative m-0 overflow-hidden rounded-lg">
+          <figure className="relative m-0 aspect-[4/3] overflow-hidden rounded-lg bg-[var(--canvas-inset)]">
             <ResilientImage
               src="/assets/images/facility/mecf-entrance.jpg"
               alt="The entrance and floor directory of the MECF Common Facility Centre at MIDC Bhosari, Pune"

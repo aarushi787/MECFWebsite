@@ -19,7 +19,7 @@ import { EditorialHero } from '../EditorialHero';
 import { useReveal } from '../../engine/reveal';
 import { TestPathBuilder } from './TestPathBuilder';
 import { ScopeBadge, StandardRow } from './StandardRow';
-import { EnquiryTray } from './EnquiryTray';
+import { toggleStandard, useBasket } from '../../engine/enquiryBasket';
 
 interface StandardsExplorerProps {
   onNavigate: (pageId: string) => void;
@@ -108,8 +108,8 @@ function SectorTabs({ sectors, activeSector, countFor, onChange }: SectorTabsPro
 /** Filterable list of every standard in the compliance data. The URL holds the filters and the open row. */
 export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerProps) {
   const { slug: urlSlug, search } = useAppLocation();
-  // Ticked standards, kept across pages and filters so one enquiry can cover several.
-  const [checked, setChecked] = useState<readonly string[]>([]);
+  // Ticked standards live in the shared enquiry selection.
+  const { standards: checked } = useBasket();
   const inputRef = useRef<HTMLInputElement>(null);
   const lab = useLabFilter();
   const labSlug = lab?.slug;
@@ -162,9 +162,6 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
 
   const clearLab = () => setFilters({ lab: '' });
   const reset = () => navigate(urlFor({ q: '', sector: ALL, lab: '' }), { replace: true });
-  const toggle = (code: string) => {
-    setChecked((prev) => (prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code]));
-  };
   /** Opens a standard, dropping the filters if they would hide it. */
   const show = (code: string) => {
     const isListed = visible.some((s) => s.code === code);
@@ -307,7 +304,7 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
                       isChecked={checked.includes(s.code)}
                       href={urlFor(filters, s.code)}
                       onOpenChange={() => open(isOpen ? undefined : s.code)}
-                      onToggle={() => toggle(s.code)}
+                      onToggle={() => toggleStandard(s.code)}
                       onShow={show}
                       previous={neighbour(index - 1)}
                       next={neighbour(index + 1)}
@@ -333,12 +330,6 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
           </div>
         </div>
       </section>
-
-      <EnquiryTray
-        codes={checked}
-        onClear={() => setChecked([])}
-        onEnquire={() => onEnquire(`Enquiry about these standards: ${checked.join(', ')}.`)}
-      />
 
       <TestPathBuilder onEnquire={onEnquire} />
 

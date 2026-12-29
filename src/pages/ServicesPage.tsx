@@ -32,7 +32,7 @@ export function ServicesPage({ onEnquireWithNote }: ServicesPageProps) {
           image={{ src: ASSETS.anechoicChamber, alt: 'The 10 m semi-anechoic chamber at MECF Pune', positionClass: 'object-[70%_50%]' }}
           hasOverlap={isShowcase}
         >
-          <p className="mt-6 border-l-2 border-[var(--brand-green)] pl-3 text-sm leading-relaxed text-[var(--ink-muted)]">
+          <p className="mt-6 rounded-md border border-[var(--mecf-accent-line)] bg-[var(--mecf-accent-tint)] px-3 py-2 text-sm leading-relaxed text-[var(--ink-primary)]">
             ISO/IEC 17025 is the international standard for testing-laboratory competence.
           </p>
           <div role="group" aria-label="Page view" className="mt-6 inline-flex rounded-[var(--mecf-blueprint-radius)] border border-[var(--line-strong)] bg-white">

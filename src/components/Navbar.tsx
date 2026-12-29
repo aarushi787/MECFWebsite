@@ -39,7 +39,6 @@ const HEADER_NAV: readonly HeaderNavItem[] = [
     label: 'Capabilities',
     menu: [
       ...LAB_DOSSIERS.map((d) => ({ label: d.lab, page: 'services' as const, jump: d.sectionId })),
-      { label: 'All capabilities', page: 'services' as const },
     ],
   },
   { id: 'operating-partners', label: 'Partners' },

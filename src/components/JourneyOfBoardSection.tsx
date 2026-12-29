@@ -250,7 +250,7 @@ export function JourneyOfBoardSection() {
                       <img
                         src={stage.photo}
                         alt={stage.photoAlt ?? ''}
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                         className="h-full w-full object-cover"
                       />

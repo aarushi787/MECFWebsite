@@ -55,7 +55,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <p className="mt-3 text-[11px] font-medium text-[var(--ink-muted)]">
               Non-Profit SPV · MeitY EMC Scheme
             </p>
-            <p className="mt-2 inline-flex min-h-8 items-center border-l-2 border-[var(--brand-green)] pl-3 text-[11px] font-semibold text-[var(--ink-primary)]">
+            <p className="mt-2 inline-flex min-h-8 items-center rounded-md border border-[var(--mecf-accent-line)] bg-[var(--mecf-accent-tint)] px-3 text-[11px] font-semibold text-[var(--ink-primary)]">
               NABL ISO/IEC 17025 accredited scope
             </p>
           </div>
