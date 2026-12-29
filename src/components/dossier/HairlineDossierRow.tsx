@@ -19,7 +19,7 @@ export function HairlineDossierRow({ id, index, title, meta, children }: Hairlin
           <span className="shrink-0 font-mono text-xs text-[var(--accent-copper-ink)]">{index}</span>
           <h3 className="m-0 text-xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)] md:text-3xl">{title}</h3>
         </div>
-        <span className="hidden shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] md:inline">
+        <span className="hidden shrink-0 font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)] md:inline">
           {meta}
         </span>
       </div>

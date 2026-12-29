@@ -2,7 +2,7 @@ import { Copy, Printer } from 'lucide-react';
 import { LAB_DOSSIERS, nb, type LabDossier } from '../../data/labDossiers';
 import { CopyButton } from './CopyButton';
 
-const LABEL = 'font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]';
+const LABEL = 'font-mono text-xs uppercase tracking-[0.12em] text-[var(--ink-muted)]';
 /** Columns on wide screens; the same order as the cells in each row. */
 const COLUMNS = ['Lab', 'Floor', 'Operator', 'Key verified specs', 'Mapped standards', ''] as const;
 const GRID = 'lg:grid lg:grid-cols-[1.3fr_0.8fr_1.2fr_2fr_1.6fr_9rem] lg:gap-x-5 print:block';

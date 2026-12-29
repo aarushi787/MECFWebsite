@@ -51,7 +51,7 @@ export function ConsortiumEmblem() {
           ))}
         </svg>
       </div>
-      <figcaption className="mt-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+      <figcaption className="mt-2.5 font-mono text-xs uppercase tracking-[0.12em] text-[var(--ink-muted)]">
         The MECF consortium · one facility, five partners
       </figcaption>
     </figure>

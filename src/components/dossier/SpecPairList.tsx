@@ -19,7 +19,7 @@ export function SpecPairList({ items, className = '' }: SpecPairListProps) {
           key={item.label}
           className="flex flex-col gap-1 border-b border-[var(--border-hairline)] py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
         >
-          <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+          <dt className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">
             {item.label}
           </dt>
           <dd className="m-0 text-sm font-medium text-[var(--ink-primary)] sm:text-right">

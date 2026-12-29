@@ -18,9 +18,9 @@ import { navigate } from '../../router';
 import { LAYOUT } from '../../motion/tokens';
 
 const MUTED = 'text-[var(--ink-muted)]';
-const LABEL = `font-mono text-[11px] uppercase tracking-[0.14em] ${MUTED}`;
+const LABEL = `font-mono text-xs uppercase tracking-[0.14em] ${MUTED}`;
 const LINK = 'cursor-pointer text-sm font-medium text-[var(--accent-copper-ink)] underline-offset-4 hover:underline';
-const BADGE = 'inline-flex items-center rounded-sm border px-2 py-1 font-mono text-[11px] uppercase leading-none tracking-[0.1em]';
+const BADGE = 'inline-flex items-center rounded-sm border px-2 py-1 font-mono text-xs uppercase leading-none tracking-[0.1em]';
 
 export type ScopeStatus = 'accredited' | 'mapped' | 'request';
 
@@ -88,7 +88,7 @@ export function StandardRow({ standard, isOpen, isChecked, href, onOpenChange, o
             <span className="block break-words font-mono text-sm font-medium text-[var(--ink-primary)]">{standard.code}</span>
             <span className={`mt-1 block text-[13px] leading-snug ${MUTED}`}>{standard.scope}</span>
           </span>
-          <span className={`font-mono text-[11px] uppercase leading-relaxed tracking-[0.1em] md:w-64 ${MUTED}`}>
+          <span className={`font-mono text-xs uppercase leading-relaxed tracking-[0.1em] md:w-64 ${MUTED}`}>
             <span className="block text-[var(--ink-primary)]">{(TEST_TYPES[standard.code] ?? []).join(' · ')}</span>
             <span className="block">{stage ? SHORT_LAB[stage] : 'Lab on request'}</span>
           </span>

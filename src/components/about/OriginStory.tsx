@@ -36,7 +36,7 @@ export function OriginStory() {
                   className="h-full w-full object-cover object-[95%_50%]"
                 />
               </div>
-              <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+              <figcaption className="mt-3 font-mono text-xs uppercase tracking-[0.12em] text-[var(--ink-muted)]">
                 EMI/EMC Laboratory, MIDC Bhosari. 10&nbsp;m SAC operated with TÜV Rheinland India.
               </figcaption>
             </figure>

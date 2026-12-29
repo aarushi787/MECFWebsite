@@ -13,7 +13,7 @@ interface PartnerProfileCardProps {
   onEnquire?: (note: string) => void;
 }
 
-const CARD_LABEL = 'm-0 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-primary)]';
+const CARD_LABEL = 'm-0 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink-primary)]';
 const ACTION =
   'mt-5 inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md border border-[var(--mecf-sage-chip)] bg-[var(--mecf-sage-chip)] px-4 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--brand-green)] hover:text-white';
 

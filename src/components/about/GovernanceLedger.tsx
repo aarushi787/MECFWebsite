@@ -26,7 +26,7 @@ function Portrait({ member, isLead }: { member: BoardMember; isLead?: boolean })
       <p className="mt-1 text-sm text-[var(--accent-copper-ink)]">{member.role}</p>
       <p className="mt-0.5 text-sm leading-snug text-[var(--ink-muted)]">{member.organization}</p>
       {ON_COMMITTEE.has(member.name) && (
-        <p className="m-0 mt-2 inline-block rounded-sm border border-[var(--brand-green)] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--accent-copper-ink)]">
+        <p className="m-0 mt-2 inline-block rounded-sm border border-[var(--brand-green)] px-1.5 py-0.5 font-mono text-xs uppercase tracking-[0.1em] text-[var(--accent-copper-ink)]">
           Exec. Committee
         </p>
       )}

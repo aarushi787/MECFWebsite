@@ -52,10 +52,10 @@ export function Footer({ onNavigate }: FooterProps) {
             <p className="mt-2 text-xs text-[var(--ink-muted)]">
               Monday – Friday, 09:00 AM – 05:00 PM IST
             </p>
-            <p className="mt-3 text-[11px] font-medium text-[var(--ink-muted)]">
+            <p className="mt-3 text-xs font-medium text-[var(--ink-muted)]">
               Non-Profit SPV · MeitY EMC Scheme
             </p>
-            <p className="mt-2 inline-flex min-h-8 items-center rounded-md border border-[var(--mecf-accent-line)] bg-[var(--mecf-accent-tint)] px-3 text-[11px] font-semibold text-[var(--ink-primary)]">
+            <p className="mt-2 inline-flex min-h-8 items-center rounded-md border border-[var(--mecf-accent-line)] bg-[var(--mecf-accent-tint)] px-3 text-xs font-semibold text-[var(--ink-primary)]">
               NABL ISO/IEC 17025 accredited scope
             </p>
           </div>
@@ -114,7 +114,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     gm@mecf.in
                   </a>
                 </li>
-                <li className="pt-1 text-[11px] leading-relaxed text-[var(--ink-muted)]">
+                <li className="pt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
                   MECF, J/P-8, MIDC Bhosari, Telco Road, Ganesh Nagar, Pune 411026, Maharashtra, India. Industrial plot of 2,500&nbsp;sq.&nbsp;m.
                 </li>
               </ul>

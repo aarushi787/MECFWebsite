@@ -23,7 +23,7 @@ export function HeroCredibilityPanel() {
         <span aria-hidden="true" className="hidden h-px flex-1 bg-[color-mix(in_srgb,var(--brand-green)_55%,transparent)] sm:block" />
         <h2
           id="hero-panel-title"
-          className="m-0 text-center text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--brand-green)] sm:text-xs md:tracking-[0.34em]"
+          className="m-0 text-center text-xs font-semibold uppercase tracking-[0.28em] text-[var(--brand-green)] sm:text-xs md:tracking-[0.34em]"
         >
           Engineering. Validation. Collaboration.
         </h2>

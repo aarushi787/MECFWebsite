@@ -13,7 +13,7 @@ const SPECS: readonly (readonly [string, string])[] = [
   ['Lining', 'Ferrite tiles & hybrid absorbers'],
 ];
 
-const LABEL = 'font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]';
+const LABEL = 'font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]';
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-green)]';
 
 /** Lab 04, set apart on a soft mist ground. */
@@ -22,13 +22,13 @@ export function ChamberDossier({ dossier, onEnquire }: { dossier: LabDossier; on
     <>
       <div className="flex flex-col items-center gap-2 pb-2 pt-6">
         <span aria-hidden="true" className="h-8 w-px bg-[var(--line-strong)]" />
-        <p className="m-0 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+        <p className="m-0 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">
           Lower Ground <ArrowDown aria-hidden="true" className="h-3.5 w-3.5 -rotate-90" /> <span className="sr-only">to</span> Second floor
         </p>
       </div>
       <section id={dossier.sectionId} aria-label={dossier.lab} data-surface="chamber" className="section-y scroll-mt-10">
         <span id={dossier.slug} className="absolute inset-x-0 top-0 scroll-mt-10" />
-        <div className="page-container grid grid-cols-12 gap-x-12 gap-y-10">
+        <div className="page-container grid grid-cols-12 gap-x-6 gap-y-10 lg:gap-x-12">
           <div className="col-span-12 min-w-0 lg:col-span-6">
             <div className="flex flex-wrap items-center gap-x-2">
               <p className="m-0 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-primary)]">

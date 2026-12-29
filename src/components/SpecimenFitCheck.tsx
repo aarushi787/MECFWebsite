@@ -252,7 +252,7 @@ export function SpecimenFitCheck() {
                 textAnchor="middle"
                 fill="var(--ink-primary)"
                 fontFamily="monospace"
-                fontSize="11"
+                fontSize="12"
                 letterSpacing="1.2"
               >
                 Ø 3.0 m TURNTABLE · 3,000 kg MAX
@@ -326,7 +326,7 @@ export function SpecimenFitCheck() {
               <div className="sm:w-[calc(50%-1.25rem)]">
                 <label
                   htmlFor="fit-width"
-                  className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]"
+                  className="block font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]"
                 >
                   Width ({unit})
                 </label>
@@ -346,7 +346,7 @@ export function SpecimenFitCheck() {
               <div className="sm:w-[calc(50%-1.25rem)]">
                 <label
                   htmlFor="fit-depth"
-                  className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]"
+                  className="block font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]"
                 >
                   Depth ({unit})
                 </label>
@@ -366,7 +366,7 @@ export function SpecimenFitCheck() {
               <div className="sm:w-[calc(50%-1.25rem)]">
                 <label
                   htmlFor="fit-height"
-                  className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]"
+                  className="block font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]"
                 >
                   Height ({unit}) · <span className="normal-case tracking-normal">confirm clearance with lab</span>
                 </label>
@@ -386,7 +386,7 @@ export function SpecimenFitCheck() {
               <div className="sm:w-[calc(50%-1.25rem)]">
                 <label
                   htmlFor="fit-weight"
-                  className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]"
+                  className="block font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]"
                 >
                   Weight (kg)
                 </label>

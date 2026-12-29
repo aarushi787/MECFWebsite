@@ -37,7 +37,7 @@ export function CopyButton({ getText, label, doneMessage, className = '', childr
       </button>
       <span role="status" className="pointer-events-none absolute left-1/2 top-full z-10 -translate-x-1/2">
         {message && (
-          <span className="block whitespace-nowrap rounded-[var(--mecf-blueprint-radius)] bg-[var(--mecf-blueprint-surface)] px-2 py-1 font-mono text-[11px] text-[var(--mecf-blueprint-ink)]">
+          <span className="block whitespace-nowrap rounded-[var(--mecf-blueprint-radius)] bg-[var(--mecf-blueprint-surface)] px-2 py-1 font-mono text-xs text-[var(--mecf-blueprint-ink)]">
             {message}
           </span>
         )}

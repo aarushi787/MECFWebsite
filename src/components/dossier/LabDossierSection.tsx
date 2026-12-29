@@ -12,7 +12,7 @@ interface LabDossierSectionProps {
   onEnquire: (note: string) => void;
 }
 
-const SUBHEAD = 'm-0 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent-copper-ink)]';
+const SUBHEAD = 'm-0 font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-copper-ink)]';
 
 function enquiryNote(dossier: LabDossier): string {
   return `Enquiry about the ${dossier.lab} (${dossier.floor}), operated by ${dossier.operator}.`;
@@ -31,7 +31,7 @@ export function LabDossierSection({ dossier, index, onEnquire }: LabDossierSecti
     >
       {/* Target of /services#<lab-slug>. */}
       <span id={dossier.slug} className="absolute inset-x-0 top-0 scroll-mt-10" />
-      <div className="page-container grid grid-cols-12 gap-x-8 gap-y-10 lg:items-center lg:gap-x-12">
+      <div className="page-container grid grid-cols-12 gap-x-6 gap-y-10 lg:items-center lg:gap-x-12">
         <figure className={`col-span-12 m-0 lg:col-span-6 ${isPhotoRight ? 'lg:order-2' : ''}`}>
           <div className={`overflow-hidden rounded-[var(--mecf-blueprint-radius)] border border-[color-mix(in_srgb,var(--brand-green)_16%,transparent)] bg-[var(--canvas-inset)] ${dossier.photoRatio}`}>
             <HoverZoom className="h-full">
@@ -44,7 +44,7 @@ export function LabDossierSection({ dossier, index, onEnquire }: LabDossierSecti
               />
             </HoverZoom>
           </div>
-          <figcaption className="mt-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+          <figcaption className="mt-2.5 font-mono text-xs uppercase tracking-[0.12em] text-[var(--ink-muted)]">
             {dossier.lab} · MECF Pune
           </figcaption>
         </figure>

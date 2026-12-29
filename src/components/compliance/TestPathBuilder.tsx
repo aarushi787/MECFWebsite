@@ -47,7 +47,7 @@ interface ChoiceProps<T extends string> {
 function Choice<T extends string>({ legend, options, value, onChange }: ChoiceProps<T>) {
   return (
     <fieldset className="m-0 border-0 p-0">
-      <legend className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">{legend}</legend>
+      <legend className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">{legend}</legend>
       <div className="mt-3 flex flex-wrap gap-2">
         {options.map((option) => (
           <label

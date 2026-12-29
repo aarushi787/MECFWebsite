@@ -203,7 +203,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             <span className="font-display text-2xl font-extrabold leading-none tracking-tight text-[var(--ink-primary)] sm:text-[28px]">
               MECF
             </span>
-            <span className="mt-1.5 hidden text-[11px] font-semibold uppercase leading-[1.3] tracking-[0.12em] text-[var(--ink-muted)] sm:block">
+            <span className="mt-1.5 hidden text-xs font-semibold uppercase leading-[1.3] tracking-[0.12em] text-[var(--ink-muted)] sm:block">
               MCCIA Electronic
               <br />
               Cluster Foundation
@@ -243,7 +243,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
               <p className="font-display font-bold text-sm tracking-wide text-[var(--ink-primary)]">
                 MECF PUNE
               </p>
-              <p className="text-[11px] font-mono text-[var(--accent-copper-ink)]">
+              <p className="text-xs font-mono text-[var(--accent-copper-ink)]">
                 MeitY-Approved Testing CFC
               </p>
             </div>
