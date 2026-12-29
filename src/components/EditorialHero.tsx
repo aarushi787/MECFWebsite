@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { ResilientImage } from './ResilientImage';
 
 
@@ -11,15 +11,59 @@ interface EditorialHeroProps {
   children?: ReactNode;
   /** Leaves room for something outside the hero that overlaps its bottom edge. */
   hasOverlap?: boolean;
+  /** Large outlined lettering behind the copy, on wide screens only. */
+  watermark?: string;
+}
+
+/** Desktops with a mouse, unless the visitor asks for less motion. */
+const DRIFT_QUERY = '(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
+/** Furthest the photograph moves from centre, in pixels. The scale below covers the gap it would leave. */
+const DRIFT_PX = 8;
+const DRIFT_SCALE = 1.03;
+
+function usePointerDrift() {
+  const area = useRef<HTMLDivElement>(null);
+  const layer = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const zone = area.current;
+    const photo = layer.current;
+    if (!zone || !photo || !window.matchMedia(DRIFT_QUERY).matches) return;
+    const place = (x: number, y: number) => {
+      photo.style.transform = `translate(${x}px, ${y}px) scale(${DRIFT_SCALE})`;
+    };
+    const move = (event: PointerEvent) => {
+      const box = zone.getBoundingClientRect();
+      place((0.5 - (event.clientX - box.left) / box.width) * 2 * DRIFT_PX, (0.5 - (event.clientY - box.top) / box.height) * 2 * DRIFT_PX);
+    };
+    const rest = () => place(0, 0);
+    rest();
+    zone.addEventListener('pointermove', move);
+    zone.addEventListener('pointerleave', rest);
+    return () => {
+      zone.removeEventListener('pointermove', move);
+      zone.removeEventListener('pointerleave', rest);
+      photo.style.transform = '';
+    };
+  }, []);
+
+  return { area, layer };
 }
 
 /** Inner-page opener modelled on the home hero: copy on the left, a photograph fading in from the right. */
-export function EditorialHero({ title, subtext, image, children, hasOverlap = false }: EditorialHeroProps) {
+export function EditorialHero({ title, subtext, image, children, hasOverlap = false, watermark }: EditorialHeroProps) {
   const headingId = useId();
+  const { area, layer } = usePointerDrift();
 
   return (
     <section aria-labelledby={headingId} className="relative bg-[var(--canvas-hero)]">
-      <div className="relative overflow-hidden">
+      <div ref={area} className="relative overflow-hidden">
+        <div aria-hidden="true" className="hero-mist absolute inset-0" />
+        {watermark && (
+          <span aria-hidden="true" className={`hero-watermark pointer-events-none absolute left-[31%] z-[1] hidden select-none whitespace-nowrap lg:block ${hasOverlap ? 'bottom-24' : 'bottom-4'}`}>
+            {watermark}
+          </span>
+        )}
         <div
           className={`page-container relative z-10 flex flex-col items-start justify-center py-10 md:py-12 lg:min-h-[520px] lg:py-14 ${
             hasOverlap ? 'lg:pb-24' : ''
@@ -43,13 +87,15 @@ export function EditorialHero({ title, subtext, image, children, hasOverlap = fa
             ? 'lg:[mask-image:linear-gradient(to_right,transparent,rgb(0_0_0/0.25)_12%,black_34%)]'
             : 'lg:[mask-image:linear-gradient(to_right,transparent,rgb(0_0_0/0.08)_21%,rgb(0_0_0/0.45)_38%,black_62%)]'
         }`}>
-          <ResilientImage
-            src={image.src}
-            alt={image.alt}
-            loading="eager"
-            fetchPriority="high"
-            className={`h-full w-full object-cover ${image.positionClass ?? ''}`}
-          />
+          <div ref={layer} className="h-full w-full transition-transform duration-300 ease-out">
+            <ResilientImage
+              src={image.src}
+              alt={image.alt}
+              loading="eager"
+              fetchPriority="high"
+              className={`h-full w-full object-cover ${image.positionClass ?? ''}`}
+            />
+          </div>
         </figure>
       </div>
 

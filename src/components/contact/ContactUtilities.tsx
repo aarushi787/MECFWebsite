@@ -7,7 +7,7 @@ const LAB_DESK = '+91 99756 06686';
 const OPEN_HOUR = 9;
 const CLOSE_HOUR = 17;
 const TILE =
-  'w-full flex-col rounded-md border border-[var(--border-hairline)] bg-white px-4 py-4 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--brand-green)]';
+  'card card-link w-full flex-col px-4 py-4 text-sm font-medium text-[var(--ink-primary)]';
 
 /** Whether it is Monday to Friday, 09:00 to 17:00 in India. Public holidays are not known. */
 function isWithinHours(now: Date): boolean {

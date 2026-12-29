@@ -11,7 +11,7 @@ const ACTION =
 /** Member card for someone who can be contacted directly: photo (or initial), role and connect actions. */
 export function TeamCard({ member }: { member: TeamContact }) {
   return (
-    <motion.li whileHover={HOVER_LIFT} className="flex flex-col rounded-md border border-[var(--border-hairline)] bg-white p-6">
+    <motion.li whileHover={HOVER_LIFT} className="card flex flex-col p-6">
       {member.image ? (
         <ResilientImage src={member.image} alt="" className="h-20 w-20 rounded-full object-cover object-top contrast-[1.05] grayscale" />
       ) : (

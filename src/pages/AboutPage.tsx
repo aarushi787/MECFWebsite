@@ -43,9 +43,15 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
     <div>
       <EditorialHero
         title="Building India’s electronics testing infrastructure."
-        subtext="The MCCIA Electronic Cluster Foundation (MECF) was created by the Mahratta Chamber of Commerce, Industries and Agriculture (MCCIA) as a non-profit. It gives startups, small and medium businesses, defence innovators and multinationals pay-per-use access to compliance-grade testing."
+        subtext="A non-profit set up by MCCIA, giving startups, businesses and defence innovators pay-per-use access to compliance-grade testing."
         image={{ src: '/assets/images/facility/mecf-building-hero.jpg', alt: 'MECF Common Facility Centre at MIDC Bhosari, Pune', positionClass: 'object-[45%_50%]' }}
-      />
+      >
+        {onEnquireWithNote && (
+          <button type="button" onClick={() => onEnquireWithNote(FACILITY_VISIT_NOTE)} className="btn-primary mt-8">
+            Book a facility visit <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        )}
+      </EditorialHero>
 
       {/* Governance, infrastructure, open access */}
       <section aria-label="MECF in three parts" className="border-b border-[var(--border-hairline)] bg-[var(--canvas)] section-y">
@@ -148,7 +154,7 @@ export function AboutPage({ onNavigate, onEnquireWithNote }: AboutPageProps) {
               <button
                 type="button"
                 onClick={() => onEnquireWithNote(FACILITY_VISIT_NOTE)}
-                className="inline-flex min-h-[44px] cursor-pointer items-center text-sm font-medium text-[var(--accent-copper-ink)] underline decoration-[var(--border-hairline)] underline-offset-[6px] hover:decoration-[var(--accent-copper)]"
+                className="text-link"
               >
                 Enquire about a facility visit
               </button>

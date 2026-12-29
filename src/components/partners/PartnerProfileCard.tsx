@@ -6,6 +6,7 @@ import { LAB_DOSSIERS } from '../../data/labDossiers';
 import { jumpWhenReady } from '../../engine/scroll';
 import { ResilientImage } from '../ResilientImage';
 import { PartnerLogo } from './PartnerLogo';
+import { labPath } from '../../router';
 
 interface PartnerProfileCardProps {
   partner: ConsortiumPartner;
@@ -15,7 +16,7 @@ interface PartnerProfileCardProps {
 
 const CARD_LABEL = 'm-0 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink-primary)]';
 const ACTION =
-  'mt-5 inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md border border-[var(--mecf-sage-chip)] bg-[var(--mecf-sage-chip)] px-4 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--brand-green)] hover:text-white';
+  'btn-secondary mt-5';
 
 /** Where an institutional partner's action leads: the matching part of the About page. */
 const INSTITUTIONAL_ACTION: Partial<Record<ConsortiumPartner['id'], { label: string; anchor: string }>> = {
@@ -83,8 +84,8 @@ export function PartnerProfileCard({ partner, onNavigate, onEnquire }: PartnerPr
                   <span className="font-mono text-xs text-[var(--ink-muted)]">{lab.standards.join(' · ')}</span>
                   <button
                     type="button"
-                    onClick={() => goTo('services', lab.sectionId)}
-                    className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 text-sm font-medium text-[var(--accent-copper-ink)] underline-offset-4 hover:underline"
+                    onClick={() => onNavigate(labPath(lab.slug))}
+                    className="text-link"
                   >
                     Lab details <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>

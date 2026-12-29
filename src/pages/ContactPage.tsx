@@ -1,11 +1,12 @@
 import { useMemo } from 'react';
-import { Phone, Mail, MapPin } from 'lucide-react';
+import { ArrowRight, Phone, Mail, MapPin } from 'lucide-react';
 import { OPERATIONS_TEAM } from '../data/konkData';
 import { ContactUtilities } from '../components/contact/ContactUtilities';
 import { EditorialHero } from '../components/EditorialHero';
 import { SectionHeading } from '../components/SectionHeading';
 import { EnquiryForm, type EnquiryPrefill } from '../components/contact/EnquiryForm';
 import { useAppLocation } from '../router';
+import { scrollToTarget } from '../engine/scroll';
 
 const SECTION = 'section-y';
 const CONTAINER = 'page-container';
@@ -47,7 +48,23 @@ export function ContactPage({ preselectedNote = '' }: ContactPageProps) {
         title="Discuss your test requirements with us."
         subtext="Pay-per-use access, open to every industry, MSME, startup and institution. Visit us in Pune, write to the lab desk, or send an enquiry in three short steps."
         image={{ src: '/assets/images/facility/espec-environmental-chambers-row.jpg', alt: 'MECF testing laboratory at MIDC Bhosari, Pune' }}
-      />
+      >
+        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+          <button
+            type="button"
+            onClick={() => {
+              const form = document.getElementById('enquiry-form');
+              if (form) scrollToTarget(form);
+            }}
+            className="btn-primary"
+          >
+            Send an enquiry <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <a href="tel:+919975606686" className="text-link">
+            <Phone className="h-4 w-4" aria-hidden="true" /> Call the lab desk
+          </a>
+        </div>
+      </EditorialHero>
 
       <section aria-label="Visit and lab desk" className="border-b border-[var(--border-hairline)] bg-[var(--canvas)] section-y">
         <div className="page-container">
@@ -124,7 +141,7 @@ export function ContactPage({ preselectedNote = '' }: ContactPageProps) {
                 </h4>
 
                 {/* Embedded map, pin centred on MIDC Bhosari */}
-                <div className="mt-5 aspect-[4/3] w-full overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-white">
+                <div className="mt-5 aspect-[4/3] w-full card overflow-hidden">
                   <iframe
                     title="MECF MIDC Bhosari, Pune Location Map"
                     src={MAP_EMBED_URL}
@@ -137,7 +154,7 @@ export function ContactPage({ preselectedNote = '' }: ContactPageProps) {
                   href={MAP_DIRECTIONS_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-copper-ink)] underline-offset-2 hover:underline"
+                  className="text-link mt-1"
                 >
                   <span>Get directions</span>
                 </a>

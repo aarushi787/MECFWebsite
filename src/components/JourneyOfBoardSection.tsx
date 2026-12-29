@@ -85,7 +85,7 @@ export function JourneyOfBoardSection() {
         <div className="mt-14 grid grid-cols-12 gap-x-6 gap-y-12 lg:items-start lg:gap-x-8">
           {/* Sticky PCB visualiser: pure CSS sticky, so mobile falls back to normal flow */}
           <div className="col-span-12 lg:sticky lg:top-28 lg:col-span-5">
-            <div className="rounded-lg border border-[var(--border-hairline)] bg-white p-6">
+            <div className="card p-6">
               <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-4">
                 <span className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-primary)]">
                   Stage {currentStage.step} / 05
@@ -258,7 +258,7 @@ export function JourneyOfBoardSection() {
                   )}
 
                   {!stage.photo && index === BOARD_JOURNEY.length - 1 && (
-                    <figure aria-label="What you leave with" className="m-0 mt-5 rounded-lg border border-[var(--border-hairline)] bg-white p-6">
+                    <figure aria-label="What you leave with" className="m-0 mt-5 card p-6">
                       <figcaption className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">What you leave with</figcaption>
                       <ul className="m-0 mt-4 list-none p-0">
                         {REPORT_PACK.map((item) => (

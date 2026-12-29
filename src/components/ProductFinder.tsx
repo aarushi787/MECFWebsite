@@ -8,7 +8,7 @@ import {
   type ProductFamily,
 } from '../data/complianceContent';
 import { LAB_DOSSIERS } from '../data/labDossiers';
-import { jumpWhenReady } from '../engine/scroll';
+import { labPath } from '../router';
 
 interface ProductFinderProps {
   onNavigate: (pageId: string) => void;
@@ -19,7 +19,7 @@ interface FinderRow {
   readonly shortCode: string;
   readonly scope: string;
   readonly labName: string | null;
-  readonly labSectionId: string | null;
+  readonly labSlug: string | null;
 }
 
 const NO_MAPPING = 'No verified facility mapping';
@@ -33,7 +33,7 @@ function rowsFor(family: ProductFamily): readonly FinderRow[] {
       shortCode: SHORT_CODE[code] ?? code,
       scope: standardByCode(code)?.scope ?? '',
       labName: lab?.lab ?? null,
-      labSectionId: lab?.sectionId ?? null,
+      labSlug: lab?.slug ?? null,
     };
   });
 }
@@ -43,11 +43,6 @@ export function ProductFinder({ onNavigate }: ProductFinderProps) {
   const [selected, setSelected] = useState(DEFAULT_FAMILY);
   const family = PRODUCT_FAMILIES[selected];
   const rows = rowsFor(family);
-
-  const openLab = (sectionId: string) => {
-    onNavigate('services');
-    jumpWhenReady(sectionId);
-  };
 
   return (
     <section
@@ -89,11 +84,11 @@ export function ProductFinder({ onNavigate }: ProductFinderProps) {
             >
               <span className="font-mono text-sm font-semibold text-[var(--ink-primary)] md:w-1/4">{row.shortCode}</span>
               <span className="text-sm leading-relaxed text-[var(--ink-muted)] md:flex-1">{row.scope}</span>
-              {row.labName && row.labSectionId ? (
+              {row.labName && row.labSlug ? (
                 <button
                   type="button"
-                  onClick={() => openLab(row.labSectionId!)}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center text-left text-sm font-semibold text-[var(--accent-copper-ink)] underline decoration-[var(--border-hairline)] underline-offset-[6px] hover:decoration-[var(--brand-green)] md:w-1/4"
+                  onClick={() => onNavigate(labPath(row.labSlug!))}
+                  className="text-link text-left md:w-1/4"
                 >
                   {row.labName}
                 </button>

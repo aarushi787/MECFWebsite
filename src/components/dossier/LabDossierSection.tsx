@@ -4,6 +4,7 @@ import { ResilientImage } from '../ResilientImage';
 import { HoverZoom } from '../../motion/HoverZoom';
 import { SpecPairList } from './SpecPairList';
 import { CopyButton, labUrl } from './CopyButton';
+import { labPath, navigate } from '../../router';
 
 interface LabDossierSectionProps {
   dossier: LabDossier;
@@ -81,7 +82,7 @@ export function LabDossierSection({ dossier, index, onEnquire }: LabDossierSecti
                 {dossier.standards.map((std) => (
                   <li
                     key={std}
-                    className="rounded-[var(--mecf-blueprint-radius)] border-transparent bg-[var(--mecf-sage-chip)] px-3 py-1.5 font-mono text-xs text-[var(--ink-primary)]"
+                    className="chip"
                   >
                     {nb(std)}
                   </li>
@@ -93,10 +94,20 @@ export function LabDossierSection({ dossier, index, onEnquire }: LabDossierSecti
           <button
             type="button"
             onClick={() => onEnquire(enquiryNote(dossier))}
-            className="mt-6 inline-flex min-h-[44px] cursor-pointer items-center text-sm font-medium text-[var(--accent-copper-ink)] underline decoration-[var(--border-hairline)] underline-offset-[6px] hover:decoration-[var(--accent-copper)]"
+            className="text-link mt-6"
           >
             Enquire about this lab
           </button>
+          <a
+            href={labPath(dossier.slug)}
+            onClick={(event) => {
+              event.preventDefault();
+              navigate(labPath(dossier.slug));
+            }}
+            className="text-link ml-6 mt-6"
+          >
+            Open the {dossier.lab} page
+          </a>
         </div>
       </div>
     </section>

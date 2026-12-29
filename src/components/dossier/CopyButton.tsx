@@ -47,4 +47,4 @@ export function CopyButton({ getText, label, doneMessage, className = '', childr
 }
 
 /** Full address of a lab on the Services page. */
-export const labUrl = (slug: string): string => `${window.location.origin}/services#${slug}`;
+export const labUrl = (slug: string): string => `${window.location.origin}/services/${slug}`;

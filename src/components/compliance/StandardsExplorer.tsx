@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Search, X } from 'lucide-react';
 import { MotionConfig, motion } from 'framer-motion';
-import { ASSETS, type ComplianceStandard } from '../../data/konkData';
+import { type ComplianceStandard } from '../../data/konkData';
 import {
   CATEGORIES,
   REGULATORY_DISCLAIMER,
@@ -14,7 +14,7 @@ import {
 import { LAB_DOSSIERS, type LabDossier, labFor } from '../../data/labDossiers';
 import { FADE, LAYOUT } from '../../motion/tokens';
 import { jumpWhenReady } from '../../engine/scroll';
-import { navigate, useAppLocation } from '../../router';
+import { navigate, useAppLocation, labPath } from '../../router';
 import { EditorialHero } from '../EditorialHero';
 import { useReveal } from '../../engine/reveal';
 import { TestPathBuilder } from './TestPathBuilder';
@@ -29,7 +29,7 @@ interface StandardsExplorerProps {
 const MUTED = 'text-[var(--ink-muted)]';
 const MONO_LABEL = `font-mono text-xs font-medium tracking-[0.1em] ${MUTED}`;
 const ALL = 'All';
-const TEXT_LINK = 'cursor-pointer text-sm font-medium text-[var(--accent-copper-ink)] underline-offset-4 hover:underline';
+const TEXT_LINK = 'text-link';
 
 /** The lab named by ?lab= in the URL (/standards?lab=design), or undefined. */
 function useLabFilter(): LabDossier | undefined {
@@ -184,8 +184,28 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
             ? `${scoped.length} ${scoped.length === 1 ? 'standard is' : 'standards are'} mapped to the ${lab.lab} in MECF's compliance data.`
             : `${STANDARDS.length} standards across ${CATEGORIES.length} sectors. Open one to see its scope and the MECF lab it maps to.`
         }
-        image={{ src: ASSETS.complianceBench, alt: 'An oscilloscope and spectrum analyser probing a circuit board on a test bench', positionClass: 'object-[70%_15%]' }}
+        image={{ src: '/assets/images/facility/vibration-test-rig-pcb.jpg', alt: 'Circuit boards mounted on a vibration shaker table', positionClass: 'object-[55%_40%]' }}
       >
+        <label className="mt-6 flex h-14 items-center gap-3 border-b border-[var(--ink-primary)]/30 focus-within:border-[var(--accent-copper)]">
+          <Search aria-hidden="true" className="h-5 w-5 flex-none text-[var(--ink-muted)]" />
+          <input
+            ref={inputRef}
+            type="search"
+            value={query}
+            onChange={(e) => setFilters({ q: e.target.value })}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') document.getElementById('standards-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              if (e.key !== 'Escape') return;
+              e.preventDefault();
+              setFilters({ q: '' });
+            }}
+            placeholder="Search a standard, e.g. CISPR 25"
+            aria-label="Search standards"
+            aria-keyshortcuts="/"
+            className="min-w-0 flex-1 bg-transparent text-base text-[var(--ink-primary)] outline-none placeholder:text-[var(--ink-faint)] md:text-xl"
+          />
+          <kbd aria-hidden="true" className="hidden rounded-sm border border-[var(--border-hairline)] bg-white px-2 py-1 font-mono text-xs text-[var(--ink-muted)] md:inline">/</kbd>
+        </label>
         <button
           type="button"
           onClick={() => document.getElementById('path-builder')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
@@ -197,10 +217,7 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
             <button
               type="button"
-              onClick={() => {
-                onNavigate('services');
-                jumpWhenReady(lab.sectionId);
-              }}
+              onClick={() => onNavigate(labPath(lab.slug))}
               className={`inline-flex items-center gap-2 ${TEXT_LINK}`}
             >
               <ArrowLeft aria-hidden="true" className="h-4 w-4" /> Back to {lab.lab}
@@ -211,7 +228,7 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
                 type="button"
                 onClick={clearLab}
                 aria-label={`Remove ${lab.lab} filter`}
-                className="ml-1 flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-[var(--canvas-inset)] hover:text-[var(--ink-primary)]"
+                className="relative ml-1 flex h-6 w-6 after:absolute after:-inset-2.5 cursor-pointer items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-[var(--canvas-inset)] hover:text-[var(--ink-primary)]"
               >
                 <X aria-hidden="true" className="h-3.5 w-3.5" />
               </button>
@@ -223,27 +240,8 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
         )}
       </EditorialHero>
 
-      <section ref={tableRef} className="border-t border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
-        <div className="page-container pt-10 lg:pt-14">
-          <label className="flex h-16 items-center gap-4 border-b border-[var(--ink-primary)]/30 focus-within:border-[var(--accent-copper)] md:h-20">
-            <Search aria-hidden="true" className="h-5 w-5 flex-none text-[var(--ink-muted)] md:h-6 md:w-6" />
-            <input
-              ref={inputRef}
-              type="search"
-              value={query}
-              onChange={(e) => setFilters({ q: e.target.value })}
-              onKeyDown={(e) => {
-                if (e.key !== 'Escape') return;
-                e.preventDefault();
-                setFilters({ q: '' });
-              }}
-              placeholder="Search a standard, e.g. CISPR 25"
-              aria-label="Search standards"
-              aria-keyshortcuts="/"
-              className="min-w-0 flex-1 bg-transparent text-base text-[var(--ink-primary)] outline-none placeholder:text-[var(--ink-faint)] sm:text-xl md:text-3xl"
-            />
-            <kbd aria-hidden="true" className="hidden rounded-sm border border-[var(--border-hairline)] bg-white px-2 py-1 font-mono text-xs text-[var(--ink-muted)] md:inline">/</kbd>
-          </label>
+      <section ref={tableRef} id="standards-results" className="scroll-mt-20 border-t border-[var(--border-hairline)] bg-[var(--canvas-inset)]">
+        <div className="page-container">
           <SectorTabs sectors={sectors} activeSector={activeSector} countFor={countFor} onChange={(name) => setFilters({ sector: name })} />
         </div>
 

@@ -41,7 +41,7 @@ export function EnquiryTray() {
     <div
       role="region"
       aria-label="Your enquiry selection"
-      className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 mx-auto grid max-w-2xl grid-cols-[auto_1fr] items-center gap-x-4 sm:grid-cols-[auto_1fr_auto] rounded-xl border border-[var(--brand-green)] bg-white px-4 py-2 [box-shadow:var(--shadow-layered)] print:hidden"
+      className="materialize [--materialize-from:12px] fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 mx-auto grid max-w-2xl grid-cols-[auto_1fr] items-center gap-x-4 sm:grid-cols-[auto_1fr_auto] rounded-xl border border-[var(--brand-green)] bg-white px-4 py-2 [box-shadow:var(--shadow-layered)] print:hidden"
     >
       <button type="button" onClick={clearBasket} className="col-start-1 row-start-2 min-h-[44px] cursor-pointer justify-self-start px-2 text-sm font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] sm:row-start-1">
         Clear
