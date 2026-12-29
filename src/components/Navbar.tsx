@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import { LAB_DOSSIERS } from '../data/labDossiers';
 import { MecfMonogram } from './MecfMonogram';
-import { PAGE_PATH, labPath, type PageId } from '../router';
+import { PAGE_PATH, isPlainClick, labPath, type PageId } from '../router';
 
 export type { PageId };
 
@@ -114,6 +114,7 @@ function DesktopNavItem({ item, isActive, onGo }: DesktopNavItemProps) {
                 <a
                   href={entry.path}
                   onClick={(e) => {
+                    if (!isPlainClick(e)) return;
                     e.preventDefault();
                     setIsOpen(false);
                     onGo(entry.path);
@@ -268,6 +269,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                     key={entry.path}
                     href={entry.path}
                     onClick={(e) => {
+                      if (!isPlainClick(e)) return;
                       e.preventDefault();
                       handleLinkClick(entry.path);
                     }}

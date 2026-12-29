@@ -4,7 +4,8 @@ import { ResilientImage } from '../ResilientImage';
 import { HoverZoom } from '../../motion/HoverZoom';
 import { SpecPairList } from './SpecPairList';
 import { CopyButton, labUrl } from './CopyButton';
-import { labPath, navigate } from '../../router';
+import { labPath } from '../../router';
+import { SpaLink } from '../SpaLink';
 
 interface LabDossierSectionProps {
   dossier: LabDossier;
@@ -98,16 +99,12 @@ export function LabDossierSection({ dossier, index, onEnquire }: LabDossierSecti
           >
             Enquire about this lab
           </button>
-          <a
-            href={labPath(dossier.slug)}
-            onClick={(event) => {
-              event.preventDefault();
-              navigate(labPath(dossier.slug));
-            }}
+          <SpaLink
+            to={labPath(dossier.slug)}
             className="text-link ml-6 mt-6"
           >
             Open the {dossier.lab} page
-          </a>
+          </SpaLink>
         </div>
       </div>
     </section>

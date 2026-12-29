@@ -3,7 +3,8 @@ import { nb, type LabDossier } from '../../data/labDossiers';
 import { STAGE_GROUPS } from '../../data/servicesContent';
 import { ResilientImage } from '../ResilientImage';
 import { CopyButton, labUrl } from './CopyButton';
-import { labPath, navigate } from '../../router';
+import { labPath } from '../../router';
+import { SpaLink } from '../SpaLink';
 
 /** Verified chamber figures, one cell each. */
 const SPECS: readonly (readonly [string, string])[] = [
@@ -66,16 +67,12 @@ export function ChamberDossier({ dossier, onEnquire }: { dossier: LabDossier; on
             >
               Enquire about this lab
             </button>
-            <a
-              href={labPath(dossier.slug)}
-              onClick={(event) => {
-                event.preventDefault();
-                navigate(labPath(dossier.slug));
-              }}
+            <SpaLink
+              to={labPath(dossier.slug)}
               className="text-link ml-6 mt-6"
             >
               Open the {dossier.lab} page
-            </a>
+            </SpaLink>
           </div>
 
           <div className="col-span-12 min-w-0 lg:col-span-6">

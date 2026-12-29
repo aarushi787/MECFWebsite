@@ -13,7 +13,7 @@ import {
 } from '../../data/complianceContent';
 import { LAB_DOSSIERS, type LabDossier, labFor } from '../../data/labDossiers';
 import { FADE, LAYOUT } from '../../motion/tokens';
-import { jumpWhenReady } from '../../engine/scroll';
+import { jumpWhenReady, scrollToTarget } from '../../engine/scroll';
 import { navigate, useAppLocation, labPath } from '../../router';
 import { EditorialHero } from '../EditorialHero';
 import { useReveal } from '../../engine/reveal';
@@ -194,7 +194,7 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
             value={query}
             onChange={(e) => setFilters({ q: e.target.value })}
             onKeyDown={(e) => {
-              if (e.key === 'Enter') document.getElementById('standards-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              if (e.key === 'Enter') scrollToTarget(document.getElementById('standards-results') ?? 0);
               if (e.key !== 'Escape') return;
               e.preventDefault();
               setFilters({ q: '' });
@@ -206,6 +206,9 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
           />
           <kbd aria-hidden="true" className="hidden rounded-sm border border-[var(--border-hairline)] bg-white px-2 py-1 font-mono text-xs text-[var(--ink-muted)] md:inline">/</kbd>
         </label>
+        <p role="status" className="m-0 mt-2 min-h-5 text-sm text-[var(--ink-muted)]">
+          {typed ? (visible.length ? `${visible.length} ${visible.length === 1 ? 'match' : 'matches'}. Press Enter to view.` : 'No matches. Press Enter for options.') : ''}
+        </p>
         <button
           type="button"
           onClick={() => document.getElementById('path-builder')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
@@ -336,8 +339,8 @@ export function StandardsExplorer({ onNavigate, onEnquire }: StandardsExplorerPr
           <p className={`max-w-[820px] text-[13px] leading-relaxed ${MUTED}`}>
             The latest scope under NABL (the National Accreditation Board for Testing and Calibration Laboratories, India&rsquo;s
             laboratory accreditation body) is available from the MECF lab desk.{' '}
-            <button type="button" onClick={() => onNavigate('contact')} className={`inline-flex items-center gap-1.5 ${TEXT_LINK}`}>
-              Contact the lab desk <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+            <button type="button" onClick={() => onNavigate('contact')} className="text-link-inline cursor-pointer">
+              Contact the lab desk <ArrowRight aria-hidden="true" className="inline h-3.5 w-3.5" />
             </button>
           </p>
           <p className={`mt-3 max-w-[820px] text-[12px] leading-relaxed ${MUTED}`}>{REGULATORY_DISCLAIMER}</p>

@@ -3,6 +3,7 @@ import { ASSETS } from '../data/konkData';
 import { ConsortiumLedger } from '../components/partners/ConsortiumLedger';
 import { ConsortiumEcosystemDiagram } from '../components/partners/ConsortiumEcosystemDiagram';
 import { PARTNERS } from '../data/partnersContent';
+import { PartnerLogo } from '../components/partners/PartnerLogo';
 import { EditorialHero } from '../components/EditorialHero';
 import { ResilientImage } from '../components/ResilientImage';
 import { SectionHeading } from '../components/SectionHeading';
@@ -90,8 +91,8 @@ export function OperatingPartnersPage({ onNavigate, onEnquireWithNote }: Operati
       >
         <ul aria-label="The five partners" className="m-0 mt-8 flex list-none flex-wrap gap-2.5 p-0">
           {PARTNERS.map((partner) => (
-            <li key={partner.id} className="flex h-16 w-24 items-center justify-center card overflow-hidden p-2">
-              <img src={partner.logo} alt={partner.name} style={{ transform: `scale(${partner.logoScale})` }} className="h-full w-full object-contain" />
+            <li key={partner.id} className="card flex h-16 w-24 items-center justify-center p-2">
+              <PartnerLogo partner={partner} className="h-12 w-20" />
             </li>
           ))}
         </ul>

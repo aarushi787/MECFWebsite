@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AlertCircle, Check, CheckCircle2 } from 'lucide-react';
 import { LAB_DOSSIERS } from '../../data/labDossiers';
 
@@ -60,6 +60,15 @@ export function EnquiryForm({ prefill }: EnquiryFormProps) {
   const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
   const [send, setSend] = useState<SendState>('idle');
   const [failure, setFailure] = useState('');
+  const formRef = useRef<HTMLFormElement>(null);
+  const shownStep = useRef(step);
+
+  // After a step change, focus moves to its title so keyboard and screen-reader users follow.
+  useEffect(() => {
+    if (shownStep.current === step) return;
+    shownStep.current = step;
+    formRef.current?.querySelector<HTMLElement>('[data-step-title]')?.focus({ preventScroll: true });
+  }, [step]);
 
   /** "Not sure yet" clears the list; picking a lab adds or removes it. */
   const toggleLab = (value: string) => {
@@ -165,7 +174,7 @@ export function EnquiryForm({ prefill }: EnquiryFormProps) {
   }
 
   return (
-    <form onSubmit={submit} noValidate>
+    <form ref={formRef} onSubmit={submit} noValidate>
       <ol className="m-0 flex list-none items-center gap-2 p-0 sm:gap-3" aria-label="Enquiry steps">
         {STEPS.map((label, i) => {
           const isDone = i < step;
@@ -213,7 +222,7 @@ export function EnquiryForm({ prefill }: EnquiryFormProps) {
 
       {step === 0 && (
         <fieldset className="m-0 mt-8 border-0 p-0">
-          <legend className="text-xl font-semibold leading-tight tracking-[-0.02em] text-[var(--ink-primary)]">Which labs do you need?</legend>
+          <legend data-step-title tabIndex={-1} className="text-xl font-semibold leading-tight tracking-[-0.02em] text-[var(--ink-primary)]">Which labs do you need?</legend>
           <p className="mt-1 text-sm text-[var(--ink-muted)]">Select all that apply.</p>
           <div className="mt-5 grid grid-cols-1 gap-2">
             {[...LAB_DOSSIERS.map((d) => ({ value: d.slug as string, title: d.lab, meta: d.floor })), { value: NOT_SURE, title: 'Not sure yet', meta: 'We will advise' }].map((option) => (
@@ -236,7 +245,7 @@ export function EnquiryForm({ prefill }: EnquiryFormProps) {
 
       {step === 1 && (
         <div className="mt-8">
-          <h3 className="text-xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">
+          <h3 data-step-title tabIndex={-1} className="text-xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">
             What are you testing?
           </h3>
           <p className="mt-1 text-sm text-[var(--ink-muted)]">All optional. The more you tell us, the fewer follow-up questions before your quote.</p>
@@ -278,7 +287,7 @@ export function EnquiryForm({ prefill }: EnquiryFormProps) {
 
       {step === 2 && (
         <div className="mt-8">
-          <h3 className="text-xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">How do we reach you?</h3>
+          <h3 data-step-title tabIndex={-1} className="text-xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">How do we reach you?</h3>
           <div className="mt-5 flex flex-wrap gap-5">
             <div className="w-full sm:w-[calc(50%-0.625rem)]">
               <label htmlFor="enquiry-name" className={LABEL}>Full name <span className="text-[var(--accent-copper-ink)]">*</span></label>
@@ -332,7 +341,7 @@ export function EnquiryForm({ prefill }: EnquiryFormProps) {
           <button type="button" onClick={() => setStep(step - 1)} className="btn-secondary w-full sm:w-auto">Back</button>
         )}
         {step < STEPS.length - 1 ? (
-          <button key="continue" type="button" onClick={() => setStep(step + 1)} className="btn-primary w-full sm:w-auto">
+          <button key="continue" type="submit" className="btn-primary w-full sm:w-auto">
             {step === 0 ? 'Continue to product details' : 'Continue to contact details'}
           </button>
         ) : (

@@ -76,6 +76,11 @@ export function hrefFor(target: string): string | undefined {
   return isPageId(base) ? `${PAGE_PATH[base]}${query}${anchor}` : undefined;
 }
 
+/** A click the app should handle itself; anything else (new tab, new window) belongs to the browser. */
+export function isPlainClick(event: { button: number; metaKey: boolean; ctrlKey: boolean; shiftKey: boolean; altKey: boolean }): boolean {
+  return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+}
+
 function notify(): void {
   window.dispatchEvent(new Event(LOCATION_EVENT));
 }
