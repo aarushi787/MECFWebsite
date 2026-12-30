@@ -32,40 +32,35 @@ export function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="border-t border-[var(--line-strong)] bg-[#eef2f7] pb-10 pt-12 text-[var(--ink-primary)] sm:pb-6">
+    <footer className="border-t border-[var(--line-strong)] bg-[#eef2f7] pb-10 pt-6 text-[var(--ink-primary)] sm:pb-4">
       <div className="page-container">
-        <div className="flex flex-col gap-8 md:flex-row md:gap-12">
+        <div className="flex flex-col gap-5 md:flex-row md:gap-12">
           {/* Column 1: Brand & Charter */}
           <div className="md:w-1/3 md:shrink-0">
             <div className="flex items-center gap-3">
-              <MecfMonogram variant="ink" className="h-10 w-auto" />
+              <MecfMonogram variant="ink" className="h-8 w-auto" />
               <span className="font-display text-lg font-extrabold leading-none tracking-tight text-[var(--ink-primary)]">
                 MECF <span className="font-mono text-xs font-medium text-[var(--ink-muted)]">Pune</span>
               </span>
             </div>
-            <p className="mt-3 text-sm font-semibold text-[var(--ink-primary)]">
+            <p className="mt-2 text-sm font-semibold text-[var(--ink-primary)]">
               MCCIA Electronic Cluster Foundation
             </p>
-            <p className="mt-1 text-xs text-[var(--ink-muted)]">
-              Common Facility Centre · Plot J/P-8, MIDC Bhosari, Pune
-            </p>
-            <p className="mt-2 text-xs text-[var(--ink-muted)]">
+            <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+              J/P-8, MIDC Bhosari, Telco Road, Ganesh Nagar, Pune 411026
+              <br />
               Monday – Friday, 09:00 AM – 05:00 PM IST
-            </p>
-            <p className="mt-3 text-xs font-medium text-[var(--ink-muted)]">
+              <br />
               Non-Profit SPV · MeitY EMC Scheme
-            </p>
-            <p className="mt-2 inline-flex min-h-8 items-center rounded-md border border-[var(--mecf-accent-line)] bg-[var(--mecf-accent-tint)] px-3 text-xs font-semibold text-[var(--ink-primary)]">
-              NABL ISO/IEC 17025 accredited scope
             </p>
           </div>
 
           {/* Column 2: Navigation Pages */}
-          <div className="flex flex-wrap gap-x-8 gap-y-8 md:flex-1">
+          <div className="flex flex-wrap gap-x-8 gap-y-4 md:flex-1">
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.heading} className="min-w-[8rem] flex-1">
                 <p className="m-0 text-xs font-semibold text-[var(--ink-primary)]">{column.heading}</p>
-                <ul className="mt-3 space-y-1.5 text-sm text-[var(--ink-muted)]">
+                <ul className="mt-1.5 text-sm text-[var(--ink-muted)] md:space-y-0.5">
                   {column.links.map((item) => (
                     <li key={item.label}>
                       <a
@@ -85,7 +80,7 @@ export function Footer({ onNavigate }: FooterProps) {
               <p className="m-0 text-xs font-semibold text-[var(--ink-primary)]">
                 Talk to the lab desk
               </p>
-              <ul className="mt-3 space-y-1.5 text-xs text-[var(--ink-muted)]">
+              <ul className="mt-1.5 text-xs text-[var(--ink-muted)] md:space-y-1">
                 <li>
                   <a
                     href="tel:+919975606686"
@@ -102,29 +97,26 @@ export function Footer({ onNavigate }: FooterProps) {
                 <li>
                   <a
                     href="mailto:ceo@mecf.in"
-                    className="hover:text-[var(--accent-copper-ink)] break-all"
+                    className="hover:text-[var(--accent-copper-ink)] whitespace-nowrap"
                   >
                     ceo@mecf.in
                   </a>
                   <span className="mx-1.5">·</span>
                   <a
                     href="mailto:gm@mecf.in"
-                    className="hover:text-[var(--accent-copper-ink)] break-all"
+                    className="hover:text-[var(--accent-copper-ink)] whitespace-nowrap"
                   >
                     gm@mecf.in
                   </a>
-                </li>
-                <li className="pt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
-                  MECF, J/P-8, MIDC Bhosari, Telco Road, Ganesh Nagar, Pune 411026, Maharashtra, India. Industrial plot of 2,500&nbsp;sq.&nbsp;m.
                 </li>
               </ul>
             </div>
           </div>
         </div>
 
-        <hr className="my-6 border-[var(--border-hairline)]" />
+        <hr className="my-3 border-[var(--border-hairline)]" />
 
-        <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--ink-muted)]">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-[var(--ink-muted)]">
           <p className="text-[var(--ink-muted)]">Copyright &copy; 2026 MCCIA Electronic Cluster Foundation. All Rights Reserved.</p>
           <ul className="flex flex-wrap items-center gap-y-1">
             {['MeitY EMC Scheme & Govt. of Maharashtra', 'NABL ISO/IEC 17025 Accredited'].map((item, idx) => (
