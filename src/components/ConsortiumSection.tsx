@@ -7,6 +7,14 @@ import { gsap } from '../engine/scroll';
 import { prefersReducedMotion } from '../engine/env';
 import { CircuitTraceDecor } from './CircuitTraceDecor';
 
+/** Each file carries a different amount of blank margin, so each is scaled to look the same weight. */
+const LOGO_SCALE: Readonly<Record<string, number>> = {
+  tuv: 1.2,
+  cyronics: 1.15,
+  '3d-engineering': 1.35,
+  'mccia-card': 1.1,
+};
+
 /** "Five partners, one unified facility": operating partners and institutional backers in one hairline row. */
 export function ConsortiumSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -83,15 +91,21 @@ export function ConsortiumSection() {
                   <span data-drop className="absolute -top-[34px] left-1/2 h-7 w-0.5 -translate-x-1/2 bg-[var(--line-strong)]" />
                   <span className="absolute -top-[6px] left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full border-2 border-[var(--brand-green)] bg-white" />
                 </span>
-                <div className="flex h-28 items-center">
-                  <ResilientImage
-                    src={partner.logo}
-                    alt={partner.name}
-                    className={`w-auto max-w-full object-contain ${partner.id === 'meity-maharashtra' ? 'h-24 rounded-full border border-[var(--line-strong)] bg-[var(--line-strong)]/25 p-3' : 'max-h-16'}`}
-                    fallbackTitle={partner.name}
-                  />
+                <div className="flex h-36 items-center justify-center">
+                  {partner.id === 'meity-maharashtra' ? (
+                    <ResilientImage
+                      src={partner.logo}
+                      alt={partner.name}
+                      className="aspect-square w-32 max-w-full rounded-full border border-[var(--line-strong)] bg-[var(--line-strong)]/25 object-contain p-3"
+                      fallbackTitle={partner.name}
+                    />
+                  ) : (
+                    <span className="block h-32 w-full max-w-48" style={{ transform: `scale(${LOGO_SCALE[partner.id] ?? 1})` }}>
+                      <ResilientImage src={partner.logo} alt={partner.name} className="h-full w-full object-contain" fallbackTitle={partner.name} />
+                    </span>
+                  )}
                 </div>
-                <h3 className="mt-5 border-t-2 border-[var(--border-hairline)] pt-5 text-left text-sm font-semibold leading-snug text-[var(--ink-primary)]">
+                <h3 className="mt-5 border-t-2 border-[var(--border-hairline)] pt-5 text-center text-sm font-semibold leading-snug text-[var(--ink-primary)]">
                   {partner.name}
                 </h3>
               </li>

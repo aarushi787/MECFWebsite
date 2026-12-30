@@ -14,25 +14,25 @@
  * Every colour in the app resolves to a token below. */
 :root {
   /* Semantic design tokens: Swiss Precision Navy + Copper. Every component resolves colour through these. */
-  --canvas: #f8fafc; /* page, header, hero, sticky visual frames: one background colour site-wide (cards stay white) */
+  --canvas: #fafbf9; /* page, header, hero, sticky visual frames: one background colour site-wide (cards stay white) */
   --canvas-inset: var(--mecf-mist); /* alternating bands and quiet inset panels share the same colour; hairlines separate them */
   /* Tints from the palette grown out of the brand green (accent = hue − 137.5°). Coral is a border, marker or
    * soft fill on light ground, never text: it is too faint there. */
-  --mecf-mist: #e6f5ed; /* alternating bands and the Lab 04 surface */
-  --mecf-sage-line: #c4e0d2; /* 1px hairlines and card frames */
-  --mecf-sage-chip: #adcfbd; /* tag fills and secondary buttons */
-  --mecf-accent-tint: #f7e2dd; /* soft notice and ISO chip fill */
-  --mecf-accent-line: #f29f8c; /* accent border and marker dot */
+  --mecf-mist: #eaf6ee; /* alternating bands and the Lab 04 surface */
+  --mecf-sage-line: #cbe5d4; /* 1px hairlines and card frames */
+  --mecf-sage-chip: #b4dcc3; /* tag fills and secondary buttons */
+  --mecf-accent-tint: #fdeedd; /* soft notice and ISO chip fill */
+  --mecf-accent-line: #f0923a; /* accent border and marker dot */
 
-  --ink-primary: #0b162c; /* headings, nav, strong outlines, button text on copper */
+  --ink-primary: #101828; /* headings, nav, strong outlines, button text on copper */
   --ink-muted: #475569; /* body copy, captions, inactive labels */
   --border-hairline: var(--mecf-sage-line); /* every 1px divider and subtle border */
-  --accent-copper: #477b60; /* site accent: brand green (CTA fill, active underline, traces). Journey of a Board keeps its own copper below. */
-  --accent-copper-ink: #457759; /* small mono numbers, eyebrows, links on white */
-  --status-pass: #477b60; /* strictly NABL PASS, ISO/IEC 17025 and verified indicators */
+  --accent-copper: #0a7a43; /* site accent: brand green (CTA fill, active underline, traces). Journey of a Board keeps its own copper below. */
+  --accent-copper-ink: #096b3b; /* small mono numbers, eyebrows, links on white */
+  --status-pass: #0a7a43; /* strictly NABL PASS, ISO/IEC 17025 and verified indicators */
 
   /* Supporting neutrals */
-  --ink-raised: #121b30;
+  --ink-raised: #182230;
   --ink-faint: #64748b;
   --line-strong: #a1a1aa;
   --status-pass-tint: #ecfdf3;
@@ -534,7 +534,7 @@ section[aria-label^='Journey of a Board'] {
 :root {
   --canvas-hero: var(--canvas); /* hero canvas and the transparent header over it (matches the hero photo's fade) */
   --ink-secondary: #475569; /* hero description and panel captions */
-  --brand-green: #477b60; /* MECF green: hero eyebrow, primary button, circuit linework */
+  --brand-green: #0a7a43; /* MECF green: hero eyebrow, primary button, circuit linework */
   --metal-gold: #b8964f; /* muted gold connector pins */
   --glow-cyan: #bfe6ee; /* faint illumination under the processor */
 }
@@ -542,7 +542,7 @@ section[aria-label^='Journey of a Board'] {
 /* Blueprint tokens: hairline corners, and the matte chamber surface with its text colours (all 7:1 or better on it). */
 :root {
   --mecf-blueprint-radius: 2px;
-  --mecf-blueprint-surface: #1b2f24; /* palette dark: the home hero */
+  --mecf-blueprint-surface: #0f2a1d; /* palette dark: the home hero */
   --mecf-blueprint-ink: #f1f5f9;
   --mecf-blueprint-muted: var(--mecf-sage-chip);
   --mecf-blueprint-accent: var(--mecf-accent-line);
@@ -611,9 +611,9 @@ main :is(h2, h3, h4):not([class*='leading-['], .leading-none) {
 /* One shadow for every raised surface: an edge ring, contact and lift. */
 :root {
   --shadow-layered:
-    0 0 0 1px rgb(11 22 44 / 0.06),
-    0 2px 4px rgb(11 22 44 / 0.06),
-    0 12px 28px -6px rgb(11 22 44 / 0.16);
+    0 0 0 1px rgb(16 24 40 / 0.06),
+    0 2px 4px rgb(16 24 40 / 0.06),
+    0 12px 28px -6px rgb(16 24 40 / 0.16);
 }
 
 /* A page with a spec sheet prints only that: monochrome, on A4, without navigation or controls. */

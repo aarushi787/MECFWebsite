@@ -43,20 +43,12 @@ function Group({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-/** Governance & leadership: the contactable team first, then the board as portraits, with committee members tagged. */
+/** Governance & leadership: the board as portraits, with committee members tagged, then the contactable team. */
 export function GovernanceLedger() {
   return (
     <section id="governance" aria-labelledby="governance-heading" className="scroll-mt-24 bg-[var(--canvas)] section-y">
       <div className="page-container">
         <SectionHeading id="governance-heading" title="The people who govern and run MECF." />
-
-        <Group label="Talk to our team">
-          <ul className="m-0 mt-4 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
-            {OPERATIONS_TEAM.map((m) => (
-              <TeamCard key={m.name} member={m} />
-            ))}
-          </ul>
-        </Group>
 
         <Group label="Executive board">
           <ul className="mx-auto mb-0 mt-4 grid max-w-4xl list-none grid-cols-3 gap-x-3 gap-y-8 p-0 sm:gap-x-6">
@@ -67,6 +59,14 @@ export function GovernanceLedger() {
           <ul className="mx-auto mb-0 mt-10 grid max-w-4xl list-none grid-cols-3 gap-x-3 gap-y-8 border-t border-[var(--border-hairline)] p-0 pt-10 sm:gap-x-6">
             {EXECUTIVE_BOARD.slice(LEAD_COUNT).map((m) => (
               <Portrait key={m.name} member={m} />
+            ))}
+          </ul>
+        </Group>
+
+        <Group label="Talk to our team">
+          <ul className="m-0 mt-4 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+            {OPERATIONS_TEAM.map((m) => (
+              <TeamCard key={m.name} member={m} />
             ))}
           </ul>
         </Group>
