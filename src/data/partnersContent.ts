@@ -86,7 +86,7 @@ export const PARTNERS: readonly ConsortiumPartner[] = [
       '10m Semi-Anechoic EMI/EMC Chamber (9 kHz – 40 GHz)',
       'Walk-in climatic chambers (-70°C to +180°C) & IP68 ingress tanks',
       '3.5-Ton electrodynamic vibration & mechanical shock testing',
-      'Product safety testing (IEC 60601, 62368, 60335)',
+      'Product safety testing, partial scope (IEC 60601, 62368, 60335)',
     ],
     stages: ['03', '04'],
   },
@@ -173,7 +173,7 @@ export const JOURNEY_STAGES: readonly JourneyStage[] = [
     description: 'Thermal, ingress and vibration screening shows failures that only surface under real-world stress.',
     capabilities: [
       'Climatic chambers, -70°C to +180°C',
-      '3.5-Ton shaker, 5 Hz – 3000 Hz',
+      '3.5-Ton shaker, 5 Hz – 2300 Hz',
       'IPX1–IPX8 and IP5X–IP6X ingress',
     ],
     partnerIds: ['tuv'],

@@ -9,6 +9,9 @@ export interface SceneColors {
   readonly chip: Color;
   readonly line: Color;
   readonly ink: Color;
+  readonly accent: Color;
+  readonly cold: Color;
+  readonly chamber: Color;
 }
 
 export function readSceneColors(): SceneColors {
@@ -16,14 +19,19 @@ export function readSceneColors(): SceneColors {
   const token = (name: string) => new Color(styles.getPropertyValue(name).trim());
   const green = token('--brand-green');
   const dark = token('--mecf-blueprint-surface');
-  const ink = token('--mecf-blueprint-ink');
+  const sage = token('--mecf-sage-chip');
+  const accent = token('--mecf-accent-line');
   return {
-    shell: green.clone().lerp(dark, 0.35),
+    // Lighter than the backdrop, so the closed device stands out from it.
+    shell: green.clone().lerp(sage, 0.32),
     board: green.clone().lerp(dark, 0.55),
-    trace: token('--metal-gold'),
+    trace: accent,
     metal: token('--mecf-blueprint-muted'),
     chip: dark.clone(),
-    line: token('--mecf-sage-chip'),
-    ink,
+    line: sage,
+    ink: token('--mecf-blueprint-ink'),
+    accent,
+    cold: token('--glow-cyan'),
+    chamber: green.clone().lerp(dark, 0.6),
   };
 }

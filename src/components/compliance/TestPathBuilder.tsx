@@ -13,7 +13,6 @@ type Stage = (typeof STAGES)[number];
 
 /** Approval marks that belong to one market. Every other standard is kept for all markets. */
 const MARKET_OF: Readonly<Record<string, Market>> = {
-  [CODES.bis]: 'India',
   [CODES.ce]: 'European Union',
   [CODES.fcc]: 'United States',
 };

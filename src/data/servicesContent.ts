@@ -78,8 +78,8 @@ export const STAGE_GROUPS: Record<StageNumber, readonly CapabilityGroup[]> = {
   ],
   '03': [
     { label: 'Environmental', items: ['Climatic chambers, 10%–98% RH', 'Environmental stress screening'] },
-    { label: 'Ingress & safety', items: ['IPX1–IPX8 water, IP5X–IP6X dust', 'Product safety: IEC 60950-1, 61010-1, 62368-1, 60335-1', 'Photometry testing'] },
-    { label: 'Mechanical', items: ['3.5-Ton shaker, 5 Hz – 3000 Hz', 'Mechanical shock'] },
+    { label: 'Ingress & safety', items: ['IPX1–IPX8 water, IP5X–IP6X dust', 'Product safety (partial scope): IEC 60950-1, 61010-1, 62368-1, 60335-1', 'Photometry testing'] },
+    { label: 'Mechanical', items: ['3.5-Ton shaker, 5 Hz – 2300 Hz', 'Mechanical shock'] },
   ],
   '04': [
     { label: 'Emissions', items: ['Radiated emissions', 'Conducted emissions', 'Harmonic current emissions', 'Flicker emissions'] },

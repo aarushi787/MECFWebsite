@@ -6,11 +6,12 @@ interface SpaLinkProps {
   to: string;
   className?: string;
   tabIndex?: number;
+  'aria-current'?: 'step';
   children: ReactNode;
 }
 
 /** A real anchor that navigates in-app, so middle-click, copy-link and new-tab still work. */
-export function SpaLink({ to, className, tabIndex, children }: SpaLinkProps) {
+export function SpaLink({ to, className, tabIndex, children, 'aria-current': ariaCurrent }: SpaLinkProps) {
   const href = hrefFor(to);
   if (!href) return <span className={className}>{children}</span>;
 
@@ -22,7 +23,7 @@ export function SpaLink({ to, className, tabIndex, children }: SpaLinkProps) {
   };
 
   return (
-    <a href={href} onClick={onClick} className={className} tabIndex={tabIndex}>
+    <a href={href} onClick={onClick} className={className} tabIndex={tabIndex} aria-current={ariaCurrent}>
       {children}
     </a>
   );

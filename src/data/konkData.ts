@@ -178,7 +178,7 @@ export const TUNNEL_PLANES: TunnelPlane[] = [
   {
     id: 'p6',
     image: ASSETS.anechoicChamber,
-    caption: 'NABL-accredited EMI/EMC compliance per IEC, CISPR, MIL-STD and BIS',
+    caption: 'NABL-accredited EMI/EMC compliance per IEC, CISPR and MIL-STD',
     xVw: 35,
     yVh: 14,
     zStart: -7000,
@@ -308,13 +308,13 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
     id: 'electronic-manufacturers',
     index: '01 / 10',
     title: 'Electronic manufacturers',
-    standards: 'BIS CRS · CE · FCC',
+    standards: 'CE · FCC',
     category: 'OEMs & ODMs',
     image: ASSETS.anechoicChamber,
     summary:
-      'Tier-1 OEMs and ODMs requiring fast-track BIS CRS, CE, and FCC regulatory testing with NABL-accredited export validity.',
+      'Tier-1 OEMs and ODMs requiring fast-track CE and FCC regulatory testing with NABL-accredited export validity.',
     scope: ['10m SAC Radiated', 'Safety Verification'],
-    riskNote: 'Shipment holds or customs rejection when BIS CRS, CE, or FCC paperwork is incomplete at export.',
+    riskNote: 'Shipment holds or customs rejection when CE or FCC paperwork is incomplete at export.',
   },
   {
     id: 'rd-teams',
@@ -348,7 +348,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
     category: 'Clinical & Diagnostic',
     image: ASSETS.climaticChambers,
     summary:
-      'IEC 60601-1 safety and EMC certification for patient monitoring, diagnostic devices, and clinical instrumentation.',
+      'IEC 60601-1 (partial scope) safety and EMC certification for patient monitoring, diagnostic devices, and clinical instrumentation.',
     scope: ['Medical EMC', 'Leakage & Isolation', 'NABL Reports'],
     riskNote: 'RF interference disrupting life-critical sensor accuracy in a clinical environment.',
   },
@@ -396,7 +396,7 @@ export const INDUSTRY_SECTORS: SectorItem[] = [
     category: 'Consumer & Networking',
     image: ASSETS.anechoicChamber,
     summary:
-      'IEC 62368-1 compliance for consumer electronics, networking gear, computing peripherals, and displays.',
+      'IEC 62368-1 (partial scope) compliance for consumer electronics, networking gear, computing peripherals, and displays.',
     scope: ['Conducted Emissions', 'ESD & Surge', 'Safety Testing'],
     riskNote: 'High-speed bus clock harmonics exceeding Class B residential conducted-emission limits.',
   },
@@ -438,11 +438,11 @@ export const TESTING_VERTICALS: TestingVertical[] = [
     imageAlt: 'Row of environmental and climatic test chambers operated with TÜV Rheinland India',
     platforms: ['IEC 60950 / 61010 / 62368 / 60335', 'IPX1–IPX8 & IP5X–IP6X', '3.5T Vibration Shaker', 'Photometry Lab'],
     details: [
-      'Product Safety (IEC 60950-1, IEC 61010-1, IEC 62368-1, IEC 60335-1)',
+      'Product Safety, partial scope (IEC 60950-1, IEC 61010-1, IEC 62368-1, IEC 60335-1)',
       'Climatic Environmental Chambers (-70°C to +180°C, 10%–98% RH)',
       'Ingress Protection IPX1–IPX8 (Water Drip/Spray/Immersion) and IP5X/IP6X (Dust Chamber)',
-      '3.5-Ton Force Vibration Shaker (5 Hz – 3000 Hz) & Mechanical Shock',
-      'Photometry Testing & Electrical Safety & Reliability Lab',
+      '3.5-Ton Force Vibration Shaker (5 Hz – 2300 Hz) & Mechanical Shock',
+      'Photometry Testing',
     ],
     riskNote:
       'Skipping climatic and vibration screening lets thermal-cycle solder fatigue or resonance failures surface only after tooling is locked — forcing a field recall instead of a bench fix.',
@@ -466,7 +466,7 @@ export const TESTING_VERTICALS: TestingVertical[] = [
       'Automotive Transient System & Radiated / Conducted Susceptibility',
     ],
     riskNote:
-      'Shipping a design that has never seen a chamber risks a CE/FCC/BIS CRS failure after certification is booked overseas — a 4–6 month re-test queue instead of a same-week local retest.',
+      'Shipping a design that has never seen a chamber risks a CE/FCC failure after certification is booked overseas — a 4–6 month re-test queue instead of a same-week local retest.',
     expertContact: 'ketan',
   },
   {
@@ -539,7 +539,7 @@ export const FACILITY_HIGHLIGHTS: FacilityHighlight[] = [
     metric: '9 kHz – 40 GHz',
     orientation: 'landscape',
     image: ASSETS.anechoicChamber,
-    summary: 'World-class 10m SAC operated with TÜV Rheinland for radiated and conducted emissions and immunity across BIS, CE, and FCC standards.',
+    summary: 'World-class 10m SAC operated with TÜV Rheinland for radiated and conducted emissions and immunity across CE and FCC standards.',
   },
   {
     id: 'floor-4',
@@ -594,7 +594,7 @@ export const CORE_ADVANTAGES: AdvantageCard[] = [
     id: 'adv-5',
     title: 'Global Export Validity',
     tag: 'NABL Accredited',
-    caption: 'Test reports accepted globally for BIS CRS, CE, FCC, CISPR, IEC, and MIL-STD approvals.',
+    caption: 'Test reports accepted globally for CE, FCC, CISPR, IEC, and MIL-STD approvals.',
     image: ASSETS.facilityExterior,
   },
   {
@@ -668,7 +668,7 @@ export const CHAMBER_SPECS: ChamberSpec[] = [
     standards: 'IEC 60601 / 62368 / 60335',
     turnaround: 'NABL Certified Reports',
     partner: 'Test & Certification Lab',
-    description: 'Dust, pressurized water jet, continuous immersion testing, and electrical safety compliance for BIS/CE/FCC.',
+    description: 'Dust, pressurized water jet, continuous immersion testing, and electrical safety compliance for CE/FCC.',
   },
 ];
 
@@ -853,11 +853,10 @@ export const PARTNER_PROFILES: DetailedPartner[] = [
       'Automotive EMC (CISPR 25) & Component Type Approvals',
       'Walk-in Climatic Chambers (-70°C to +180°C) & IP68 Ingress Tanks',
       '3.5-Ton Electrodynamic Vibration & Mechanical Shock Testing',
-      'Product Safety Certification (IEC 60601, IEC 62368, IEC 60335)',
+      'Product Safety Certification, partial scope (IEC 60601, IEC 62368, IEC 60335)',
     ],
     capabilities: [
       'NABL Accreditation (ISO/IEC 17025:2017)',
-      'Direct BIS CRS Recognition',
       'CE Marking (EMC & LVD Directives)',
       'FCC Certification Support (USA Market)',
       'Full Technical Support from On-Site Senior Compliance Engineers',
@@ -1044,7 +1043,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     id: 'certification',
     num: '05',
     title: 'Certification',
-    body: 'NABL-accredited reports clear BIS CRS, CE, FCC, CISPR and MIL-STD standards for immediate global market access.',
+    body: 'NABL-accredited reports clear CE, FCC, CISPR and MIL-STD standards for immediate global market access.',
     image: ASSETS.tuvRheinland,
     imageAlt: 'TÜV Rheinland certification and reporting desk at MECF Pune',
     fromPct: 80,
@@ -1131,10 +1130,10 @@ export const BOARD_JOURNEY: BoardStage[] = [
     title: 'Extreme thermal, ingress & 3.5T shaker stress',
     invisibleReveal: 'Exposes solder fatigue, seal leaks & mechanical resonance under real field loads.',
     description:
-      'Subject hardware to rapid thermal cycling (-70°C to +180°C), IPX1–IPX8 water & IP5X–IP6X dust ingress, and 3.5-Ton electrodynamic vibration from 5 Hz to 3000 Hz.',
+      'Subject hardware to rapid thermal cycling (-70°C to +180°C), IPX1–IPX8 water & IP5X–IP6X dust ingress, and 3.5-Ton electrodynamic vibration from 5 Hz to 2300 Hz.',
     metrics: [
       { label: 'Climatic / IP', value: '-70°C to +180°C · IP68' },
-      { label: 'Vibration', value: '3.5-Ton · 5–3000 Hz' },
+      { label: 'Vibration', value: '3.5-Ton · 5–2300 Hz' },
     ],
     accentColor: 'var(--color-accent)',
     badgeText: 'Stress Envelope',
@@ -1149,10 +1148,10 @@ export const BOARD_JOURNEY: BoardStage[] = [
     title: 'Export-ready compliance documentation',
     invisibleReveal: 'Turns validated test telemetry into globally accepted certification reports.',
     description:
-      'Leave MIDC Bhosari with NABL-accredited test reports recognised for BIS CRS, CE marking, FCC, CISPR, IEC, and MIL-STD approvals — without shipping prototypes overseas.',
+      'Leave MIDC Bhosari with NABL-accredited test reports recognised for CE marking, FCC, CISPR, IEC, and MIL-STD approvals — without shipping prototypes overseas.',
     metrics: [
       { label: 'Accreditation', value: 'NABL ISO/IEC 17025' },
-      { label: 'Marks supported', value: 'BIS · CE · FCC · MIL-STD' },
+      { label: 'Marks supported', value: 'CE · FCC · MIL-STD' },
     ],
     accentColor: 'var(--accent-copper)',
     badgeText: 'Certified Pass',
@@ -1248,14 +1247,6 @@ export interface ComplianceStandard {
 
 export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
   {
-    code: 'BIS CRS (IS 13252 / IS 616)',
-    category: 'Consumer & IT safety',
-    scope: 'Mandatory Indian Market Access',
-    description: 'Electrical safety testing for laptops, servers, power supplies, LED drivers, monitors, and consumer electronics under the BIS Compulsory Registration Scheme.',
-    turnaround: '5–10 Business Days',
-    deliverables: 'NABL Accredited Test Report for BIS Portal Submission',
-  },
-  {
     code: 'CISPR 25 / ISO 7637-2',
     category: 'Automotive & EV',
     scope: 'Component & Sub-assembly EMC',
@@ -1274,7 +1265,7 @@ export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
   {
     code: 'IEC 60601-1 / 60601-1-2',
     category: 'Medical electronics',
-    scope: 'Medical Electrical Equipment Safety & EMC',
+    scope: 'Medical Electrical Equipment Safety & EMC (partial scope)',
     description: 'General requirements for basic safety and essential performance, collateral standard for electromagnetic disturbances covering diagnostic, therapeutic, and monitoring devices.',
     turnaround: '7–12 Business Days',
     deliverables: 'Comprehensive Medical Safety & Immunity Audit Report',
@@ -1298,7 +1289,7 @@ export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
   {
     code: 'IEC 62368-1',
     category: 'IT & audio-visual',
-    scope: 'Hazard-Based Safety Engineering',
+    scope: 'Hazard-Based Safety Engineering (partial scope)',
     description: 'Audio/video, information and communication technology equipment safety verification replacing older IEC 60950-1 and IEC 60065 standards with energy-hazard classifications.',
     turnaround: '5–8 Business Days',
     deliverables: 'Energy Hazard Classification & Safety Report',
@@ -1312,7 +1303,7 @@ export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
     deliverables: 'Electrical Insulation, Leakage & Thermal Runaway Certification',
   },
   {
-    code: 'IEC 60529 (IP54 to IP68)',
+    code: 'IEC 60529 (IP11 to IP68)',
     category: 'Enclosure ingress protection',
     scope: 'Dust & Water Penetration',
     description: 'Degrees of protection provided by enclosures against ingress of solid foreign objects (dust chamber) and continuous immersion in water up to IP68.',
@@ -1328,10 +1319,10 @@ export const COMPLIANCE_STANDARDS: ComplianceStandard[] = [
     deliverables: 'CE Declaration Technical Construction File (TCF) Test Reports',
   },
   {
-    code: 'FCC Part 15 Subpart B / C',
+    code: 'FCC Part 15 Subpart B / C · ICES-001 & ICES-005',
     category: 'USA & North America',
     scope: 'Unintentional & Intentional Radiators',
-    description: 'Federal Communications Commission Title 47 testing for digital devices, computers, switching power supplies, and wireless hardware entering the United States.',
+    description: 'Federal Communications Commission Title 47 testing for digital devices, computers, switching power supplies, and wireless hardware entering the United States. Also covers ICES-001 and ICES-005 for Canada.',
     turnaround: '5–8 Business Days',
     deliverables: 'FCC Accredited Radiated & Conducted Test Package',
   },

@@ -21,7 +21,7 @@ const TRACE_PATHS = [
 const TRACE_STAGGER_S = 0.06;
 /** What leaves the building after the last stage. */
 const REPORT_PACK = ['NABL ISO/IEC 17025 test report', 'Calibrated instrument traceability', 'Formal compliance report'] as const;
-const REPORT_MARKS = ['BIS', 'CE', 'FCC', 'MIL-STD'] as const;
+const REPORT_MARKS = ['CE', 'FCC', 'MIL-STD'] as const;
 /** Fraction of the viewport height where the active stage is read. */
 const READING_LINE = 0.5;
 

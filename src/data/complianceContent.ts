@@ -23,7 +23,6 @@ const codeStartingWith = (prefix: string): string => {
 };
 
 export const CODES = {
-  bis: codeStartingWith('BIS CRS'),
   cispr: codeStartingWith('CISPR 25'),
   iso: codeStartingWith('ISO 16750'),
   medical: codeStartingWith('IEC 60601'),
@@ -37,7 +36,6 @@ export const CODES = {
 } as const;
 
 export const SHORT_CODE: Readonly<Record<string, string>> = {
-  [CODES.bis]: 'BIS CRS',
   [CODES.cispr]: 'CISPR 25',
   [CODES.iso]: 'ISO 16750',
   [CODES.medical]: 'IEC 60601',
@@ -89,7 +87,7 @@ export const LAB_STAGES: Readonly<Record<StageId, LabStage>> = {
     where: 'Shock and Vibration Lab · Lower Ground; Test & Certification · First floor',
     capabilities: [
       'Climatic chambers, -70°C to +180°C',
-      '3.5-Ton shaker, 5 Hz – 3000 Hz',
+      '3.5-Ton shaker, 5 Hz – 2300 Hz',
       'IPX1–IPX8 and IP5X–IP6X ingress',
     ],
     operator: 'TÜV Rheinland India',
@@ -107,7 +105,7 @@ export const LAB_STAGES: Readonly<Record<StageId, LabStage>> = {
   },
 };
 
-/** BIS CRS, CE Marking and IEC 60601 are deliberately absent: no documented facility match. */
+/** CE Marking and IEC 60601 are deliberately absent: no documented facility match. */
 export const STAGE_OF: Readonly<Record<string, StageId>> = {
   [CODES.it]: '03',
   [CODES.household]: '03',
@@ -121,7 +119,6 @@ export const STAGE_OF: Readonly<Record<string, StageId>> = {
 
 /** Kind of testing each standard calls for, as described in its entry in konkData.ts. */
 export const TEST_TYPES: Readonly<Record<string, readonly string[]>> = {
-  [CODES.bis]: ['Safety'],
   [CODES.cispr]: ['Emissions', 'Immunity'],
   [CODES.iso]: ['Environmental'],
   [CODES.medical]: ['Safety', 'Immunity'],
@@ -149,8 +146,8 @@ export interface ProductFamily {
 }
 
 export const PRODUCT_FAMILIES: readonly ProductFamily[] = [
-  { name: 'Consumer Electronics', codes: [CODES.bis, CODES.it, CODES.fcc, CODES.ce] },
-  { name: 'IT and audio-visual equipment', codes: [CODES.it, CODES.bis, CODES.fcc, CODES.ce] },
+  { name: 'Consumer Electronics', codes: [CODES.it, CODES.fcc, CODES.ce] },
+  { name: 'IT and audio-visual equipment', codes: [CODES.it, CODES.fcc, CODES.ce] },
   { name: 'Automotive and EV Electronics', codes: [CODES.cispr, CODES.iso] },
   { name: 'Medical and healthcare electronics', codes: [CODES.medical] },
   { name: 'Military and aerospace equipment', codes: [CODES.mil810, CODES.mil461] },
@@ -162,7 +159,7 @@ export const DEFAULT_FAMILY = 2;
 
 /** Sector id -> standards. Sectors absent here have no standard mapping. */
 export const SECTOR_STANDARDS: Readonly<Record<string, readonly string[]>> = {
-  'electronic-manufacturers': [CODES.bis, CODES.ce, CODES.fcc],
+  'electronic-manufacturers': [CODES.ce, CODES.fcc],
   'automotive-ev': [CODES.cispr, CODES.iso],
   'medical-healthcare': [CODES.medical],
   'military-aerospace': [CODES.mil810, CODES.mil461],

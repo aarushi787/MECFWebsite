@@ -89,7 +89,7 @@ const LAB_FACTS: Readonly<Record<StageNumber, LabFacts>> = {
     photoAlt: 'Walk-in climatic chambers at MECF Pune',
     photoPosition: 'object-[40%_50%]',
     photoRatio: 'aspect-[4/3]',
-    keySpecs: ['Climatic -70°C to +180°C, 10–98% RH', '3.5-Ton shaker, 5–3000 Hz', 'IPX1–IPX8, IP5X–IP6X'],
+    keySpecs: ['Climatic -70°C to +180°C, 10–98% RH', '3.5-Ton shaker, 5–2300 Hz', 'IPX1–IPX8, IP5X–IP6X'],
   },
   '04': {
     slug: 'emi-emc',

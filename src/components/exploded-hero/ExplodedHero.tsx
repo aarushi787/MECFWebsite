@@ -2,20 +2,21 @@ import { Component, lazy, Suspense, useCallback, useEffect, useLayoutEffect, use
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import { gsap, ScrollTrigger, scrollToTarget } from '../../engine/scroll';
 import { HeroBackdrop } from './HeroBackdrop';
-import { LayerCallouts, type CalloutsHandle } from './LayerCallouts';
-import { LABELLED_LAYERS } from './layers';
+import { LabSteps } from './LabSteps';
+import { stageAt } from './stages';
 
 const DeviceScene = lazy(() => import('./DeviceScene'));
 
 /** Phones and reduced-motion settings get the still image. */
 const MOTION_QUERY = '(min-width: 768px) and (prefers-reduced-motion: no-preference)';
 /** How far the page scrolls while the section is pinned, in screen heights. */
-const PIN_SCREENS = 3;
+const PIN_SCREENS = 4;
 /** Scroll progress after which the hint to scroll has done its job. */
 const HINT_UNTIL = 0.04;
 const STILL_ASSEMBLED = '/assets/images/hero/exploded-assembled.webp';
 const STILL_OPEN = '/assets/images/hero/exploded-open.webp';
 const ALT_OPEN = 'An electronic device drawn in layers: lid, metal shield, components, circuit board and base';
+
 
 function hasWebGL(): boolean {
   try {
@@ -47,7 +48,7 @@ function Copy({ onEnquire }: { onEnquire: () => void }) {
   return (
     <div className="relative z-10">
       <h1 className="text-[clamp(2rem,4.4vw,4rem)] font-black uppercase leading-[0.98] tracking-[-0.03em] text-[var(--mecf-blueprint-ink)]">
-        Every layer, tested.
+        One product, four labs.
       </h1>
       <p className="mt-6 max-w-[30rem] border-t border-[var(--mecf-blueprint-line)] pt-6 text-base leading-relaxed text-[var(--mecf-blueprint-muted)] md:text-lg">
         MECF handles design, simulation, calibration and testing for electronic products, in Pune.
@@ -65,7 +66,7 @@ export function ExplodedHero({ onNavigate }: { onNavigate: (pageId: string) => v
   const [shouldLoad, setShouldLoad] = useState(false);
   const [isReady, setIsReady] = useState(false);
   const pinned = useRef<HTMLDivElement>(null);
-  const callouts = useRef<CalloutsHandle>(null);
+  const [stage, setStage] = useState(0);
   const progress = useRef(0);
   const hint = useRef<HTMLParagraphElement>(null);
   const invalidate = useRef<() => void>(() => {});
@@ -103,17 +104,22 @@ export function ExplodedHero({ onNavigate }: { onNavigate: (pageId: string) => v
         onUpdate: (self) => {
           progress.current = self.progress;
           if (hint.current) hint.current.style.opacity = self.progress > HINT_UNTIL ? '0' : '1';
+          setStage(stageAt(self.progress));
           invalidate.current();
         },
       });
     });
-    return () => context.revert();
+    return () => {
+      context.revert();
+      // A later pin starts from the top again.
+      progress.current = 0;
+      setStage(0);
+    };
   }, [isAnimated]);
 
   const handleInvalidator = useCallback((next: () => void) => {
     invalidate.current = next;
   }, []);
-  const handleFrame = useCallback<CalloutsHandle['place']>((points, reveal) => callouts.current?.place(points, reveal), []);
   const handleReady = useCallback(() => setIsReady(true), []);
   const handleFail = useCallback(() => setIsAnimated(false), []);
   const enquire = () => onNavigate('contact');
@@ -127,7 +133,7 @@ export function ExplodedHero({ onNavigate }: { onNavigate: (pageId: string) => v
   };
 
   return (
-    <section id="top" aria-label="What we do, layer by layer" className="relative bg-[var(--mecf-blueprint-surface)]">
+    <section id="top" aria-label="One product through our four labs" className="relative bg-[var(--mecf-blueprint-surface)]">
       {isAnimated ? (
         <>
           <a href="#after-hero" onClick={skip} className="skip-link !absolute -translate-y-[200%] rounded-md bg-white px-4 text-sm font-semibold text-[var(--ink-primary)] focus-visible:!translate-y-0">
@@ -155,7 +161,6 @@ export function ExplodedHero({ onNavigate }: { onNavigate: (pageId: string) => v
                         <DeviceScene
                           progress={progress}
                           onInvalidator={handleInvalidator}
-                          onFrame={handleFrame}
                           onReady={handleReady}
                           onLost={handleFail}
                         />
@@ -163,10 +168,10 @@ export function ExplodedHero({ onNavigate }: { onNavigate: (pageId: string) => v
                     </Suspense>
                   </SceneBoundary>
                 )}
-                <LayerCallouts ref={callouts} />
-                <p ref={hint} className="pointer-events-none absolute inset-x-0 bottom-8 m-0 flex items-center justify-center gap-2 text-sm text-[var(--mecf-blueprint-muted)] transition-opacity duration-300">
-                  Scroll to open <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                <p ref={hint} className="pointer-events-none absolute inset-x-0 bottom-32 m-0 flex items-center justify-center gap-2 text-sm text-[var(--mecf-blueprint-muted)] transition-opacity duration-300">
+                  Scroll to test it <ArrowDown className="h-4 w-4" aria-hidden="true" />
                 </p>
+                <LabSteps active={stage} />
               </div>
             </div>
           </div>
@@ -179,13 +184,7 @@ export function ExplodedHero({ onNavigate }: { onNavigate: (pageId: string) => v
           <Copy onEnquire={enquire} />
           <div>
             <img src={STILL_OPEN} alt={ALT_OPEN} fetchPriority="high" className="mx-auto aspect-[4/5] w-full max-w-md object-contain" />
-            <ul className="m-0 mt-6 grid list-none grid-cols-2 p-0">
-              {LABELLED_LAYERS.map((layer) => (
-                <li key={layer.id} className="border-t border-[var(--mecf-blueprint-line)] py-3 font-mono text-xs uppercase tracking-[0.22em] text-[var(--mecf-blueprint-ink)]">
-                  {layer.label}
-                </li>
-              ))}
-            </ul>
+            <LabSteps />
           </div>
           </div>
         </div>

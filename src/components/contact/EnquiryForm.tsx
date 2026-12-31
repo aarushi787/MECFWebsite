@@ -225,7 +225,7 @@ export function EnquiryForm({ prefill }: EnquiryFormProps) {
           <legend data-step-title tabIndex={-1} className="text-xl font-semibold leading-tight tracking-[-0.02em] text-[var(--ink-primary)]">Which labs do you need?</legend>
           <p className="mt-1 text-sm text-[var(--ink-muted)]">Select all that apply.</p>
           <div className="mt-5 grid grid-cols-1 gap-2">
-            {[...LAB_DOSSIERS.map((d) => ({ value: d.slug as string, title: d.lab, meta: d.floor })), { value: NOT_SURE, title: 'Not sure yet', meta: 'We will advise' }].map((option) => (
+            {[...LAB_DOSSIERS.map((d) => ({ value: d.slug as string, title: d.lab, note: d.slug === 'environmental' ? 'Includes photometry testing' : '', meta: d.floor })), { value: NOT_SURE, title: 'Not sure yet', note: '', meta: 'We will advise' }].map((option) => (
               <label key={option.value} className="card card-link flex min-h-[56px] cursor-pointer items-center gap-4 px-4 py-3 has-[:checked]:border-[var(--brand-green)] has-[:checked]:bg-[var(--canvas-inset)]">
                 <input
                   type="checkbox"
@@ -235,7 +235,10 @@ export function EnquiryForm({ prefill }: EnquiryFormProps) {
                   onChange={() => toggleLab(option.value)}
                   className="h-5 w-5 flex-none accent-[var(--brand-green)]"
                 />
-                <span className="flex-1 text-base font-medium text-[var(--ink-primary)]">{option.title}</span>
+                <span className="flex-1 text-base font-medium text-[var(--ink-primary)]">
+                  {option.title}
+                  {option.note && <span className="block text-sm font-normal text-[var(--ink-muted)]">{option.note}</span>}
+                </span>
                 <span className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">{option.meta}</span>
               </label>
             ))}

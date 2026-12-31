@@ -84,7 +84,7 @@ function Components({ colors }: { colors: SceneColors }) {
       ))}
       {/* Edge connectors */}
       <Box size={[0.34, 0.22, 0.62]} position={[1.8, 0.28, 0.6]} color={colors.metal} edge={colors.ink} metalness={0.5} />
-      <Box size={[0.3, 0.14, 0.4]} position={[1.8, 0.24, -0.1]} color={colors.metal} edge={colors.ink} metalness={0.5} />
+      <Box size={[0.3, 0.14, 0.4]} position={[1.8, 0.24, -0.1]} color={colors.accent} edge={colors.ink} metalness={0.5} />
       <Box size={[0.9, 0.16, 0.22]} position={[0.55, 0.25, 1.02]} color={colors.chip} edge={colors.ink} />
     </>
   );
@@ -138,6 +138,21 @@ export function LayerModel({ id, colors }: { id: LayerId; colors: SceneColors })
             <Box key={i} size={[0.07, 0.012, 1.1]} position={[0.5 + i * 0.15, 0.58, -0.35]} color={colors.chip} />
           ))}
           <Box size={[0.9, 0.012, 0.3]} position={[-1.1, 0.58, 0.75]} color={colors.shell} edge={colors.ink} />
+          {/* Antenna, status lights and ports, so the closed case reads as a product. */}
+          <Box size={[0.16, 0.14, 0.16]} position={[-1.7, 0.62, -1]} color={colors.chip} />
+          <mesh position={[-1.7, 1.08, -1]}>
+            <cylinderGeometry args={[0.035, 0.05, 0.85, 16]} />
+            <meshStandardMaterial color={colors.chip} roughness={0.5} />
+          </mesh>
+          {[-1.55, -1.38, -1.21].map((x, i) => (
+            <mesh key={x} position={[x, 0.39, 1.31]}>
+              <boxGeometry args={[0.08, 0.06, 0.02]} />
+              <meshBasicMaterial color={i === 0 ? colors.accent : colors.ink} />
+            </mesh>
+          ))}
+          {[0.2, 0.75, 1.3].map((x) => (
+            <Box key={x} size={[0.36, 0.13, 0.03]} position={[x, 0.37, 1.31]} color={colors.chip} edge={colors.accent} />
+          ))}
         </>
       );
     case 'shield':
